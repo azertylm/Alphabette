@@ -16,6 +16,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const lireJson = (p, d) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return d; } };
 
+/** Fichiers jamais analysés : jeux d'essai des tests et définition des règles elles-mêmes (ils contiennent volontairement des exemples dangereux). */
+const IGNORES = [/^tests\//, /^scripts\/labo\/garde-fous\.mjs$/, /^docs\//, /\.md$/];
+
 /** Fichiers où une règle ne s'applique pas (c'est là qu'elle est implémentée ou testée). */
 const EXCEPTIONS = { speechSynthesis: [/^packages\/shell\/src\/audio\//, /^tests\//, /^docs\//, /\.md$/, /^scripts\/labo\/garde-fous\.mjs$/] };
 
@@ -39,6 +42,7 @@ export function scannerDiff(diff) {
     if (l.startsWith('@@')) { ligne = Number((/\+(\d+)/.exec(l) ?? [])[1] ?? 0) - 1; continue; }
     if (l.startsWith('+') && !l.startsWith('+++')) {
       ligne++;
+      if (IGNORES.some((x) => x.test(fichier))) continue;
       if (/^(data\/|package-lock|bun\.lock)/.test(fichier) && !/\.(mjs|js|ts|tsx|php|html)$/.test(fichier)) continue;
       for (const r of REGLES) {
         if (r.exceptions && EXCEPTIONS[r.exceptions]?.some((x) => x.test(fichier))) continue;
@@ -93,7 +97,10 @@ if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === pat
       },
     };
     writeFileSync(opt('sortie', 'garde-fous.json'), JSON.stringify(resultats, null, 2) + '\n');
-    for (const [k, g] of Object.entries(resultats.garde_fous)) console.log(`${g.ok ? '✅' : '⛔'} ${k}`);
+    for (const [k, g] of Object.entries(resultats.garde_fous)) {
+      console.log(`${g.ok ? '✅' : '⛔'} ${k}`);
+      if (!g.ok) console.log(g.trouvailles ? g.trouvailles.map((x) => `   ${x.fichier}:${x.ligne} — ${x.probleme}`).join('\n') : String(g.detail ?? '').split('\n').map((l) => `   ${l}`).join('\n'));
+    }
     process.exit(Object.values(resultats.garde_fous).every((g) => g.ok) ? 0 : 1);
   } else if (commande === 'portail') {
     const ticket = args[0] && args[0] !== '-' ? args[0] : null;
