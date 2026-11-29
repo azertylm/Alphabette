@@ -16,7 +16,7 @@ const AC: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 const MAJ = 'Dernière mise à jour : 25 novembre 2026';
-const MAIL = 'azertylm@gmail.com';
+const MAIL = 'contact@alphabette.fr';
 const Mail = () => <a href={`mailto:${MAIL}`}>{MAIL}</a>;
 
 const Lien: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => (
@@ -42,12 +42,12 @@ export const MentionsLegales: React.FC = () => (
     <ul>
       <li><strong>Dénomination :</strong> Alphabette SASU</li>
       <li><strong>Forme juridique :</strong> Société par actions simplifiée unipersonnelle (SASU)</li>
-      <li><strong>Adresse :</strong> La Grande-Motte (34280), France <AC>adresse complète du siège à ajouter</AC></li>
+      <li><strong>Adresse du siège social :</strong> <AC>À COMPLÉTER : Adresse complète du siège social</AC></li>
       <li><strong>Capital social :</strong> <AC>à compléter</AC></li>
-      <li><strong>SIRET :</strong> en cours d'attribution</li>
-      <li><strong>Immatriculation :</strong> en cours</li>
+      <li><strong>SIRET :</strong> <AC>À COMPLÉTER : N° SIRET</AC></li>
+      <li><strong>Immatriculation :</strong> <AC>À COMPLÉTER : RCS / Ville</AC></li>
       <li><strong>TVA intracommunautaire :</strong> en cours d'attribution</li>
-      <li><strong>Directeur de la publication :</strong> Valentin Richaud</li>
+      <li><strong>Président et directeur de la publication :</strong> Valentin Richaud</li>
       <li><strong>Contact :</strong> <Mail /></li>
     </ul>
 
@@ -81,6 +81,8 @@ export const MentionsLegales: React.FC = () => (
 
     <h2>Autres pages</h2>
     <ul>
+      <li><a href="/cgu">Conditions générales d'utilisation</a></li>
+      <li><a href="/charte-createurs">Charte des créateurs tiers</a></li>
       <li><a href="/conditions-de-vente">Conditions générales de vente</a></li>
       <li><a href="/confidentialite">Politique de confidentialité</a></li>
       <li><a href="/cookies">Cookies et stockage local</a></li>
@@ -298,6 +300,44 @@ const TRAITEMENTS_LABO: Array<[string, string, string, string]> = [
   ['Boîte à idées et votes (alphabette.eu)', 'Titre et phrase de l\'idée (publics) ; empreinte anonyme du jour calculée à partir de l\'adresse IP pour limiter les abus (l\'IP elle-même n\'est pas conservée) ; liste des idées votées gardée sur votre appareil', 'Choisir les prochaines applications, empêcher le spam et les votes multiples', 'Intérêt légitime'],
 ];
 
+
+/** Exercice des droits sur la communauté d'alphabette.eu : export JSON et suppression du compte (service api/communaute.php). */
+const DroitsCommunaute: React.FC = () => {
+  const [msg, setMsg] = React.useState('');
+  const membre = () => { try { return JSON.parse(localStorage.getItem('ab_membre') || 'null'); } catch { return null; } };
+  const appeler = async (corps: Record<string, unknown>) => {
+    const m = membre();
+    if (!m) { setMsg("Aucun compte de la communauté n'est lié à cet appareil."); return null; }
+    const r = await fetch('/api/communaute.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...corps, uid: m.uid, cle: m.cle }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { setMsg(d.erreur || 'Service indisponible.'); return null; }
+    return d;
+  };
+  const exporter = async () => {
+    const d = await appeler({ action: 'exporter' });
+    if (!d) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' }));
+    a.download = 'mes-donnees-alphabette.json';
+    a.click();
+    setMsg('Export téléchargé.');
+  };
+  const supprimer = async () => {
+    if (!window.confirm('Supprimer définitivement votre compte et vos contributions ?')) return;
+    const d = await appeler({ action: 'supprimer', confirmation: 'SUPPRIMER' });
+    if (d) { try { localStorage.removeItem('ab_membre'); } catch { /* ignoré */ } setMsg(d.message || 'Compte supprimé.'); }
+  };
+  if (!MODE_LABO) return <p>Le compte communautaire existe sur <a href="https://alphabette.eu/confidentialite">alphabette.eu</a> : vos droits s'exercent depuis cette page sur ce site.</p>;
+  return (
+    <div className="legal__encart">
+      <p><strong>Exercer mes droits sur la communauté</strong></p>
+      <button type="button" style={{ minHeight: 48, minWidth: 48, marginRight: 8 }} onClick={exporter}>Exporter mes données (JSON)</button>
+      <button type="button" style={{ minHeight: 48, minWidth: 48 }} onClick={supprimer}>Supprimer mon compte</button>
+      <p role="status" aria-live="polite">{msg}</p>
+    </div>
+  );
+};
+
 export const Confidentialite: React.FC = () => (
   <>
     <p className="legal__maj">{MAJ}</p>
@@ -377,6 +417,18 @@ export const Confidentialite: React.FC = () => (
       consentement selon la CNIL. Détail : <a href="/cookies">Cookies et stockage local</a>.
     </p>
 
+    <h2>5 bis. En un coup d'œil</h2>
+    <div className="legal__tableau" role="region" aria-label="Ce qui est stocké, ce qui n'est jamais collecté" tabIndex={0}>
+      <table>
+        <thead><tr><th>Catégorie</th><th>Ce que cela contient</th></tr></thead>
+        <tbody>
+          <tr><td><strong>(a) Reste sur votre appareil</strong></td><td>Préférences, clés BYOK, contenus locaux (localStorage / IndexedDB). Nous n'y avons pas accès. Voir <a href="/confiance/">ce qui est stocké sur votre appareil</a>.</td></tr>
+          <tr><td><strong>(b) Nécessaire au compte et à la communauté</strong></td><td>Pseudo, statut, votes, retours validés (alphabette.eu). Jamais d'e-mail public ; affichage au Tableau d'Honneur seulement si vous cochez l'option.</td></tr>
+          <tr><td><strong>(c) Jamais collecté</strong></td><td>Cookie publicitaire, revente de données, profilage comportemental, traceur tiers.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <h2>6. Vos droits</h2>
     <p>
       Accès, rectification, effacement, limitation, opposition, portabilité et retrait du consentement à tout moment.
@@ -384,6 +436,7 @@ export const Confidentialite: React.FC = () => (
       réglages de votre navigateur. En cas de désaccord, vous pouvez saisir la CNIL :{' '}
       <Lien href="https://www.cnil.fr/fr/plaintes">cnil.fr/fr/plaintes</Lien>.
     </p>
+    <DroitsCommunaute />
   </>
 );
 
@@ -440,6 +493,38 @@ export const Cookies: React.FC = () => (
       Si une mesure d'audience, une vidéo intégrée ou un autre service tiers est ajouté, cette page sera mise à jour et un
       bandeau de consentement ajouté si nécessaire.
     </p>
+  </>
+);
+
+/* ------------------------------------------------------------------ */
+export const CGU: React.FC = () => (
+  <>
+    <p className="legal__maj">Dernière mise à jour : 29 novembre 2026</p>
+    <p>Ces conditions décrivent comment utiliser les sites <strong>alphabette.fr</strong> et <strong>alphabette.eu</strong>, édités par Alphabette SASU.</p>
+
+    <h2>1. Deux espaces, deux rôles</h2>
+    <ul>
+      <li><strong>alphabette.fr</strong> héberge exclusivement les applications éditées et maintenues par <strong>Alphabette SASU</strong>.</li>
+      <li><strong>alphabette.eu</strong> accueille les applications en test d'Alphabette SASU ainsi que des applications proposées par des <strong>créateurs tiers indépendants</strong> (voir la <a href="/charte-createurs">charte des créateurs</a>). Ces dernières restent sous la responsabilité de leur créateur.</li>
+    </ul>
+
+    <h2>2. Utilisation</h2>
+    <p>Les outils sont gratuits d'accès, sans publicité. Vous vous engagez à ne pas détourner le service (envoi massif, contournement des limites, contenu illicite). Les résultats des outils d'IA sont indicatifs et ne remplacent pas un professionnel.</p>
+
+    <h2>3. Propriété intellectuelle des créateurs tiers</h2>
+    <p>Chaque créateur tiers conserve l'intégralité de ses droits sur son application. En la soumettant sur alphabette.eu, il accorde à Alphabette SASU une <strong>licence non exclusive</strong> d'hébergement, de test communautaire et d'amélioration assistée par les agents IA de l'atelier. Cette licence est <strong>révocable à tout moment</strong> sur simple demande de retrait adressée à <Mail />.</p>
+
+    <h2>4. Responsabilité et signalement (LCEN)</h2>
+    <p>Alphabette SASU agit comme hébergeur des applications de créateurs tiers au sens de la loi du 21 juin 2004 (LCEN). Pour signaler un contenu illicite, une faille de sécurité ou une atteinte au droit d'auteur :</p>
+    <ul>
+      <li>utilisez le bouton « Signaler » présent sous chaque application sur alphabette.eu, ou écrivez à <Mail /> en indiquant l'adresse de l'application, le motif et, si possible, vos coordonnées ;</li>
+      <li>nous examinons chaque signalement dans les meilleurs délais et pouvons <strong>dépublier immédiatement</strong> une application en attendant la vérification.</li>
+    </ul>
+
+    <h2>5. Compte communautaire</h2>
+    <p>Le compte est facultatif et anonyme : un pseudo, jamais d'e-mail public. Les points viennent de retours validés, jamais de simples clics. Vous pouvez exporter ou supprimer votre compte à tout moment (<a href="/confidentialite">confidentialité</a>).</p>
+
+    <p>Le droit français s'applique. Voir aussi les <a href="/mentions-legales">mentions légales</a>.</p>
   </>
 );
 

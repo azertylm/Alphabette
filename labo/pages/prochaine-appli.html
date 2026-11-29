@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quelle prochaine appli ? · Alphabette</title>
+<meta name="description" content="Proposez l'appli dont vous avez besoin et votez pour celles des autres : les plus utiles passent en chantier.">
+<link rel="canonical" href="https://alphabette.eu/prochaine-appli/">
+<meta property="og:title" content="Quelle prochaine appli ? · Alphabette"><meta property="og:description" content="Proposez l'appli dont vous avez besoin et votez pour celles des autres : les plus utiles passent en chantier."><meta property="og:locale" content="fr_FR"><meta property="og:type" content="website"><meta property="og:url" content="https://alphabette.eu/prochaine-appli/">
+<meta name="twitter:card" content="summary"><meta name="robots" content="index, follow">
+<script src="/labo/codex.js"></script>
+<link rel="stylesheet" href="/labo/pages.css">
+<style>
+ body{background:#f6ecd6;color:#2b1d0b}
+ .annonce{min-height:1.5em;font-weight:700;margin:.6rem 0}.annonce.ok{color:#166534}.annonce.err{color:#991b1b}
+ .badges{display:flex;flex-wrap:wrap;gap:.6rem}.badges img{width:96px;height:96px}
+ .ligne{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+ input,select,textarea{min-height:48px;font:inherit;padding:.5rem .7rem;border:2px solid #7a5a2c;border-radius:.7rem;width:100%;box-sizing:border-box;background:#fffaf0;color:#2b1d0b}
+ button,.bouton{min-height:48px;min-width:48px}
+ .fiche{border:2px solid #7a5a2c;background:#fffaf0}
+</style>
+</head>
+<body>
+<script src="/assets/alphabette-barre.js" data-cle="prochaine-appli" data-nom="Quelle prochaine appli ?" data-sous-titre="Votre besoin décide" data-accent="#7a5a2c" data-masquer="defilement"></script>
+<main id="contenu">
+  <a class="retour" href="/">← Le Laboratoire Alphabette</a>
+  <h1>💡 Quelle prochaine appli ?</h1>
+  <p class="chapeau">Décrivez un besoin du quotidien. Chaque membre a <strong>un vote</strong> par idée, modifiable à tout moment. L'expérience compte un peu plus (poids 1, 2 ou 3 au maximum), sans jamais rien acheter.</p>
+  <div id="annonce" class="annonce" role="status" aria-live="polite"></div>
+  <section class="carte" id="form">
+    <h2>Proposer une idée</h2>
+    <p id="besoinCompte" hidden>Pour proposer ou voter, <a href="/reseau/">rejoignez le réseau</a> (gratuit, sans e-mail).</p>
+    <label class="champ" for="pb">Quel problème concret du quotidien ?</label><textarea id="pb" maxlength="240" rows="2"></textarea>
+    <label class="champ" for="pub">Pour qui ?</label>
+    <select id="pub"><option value="tous">Tout le monde</option><option value="seniors">Seniors</option><option value="familles">Familles</option><option value="etudiants">Étudiants</option><option value="artistes">Artistes</option><option value="local">Commerces et vie locale</option></select>
+    <label class="champ" for="sol">Comment imaginez-vous la solution en 2 phrases ?</label><textarea id="sol" maxlength="240" rows="3"></textarea>
+    <label class="champ" for="titre">Un nom court pour l'idée</label><input id="titre" maxlength="60" autocomplete="off">
+    <div id="sim" aria-live="polite"></div>
+    <p><button id="go">Proposer cette idée</button></p>
+  </section>
+  <div class="ligne" role="group" aria-label="Filtrer par statut">
+    <button class="secondaire" data-s="" aria-pressed="true">Toutes</button>
+    <button class="secondaire" data-s="idee" aria-pressed="false">Idée</button>
+    <button class="secondaire" data-s="a_l_etude" aria-pressed="false">À l'étude</button>
+    <button class="secondaire" data-s="en_chantier" aria-pressed="false">En chantier</button>
+    <button class="secondaire" data-s="en_test_eu" aria-pressed="false">En test sur .eu</button>
+  </div>
+  <div id="liste"></div>
+  <p><a href="/api/communaute.php?export=priorise">Export JSON priorisé (pour les agents IA)</a></p>
+</main>
+<script src="/labo/communaute.js"></script>
+<script>
+(function(){var A=window.AbCommunaute,$=function(i){return document.getElementById(i);},s='',mes=[];
+var ST={idee:'Idée',a_l_etude:"À l'étude",en_chantier:'En chantier',en_test_eu:'En test sur .eu'};
+function liste(){A.lire('propositions=1&statut='+s).then(function(d){var l=$('liste');if(!d.propositions.length){l.innerHTML='<p>Aucune idée ici pour le moment.</p>';return;}
+ l.innerHTML=d.propositions.map(function(p){var a=mes.indexOf(p.id)>-1;return '<article class="carte"><h3>'+A.echapper(p.title)+' <small>· '+ST[p.status]+'</small></h3><p>'+A.echapper(p.problem_statement)+'</p><p><em>'+A.echapper(p.solution)+'</em></p><p><strong>'+p.weighted_score+'</strong> point'+(p.weighted_score>1?'s':'')+' · '+p.raw_votes+' vote'+(p.raw_votes>1?'s':'')+'</p><button class="secondaire" data-v="'+p.id+'" aria-pressed="'+a+'">'+(a?'Retirer mon vote':"J'en ai besoin")+'</button></article>';}).join('');
+ l.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')==='true';A.appeler({action:on?'retirer_vote':'voter',proposal_id:b.dataset.v}).then(function(){if(on)mes=mes.filter(function(x){return x!==b.dataset.v;});else mes.push(b.dataset.v);liste();}).catch(function(e){A.annonce(e.message,true);});};});});}
+function init(){ $('besoinCompte').hidden=!!A.lireMembre(); if(A.lireMembre())A.appeler({action:'exporter'}).then(function(d){mes=d.votes_sur||[];liste();}).catch(function(){liste();}); else liste();}
+var t;$('pb').oninput=$('titre').oninput=function(){clearTimeout(t);t=setTimeout(function(){var q=$('titre').value+' '+$('pb').value;if(q.trim().length<8){$('sim').innerHTML='';return;}A.lire('similaires='+encodeURIComponent(q)).then(function(d){$('sim').innerHTML=d.similaires.length?'<p class="carte carte--acc"><strong>Une idée proche existe déjà :</strong> '+d.similaires.map(function(x){return A.echapper(x.title);}).join(', ')+'. Votez pour elle plutôt que d\'en créer une nouvelle.</p>':'';});},400);};
+$('go').onclick=function(){A.appeler({action:'proposer',title:$('titre').value,problem_statement:$('pb').value,solution:$('sol').value,target_audience:$('pub').value}).then(function(d){A.annonce(d.doublon_de?'Cette idée existe déjà : votez pour elle dans la liste.':'Merci, votre idée est publiée !');$('pb').value=$('sol').value=$('titre').value='';liste();}).catch(function(e){A.annonce(e.message,true);});};
+document.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){s=b.dataset.s;document.querySelectorAll('[data-s]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});liste();};});
+init();})();
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rejoindre le réseau · Alphabette</title>
+<meta name="description" content="Rejoignez le réseau Alphabette : testeur bienveillant, parrain intergénérationnel ou créateur tiers, et recevez votre badge.">
+<link rel="canonical" href="https://alphabette.eu/reseau/">
+<meta property="og:title" content="Rejoindre le réseau · Alphabette"><meta property="og:description" content="Rejoignez le réseau Alphabette : testeur bienveillant, parrain intergénérationnel ou créateur tiers, et recevez votre badge."><meta property="og:locale" content="fr_FR"><meta property="og:type" content="website"><meta property="og:url" content="https://alphabette.eu/reseau/">
+<meta name="twitter:card" content="summary"><meta name="robots" content="index, follow">
+<script src="/labo/codex.js"></script>
+<link rel="stylesheet" href="/labo/pages.css">
+<style>
+ body{background:#f6ecd6;color:#2b1d0b}
+ .annonce{min-height:1.5em;font-weight:700;margin:.6rem 0}.annonce.ok{color:#166534}.annonce.err{color:#991b1b}
+ .badges{display:flex;flex-wrap:wrap;gap:.6rem}.badges img{width:96px;height:96px}
+ .ligne{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+ input,select,textarea{min-height:48px;font:inherit;padding:.5rem .7rem;border:2px solid #7a5a2c;border-radius:.7rem;width:100%;box-sizing:border-box;background:#fffaf0;color:#2b1d0b}
+ button,.bouton{min-height:48px;min-width:48px}
+ .fiche{border:2px solid #7a5a2c;background:#fffaf0}
+</style>
+</head>
+<body>
+<script src="/assets/alphabette-barre.js" data-cle="reseau" data-nom="Rejoindre le réseau" data-sous-titre="Testeurs, parrains, créateurs" data-accent="#7a5a2c" data-masquer="defilement"></script>
+<main id="contenu">
+  <a class="retour" href="/">← Le Laboratoire Alphabette</a>
+  <h1>🤝 Rejoindre le réseau</h1>
+  <p class="chapeau">Gratuit, sans e-mail, sans publicité. Choisissez comment vous voulez aider : <strong>testeur bienveillant</strong> (vous essayez et dites ce qui coince), <strong>parrain intergénérationnel</strong> (vous aidez un proche à se servir des outils) ou <strong>créateur tiers</strong> (vous proposez votre propre appli sur alphabette.eu).</p>
+  <div id="annonce" class="annonce" role="status" aria-live="polite"></div>
+  <section id="inscription" class="carte">
+    <h2>Je m'inscris</h2>
+    <label class="champ" for="pseudo">Mon pseudo <span class="aide">Libre. Jamais votre e-mail. 2 à 24 caractères.</span></label>
+    <input id="pseudo" maxlength="24" autocomplete="off">
+    <div class="piege" aria-hidden="true" style="position:absolute;left:-9999px"><input id="piege" tabindex="-1" autocomplete="off"></div>
+    <p><button id="go">Rejoindre le réseau</button></p>
+  </section>
+  <section id="membre" class="carte fiche" hidden>
+    <h2 id="salut"></h2>
+    <div class="ligne" role="group" aria-label="Ma voie">
+      <button class="secondaire" data-voie="testeur">Je teste</button>
+      <button class="secondaire" data-voie="parrain">Je parraine un proche</button>
+      <button class="secondaire" data-voie="createur">Je crée</button>
+    </div>
+    <label><input type="checkbox" id="opt" style="width:auto;min-height:0"> Afficher mon pseudo dans le <a href="/honneur/">Tableau d'Honneur</a> (non coché par défaut)</label>
+    <h3>Mes badges</h3>
+    <div class="badges" id="badges"></div>
+    <div id="partage" hidden>
+      <h3>Mon badge</h3>
+      <div class="ligne"><select id="choix" aria-label="Choisir un badge"></select></div>
+      <div class="ligne">
+        <button id="svg" class="secondaire">Télécharger en SVG</button>
+        <button id="png" class="secondaire">Télécharger en PNG</button>
+        <button id="html" class="secondaire">Copier l'extrait HTML</button>
+      </div>
+    </div>
+    <h3>Mes données</h3>
+    <div class="ligne"><button id="exp" class="secondaire">Exporter mes données (JSON)</button><button id="sup" class="secondaire">Supprimer mon compte</button></div>
+  </section>
+</main>
+<script src="/labo/communaute.js"></script>
+<script>
+(function(){var A=window.AbCommunaute,$=function(i){return document.getElementById(i);},prof=null;
+function dl(nom,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nom;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}
+function rendu(){ $('inscription').hidden=!!prof; $('membre').hidden=!prof; if(!prof)return;
+ $('salut').textContent='Bienvenue, '+prof.pseudo; $('opt').checked=!!prof.public_opt_in;
+ $('badges').innerHTML=prof.badges.map(function(b){var n=A.NOMS_BADGES[b];return n?'<img src="/labo/badges-reseau/'+n[0]+'.svg" alt="Badge '+A.echapper(n[1])+'">':'';}).join('');
+ $('choix').innerHTML=prof.badges.filter(function(b){return A.NOMS_BADGES[b];}).map(function(b){return '<option value="'+A.NOMS_BADGES[b][0]+'">'+A.echapper(A.NOMS_BADGES[b][1])+'</option>';}).join('');
+ $('partage').hidden=!$('choix').options.length;}
+function charger(){ if(!A.lireMembre()){prof=null;rendu();return;} A.appeler({action:'moi'}).then(function(d){prof=d.profil;rendu();}).catch(function(){A.oublier();prof=null;rendu();});}
+$('go').onclick=function(){ if($('piege').value)return; A.appeler({action:'inscrire',pseudo:$('pseudo').value}).then(function(d){A.ecrireMembre({uid:d.uid,cle:d.cle});A.annonce('Bienvenue dans le réseau !');charger();}).catch(function(e){A.annonce(e.message,true);});};
+document.querySelectorAll('[data-voie]').forEach(function(b){b.onclick=function(){A.appeler({action:'adhesion',voie:b.dataset.voie}).then(function(){A.annonce('C\'est noté, merci !');charger();}).catch(function(e){A.annonce(e.message,true);});};});
+$('opt').onchange=function(){A.appeler({action:'profil',pseudo:prof.pseudo,public_opt_in:$('opt').checked}).then(function(){A.annonce($('opt').checked?'Vous apparaîtrez dans le Tableau d\'Honneur.':'Vous n\'apparaissez plus.');}).catch(function(e){A.annonce(e.message,true);});};
+function svgTexte(){return fetch('/labo/badges-reseau/'+$('choix').value+'.svg').then(function(r){return r.text();});}
+$('svg').onclick=function(){svgTexte().then(function(t){dl('badge-alphabette-'+$('choix').value+'.svg',new Blob([t],{type:'image/svg+xml'}));});};
+$('png').onclick=function(){svgTexte().then(function(t){var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=c.height=600;c.getContext('2d').drawImage(im,0,0,600,600);c.toBlob(function(b){dl('badge-alphabette-'+$('choix').value+'.png',b);});};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(t);});};
+$('html').onclick=function(){var h='<a href="https://alphabette.eu/reseau/" rel="noopener">Membre du Réseau Alphabette</a>';(navigator.clipboard?navigator.clipboard.writeText(h):Promise.reject()).then(function(){A.annonce('Extrait copié.');}).catch(function(){window.prompt('Copiez cet extrait :',h);});};
+$('exp').onclick=function(){A.appeler({action:'exporter'}).then(function(d){dl('mes-donnees-alphabette.json',new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));}).catch(function(e){A.annonce(e.message,true);});};
+$('sup').onclick=function(){if(!window.confirm('Supprimer définitivement votre compte et vos contributions ?'))return;A.appeler({action:'supprimer',confirmation:'SUPPRIMER'}).then(function(d){A.oublier();A.annonce(d.message);charger();}).catch(function(e){A.annonce(e.message,true);});};
+charger();})();
+</script>
+</body>
+</html>

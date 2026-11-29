@@ -1,0 +1,47 @@
+{
+  "_aide": "Applis « locomotives » d'Alphabette : 2 à 3 outils qui répondent à un besoin quotidien précis et servent de porte d'entrée (web + terrain). Modifiez ce fichier seulement : les pages /outils/<slug>/, /partager/<slug>/ et /go/<slug>/ sont regénérées au prochain build. Aucun lien de données entre les applis. « a_verifier » : textes à relire par Valentin avant mise en avant.",
+  "locomotives": [
+    {
+      "slug": "papierpapier",
+      "name": "PapierPapier",
+      "domain_url": "https://papierpapier.fr",
+      "tagline": "Vos papiers et démarches, expliqués simplement",
+      "a_verifier": true,
+      "target_problems": ["comment contester une amende", "quels papiers pour renouveler ma carte d'identité", "comprendre un courrier administratif", "combien de points sur mon permis"],
+      "benefits_3_bullets": ["Comprendre un courrier ou une démarche en langage simple", "Savoir quels papiers préparer, étape par étape", "Gratuit, sans publicité, sans compte obligatoire"],
+      "faq": [
+        { "q": "PapierPapier est-il vraiment gratuit ?", "a": "Oui. L'outil est gratuit, sans publicité et sans revente de données." },
+        { "q": "Faut-il créer un compte ?", "a": "Non, vous pouvez l'utiliser directement depuis votre téléphone ou votre ordinateur." },
+        { "q": "Mes informations sont-elles partagées ?", "a": "Non. Alphabette ne vend aucune donnée et n'utilise aucun traceur publicitaire." }
+      ],
+      "og_image_path": "/og-image.png"
+    },
+    {
+      "slug": "infoperso",
+      "name": "InfoPerso",
+      "domain_url": "https://infoperso.fr",
+      "tagline": "L'actualité du jour, dans une page calme",
+      "target_problems": ["lire l'actualité sans publicité", "résumé des informations du jour", "actualités simples à lire pour senior"],
+      "benefits_3_bullets": ["Les actualités des grands médias français, mises à jour toutes les 3 heures", "Une page calme, lisible, sans publicité", "Des outils pour creuser chaque article"],
+      "faq": [
+        { "q": "D'où viennent les actualités ?", "a": "Des grands médias français, avec un lien vers l'article d'origine." },
+        { "q": "Y a-t-il de la publicité ?", "a": "Non, jamais." },
+        { "q": "Est-ce lisible sur téléphone ?", "a": "Oui, avec un mode gros caractères et une lecture à voix haute." }
+      ],
+      "og_image_path": "/og-image.png"
+    },
+    {
+      "slug": "proxilien",
+      "name": "ProxiLien",
+      "domain_url": "https://proxilien.fr",
+      "tagline": "Entraide entre seniors et jeunes, près de chez vous",
+      "target_problems": ["aide numérique pour senior près de chez moi", "trouver un jeune pour m'aider avec mon téléphone", "lien entre générations La Grande-Motte"],
+      "benefits_3_bullets": ["Trouver une aide de proximité entre générations", "Utilisable sur téléphone, ordinateur ou télévision", "Gratuit, sans publicité, respectueux de votre vie privée"],
+      "faq": [
+        { "q": "À qui s'adresse ProxiLien ?", "a": "Aux seniors et aux jeunes qui veulent s'entraider près de chez eux, à La Grande-Motte." },
+        { "q": "Est-ce payant ?", "a": "Non, l'accès est gratuit et sans publicité." }
+      ],
+      "og_image_path": "/og-image.png"
+    }
+  ]
+}
