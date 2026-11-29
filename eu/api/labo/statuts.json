@@ -1,0 +1,1614 @@
+{
+  "_aide": "Calculé par scripts/labo/gouvernance.mjs depuis data/labo/gouvernance.json. Publié sur alphabette.eu/api/labo/statuts.json. Ne pas modifier à la main.",
+  "genere_le": "2026-11-29T12:35:26.825Z",
+  "version": 1,
+  "regle": {
+    "titre": "Qui peut aller sur alphabette.fr ?",
+    "texte": "Seules les applications d'Alphabette validées peuvent être transférées et publiées sur alphabette.fr. Les applications créées par des tiers restent sur alphabette.eu : hébergées, mises en valeur et accompagnées par les agents IA, avec leur auteur nommé et le badge « Application de créateur ».",
+    "badge_tiers": {
+      "libelle": "Application de créateur",
+      "emoji": "🤝"
+    }
+  },
+  "statuts": [
+    {
+      "id": "incubation",
+      "libelle": "En incubation",
+      "emoji": "🌱",
+      "phrase": "Elle se prépare sur alphabette.eu : tant qu'elle n'est pas stable et accessible, elle n'est pas confiée à la communauté."
+    },
+    {
+      "id": "test_communautaire",
+      "libelle": "Test communautaire",
+      "emoji": "🧪",
+      "phrase": "Elle est stable et accessible : essayez-la et donnez votre avis, ce sont vos retours qui décident de la suite."
+    },
+    {
+      "id": "validee",
+      "libelle": "Validée",
+      "emoji": "✅",
+      "phrase": "Elle remplit tous les critères : stable, accessible et approuvée par la communauté."
+    }
+  ],
+  "criteres": {
+    "stabilite": {
+      "libelle": "Stabilité",
+      "explication": "Aucun bug critique ces 7 derniers jours, aucune erreur JavaScript, et trois contrôles quotidiens de l'Atelier qualité réussis sur la semaine."
+    },
+    "accessibilite": {
+      "libelle": "Accessibilité WCAG AAA",
+      "explication": "Textes à 7:1 de contraste au moins (4,5:1 pour les grands titres), contour visible au clavier, chaque image, bouton et champ nommé."
+    },
+    "communaute": {
+      "libelle": "Retours positifs de la communauté",
+      "explication": "Au moins 10 avis vérifiés positifs (note de 4 ou 5 sur 5), et 75 % d'avis positifs au moins. Les signalements de sécurité en cours bloquent la validation."
+    }
+  },
+  "compte": {
+    "incubation": 28,
+    "test_communautaire": 0,
+    "validee": 0
+  },
+  "apps": {
+    "goat-chevre-the-king": {
+      "id": "goat-chevre-the-king",
+      "nom": "Goat Chèvre The King",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": false,
+          "mesure": {
+            "controles_aptes_7j": 0,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": [
+            "0/3 contrôles quotidiens réussis cette semaine"
+          ]
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "0/3 contrôles quotidiens réussis cette semaine",
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "proxilien": {
+      "id": "proxilien",
+      "nom": "PROXILIEN",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": false,
+          "mesure": {
+            "controles_aptes_7j": 0,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": [
+            "0/3 contrôles quotidiens réussis cette semaine"
+          ]
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "0/3 contrôles quotidiens réussis cette semaine",
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "iadebat": {
+      "id": "iadebat",
+      "nom": "IADÉBAT",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": true,
+      "regression": true,
+      "criteres": {
+        "stabilite": {
+          "ok": false,
+          "mesure": {
+            "controles_aptes_7j": 0,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": [
+            "0/3 contrôles quotidiens réussis cette semaine"
+          ]
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "0/3 contrôles quotidiens réussis cette semaine",
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "infos-perso": {
+      "id": "infos-perso",
+      "nom": "INFOS PERSO",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": true,
+      "regression": true,
+      "criteres": {
+        "stabilite": {
+          "ok": false,
+          "mesure": {
+            "controles_aptes_7j": 0,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": [
+            "0/3 contrôles quotidiens réussis cette semaine"
+          ]
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "0/3 contrôles quotidiens réussis cette semaine",
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "oeil-atelier": {
+      "id": "oeil-atelier",
+      "nom": "L'ŒIL DE L'ATELIER",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": false,
+          "mesure": {
+            "controles_aptes_7j": 0,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": [
+            "0/3 contrôles quotidiens réussis cette semaine"
+          ]
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "0/3 contrôles quotidiens réussis cette semaine",
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "france-service": {
+      "id": "france-service",
+      "nom": "SERVICE FRANCE",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": true,
+      "regression": true,
+      "criteres": {
+        "stabilite": {
+          "ok": false,
+          "mesure": {
+            "controles_aptes_7j": 0,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": [
+            "0/3 contrôles quotidiens réussis cette semaine"
+          ]
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "0/3 contrôles quotidiens réussis cette semaine",
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "revolution": {
+      "id": "revolution",
+      "nom": "RÉVOLUTION",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": false,
+          "mesure": {
+            "controles_aptes_7j": 0,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": [
+            "0/3 contrôles quotidiens réussis cette semaine"
+          ]
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "0/3 contrôles quotidiens réussis cette semaine",
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "bonplansenior": {
+      "id": "bonplansenior",
+      "nom": "SENIOR BON PLAN",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": false,
+          "mesure": {
+            "controles_aptes_7j": 0,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": [
+            "0/3 contrôles quotidiens réussis cette semaine"
+          ]
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "0/3 contrôles quotidiens réussis cette semaine",
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "frigoplacard": {
+      "id": "frigoplacard",
+      "nom": "FRIGO-PLACARD",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": false,
+          "mesure": {
+            "controles_aptes_7j": 0,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": [
+            "0/3 contrôles quotidiens réussis cette semaine"
+          ]
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "0/3 contrôles quotidiens réussis cette semaine",
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "bonplan": {
+      "id": "bonplan",
+      "nom": "BON PLAN",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": false,
+          "mesure": {
+            "controles_aptes_7j": 0,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": [
+            "0/3 contrôles quotidiens réussis cette semaine"
+          ]
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "0/3 contrôles quotidiens réussis cette semaine",
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "ecobatisol": {
+      "id": "ecobatisol",
+      "nom": "ÉCOBÂTISOL",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": false,
+          "mesure": {
+            "controles_aptes_7j": 0,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": [
+            "0/3 contrôles quotidiens réussis cette semaine"
+          ]
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "0/3 contrôles quotidiens réussis cette semaine",
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "promptmagic": {
+      "id": "promptmagic",
+      "nom": "PROMPT MAGIC",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": false,
+          "mesure": {
+            "controles_aptes_7j": 0,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": [
+            "0/3 contrôles quotidiens réussis cette semaine"
+          ]
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "0/3 contrôles quotidiens réussis cette semaine",
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "info": {
+      "id": "info",
+      "nom": "ALPHABETTE INFO",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": false,
+          "mesure": {
+            "controles_aptes_7j": 0,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": [
+            "0/3 contrôles quotidiens réussis cette semaine"
+          ]
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "0/3 contrôles quotidiens réussis cette semaine",
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "wikicom": {
+      "id": "wikicom",
+      "nom": "WIKICOM",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": true,
+      "regression": true,
+      "criteres": {
+        "stabilite": {
+          "ok": false,
+          "mesure": {
+            "controles_aptes_7j": 0,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": [
+            "0/3 contrôles quotidiens réussis cette semaine"
+          ]
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "0/3 contrôles quotidiens réussis cette semaine",
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "dico-loufoque": {
+      "id": "dico-loufoque",
+      "nom": "LE DICO LOUFOQUE",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": true,
+          "mesure": {
+            "controles_aptes_7j": 4,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": []
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "juste-chiffre": {
+      "id": "juste-chiffre",
+      "nom": "LE JUSTE CHIFFRE",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": true,
+          "mesure": {
+            "controles_aptes_7j": 4,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": []
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "memo-meninges": {
+      "id": "memo-meninges",
+      "nom": "MÉMO-MÉNINGES",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": true,
+          "mesure": {
+            "controles_aptes_7j": 4,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": []
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "orbit": {
+      "id": "orbit",
+      "nom": "ORBIT",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": false,
+          "mesure": {
+            "controles_aptes_7j": 0,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": [
+            "0/3 contrôles quotidiens réussis cette semaine"
+          ]
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "0/3 contrôles quotidiens réussis cette semaine",
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "petits-jeux": {
+      "id": "petits-jeux",
+      "nom": "PETITS JEUX",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": true,
+          "mesure": {
+            "controles_aptes_7j": 4,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": []
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "ou-cest": {
+      "id": "ou-cest",
+      "nom": "OÙ C'EST ?",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": true,
+          "mesure": {
+            "controles_aptes_7j": 4,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": []
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "podcasts": {
+      "id": "podcasts",
+      "nom": "PODCASTS",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": true,
+          "mesure": {
+            "controles_aptes_7j": 4,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": []
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "ou-cest-france": {
+      "id": "ou-cest-france",
+      "nom": "OÙ C'EST EN FRANCE ?",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": true,
+          "mesure": {
+            "controles_aptes_7j": 4,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": []
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "quiz-famille": {
+      "id": "quiz-famille",
+      "nom": "QUIZ EN FAMILLE",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": true,
+          "mesure": {
+            "controles_aptes_7j": 4,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": []
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "quiz-musique": {
+      "id": "quiz-musique",
+      "nom": "QUIZ MUSIQUE",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": true,
+          "mesure": {
+            "controles_aptes_7j": 4,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": []
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "quiz-extraordinaires": {
+      "id": "quiz-extraordinaires",
+      "nom": "GENS EXTRAORDINAIRES",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": true,
+          "mesure": {
+            "controles_aptes_7j": 4,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": []
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "quiz-femmes": {
+      "id": "quiz-femmes",
+      "nom": "FEMMES EXTRAORDINAIRES",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": true,
+          "mesure": {
+            "controles_aptes_7j": 4,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": []
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "omnistat": {
+      "id": "omnistat",
+      "nom": "OmniStats",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": false,
+          "mesure": {
+            "controles_aptes_7j": 0,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": [
+            "0/3 contrôles quotidiens réussis cette semaine"
+          ]
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "0/3 contrôles quotidiens réussis cette semaine",
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    },
+    "c-tranche-vite": {
+      "id": "c-tranche-vite",
+      "nom": "Tranche-Vite",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": true,
+          "mesure": {
+            "controles_aptes_7j": 4,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": []
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+      ]
+    }
+  }
+}

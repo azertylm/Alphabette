@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <script src="/labo/capteur.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon Passeport · Alphabette</title>
+<meta name="description" content="Vos réglages (thème, taille du texte, contraste, voix, clé d'IA) vous suivent d'une application et d'un appareil à l'autre, chiffrés sur votre appareil : personne ne peut les lire, pas même Alphabette.">
+<meta name="robots" content="noindex">
+<script src="/labo/codex.js"></script>
+<link rel="stylesheet" href="/labo/pages.css">
+<style>
+  .cache{display:none!important}
+  .code{display:block;font:700 1.35rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;word-break:break-all;padding:.8rem;border:2px dashed var(--acc);border-radius:.9rem;background:var(--acc-fond);color:var(--encre);user-select:all}
+  .champ{display:grid;gap:.3rem;margin:.8rem 0}
+  .champ label,.champ legend{font-weight:800;color:var(--encre)}
+  .champ select,.champ input[type=text],.champ input[type=password],.champ input[type=search]{min-height:48px;font:inherit;padding:.5rem .7rem;border:2px solid var(--trait);border-radius:.8rem;background:var(--carte);color:var(--encre)}
+  .champ input[type=range]{width:100%;min-height:48px}
+  .alerte{border-left:6px solid var(--err);padding:.6rem .8rem;background:var(--carte);border-radius:.6rem}
+  .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+</style>
+</head>
+<body>
+<script src="/assets/alphabette-barre.js" data-cle="passeport" data-nom="Passeport" data-sous-titre="Mes réglages partout" data-accent="#4c1d95" data-masquer="defilement"></script>
+<script src="/assets/alphabette-passeport.js"></script>
+<main id="contenu">
+  <a class="retour" href="/">← Le Laboratoire Alphabette</a>
+  <h1>Mon Passeport</h1>
+  <p class="chapeau">Réglez une fois, retrouvez partout : thème, taille du texte, contraste, voix et clé d'IA vous suivent d'une application et d'un appareil à l'autre. Tout est <strong>chiffré sur votre appareil</strong> avant d'être envoyé : <strong>personne ne peut le lire, pas même Alphabette</strong>.</p>
+  <p class="message" id="etat" role="status" aria-live="polite"></p>
+
+  <section class="carte" aria-labelledby="t-reglages">
+    <h2 id="t-reglages">Mes réglages</h2>
+    <p class="note">Ces réglages s'appliquent tout de suite sur cet appareil. Avec un Passeport actif, ils suivent aussi vos autres appareils.</p>
+    <div class="champ"><label for="r-theme">Thème</label><select id="r-theme"><option value="jour">Jour (clair)</option><option value="nuit">Nuit (sombre)</option></select></div>
+    <div class="champ"><label for="r-taille">Taille du texte</label><select id="r-taille"><option value="normal">Normale</option><option value="large">Grande</option><option value="xlarge">Très grande (BIG)</option></select></div>
+    <div class="champ"><label for="r-contraste">Contraste</label><select id="r-contraste"><option value="normal">Normal</option><option value="eleve">Élevé (textes plus foncés, contours épais)</option></select></div>
+    <div class="champ"><label for="r-dictee">Dictée vocale : langue</label><select id="r-dictee"><option value="fr-FR">Français</option><option value="en-GB">Anglais</option></select></div>
+    <div class="champ"><label for="r-vitesse">Lecture à voix haute : vitesse (<span id="r-vitesse-val">1,0</span>×)</label><input type="range" id="r-vitesse" min="0.6" max="1.4" step="0.05" value="1"></div>
+  </section>
+
+  <section class="carte" aria-labelledby="t-cle">
+    <h2 id="t-cle">Ma clé d'IA (Mistral)</h2>
+    <p class="note">Saisie une seule fois, elle sert dans toutes les applications. Elle reste sur votre appareil ; si vous activez la synchronisation, elle part <strong>chiffrée</strong> et n'est jamais lisible côté serveur.</p>
+    <p id="cle-etat" class="note"></p>
+    <div class="champ"><label for="r-cle">Clé API</label><input type="password" id="r-cle" autocomplete="off" spellcheck="false" placeholder="Collez votre clé ici"></div>
+    <div class="actions"><button type="button" id="cle-ok">Enregistrer la clé</button><button type="button" class="secondaire" id="cle-non">Retirer la clé</button></div>
+  </section>
+
+  <section class="carte" id="sans" aria-labelledby="t-sync">
+    <h2 id="t-sync">Retrouver mes réglages sur mes autres appareils</h2>
+    <p>Option gratuite et facultative. Sans elle, rien ne quitte cet appareil.</p>
+    <div class="actions"><button type="button" id="creer">Activer sur cet appareil (premier appareil)</button></div>
+    <form id="rejoindre" novalidate>
+      <div class="champ"><label for="code-saisie">J'ai déjà un code Passeport</label><input type="text" id="code-saisie" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH-…" aria-describedby="code-aide"><span class="petit" id="code-aide">28 lettres et chiffres. Espaces et tirets sont acceptés.</span></div>
+      <div class="actions"><button type="submit" class="secondaire">Retrouver mon Passeport</button></div>
+    </form>
+  </section>
+
+  <section class="carte carte--acc cache" id="avec" aria-labelledby="t-actif">
+    <h2 id="t-actif">✓ Passeport actif sur cet appareil</h2>
+    <p id="synchro-etat"></p>
+    <div class="actions">
+      <button type="button" id="synchro">Synchroniser maintenant</button>
+      <button type="button" class="secondaire" id="montrer">Afficher mon code</button>
+      <button type="button" class="secondaire" id="quitter">Oublier ce Passeport sur cet appareil</button>
+    </div>
+    <div id="bloc-code" class="cache">
+      <p class="alerte"><strong>Notez ce code en lieu sûr.</strong> Il est la seule clé de vos réglages : s'il est perdu, <strong>personne ne peut le récupérer</strong>, pas même nous. Ne le donnez à personne.</p>
+      <output class="code" id="code" aria-live="polite"></output>
+      <div class="actions"><button type="button" id="copier">Copier</button><button type="button" class="secondaire" id="telecharger">Enregistrer dans un fichier</button><button type="button" class="secondaire" id="imprimer">Imprimer</button></div>
+    </div>
+    <h3>Supprimer mon Passeport</h3>
+    <p class="note">Efface définitivement le coffre chiffré du serveur. Vos réglages restent sur les appareils où ils sont.</p>
+    <div class="actions"><button type="button" class="secondaire" id="supprimer">Supprimer mon Passeport du serveur</button><button type="button" id="supprimer-oui" class="cache">Oui, supprimer définitivement</button></div>
+  </section>
+
+  <section class="carte" aria-labelledby="t-securite">
+    <h2 id="t-securite">Comment c'est protégé</h2>
+    <ul>
+      <li>Votre code est <strong>tiré au hasard sur votre appareil</strong> (140 bits) et n'est jamais envoyé.</li>
+      <li>Vos réglages sont chiffrés (AES-256) <strong>avant</strong> de partir ; le serveur ne garde qu'un bloc illisible.</li>
+      <li>Le serveur ne garde même pas votre jeton d'accès, seulement son empreinte. Aucune adresse IP, aucun nom, aucun e-mail.</li>
+      <li>Deux appareils qui changent un réglage en même temps sont fusionnés : le plus récent gagne, rien n'est écrasé en bloc.</li>
+    </ul>
+  </section>
+</main>
+<script>
+(function () {
+  var P = window.ABPasseport;
+  function $(id) { return document.getElementById(id); }
+  function dire(t, erreur) { var z = $('etat'); z.textContent = t || ''; z.style.color = erreur ? 'var(--err)' : ''; }
+  if (!P) { dire('Le Passeport ne peut pas se charger sur ce navigateur.', true); return; }
+  var NOMS = { cree: 'Passeport créé et chiffré.', synchronise: 'Réglages retrouvés depuis vos autres appareils.', fusionne: 'Réglages fusionnés avec ceux de vos autres appareils.', inchange: 'Tout est déjà à jour.', erreur: 'Dernière tentative impossible : vos réglages restent sur cet appareil.' };
+
+  function lire() {
+    var r = P.reglages();
+    $('r-theme').value = r.theme || 'jour';
+    $('r-taille').value = r.density || 'normal';
+    $('r-contraste').value = r.contraste || 'normal';
+    $('r-dictee').value = (r.dictee && r.dictee.langue) || 'fr-FR';
+    var v = (r.voix && r.voix.vitesse) || 1; $('r-vitesse').value = v; $('r-vitesse-val').textContent = String(v).replace('.', ',');
+    var cle = r.ia && r.ia[0] && r.ia[0].cle;
+    $('cle-etat').textContent = cle ? 'Clé enregistrée sur cet appareil (se termine par « ' + cle.slice(-4) + ' »).' : 'Aucune clé enregistrée.';
+    var actif = !!P.codeActuel();
+    $('sans').className = actif ? 'carte cache' : 'carte';
+    $('avec').className = actif ? 'carte carte--acc' : 'carte carte--acc cache';
+    var s = P.statut();
+    $('synchro-etat').textContent = s ? (NOMS[s.etat] || '') + (s.message ? ' ' + s.message : '') : 'Prêt : la synchronisation se fait toute seule.';
+  }
+  function regler(ch) { P.regler(ch); dire('Réglage enregistré.'); }
+
+  $('r-theme').onchange = function () { regler({ theme: this.value }); };
+  $('r-taille').onchange = function () { regler({ density: this.value }); };
+  $('r-contraste').onchange = function () { regler({ contraste: this.value }); };
+  $('r-dictee').onchange = function () { regler({ dictee: { langue: this.value } }); };
+  $('r-vitesse').oninput = function () { $('r-vitesse-val').textContent = String(this.value).replace('.', ','); };
+  $('r-vitesse').onchange = function () { regler({ voix: { vitesse: Number(this.value) } }); };
+
+  $('cle-ok').onclick = function () {
+    var v = $('r-cle').value.trim();
+    if (v.length < 8 || v.length > 400) { dire('Cette clé semble incomplète : collez-la en entier.', true); return; }
+    regler({ ia: [{ fournisseur: 'mistral', cle: v }] }); $('r-cle').value = ''; lire();
+  };
+  $('cle-non').onclick = function () {
+    P.retirerCle();
+    dire(P.codeActuel() ? 'Clé retirée de cet appareil et de vos autres appareils.' : 'Clé retirée de cet appareil.'); lire();
+  };
+
+  function montrerCode(code) { $('code').textContent = P.formaterCode(code); $('bloc-code').className = ''; $('code').focus && $('code').setAttribute('tabindex', '-1'); $('code').focus(); }
+
+  $('creer').onclick = function () {
+    dire('Création du Passeport…'); this.disabled = true; var b = this;
+    P.creer().then(function (r) { b.disabled = false; lire(); montrerCode(r.code); dire('Passeport créé. Notez votre code maintenant : il ne sera plus jamais envoyé.'); })
+      .catch(function (e) { b.disabled = false; dire(e.message, true); });
+  };
+  $('rejoindre').onsubmit = function (ev) {
+    ev.preventDefault(); dire('Recherche de votre Passeport…');
+    P.rejoindre($('code-saisie').value).then(function (r) { $('code-saisie').value = ''; lire(); dire(NOMS[r.etat] || 'Passeport retrouvé.'); location.reload(); })
+      .catch(function (e) { dire(e.message, true); });
+  };
+  $('synchro').onclick = function () {
+    dire('Synchronisation…');
+    P.synchroniser().then(function (r) { lire(); dire(NOMS[r.etat] || 'Synchronisé.'); if (r.etat === 'synchronise' || r.etat === 'fusionne') location.reload(); })
+      .catch(function (e) { dire(e.message, true); });
+  };
+  $('montrer').onclick = function () { var c = P.codeActuel(); if (c) montrerCode(c); };
+  $('copier').onclick = function () {
+    var t = P.formaterCode(P.codeActuel() || '');
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { dire('Code copié.'); }, function () { dire('Copie impossible : sélectionnez le code et copiez-le à la main.', true); });
+  };
+  $('telecharger').onclick = function () {
+    var c = P.formaterCode(P.codeActuel() || '');
+    var blob = new Blob(['Mon Passeport Alphabette\nCode : ' + c + '\n\nGardez ce fichier en lieu sûr. Ce code est la seule clé de mes réglages : il ne peut pas être récupéré s\'il est perdu.\nPour retrouver mes réglages sur un autre appareil : alphabette.eu/passeport/ → « J\'ai déjà un code Passeport ».\n'], { type: 'text/plain' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'passeport-alphabette.txt'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  };
+  $('imprimer').onclick = function () { window.print(); };
+  $('quitter').onclick = function () { P.quitter(); $('bloc-code').className = 'cache'; lire(); dire('Cet appareil n\'est plus relié au Passeport. Vos réglages y restent.'); };
+  $('supprimer').onclick = function () { this.className = 'secondaire cache'; $('supprimer-oui').className = ''; $('supprimer-oui').focus(); dire('Confirmez : le coffre du serveur sera effacé pour tous vos appareils.'); };
+  $('supprimer-oui').onclick = function () {
+    var b = this; b.disabled = true;
+    P.supprimer().then(function () { b.disabled = false; b.className = 'cache'; $('supprimer').className = 'secondaire'; $('bloc-code').className = 'cache'; lire(); dire('Passeport supprimé du serveur.'); })
+      .catch(function (e) { b.disabled = false; dire(e.message, true); });
+  };
+  window.addEventListener(P.EVENEMENT_PASSEPORT, lire);
+  lire();
+})();
+</script>
+</body>
+</html>
