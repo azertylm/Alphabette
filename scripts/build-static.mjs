@@ -332,7 +332,7 @@ ${liens.map((l) => `        <li><a href="${echapperHtml(l.chemin)}">${echapperHt
 
   await writeFile(path.join(eu, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nDisallow: /merci/\nDisallow: /kit-terrain/\nDisallow: /en-direct/\nDisallow: /transfert/\n\nSitemap: ${ORIGINE_EU}/sitemap.xml\n`);
   const jour = new Date().toISOString().slice(0, 10);
-  const urls = ['/', ...liens.map((l) => l.chemin), '/embarquement/', '/badge/', '/pass/', '/soumettre/', '/decouvrir/', '/rejoindre-createurs/', '/contribuer/', '/bounties/', '/credits/', '/roadmap/', '/aidant/', '/idees/', '/kits/', '/presse/'];
+  const urls = ['/', ...liens.map((l) => l.chemin), '/embarquement/', '/badge/', '/pass/', '/soumettre/', '/decouvrir/', '/rejoindre-createurs/', '/contribuer/', '/bounties/', '/credits/', '/roadmap/', '/aidant/', '/idees/', '/kits/', '/presse/', '/honneur/', '/reseau/', '/prochaine-appli/', '/confiance/'];
   await writeFile(
     path.join(eu, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -461,6 +461,15 @@ async function preparerLaboratoire() {
   await cp(path.join(racine, 'labo', 'serveur', 'feedback.php'), path.join(eu, 'api', 'feedback.php'));
   // Collectif : soutiens et propositions (collectif.php), badge d'entraide et ses deux pages (.eu seulement).
   await cp(path.join(racine, 'labo', 'serveur', 'collectif.php'), path.join(eu, 'api', 'collectif.php'));
+  // Mécanique communautaire (Tableau d'Honneur, Réseau, Quelle prochaine appli ?) : api/communaute.php + pages + badges sépia.
+  await cp(path.join(racine, 'labo', 'serveur', 'communaute.php'), path.join(eu, 'api', 'communaute.php'));
+  await mkdir(path.join(eu, 'labo'), { recursive: true });
+  await cp(path.join(racine, 'labo', 'pages', 'communaute.js'), path.join(eu, 'labo', 'communaute.js'));
+  await cp(path.join(racine, 'labo', 'pages', 'badges-reseau'), path.join(eu, 'labo', 'badges-reseau'), { recursive: true });
+  for (const page of ['honneur', 'reseau', 'prochaine-appli']) {
+    await mkdir(path.join(eu, page), { recursive: true });
+    await cp(path.join(racine, 'labo', 'pages', `${page}.html`), path.join(eu, page, 'index.html'));
+  }
   await cp(path.join(racine, 'labo', 'collectif', 'badge.js'), path.join(eu, 'badge.js'));
   // Créateurs (.eu seulement) : dépôt en 60 s (/soumettre), validation et avis suspects (/admin/…), avis X/10, découverte (/decouvrir),
   // pages /createur/<pseudo> et cadre isolé /c/<id>. PHP + SQLite (OVH Perso), données hors du site ; aucun fichier envoyé par un
