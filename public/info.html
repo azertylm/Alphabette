@@ -233,7 +233,7 @@ input,select,textarea{font-family:inherit; color:inherit;}
 .modal-sub{font-size:.78rem; color:var(--text-dim); margin-bottom:16px;}
 .modal-close{position:absolute; top:14px; right:16px;}
 .field-row{display:flex; gap:8px; margin-bottom:12px;}
-.field-row input[type=text],.field-row input[type=url]{
+.field-row input[type=text],.field-row input[type=url],.field-row input[type=password]{
   flex:1; border:1px solid var(--line); border-radius:var(--radius); padding:9px 10px; background:var(--surface); font-size:.85rem;
 }
 .btn{
@@ -267,6 +267,10 @@ input,select,textarea{font-family:inherit; color:inherit;}
 .key-box{border-top:1px solid var(--line); margin-top:16px; padding-top:14px;}
 .key-box .khelp{font-size:.74rem; color:var(--text-dim); line-height:1.5; margin:6px 0 0;}
 .key-box a{color:inherit;}
+.key-box .field-row{margin-top:8px;}
+.key-box select{width:100%; min-height:40px; margin-top:4px; padding:0 10px; font:inherit; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:8px;}
+.key-box .ia-avance{margin-top:12px;}
+.key-box .ia-avance summary{cursor:pointer; font-size:.82rem; min-height:36px; display:flex; align-items:center;}
 .reader-text a{color:var(--signal); word-break:break-all;}
 @media(min-width:760px){
   .feed{display:grid; grid-template-columns:1fr 1fr; gap:0 28px;}
@@ -373,12 +377,34 @@ input,select,textarea{font-family:inherit; color:inherit;}
     <input type="file" id="opmlFile" accept=".opml,.xml" style="display:none;">
     <div id="sourcesList"></div>
     <div class="key-box">
-      <div class="modal-title" style="font-size:.95rem;">Clé IA (facultative)</div>
+      <div class="modal-title" style="font-size:.95rem;">IA pour les dix outils d'analyse</div>
+      <p class="khelp" id="iaStatut" aria-live="polite"></p>
       <div class="field-row">
-        <input type="password" id="apiKeyInput" placeholder="sk-ant-…" autocomplete="off" aria-label="Clé API Claude">
-        <button class="btn primary" id="saveKeyBtn" type="button">Enregistrer</button>
+        <button class="btn primary" id="orConnectBtn" type="button">Activer l'IA gratuite (3 clics)</button>
+        <button class="btn" id="orDisconnectBtn" type="button" style="display:none;">Désactiver</button>
       </div>
-      <p class="khelp">Nécessaire seulement pour les dix outils d'analyse. La clé se crée sur <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a> (usage payant, facturé par Anthropic). Elle reste dans ce navigateur et n'est envoyée qu'à Anthropic. Sur un appareil partagé, effacez-la après usage (champ vide puis Enregistrer).</p>
+      <p class="khelp">Gratuit, sans carte bancaire : vous créez un compte gratuit chez OpenRouter, vous autorisez, et c'est prêt. L'IA est choisie automatiquement. Les modèles gratuits sont parfois plus lents ou limités par jour.</p>
+      <details class="ia-avance">
+        <summary>Autres IA (avancé) : Gemini ou Claude avec votre clé</summary>
+        <div class="field-row" style="margin-top:8px;">
+          <input type="password" id="geminiKeyInput" placeholder="Clé Gemini (AIza…)" autocomplete="off" aria-label="Clé API Gemini">
+          <button class="btn primary" id="saveGeminiBtn" type="button">Enregistrer</button>
+        </div>
+        <p class="khelp">Clé gratuite sur <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a>.</p>
+        <div class="field-row">
+          <input type="password" id="apiKeyInput" placeholder="Clé Claude (sk-ant-…)" autocomplete="off" aria-label="Clé API Claude">
+          <button class="btn primary" id="saveKeyBtn" type="button">Enregistrer</button>
+        </div>
+        <p class="khelp">Clé payante à l'usage, avec crédit à ajouter sur <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a>.</p>
+        <label class="khelp" for="iaChoix" style="display:block;margin-top:6px;">IA utilisée</label>
+        <select id="iaChoix" aria-label="IA utilisée">
+          <option value="auto">Automatique</option>
+          <option value="gratuit">Gratuite (OpenRouter)</option>
+          <option value="gemini">Gemini</option>
+          <option value="claude">Claude</option>
+        </select>
+      </details>
+      <p class="khelp">Les clés restent dans ce navigateur et ne partent que chez le fournisseur choisi. Sur un appareil partagé, effacez-les après usage (champ vide puis Enregistrer, ou « Désactiver »).</p>
     </div>
   </div>
 </div>
@@ -465,6 +491,8 @@ const store = {
   async set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 };
 function getApiKey(){ try{ return (localStorage.getItem("alphabette-info:cle-claude")||"").trim(); }catch(e){ return ""; } }
+function getLS(k){ try{ return (localStorage.getItem(k)||"").trim(); }catch(e){ return ""; } }
+function setLS(k,v){ try{ v ? localStorage.setItem(k,v) : localStorage.removeItem(k); }catch(e){} }
 function setApiKey(v){ try{ v ? localStorage.setItem("alphabette-info:cle-claude", v) : localStorage.removeItem("alphabette-info:cle-claude"); }catch(e){} }
 
 async function loadPrefs(){
@@ -762,9 +790,7 @@ document.getElementById("rateBtn").onclick = ()=>{
 };
 
 /* ========================= CLAUDE API ========================= */
-async function callClaude(prompt){
-  const key = getApiKey();
-  if(!key){ const e = new Error("clé manquante"); e.noKey = true; throw e; }
+async function callClaudeAPI(prompt, key){
   const res = await fetch("https://api.anthropic.com/v1/messages",{
     method:"POST",
     headers:{
@@ -785,13 +811,110 @@ async function callClaude(prompt){
   const data = await res.json().catch(()=>({}));
   if(!res.ok){
     if(res.status===401) throw new Error("clé refusée : vérifiez-la dans ⛭");
-    if(res.status===429) throw new Error("trop de demandes ou crédit épuisé, réessayez plus tard");
+    if(res.status===429) throw new Error("crédit Claude épuisé ou trop de demandes : ajoutez du crédit chez Anthropic, ou choisissez l'IA gratuite dans ⛭");
     throw new Error((data.error && data.error.message) || ("erreur "+res.status));
   }
   if(data.stop_reason==="refusal") throw new Error("l'IA a refusé de traiter cet article");
   const textBlocks = (data.content||[]).filter(b=>b.type==="text").map(b=>b.text);
   if(!textBlocks.length) throw new Error("réponse vide");
   return textBlocks.join("\n");
+}
+
+/* ---- IA gratuite : OpenRouter (connexion en 3 clics, OAuth PKCE, 100 % dans le navigateur) ---- */
+const OR_KEY="alphabette-info:cle-openrouter", GEM_KEY="alphabette-info:cle-gemini", IA_CHOIX="alphabette-info:ia", OR_VERIF="alphabette-info:or-verif";
+const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+async function connectOpenRouter(){
+  const verif = b64url(crypto.getRandomValues(new Uint8Array(32)));
+  try{ sessionStorage.setItem(OR_VERIF, verif); }catch(e){}
+  const defi = b64url(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verif)));
+  const p = new URLSearchParams({callback_url: location.origin+location.pathname, code_challenge:defi, code_challenge_method:"S256", key_label:"Alphabette Info"});
+  location.href = "https://openrouter.ai/auth?"+p.toString();
+}
+async function finishOpenRouter(){
+  const params = new URLSearchParams(location.search);
+  const code = params.get("code"); let verif = "";
+  try{ verif = sessionStorage.getItem(OR_VERIF)||""; }catch(e){}
+  if(!code || !verif) return;
+  params.delete("code"); const reste = params.toString();
+  history.replaceState(null,"",location.pathname+(reste?"?"+reste:"")+location.hash);
+  try{ sessionStorage.removeItem(OR_VERIF); }catch(e){}
+  try{
+    const r = await fetch("https://openrouter.ai/api/v1/auth/keys",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code, code_verifier:verif, code_challenge_method:"S256"})});
+    const d = await r.json().catch(()=>({}));
+    if(!r.ok || !d.key) throw new Error((d.error && d.error.message) || ("erreur "+r.status));
+    setLS(OR_KEY, d.key); setLS(IA_CHOIX, "gratuit");
+    showToast("IA gratuite activée. Vous pouvez creuser vos articles.");
+  }catch(e){ showToast("Connexion à OpenRouter impossible : "+(e.message||e)); }
+  refreshIA();
+}
+let orModelesLibres = null;
+async function modelesGratuits(){
+  if(orModelesLibres) return orModelesLibres;
+  try{
+    const r = await fetch("https://openrouter.ai/api/v1/models");
+    const d = await r.json();
+    orModelesLibres = (d.data||[]).filter(m=>/:free$/.test(m.id) && (m.architecture&&m.architecture.output_modalities||["text"]).join()==="text" && !/image|audio|vision|embed|guard|moderat/i.test(m.id)).map(m=>m.id).slice(0,6);
+  }catch(e){ orModelesLibres = []; }
+  return orModelesLibres;
+}
+async function callOpenRouter(prompt, key){
+  const essayer = async model=>{
+    const res = await fetch("https://openrouter.ai/api/v1/chat/completions",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+key,"X-Title":"Alphabette Info"},
+      body: JSON.stringify({model, max_tokens:4000, messages:[{role:"user",content:prompt}]})
+    });
+    const data = await res.json().catch(()=>({}));
+    if(!res.ok){ const e = new Error((data.error && data.error.message) || ("erreur "+res.status)); e.status = res.status; throw e; }
+    const txt = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    if(!txt) throw new Error("réponse vide");
+    return txt;
+  };
+  let derniere;
+  for(const m of ["openrouter/free"].concat(await modelesGratuits())){
+    try{ return await essayer(m); }
+    catch(e){ derniere = e; if(e.status===401) throw new Error("connexion OpenRouter expirée : réactivez l'IA gratuite dans ⛭"); }
+  }
+  throw new Error("les IA gratuites sont saturées ou limitées aujourd'hui, réessayez dans un moment ("+(derniere&&derniere.message||"erreur")+")");
+}
+async function callGemini(prompt, key){
+  let derniere;
+  for(const m of ["gemini-flash-latest","gemini-flash-lite-latest"]){
+    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","x-goog-api-key":key},
+      body: JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}], generationConfig:{maxOutputTokens:8000}})
+    });
+    const data = await res.json().catch(()=>({}));
+    if(res.ok){
+      const txt = ((data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts)||[]).map(p=>p.text||"").join("");
+      if(txt) return txt; derniere = new Error("réponse vide"); continue;
+    }
+    derniere = new Error((data.error && data.error.message) || ("erreur "+res.status));
+    if(res.status===400 || res.status===403) throw new Error("clé Gemini refusée : vérifiez-la dans ⛭");
+  }
+  throw derniere || new Error("erreur Gemini");
+}
+function iaActive(){
+  const choix = getLS(IA_CHOIX) || "auto";
+  const dispo = {gratuit:getLS(OR_KEY), gemini:getLS(GEM_KEY), claude:getApiKey()};
+  if(choix!=="auto" && dispo[choix]) return choix;
+  return ["gratuit","gemini","claude"].find(k=>dispo[k]) || "";
+}
+async function callIA(prompt){
+  const ia = iaActive();
+  if(!ia){ const e = new Error("aucune IA"); e.noKey = true; throw e; }
+  if(ia==="gratuit") return callOpenRouter(prompt, getLS(OR_KEY));
+  if(ia==="gemini") return callGemini(prompt, getLS(GEM_KEY));
+  return callClaudeAPI(prompt, getApiKey());
+}
+function refreshIA(){
+  const ia = iaActive();
+  const noms = {gratuit:"IA gratuite (OpenRouter)", gemini:"Gemini", claude:"Claude"};
+  document.getElementById("iaStatut").textContent = ia ? "✅ IA active : "+noms[ia]+"." : "Aucune IA activée pour l'instant : les dix outils sont en attente.";
+  document.getElementById("orConnectBtn").style.display = getLS(OR_KEY) ? "none" : "";
+  document.getElementById("orDisconnectBtn").style.display = getLS(OR_KEY) ? "" : "none";
+  document.getElementById("iaChoix").value = getLS(IA_CHOIX) || "auto";
 }
 function extractJSON(txt){
   const cleaned = txt.replace(/```json|```/g,"").trim();
@@ -820,14 +943,14 @@ async function runTool(tool){
     if(state.toolCache[cacheKey]){
       output = state.toolCache[cacheKey];
     } else {
-      const raw = await callClaude(tool.prompt(a));
+      const raw = await callIA(tool.prompt(a));
       output = raw;
       state.toolCache[cacheKey] = raw;
     }
     renderToolOutput(panel.querySelector(".tool-result-body"), tool, output);
   }catch(err){
     panel.querySelector(".tool-result-body").innerHTML = err.noKey
-      ? `<p>Les dix outils utilisent l'IA Claude avec <strong>votre propre clé</strong> (payante à l'usage, chez Anthropic). Aucune clé n'est enregistrée pour l'instant.</p><p><button class="btn primary" onclick="document.getElementById('sourcesBtn').click()">Ajouter ma clé</button></p>`
+      ? `<p>Les dix outils ont besoin d'une IA. Vous pouvez activer <strong>l'IA gratuite en 3 clics</strong> (sans carte bancaire), ou utiliser votre clé Gemini ou Claude.</p><p><button class="btn primary" onclick="document.getElementById('sourcesBtn').click()">Choisir mon IA</button></p>`
       : `<p style="color:var(--signal);">Impossible de générer ce contenu (${escapeHtml(String(err.message||err))}).</p>`;
     panel.id = "";
   }
@@ -1190,11 +1313,22 @@ document.getElementById("suggestRow").addEventListener("click",(e)=>{
 });
 document.getElementById("demoAddBtn").onclick = ()=> document.getElementById("sourcesBtn").click();
 document.getElementById("apiKeyInput").value = getApiKey();
+document.getElementById("geminiKeyInput").value = getLS(GEM_KEY);
 document.getElementById("saveKeyBtn").onclick = ()=>{
   const v = document.getElementById("apiKeyInput").value.trim();
-  setApiKey(v);
-  showToast(v ? "Clé enregistrée sur cet appareil." : "Clé effacée.");
+  setApiKey(v); refreshIA();
+  showToast(v ? "Clé Claude enregistrée sur cet appareil." : "Clé Claude effacée.");
 };
+document.getElementById("saveGeminiBtn").onclick = ()=>{
+  const v = document.getElementById("geminiKeyInput").value.trim();
+  setLS(GEM_KEY, v); refreshIA();
+  showToast(v ? "Clé Gemini enregistrée sur cet appareil." : "Clé Gemini effacée.");
+};
+document.getElementById("orConnectBtn").onclick = ()=>{ connectOpenRouter(); };
+document.getElementById("orDisconnectBtn").onclick = ()=>{ setLS(OR_KEY,""); refreshIA(); showToast("IA gratuite désactivée sur cet appareil."); };
+document.getElementById("iaChoix").onchange = e=>{ setLS(IA_CHOIX, e.target.value==="auto" ? "" : e.target.value); refreshIA(); };
+refreshIA();
+finishOpenRouter();
 
 /* ========================= INIT ========================= */
 async function init(){
