@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Évolutions · Alphabette</title>
+<meta name="description" content="Ce qui a changé dans les applications d'Alphabette, et grâce à quels retours. Écrit en français simple.">
+<script src="/labo/codex.js"></script>
+<link rel="stylesheet" href="/labo/pages.css">
+<style>
+  .evo{border:2px solid var(--bord,#cbd5e1);border-radius:.8rem;padding:.8rem 1rem;margin:.8rem 0;background:var(--carte,#fff)}
+  .evo h3{margin:.1rem 0 .3rem}
+  .evo p{margin:.25rem 0}
+  .evo .meta{font-size:.95rem;color:var(--doux,#334155)}
+  .filtre{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+  .filtre button{min-height:44px;padding:0 .9rem;font:inherit;font-weight:700;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+  .filtre button[aria-pressed=true]{background:#4338ca;color:#fff;border-color:#4338ca}
+</style>
+</head>
+<body>
+<script src="/assets/alphabette-barre.js" data-cle="evolutions" data-nom="Évolutions" data-sous-titre="Ce qui change, et pourquoi" data-accent="#4338ca" data-masquer="defilement"></script>
+<main id="contenu">
+  <a class="retour" href="/">← Le Laboratoire Alphabette</a>
+  <h1>Évolutions</h1>
+  <p class="chapeau">Chaque amélioration publiée, expliquée simplement, avec le retour qui l'a provoquée. Rien n'est annoncé avant d'être réellement en ligne.</p>
+  <div class="filtre" id="filtre" role="group" aria-label="Filtrer par origine"></div>
+  <p class="message" id="etat" role="status" aria-live="polite">Chargement…</p>
+  <section id="liste" aria-label="Liste des évolutions"></section>
+</main>
+<script>
+(function () {
+  var liste = document.getElementById('liste'), etat = document.getElementById('etat'), filtre = document.getElementById('filtre');
+  var entrees = [], courant = 'tout';
+  var LIBELLES = { tout: 'Tout', avis: 'Vos retours', controle: 'Contrôles automatiques', atelier: 'Atelier qualité', chaos: 'Essais difficiles' };
+  function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
+  function jour(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  function dessiner() {
+    liste.textContent = '';
+    var vus = entrees.filter(function (e) { return courant === 'tout' || e.origine === courant; });
+    etat.textContent = vus.length ? vus.length + ' évolution' + (vus.length > 1 ? 's' : '') + '.' : 'Aucune évolution publiée pour le moment.';
+    vus.forEach(function (e) {
+      var a = el('article', 'evo');
+      a.appendChild(el('h3', null, e.app + ' — ' + jour(e.date)));
+      if (e.avant) { var p = el('p'); p.appendChild(el('strong', null, 'Ce qui gênait : ')); p.appendChild(document.createTextNode(e.avant)); a.appendChild(p); }
+      var q = el('p'); q.appendChild(el('strong', null, 'Ce qui a changé : ')); q.appendChild(document.createTextNode(e.apres)); a.appendChild(q);
+      a.appendChild(el('p', 'meta', e.origine_libelle + (e.retours ? ' · lié à ' + e.retours + ' retour' + (e.retours > 1 ? 's' : '') + ' de visiteurs' : '')));
+      liste.appendChild(a);
+    });
+  }
+  function boutons() {
+    var presentes = ['tout'].concat(['avis', 'controle', 'atelier', 'chaos'].filter(function (o) { return entrees.some(function (e) { return e.origine === o; }); }));
+    filtre.textContent = '';
+    presentes.forEach(function (o) {
+      var b = el('button', null, LIBELLES[o]); b.type = 'button'; b.setAttribute('aria-pressed', String(o === courant));
+      b.addEventListener('click', function () { courant = o; boutons(); dessiner(); });
+      filtre.appendChild(b);
+    });
+  }
+  fetch('/api/labo/evolutions.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : { entrees: [] }; })
+    .catch(function () { return { entrees: [] }; })
+    .then(function (d) { entrees = d.entrees || []; boutons(); dessiner(); });
+})();
+</script>
+</body>
+</html>

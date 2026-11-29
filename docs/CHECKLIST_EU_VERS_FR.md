@@ -53,3 +53,7 @@ Cette liste sert à décider sur des faits, pas à l'impression.
 - Une case bloquante ouverte → l'appli reste sur .eu, le bloquant devient un ticket (gabarit :
   `docs/modeles/FICHE_TEST_BUG.md`).
 - Après la mise en ligne : surveiller 48 h (Sentinelle : retour automatique à N-1 si > 2 % de sessions en erreur fatale).
+
+## 7. Règle d'architecture (gouvernance)
+Seules les applications **du propriétaire** passent sur alphabette.fr, et seulement au statut « validée » (voir `docs/labo/GOUVERNANCE-EU-FR.md`).
+Une application de créateur tiers reste sur alphabette.eu (badge « Application de créateur »). Vérification : `node scripts/labo/gouvernance.mjs verifier-transfert origin/main`.

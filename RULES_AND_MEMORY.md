@@ -72,6 +72,11 @@ une évolution, un score ; transférer une appli vers .fr.
    `scripts/labo/tableau-honneur.mjs` et `scripts/labo/meteo.mjs passage`, alerte Valentin à 85/100.
 5. `meta-improver` tire les leçons (vetos, refus de Valentin, bugs récurrents) et complète la section 8.
 
+## 3 bis. Pipeline automatisé (tri, garde-fous, journal)
+Le tri (`scripts/labo/retours.mjs`), les garde-fous des Pull Requests (`labo-garde-fous.yml`) et le journal public « Évolutions »
+(`scripts/labo/evolutions.mjs`) complètent ce relais : voir `docs/labo/PIPELINE-RETOURS.md`. Un Niveau 2 ne passe jamais le portail sans accord écrit de Valentin.
+Gouvernance : `docs/labo/GOUVERNANCE-EU-FR.md` (seules les applis du propriétaire, validées, vont sur alphabette.fr).
+
 ## 4. Niveau 1 ou Niveau 2 ?
 - Niveau 1 : on peut décrire la correction en une phrase, elle tient dans un petit diff, elle ne change
   ni ce que fait l'appli ni ce qu'elle affirme. En cas de doute : Niveau 2.

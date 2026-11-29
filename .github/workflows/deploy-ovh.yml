@@ -36,8 +36,15 @@ jobs:
             git checkout FETCH_HEAD -- certificats 2>/dev/null || true
             git checkout FETCH_HEAD -- atelier 2>/dev/null || true
             git checkout FETCH_HEAD -- podcast 2>/dev/null || true
+            git checkout FETCH_HEAD -- feedbacks.json 2>/dev/null || true
             git reset -q
           fi
+      - name: Gouvernance .eu / .fr (statuts et critères publiés sur alphabette.eu) et journal « Évolutions »
+        run: |
+          FB=$([ -f feedbacks.json ] && echo 1 || true)
+          node scripts/labo/gouvernance.mjs statuts --atelier atelier || echo "::warning::statuts non recalculés (affichage « En test » conservé)"
+          [ -f feedbacks.json ] && node scripts/labo/retours.mjs trier feedbacks.json || true
+          node scripts/labo/evolutions.mjs generer ${FB:+--feedbacks feedbacks.json} || echo "::warning::journal Évolutions non régénéré"
       - run: bun run build:static
         env:
           APPS_TOKEN: ${{ secrets.APPS_TOKEN }}

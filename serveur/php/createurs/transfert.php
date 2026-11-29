@@ -44,6 +44,7 @@ $r = transaction(function (PDO $p) use ($jeton) {
     if ((int) $t['expiresAt'] < time()) erreur(410, 'Ce lien a expiré.');
     if ($t['app_status'] !== 'eligible_fr') erreur(409, "Cette application n'est plus éligible pour le moment.");
     if ((int) $t['owner'] !== (int) $t['userId']) erreur(403, 'Lien refusé.');
+    if (!utilisateur_est_proprietaire($p, (int) $t['owner'])) erreur(403, "Les applications de créateurs restent sur alphabette.eu : seules les applications d'Alphabette peuvent passer sur alphabette.fr.");
     $p->prepare('UPDATE transfer_tokens SET usedAt = ? WHERE hash = ?')->execute(array(time(), sha256_jeton($jeton)));
     $p->prepare('INSERT OR IGNORE INTO transfers(appId, userId, amountCents, status, createdAt) VALUES (?, ?, ?, ?, ?)')
       ->execute(array($t['appId'], (int) $t['userId'], MONTANT_CENTIMES, 'demande', time()));

@@ -26,6 +26,7 @@ import { publierAtelier } from './labo/parrain.mjs';
 import { avecSentinelle } from './labo/meteo.mjs';
 import { referencerVitrine } from './labo/referencement-fr.mjs';
 import { publierActualites } from './info-actualites.mjs';
+import { violationsVitrine } from './labo/gouvernance.mjs';
 
 const racine = process.cwd();
 const dist = path.join(racine, 'dist');
@@ -244,6 +245,11 @@ async function attendreServeur() {
   throw new Error('Le serveur du hub ne répond pas (dist/server.cjs).');
 }
 
+// Gouvernance : aucune application de créateur tiers ne doit être marquée pour alphabette.fr (voir data/labo/gouvernance.json).
+{
+  const violations = violationsVitrine();
+  if (violations.length) throw new Error(`Gouvernance .eu / .fr : ${violations.join(' ; ')}. Seules les applications d'Alphabette, validées, vont sur alphabette.fr.`);
+}
 await rm(sortie, { recursive: true, force: true });
 await cp(dist, sortie, {
   recursive: true,
@@ -500,7 +506,7 @@ async function preparerLaboratoire() {
   }
   // Lot 6 — Passeport (relais chiffré 120 s), Aidant, Ruche à Idées, Kits, Presse, santé du serveur (.eu seulement).
   {
-    for (const nom of ['lot6-commun.php', 'relay.php', 'ideas.php', 'health.php']) await cp(path.join(racine, 'serveur', 'php', nom), path.join(eu, 'api', nom));
+    for (const nom of ['lot6-commun.php', 'relay.php', 'coffre.php', 'ideas.php', 'health.php']) await cp(path.join(racine, 'serveur', 'php', nom), path.join(eu, 'api', nom));
     // Combinaisons secrètes d'Octet : validation serveur (api/secrets.php) + page d'administration (LISEZMOI-SECRETS.md).
     await cp(path.join(racine, 'serveur', 'php', 'secrets.php'), path.join(eu, 'api', 'secrets.php'));
     await cp(path.join(racine, 'labo', 'pages', 'admin-secrets.html'), path.join(eu, 'admin-secrets.html'));
@@ -512,7 +518,7 @@ async function preparerLaboratoire() {
     await writeFile(path.join(eu, 'api', 'registre.json'), JSON.stringify({ version: registreJson.version, updatedAt: registreJson.updatedAt, nb_applis: registreJson.apps.length }) + '\n');
     await cp(path.join(racine, 'labo', 'pages', 'codex.js'), path.join(eu, 'labo', 'codex.js'));
     await cp(path.join(racine, 'labo', 'pages', 'lot6.js'), path.join(eu, 'labo', 'lot6.js'));
-    for (const [page, dossier] of [['transfert', 'transfert'], ['aidant', 'aidant'], ['idees', 'idees'], ['kits', 'kits'], ['presse', 'presse']]) {
+    for (const [page, dossier] of [['transfert', 'transfert'], ['passeport', 'passeport'], ['evolutions', 'evolutions'], ['aidant', 'aidant'], ['idees', 'idees'], ['kits', 'kits'], ['presse', 'presse']]) {
       await mkdir(path.join(eu, dossier), { recursive: true });
       await cp(path.join(racine, 'labo', 'pages', `${page}.html`), path.join(eu, dossier, 'index.html'));
     }
@@ -561,6 +567,8 @@ async function preparerLaboratoire() {
   for (const nom of ['decisions', 'changelog_summary', 'maturity_index', 'beta', 'notes_version', 'tutos', 'eco_scores',
     // Météo du Labo (bouton Avant / Après, Tableau d'Honneur, modération de la boîte à idées) : docs/labo/METEO-HONNEUR-IDEES.md
     'changelog-labo', 'tableau-honneur', 'idees-statuts',
+    // Gouvernance .eu / .fr (statuts + critères) et journal « Évolutions » : calculés chaque nuit.
+    'statuts', 'evolutions',
     // Laboratoire d'Octet : tant que « validees » est false, aucune idée ne peut devenir « Disponible sur alphabette.fr » (collectif.php).
     'conditions-location']) {
     const src = path.join(racine, 'data', 'labo', `${nom}.json`);

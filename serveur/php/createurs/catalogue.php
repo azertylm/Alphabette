@@ -13,7 +13,11 @@ function fiche(array $a): array {
     $pos = (int) $a['positiveCount']; $neg = (int) $a['negativeCount'];
     return array('id' => $a['id'], 'nom' => $a['name'], 'description' => $a['description'], 'categorie' => $a['category'], 'createur' => $a['handle'],
         'pionnier' => (int) $a['isPioneer'] === 1, 'positifs' => $pos, 'negatifs' => $neg, 'ratio' => $pos + $neg > 0 ? round($pos / ($pos + $neg), 3) : 0,
-        'statut' => $a['status'], 'url' => '/c/' . $a['id'] . '/', 'depuis' => (int) $a['validatedAt']);
+        'statut' => $a['status'], 'url' => '/c/' . $a['id'] . '/', 'depuis' => (int) $a['validatedAt'],
+        // Gouvernance : l'auteur est toujours nommé ; une appli de tiers reste sur alphabette.eu (badge « Application de créateur »).
+        'auteur' => array('pseudo' => $a['handle'], 'proprietaire' => $a['status'] === 'published_fr' || $a['status'] === 'eligible_fr'),
+        'destination' => ($a['status'] === 'published_fr' || $a['status'] === 'eligible_fr') ? 'fr' : 'eu',
+        'validee_communaute' => $a['status'] === 'lab_eu' && $pos >= SEUIL_AVIS_POSITIFS && $pos + $neg > 0 && $pos / ($pos + $neg) >= SEUIL_RATIO);
 }
 function lister(string $where, array $args, string $ordre, int $limite): array {
     $s = db()->prepare("SELECT s.*, u.handle FROM submissions s JOIN users u ON u.id = s.userId WHERE s.status IN ('lab_eu','eligible_fr','published_fr') $where ORDER BY $ordre LIMIT $limite");

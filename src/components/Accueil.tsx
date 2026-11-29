@@ -3,11 +3,12 @@ import { Search } from 'lucide-react';
 import { RegistryApp } from '../types';
 import { fetchPublicApps } from '../services/registryService';
 import { RegistryIcon } from './RegistryIcon';
-import { MODE_LABO, cheminApp, chargerAtelier, chargerChangelogLabo, chargerDonneesLabo, chargerNotesCitoyennes, chargerCertificats, chargerEcoScores, chargerResumes, type CertificatReseau, type DonneesAtelier, type EcoScore, type DonneesLabo, type NoteVersion, type PassageApp, type Resumes } from '../labo/labo';
+import { MODE_LABO, cheminApp, chargerAtelier, chargerChangelogLabo, chargerDonneesLabo, chargerNotesCitoyennes, chargerCertificats, chargerEcoScores, chargerGouvernance, chargerResumes, type CertificatReseau, type DonneesGouvernance, type DonneesAtelier, type EcoScore, type DonneesLabo, type NoteVersion, type PassageApp, type Resumes } from '../labo/labo';
 import { AvantApres } from '../labo/AvantApres';
 import { TableauHonneur } from '../labo/TableauHonneur';
 import { BoiteIdees } from '../labo/BoiteIdees';
 import { LaboAvis } from '../labo/LaboAvis';
+import { GouvernanceFiche, PastillesGouvernance } from '../labo/GouvernanceFiche';
 import { Signaler } from '../labo/Signaler';
 import { chargerSoutiens, dejaSoutenu, soutenir } from '../labo/collectif';
 import { BadgeMetal, CarteSquelette, EcranVide, FioleLabo, NutriBadge, NutriFiche, celebrerSiNouveau, cleCategorie, resultatPour, useNutri } from '@alphabette/shell';
@@ -111,6 +112,8 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
   // Atelier qualité (notes de la nuit, badge « Testé au Labo ») et signalements (Le Parapluie).
   const [atelier, setAtelier] = useState<DonneesAtelier>({ apps: {}, jury: {} });
   const [aSignaler, setASignaler] = useState<{ id: string; nom: string } | null>(null);
+  // Gouvernance .eu / .fr : statut (incubation, test communautaire, validée) et critères mesurés de chaque appli.
+  const [gouv, setGouv] = useState<DonneesGouvernance | null>(null);
   // Bouton « Avant / Après » : dernier passage des agents par appli (api/labo/changelog-labo.json).
   const [changelog, setChangelog] = useState<Record<string, PassageApp>>({});
   const [avantApres, setAvantApres] = useState<{ id: string; nom: string } | null>(null);
@@ -119,6 +122,7 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
     if (!MODE_LABO) return;
     chargerSoutiens().then(setSoutiens);
     chargerAtelier().then(setAtelier);
+    chargerGouvernance().then(setGouv);
     chargerChangelogLabo().then(setChangelog);
     // Ancienne adresse du formulaire : la Salle d'embarquement la remplace.
     if (window.location.hash === '#proposer') window.location.replace('/embarquement/');
@@ -147,7 +151,8 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
     for (const app of apps) {
       const r = resumes.apps[app.id];
       const positifs = r?.positifs ?? 0;
-      celebrerSiNouveau('eligible_fr', app.id, positifs >= SEUIL_FR && r!.nb_notes > 0 && positifs / r!.nb_notes >= 0.75);
+      // Une appli de créateur reste sur alphabette.eu : jamais de fête « éligible .fr » pour elle (règle de gouvernance).
+      celebrerSiNouveau('eligible_fr', app.id, !app.communaute && positifs >= SEUIL_FR && r!.nb_notes > 0 && positifs / r!.nb_notes >= 0.75);
       celebrerSiNouveau('transfert_fr', app.id, Boolean(app.vitrine));
     }
   }, [apps, resumes, etat]);
@@ -320,10 +325,14 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
                     <span>par <strong>{app.communaute && app.createur && handleCreateur(app.createur)
                       ? <a href={`/createur/${handleCreateur(app.createur)}/`} title={`Carte Collector de ${app.createur}`}>{app.createur}</a>
                       : app.communaute ? app.createur || 'un créateur du collectif' : 'Alphabette'}</strong></span>
-                    <span className={app.vitrine ? 'collectif-statut collectif-statut--validee' : 'collectif-statut'}>
-                      {app.vitrine ? '✓ Validée' : '🧪 En test'}
-                    </span>
-                    {app.communaute && <span className="collectif-statut collectif-statut--communaute">Communauté</span>}
+                    {gouv?.apps[app.id]
+                      ? <PastillesGouvernance fiche={gouv.apps[app.id]} donnees={gouv} />
+                      : (
+                        <span className={app.vitrine ? 'collectif-statut collectif-statut--validee' : 'collectif-statut'}>
+                          {app.vitrine ? '✓ Validée' : '🧪 En test'}
+                        </span>
+                      )}
+                    {app.communaute && !gouv?.apps[app.id]?.badge && <span className="collectif-statut collectif-statut--communaute">Communauté</span>}
                     {app.heberge && <span className="collectif-statut" title="Hébergée par Alphabette dans un cadre isolé">🔒 Isolée</span>}
                     {atelier.jury[app.id]?.teste_au_labo && (
                       <span className="collectif-statut collectif-statut--validee"
@@ -333,6 +342,7 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
                     )}
                   </p>
                   <NutriFiche resultat={resultatPour(nutri, cleNutri(app))} />
+                  {gouv?.apps[app.id] && <GouvernanceFiche fiche={gouv.apps[app.id]} donnees={gouv} />}
                   <div className="collectif-fiche__actions">
                     <a className="labo__bouton labo__bouton--envoyer" href={app.url || '#'} {...(app.communaute && !app.heberge ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                       ▶ Tester en 1 clic

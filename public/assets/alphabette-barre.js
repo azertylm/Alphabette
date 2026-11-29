@@ -32,12 +32,12 @@
   var app = { cle: d.cle || '', nom: d.nom || document.title, sousTitre: d.sousTitre || '', accent: d.accent || '#2563eb', categorie: d.categorie || '' };
 
   // ------------------------------------------------------------ Connexion partagée (SSO) et installation (PWA)
-  // Deux petits scripts communs à tout l'écosystème (alphabette-sso.js, alphabette-pwa.js), chargés à côté de celui-ci.
+  // Trois petits scripts communs à tout l'écosystème (alphabette-sso.js, alphabette-pwa.js, alphabette-passeport.js : réglages synchronisés, sans effet tant qu'aucun Passeport n'est activé), chargés à côté de celui-ci.
   // Le hub React les charge lui-même dans index.html : le garde-fou window.__abSso / __abPwa évite le double chargement.
   (function communs() {
     var base = (script && script.src) ? script.src.replace(/alphabette-barre\.js(\?.*)?$/, '') : 'https://alphabette.fr/assets/';
-    ['alphabette-sso.js', 'alphabette-pwa.js'].forEach(function (nom) {
-      var cle = nom === 'alphabette-sso.js' ? '__abSso' : '__abPwa';
+    ['alphabette-sso.js', 'alphabette-pwa.js', 'alphabette-passeport.js'].forEach(function (nom) {
+      var cle = nom === 'alphabette-sso.js' ? '__abSso' : nom === 'alphabette-pwa.js' ? '__abPwa' : '__abPasseport';
       if (window[cle] || document.querySelector('script[data-ab-commun="' + nom + '"]')) return;
       var sc = document.createElement('script'); sc.src = base + nom; sc.async = true; sc.setAttribute('data-ab-commun', nom);
       (document.head || document.documentElement).appendChild(sc);
