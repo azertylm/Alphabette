@@ -1,7 +1,7 @@
 /*! Pass Alphabette — petit module partagé des pages du Laboratoire (alphabette.eu/labo/pass.js).
  * Service : /api/paiement.php. Aucune ressource externe, aucun cookie.
  * Rangé dans ce navigateur (localStorage, même adresse que les applis de alphabette.eu) :
- *   alphabette_pass             { jeton, offre:"ecosysteme"|"app", app, app_nom, debut, fin }   Pass 12 mois (achat ou cadeau)
+ *   alphabette_pass             { jeton, offre:"app", app, app_nom, debut, fin }   Pass 12 mois (achat ou cadeau)
  *   alphabette_decouverte       { jeton, debut, fin }   Pass Découverte 48 h (gardé après la fin : pas de remise à zéro)
  *   alphabette_credits_iadebat  { porte_monnaie, solde, maj }   crédits IA Débat (1 crédit = 1 débat Premium)
  */
@@ -102,7 +102,7 @@
     return Math.max(1, m) + ' min';
   }
   function dateFr(t) { return new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); }
-  function nomOffre(p) { return p.offre === 'ecosysteme' ? 'Pass Écosystème' : 'Pass ' + (p.app_nom || 'Application'); }
+  function nomOffre(p) { return 'Pass ' + (p.app_nom || 'Application'); }
 
   /** Petit indicateur discret (« ⏳ Pass Découverte : 31 h 05 min ») ; mis à jour chaque minute. */
   function indicateur(el) {
