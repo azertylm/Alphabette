@@ -3,6 +3,7 @@ import { AppHeader } from './AppHeader';
 import { EcosystemBar } from './EcosystemBar';
 import { InfoBulle } from './InfoBulle';
 import { installerAudioAlphabette } from './audio/passerelle';
+import { demarrerPasseport } from './coffre-demarrage';
 import { installerEffets, poserCategorie } from './pop/effets';
 import { plateforme, useFavoris, useModeCalme, useInstallation, useLangue, useLectureVocale, useModeSimple, useNouveautes } from './outils';
 import { demarrerVotes, type ControleVotes } from './labo/votes';
@@ -109,6 +110,8 @@ export function AppShell({
   }, [voteId]);
   const lecture = useLectureVocale(langue);
   useEffect(() => installerAudioAlphabette(), []);
+  // Passeport : réglages (thème, BIG, contraste, voix, clé API) retrouvés d'une appli et d'un appareil à l'autre ; sans effet sans code Passeport.
+  useEffect(() => demarrerPasseport(), []);
   // Design Pop / Néon : univers .eu/.fr, Mode Calme, cartes 3D, ripple (rien de visible au démarrage).
   useEffect(() => installerEffets(), []);
   useEffect(() => poserCategorie(app.categorie), [app.categorie]);

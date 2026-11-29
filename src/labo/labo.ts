@@ -344,3 +344,34 @@ export function titreHonneur(n: number): { titre: string; icone: string } {
   if (n >= 3) return { titre: 'Voix du labo', icone: '📣' };
   return { titre: 'Œil de lynx', icone: '👁️' };
 }
+
+/* ---------- Gouvernance .eu / .fr : statuts et critères (alphabette.eu) ---------- */
+
+export type StatutGouvernance = 'incubation' | 'test_communautaire' | 'validee';
+export interface CritereGouvernance { ok: boolean; manque: string[]; mesure?: Record<string, unknown> | null }
+export interface FicheGouvernance {
+  id: string; nom: string; statut: StatutGouvernance; proprietaire: boolean; auteur: string;
+  destination: 'eu' | 'fr_possible'; sur_fr: boolean; regression: boolean;
+  badge: { libelle: string; emoji: string } | null;
+  criteres: { stabilite: CritereGouvernance; accessibilite: CritereGouvernance; communaute: CritereGouvernance };
+  prochaine_etape: string | string[];
+}
+export interface DonneesGouvernance {
+  regle: { titre: string; texte: string };
+  statuts: { id: StatutGouvernance; libelle: string; emoji: string; phrase: string }[];
+  criteres: Record<string, { libelle: string; explication: string }>;
+  apps: Record<string, FicheGouvernance>;
+}
+
+/** statuts.json (scripts/labo/gouvernance.mjs, chaque nuit). Absent ou illisible → null : l'ancien affichage « En test » reste. */
+export async function chargerGouvernance(): Promise<DonneesGouvernance | null> {
+  try {
+    const r = await fetch('/api/labo/statuts.json', { cache: 'no-cache' });
+    if (!r.ok) return null;
+    const d = (await r.json()) as Partial<DonneesGouvernance>;
+    if (!d.apps || !d.statuts || !d.criteres || !d.regle) return null;
+    return { regle: d.regle, statuts: d.statuts, criteres: d.criteres, apps: d.apps };
+  } catch {
+    return null;
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "_aide": "Source unique de la gouvernance alphabette.eu (l'Atelier) / alphabette.fr (la Vitrine). Lue par scripts/labo/gouvernance.mjs (calcul des statuts, verrou de transfert), scripts/labo/graduation.mjs (conditions de transfert) et publiée sur alphabette.eu/api/labo/statuts.json (affichage des critères sur chaque carte). Modifier un seuil ici suffit : rien n'est écrit en dur ailleurs.",
+  "version": 1,
+  "proprietaire": {
+    "nom": "Valentin Richaud",
+    "marque": "Alphabette",
+    "alias": [
+      "alphabette",
+      "valentin richaud",
+      "tintoon"
+    ],
+    "_aide": "Une application est « du propriétaire » si elle vient du registre du hub (data/apps-registry.json) ou si son auteur porte l'un de ces noms. Les créateurs du programme (serveur/php/createurs) sont reconnus par leur e-mail (ALPHABETTE_PROPRIETAIRE_EMAILS)."
+  },
+  "statuts": [
+    {
+      "id": "incubation",
+      "libelle": "En incubation",
+      "emoji": "🌱",
+      "phrase": "Elle se prépare sur alphabette.eu : tant qu'elle n'est pas stable et accessible, elle n'est pas confiée à la communauté.",
+      "site": "eu"
+    },
+    {
+      "id": "test_communautaire",
+      "libelle": "Test communautaire",
+      "emoji": "🧪",
+      "phrase": "Elle est stable et accessible : essayez-la et donnez votre avis, ce sont vos retours qui décident de la suite.",
+      "site": "eu"
+    },
+    {
+      "id": "validee",
+      "libelle": "Validée",
+      "emoji": "✅",
+      "phrase": "Elle remplit tous les critères : stable, accessible et approuvée par la communauté.",
+      "site": "eu_ou_fr"
+    }
+  ],
+  "promotion": {
+    "incubation_vers_test_communautaire": [
+      "stabilite",
+      "accessibilite"
+    ],
+    "test_communautaire_vers_validee": [
+      "stabilite",
+      "accessibilite",
+      "communaute"
+    ],
+    "_aide": "Un critère qui n'est plus rempli fait redescendre l'application d'un cran à la prochaine mesure (jamais de statut « gardé par habitude»)."
+  },
+  "criteres": {
+    "stabilite": {
+      "libelle": "Stabilité",
+      "explication": "Aucun bug critique ces 7 derniers jours, aucune erreur JavaScript, et trois contrôles quotidiens de l'Atelier qualité réussis sur la semaine.",
+      "jours_sans_bug_critique": 7,
+      "erreurs_js_max": 0,
+      "controles_aptes_min": 3
+    },
+    "accessibilite": {
+      "libelle": "Accessibilité WCAG AAA",
+      "explication": "Textes à 7:1 de contraste au moins (4,5:1 pour les grands titres), contour visible au clavier, chaque image, bouton et champ nommé.",
+      "contraste_aaa_pct_min": 95,
+      "sans_alt_max": 0,
+      "sans_etiquette_max": 0,
+      "sans_nom_max": 0,
+      "focus_visible_min": 0.9
+    },
+    "communaute": {
+      "libelle": "Retours positifs de la communauté",
+      "explication": "Au moins 10 avis vérifiés positifs (note de 4 ou 5 sur 5), et 75 % d'avis positifs au moins. Les signalements de sécurité en cours bloquent la validation.",
+      "avis_positifs_min": 10,
+      "ratio_positif_min": 0.75,
+      "note_positive_min": 4
+    }
+  },
+  "regle_architecture": {
+    "titre": "Qui peut aller sur alphabette.fr ?",
+    "texte": "Seules les applications d'Alphabette validées peuvent être transférées et publiées sur alphabette.fr. Les applications créées par des tiers restent sur alphabette.eu : hébergées, mises en valeur et accompagnées par les agents IA, avec leur auteur nommé et le badge « Application de créateur ».",
+    "badge_tiers": {
+      "libelle": "Application de créateur",
+      "emoji": "🤝"
+    }
+  },
+  "transfert_fr": {
+    "_aide": "Conditions supplémentaires, plus strictes, pour PROPOSER un transfert vers alphabette.fr à Valentin (en plus du statut « validée »). Déjà appliquées par l'Agent de Graduation avant cette gouvernance : conservées.",
+    "note_moyenne_min": 4.5,
+    "avis_verifies_min": 20,
+    "ordre_du_transfert": [
+      "statut validée (3 critères)",
+      "oui explicite de Valentin",
+      "Conseil des Agents : GO",
+      "Agent Gardien",
+      "Pull Request",
+      "fusion sur ordre de Valentin",
+      "Sentinelle",
+      "audit réseau"
+    ]
+  }
+}

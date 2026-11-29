@@ -74,7 +74,7 @@ HTML = b'<!doctype html><html><head><title>Mon Quiz Fou</title><meta name="descr
 
 serveur = subprocess.Popen(['php', '-S', f'127.0.0.1:{PORT}', '-t', os.environ.get('CREATEURS_DIR', RACINE + '/serveur/php/createurs')], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     env={**os.environ, 'ALPHABETTE_FINANCE_DIR': TMP + '/finance', 'ALPHABETTE_FINANCE_MAIL_DIR': MAIL, 'ALPHABETTE_PRIVATE_DIR': PRIV, 'ALPHABETTE_MAIL_DIR': MAIL, 'ADMIN_PASSWORD': 'mdp-de-test', 'ALPHABETTE_ORIGINE': ORIG,
-         'ALPHABETTE_ORIGINES': ORIG, 'ALPHABETTE_ADMIN_EMAIL': 'admin@exemple.invalid', 'PHP_CLI_SERVER_WORKERS': '4'})
+         'ALPHABETTE_ORIGINES': ORIG, 'ALPHABETTE_ADMIN_EMAIL': 'admin@exemple.invalid', 'ALPHABETTE_PROPRIETAIRE_EMAILS': 'Createur.Test+a@Gmail.com', 'PHP_CLI_SERVER_WORKERS': '4'})
 try:
     for _ in range(50):
         try: http.client.HTTPConnection('127.0.0.1', PORT, timeout=1).request('GET', '/auth.php?moi=1'); break
@@ -239,6 +239,28 @@ try:
     db.execute('update users set createdAt = createdAt - 604800'); db.commit()
     for i, c in enumerate(p): c.post('/votes.php', {'action': 'voter', 'app_id': app4, 'positif': True, 'ticket': ticket_ancien(app4, f'127.{100+i}.0.1')})
     s, d = Client().req('GET', '/catalogue.php?blocs=1'); verif('bloc « à un pas » (7 avis)', any(a['id'] == app4 for a in d['presque']), d['presque'])
+
+    print("9. Gouvernance : seules les applis du propriétaire passent sur alphabette.fr")
+    db.execute('delete from limites'); db.commit()
+    tiers = inscrire('tiers.createur@exemple.fr', '127.210.0.1')
+    s, d = tiers.form('/soumissions.php', {'action': 'deposer', 'type': 'html', 'collab': '1', 'nom': 'Appli Tiers'}, ('t.html', HTML)); app5 = d['id']
+    adm.post('/admin.php', {'action': 'valider', 'id': app5})
+    votants5 = [inscrire(f'gouv{i}@exemple.fr', f'127.{120+i}.0.1') for i in range(11)]
+    db.execute('update users set createdAt = createdAt - 604800'); db.commit()
+    for i, c in enumerate(votants5): s, d = c.post('/votes.php', {'action': 'voter', 'app_id': app5, 'positif': True, 'ticket': ticket_ancien(app5, f'127.{120+i}.0.1')})
+    verif('créateur tiers : 11 avis positifs → validée par la communauté, mais RESTE sur .eu', d['statut'] == 'lab_eu' and d['validee_communaute'] is True and d['destination'] == 'eu', d)
+    verif('créateur tiers : aucun lien de transfert vers .fr envoyé', db.execute('select count(*) from transfer_tokens where appId=?', (app5,)).fetchone()[0] == 0)
+    s, d = Client().req('GET', '/catalogue.php?q=Appli+Tiers'); f5 = next((a for a in d['apps'] if a['id'] == app5), {})
+    verif('catalogue : auteur nommé, destination .eu, validée par la communauté', f5.get('destination') == 'eu' and f5['auteur']['pseudo'] and f5['auteur']['proprietaire'] is False and f5['validee_communaute'] is True, f5)
+    # Donnée ancienne (avant la règle) : l'appli d'un tiers est restée « eligible_fr » avec un transfert demandé.
+    uid5 = db.execute('select userId from submissions where id=?', (app5,)).fetchone()[0]
+    db.execute("update submissions set status='eligible_fr' where id=?", (app5,))
+    db.execute('insert into transfers(appId, userId, amountCents, status, createdAt) values (?, ?, 1500, ?, ?)', (app5, uid5, 'demande', int(time.time()))); db.commit()
+    s, d = adm.post('/admin.php', {'action': 'publier_fr', 'app_id': app5}); verif('publier_fr refusé pour un créateur tiers (même éligible en base)', s == 403 and 'gouvernance' in d.get('erreur', '').lower(), (s, d))
+    verif('toujours pas publiée sur .fr', db.execute('select status from submissions where id=?', (app5,)).fetchone()[0] == 'eligible_fr')
+    c12 = inscrire('gouv-extra@exemple.fr', '127.140.0.1'); db.execute('update users set createdAt = createdAt - 604800'); db.commit()
+    s, d = c12.post('/votes.php', {'action': 'voter', 'app_id': app5, 'positif': True, 'ticket': ticket_ancien(app5, '127.140.0.1')})
+    verif('au prochain avis, l\'état est corrigé : retour à lab_eu', d['statut'] == 'lab_eu' and d['destination'] == 'eu', d)
 finally:
     serveur.terminate()
     shutil.rmtree(TMP, ignore_errors=True)

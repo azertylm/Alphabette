@@ -9,6 +9,7 @@ on:
     paths:
       - 'data/apps-registry.json'
       - 'data/apps-sources.json'
+      - 'data/apps-communaute.json'
       - 'vitrine/**'
   workflow_dispatch:
     inputs:
@@ -34,6 +35,14 @@ jobs:
         run: |
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1
           cd /tmp/pw && npx playwright install --with-deps chromium
+      - name: Verrou de gouvernance (seules les applis du propriétaire, validées, vont sur alphabette.fr)
+        run: |
+          echo "## Gouvernance alphabette.eu / alphabette.fr" >> "$GITHUB_STEP_SUMMARY"
+          if node scripts/labo/gouvernance.mjs verifier-transfert "origin/${{ github.base_ref || 'main' }}" 2>&1 | tee /tmp/gouvernance.txt; then
+            echo "✅ Aucune application de créateur tiers sur alphabette.fr." >> "$GITHUB_STEP_SUMMARY"
+          else
+            sed 's/^/- /' /tmp/gouvernance.txt >> "$GITHUB_STEP_SUMMARY"; exit 1
+          fi
       - name: Applis concernées
         id: liste
         run: |

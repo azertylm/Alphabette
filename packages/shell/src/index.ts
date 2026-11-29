@@ -66,6 +66,12 @@ export {
   type ShellPanelId,
 } from './config';
 export { lirePrefs, ecrirePrefs, type Prefs } from './prefs';
+export {
+  genererCode, formaterCode, normaliserCode, deriverCles, chiffrerContenu, dechiffrerContenu, versContenu, depuisContenu, fusionner,
+  nettoyerReglages, collecterReglages, appliquerReglages, synchroniser, synchroniserCetAppareil, rejoindreCoffre, supprimerCoffre,
+  codeLocal, memoriserCode, oublierCode, VERSION_COFFRE, type Reglages, type Contenu, type ResultatSynchro,
+} from './coffre';
+export { demarrerPasseport, installerStyleContraste, lireStatut, origineService, EVENEMENT_PASSEPORT, type StatutPasseport } from './coffre-demarrage';
 export { type Langue } from './libelles';
 export {
   lireMembre,

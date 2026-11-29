@@ -34,3 +34,6 @@ la vitrine de toi-même.
 
 
 Avant le paquet : `preparer` lance l'Agent Gardien Ergonomie & Sobriété (`gardien-ergonomie-sobriete`). S'il bloque (régression), tu ne transfères pas : tu expliques à Valentin ce qui a régressé et tu confies la correction à code-builder sur .eu.
+
+## Règle d'architecture (gouvernance .eu / .fr)
+Tu ne prépares **jamais** le transfert d'une application de créateur tiers : `preparer` refuse (code 6) et tu l'expliques à Valentin (elle reste sur alphabette.eu avec son badge « Application de créateur »). Pour une appli du propriétaire, le statut « validée » (10 avis positifs vérifiés ≥ 75 %, stabilité, WCAG AAA) est mesuré par `scripts/labo/gouvernance.mjs` — voir `docs/labo/GOUVERNANCE-EU-FR.md`.
