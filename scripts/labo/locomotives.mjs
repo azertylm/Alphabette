@@ -1,6 +1,6 @@
 /**
  * locomotives.mjs — pages « Problème → Solution » (/outils/<slug>/), fiches imprimables (/partager/<slug>/) et
- * redirections mesurées sans traceur (/go/<slug>/) pour les applis locomotives (config/locomotives.config.json)
+ * redirections mesurées sans traceur (/ouvrir/<slug>/) pour les applis locomotives (config/locomotives.config.json)
  * et pour toutes les applis actives du registre (partager + go seulement).
  * Aucune donnée n'est échangée entre les applis : ce sont des pages statiques du hub. Zéro script bloquant.
  */
@@ -129,7 +129,7 @@ function qr(t){qrcode.stringToBytes=function(s){return Array.prototype.slice.cal
  for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(q.isDark(y,x))d+='M'+(x+m)+' '+(y+m)+'h1v1h-1z';var T=n+2*m;
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+T+' '+T+'" shape-rendering="crispEdges"><rect width="'+T+'" height="'+T+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';}
 var v=$('variante');Object.keys(D.variantes).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=D.variantes[k].titre;v.appendChild(o);});
-function rendre(){var k=v.value,src='qr-'+k;var court=D.origine.replace('https://','')+'/go/'+D.slug;var lien=D.origine+'/go/'+D.slug+'/?src='+encodeURIComponent(src);
+function rendre(){var k=v.value,src='qr-'+k;var court=D.origine.replace('https://','')+'/ouvrir/'+D.slug;var lien=D.origine+'/ouvrir/'+D.slug+'/?src='+encodeURIComponent(src);
  $('accroche').textContent=D.variantes[k].accroche;$('points').innerHTML=D.benefits.map(function(b){return '<li></li>';}).join('');
  $('points').querySelectorAll('li').forEach(function(li,i){li.textContent=D.benefits[i];});
  $('qr').innerHTML=qr(lien);$('courte').textContent=court;
@@ -151,20 +151,20 @@ export async function genererLocomotives({ racine, hotes, registre, jour = new D
   }));
   for (const { dossier, origine } of hotes) {
     for (const l of locos) {
-      for (const [rep, html] of [['outils', pageOutil(l, origine, jour)], ['go', pageGo(l, origine)], ['partager', pagePartager(l, origine)]]) {
+      for (const [rep, html] of [['outils', pageOutil(l, origine, jour)], ['ouvrir', pageGo(l, origine)], ['partager', pagePartager(l, origine)]]) {
         await mkdir(path.join(dossier, rep, l.slug), { recursive: true });
         await writeFile(path.join(dossier, rep, l.slug, 'index.html'), html);
       }
     }
     for (const a of generiques) {
-      for (const [rep, html] of [['go', pageGo(a, origine)], ['partager', pagePartager(a, origine)]]) {
+      for (const [rep, html] of [['ouvrir', pageGo(a, origine)], ['partager', pagePartager(a, origine)]]) {
         await mkdir(path.join(dossier, rep, a.slug), { recursive: true });
         await writeFile(path.join(dossier, rep, a.slug, 'index.html'), html);
       }
     }
-    // robots.txt : /go/ et /partager/ ne sont pas à indexer ; sitemap : pages /outils/ seulement.
+    // robots.txt : /ouvrir/ et /partager/ ne sont pas à indexer ; sitemap : pages /outils/ seulement.
     const rob = path.join(dossier, 'robots.txt');
-    try { let r = await readFile(rob, 'utf8'); if (!r.includes('Disallow: /go/')) await writeFile(rob, r.replace(/(User-agent: \*\n)/, '$1Disallow: /go/\nDisallow: /partager/\n')); } catch {}
+    try { let r = await readFile(rob, 'utf8'); if (!r.includes('Disallow: /ouvrir/')) await writeFile(rob, r.replace(/(User-agent: \*\n)/, '$1Disallow: /ouvrir/\nDisallow: /partager/\n')); } catch {}
     const sm = path.join(dossier, 'sitemap.xml');
     try {
       let s = await readFile(sm, 'utf8');
@@ -172,5 +172,5 @@ export async function genererLocomotives({ racine, hotes, registre, jour = new D
       await writeFile(sm, s.replace('</urlset>', `${ajout}</urlset>`));
     } catch {}
   }
-  console.log(`locomotives : ${locos.length} pages /outils/, ${locos.length + generiques.length} fiches /partager/ et /go/ (${hotes.length} hôtes)`);
+  console.log(`locomotives : ${locos.length} pages /outils/, ${locos.length + generiques.length} fiches /partager/ et /ouvrir/ (${hotes.length} hôtes)`);
 }

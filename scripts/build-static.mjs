@@ -226,6 +226,7 @@ AddType application/manifest+json .webmanifest
   RewriteRule ^essai/[a-z0-9][a-z0-9-]{0,62}/?$ essai/index.html [L]
   RewriteRule ^invite/r[a-z0-9]{10}/?$ invite/index.html [L]
   RewriteRule ^admin/newsletter/?$ admin-newsletter.html [L]
+  RewriteRule ^admin/pilotage/?$ admin-pilotage.html [L]
 
   # Application monopage : toute autre adresse renvoie index.html
   RewriteCond %{REQUEST_FILENAME} !-f
@@ -511,6 +512,18 @@ async function preparerLaboratoire() {
   // Lot 6 — Passeport (relais chiffré 120 s), Aidant, Ruche à Idées, Kits, Presse, santé du serveur (.eu seulement).
   {
     for (const nom of ['lot6-commun.php', 'relay.php', 'coffre.php', 'ideas.php', 'health.php']) await cp(path.join(racine, 'serveur', 'php', nom), path.join(eu, 'api', nom));
+    // Poste de pilotage (admin, secret serveur) : api/pilotage.php + page /admin/pilotage/ + manifeste du parc (PHP sans sortie).
+    await cp(path.join(racine, 'serveur', 'php', 'pilotage.php'), path.join(eu, 'api', 'pilotage.php'));
+    await cp(path.join(racine, 'labo', 'pages', 'admin-pilotage.html'), path.join(eu, 'admin-pilotage.html'));
+    {
+      const reg = JSON.parse(await readFile(path.join(racine, 'data', 'apps-registry.json'), 'utf8'));
+      const com = JSON.parse(await readFile(path.join(racine, 'data', 'apps-communaute.json'), 'utf8').catch(() => '{}'));
+      const dep = (cle) => (sources[cle]?.repo ? `https://github.com/${sources[cle].repo}` : null);
+      const parc = (reg.apps ?? []).filter((a) => /^https:\/\//.test(a.url || '')).map((a) => ({
+        slug: a.slug, name: a.name, url: a.url, statut: a.status, proprietaire: 'alphabette', depot: dep(a.slug) ?? dep(String(a.id || '').replace(/-/g, '')) }));
+      for (const c of (Array.isArray(com) ? com : com.apps ?? [])) if (/^https:\/\//.test(c.url || '')) parc.push({ slug: c.id, name: c.name, url: c.url, statut: 'test', proprietaire: 'tiers', depot: null });
+      await writeFile(path.join(eu, 'api', 'pilotage-manifeste.php'), `<?php\nreturn json_decode(base64_decode('${Buffer.from(JSON.stringify(parc)).toString('base64')}'), true);\n`);
+    }
     // Combinaisons secrètes d'Octet : validation serveur (api/secrets.php) + page d'administration (LISEZMOI-SECRETS.md).
     await cp(path.join(racine, 'serveur', 'php', 'secrets.php'), path.join(eu, 'api', 'secrets.php'));
     await cp(path.join(racine, 'labo', 'pages', 'admin-secrets.html'), path.join(eu, 'admin-secrets.html'));
@@ -656,6 +669,12 @@ async function preparerLaboratoire() {
 
   // 6 quinquies. Référencement de la vitrine alphabette.fr : robots.txt, sitemap, données structurées, contenu sans JavaScript.
   await referencerVitrine({ sortie, vitrine, pagesFr: PAGES_FR });
+
+  // Page publique « Preuve de confiance » (.fr et .eu) : inspecteur du stockage local, export JSON, effacement.
+  for (const racineSite of [sortie, path.join(sortie, 'eu')]) {
+    await mkdir(path.join(racineSite, 'confiance'), { recursive: true });
+    await cp(path.join(racine, 'labo', 'pages', 'confiance.html'), path.join(racineSite, 'confiance', 'index.html'));
+  }
 
   // 6 sexies. Applis locomotives : /outils/<slug>/ (SEO), /partager/<slug>/ (fiche imprimable QR), /go/<slug>/ (mesure anonyme). Config : config/locomotives.config.json.
   {
