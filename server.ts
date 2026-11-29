@@ -304,7 +304,7 @@ async function startServer() {
       status: "active",
       durationMonths: Number(durationMonths) || 12,
       planGranted:
-        planGranted === "app" || planGranted === "single_app" || planGranted === "single_byok"
+        planGranted === "app"
           ? "app"
           : "ecosystem",
       recipientNote,

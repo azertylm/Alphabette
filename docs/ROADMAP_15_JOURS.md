@@ -23,10 +23,9 @@ Balade, Tribunal des Choix, Alphabette Hub, Une de l'Absurde, Curioz, Copro Tran
 Facture Propre, Asso Pilote, Cyber Vigie, Agri-Météo, Mémoire Commune, Écho, Devine, Accord, LSF Atelier, Sillage, Kurate,
 StudioInfo, Santé Citoyenne, Test Barre.
 
-### Résidus du « bouquet »
-Aucune logique active : prix unique 15 €/an partout (texte, modales, PHP). Il reste seulement des **identifiants
-historiques** acceptés pour lire d'anciens profils (`src/plans.ts`, `src/types.ts`, champ `bouquet?` de
-`packages/shell/src/pricing.ts`). Inoffensifs ; nettoyage à faire plus tard (gelé, voir ci-dessous).
+### Offres (29/11/2026)
+Prix unique 15 €/an par application ; les anciens identifiants de formules groupées sont supprimés (types, plans, config, PHP).
+Un profil enregistré avant la refonte est relu par `migrerPlan()` (`src/plans.ts`). Catalogue des quatre offres : `packages/shell/src/offres.ts`.
 
 ## Les 3 priorités non négociables
 ### 1. Débloquer la barre commune (mobile)
@@ -56,6 +55,6 @@ ce n'est pas un échec, c'est le but de la règle.
 - **Toute nouvelle application** et les 30 brouillons du registre ; nouvelles idées de la boîte à idées (on les note seulement).
 - Monétisation : boutique, bounties, affiliation, revenus créateurs, Pack de crédits IA Débat ; changement de prix.
 - IA Débat Gratuit / Premium (en attente : crédit OpenRouter) ; Mode Découverte ; tout nouveau fournisseur d'IA.
-- Refontes secondaires : nettoyage des identifiants « bouquet », polices hébergées en local, `MicroTuto` / `ABTestToggle`,
+- Refontes secondaires : polices hébergées en local, `MicroTuto` / `ABTestToggle`,
   podcasts du Labo, nouveaux agents, règles Firebase.
 - Toute modification de la tarification (15 €/an) ou du partage 10 € / 5 €.

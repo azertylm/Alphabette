@@ -57,6 +57,11 @@ export {
   type ShellPromotion,
   type ShellDonation,
 } from './pricing';
+export {
+  OFFRES, ENGAGEMENTS, LICENCES, OPTIONS_A_LA_CARTE, CONTACT_OFFRES, ADRESSE_RESEAU, PRIX_CONFORT_CENTIMES,
+  optionsActives, lienDevis, etatAcces, lancementEnCours,
+  type Offre, type IdOffre, type StatutOffre, type CibleOffre, type OptionCarte, type LicenceStructure, type EtatAcces,
+} from './offres';
 export { DEFAULT_SITES, DEFAULT_SITES_VISIBLE } from './sites';
 export {
   DEFAULT_ACCENT,

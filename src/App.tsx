@@ -56,7 +56,7 @@ const PROFIL_DIRECTION = (): UserProfile => ({
       trialExpiresAt: new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString()
     });
 import { AppItem, UserProfile, PlanType } from './types';
-import { isAppPlan, isEcosystemPlan, isTrialPlan, planToast } from './plans';
+import { isAppPlan, isEcosystemPlan, isTrialPlan, migrerPlan, planToast } from './plans';
 import { Sparkles, CheckCircle2 } from 'lucide-react';
 
 /** Le hub porte lui aussi la double barre de l'écosystème (avec le bouton BIG). */
@@ -105,7 +105,7 @@ export default function App() {
         const profil = JSON.parse(saved);
         // Les anciennes versions enregistraient le profil « Direction » chez tous
         // les visiteurs : hors mode administration, on repart d'un visiteur.
-        if (MODE_ADMIN || profil?.id !== 'usr_alphabette_admin_01') return profil;
+        if (MODE_ADMIN || profil?.id !== 'usr_alphabette_admin_01') return { ...profil, subscriptionPlan: migrerPlan(profil?.subscriptionPlan) };
       }
     } catch (e) {
       console.warn('Erreur de lecture du profil utilisateur', e);
