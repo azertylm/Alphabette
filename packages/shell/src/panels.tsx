@@ -9,6 +9,7 @@ import type { AlphaAppConfig, ShellStatus } from './config';
 import { IconCheck, IconCopy, IconExternal, IconHeart, IconPartager, IconShield, IconSparkles, IconStar } from './icons';
 import type { ShellConfig, ShellDonation } from './pricing';
 import { GRATUIT_JUSQU_AU } from './pricing';
+import { ADRESSE_RESEAU, CONTACT_OFFRES, ENGAGEMENTS, LICENCES, OFFRES, etatAcces, lienDevis, type Offre } from './offres';
 
 /**
  * Les cinq panneaux que la base sait ouvrir par-dessus le contenu.
@@ -21,7 +22,7 @@ import type { ShellPanelId } from './config';
 export const SHELL_PANELS: Record<ShellPanelId, { titre: string; sousTitre: string; icone: ReactNode }> = {
   compte: { titre: 'Mon inscription alphabette', sousTitre: 'Gratuite avec un code d’invitation, pour toutes les applications', icone: '👤' },
   cles: { titre: 'Clé d’API — IA souveraine', sousTitre: 'Mistral AI, hébergé en France', icone: '🔑' },
-  pass: { titre: 'L’abonnement alphabette', sousTitre: 'Débloquer les applications', icone: '⭐' },
+  pass: { titre: 'Nos offres', sousTitre: 'Quatre façons d’utiliser alphabette, sans publicité', icone: '⭐' },
   sites: { titre: 'Les applications de l’écosystème', sousTitre: 'Registre central alphabette.fr', icone: '🧭' },
   dons: { titre: 'Soutenir alphabette.fr', sousTitre: 'Sans publicité, sans revente de données', icone: '♥' },
   nouveautes: { titre: 'Les nouveautés', sousTitre: 'Les dernières applications et les derniers jeux', icone: '🆕' },
@@ -325,95 +326,130 @@ export function paiementOuvert(lien: string | undefined): boolean {
 
 /** Page des offres du Laboratoire : Pass Cadeau (carte imprimable), Pass Découverte 48 h, code cadeau. */
 const LIEN_CADEAU = 'https://alphabette.eu/pass/#cadeau';
+const ADRESSE_PASS = 'https://alphabette.eu/pass/';
 
+/** Pass actif sur cet appareil (même stockage que /pass/ de alphabette.eu) : fin en millisecondes, ou null. */
+function finPassLocal(): number | null {
+  try {
+    const p = JSON.parse(localStorage.getItem('alphabette_pass') || 'null');
+    return p && typeof p.fin === 'number' && p.fin > Date.now() ? p.fin : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Page des offres : quatre façons d'utiliser alphabette, toutes sans publicité (catalogue : `offres.ts`).
+ * Sans dark pattern : aucune case pré-cochée, aucun compte à rebours, aucun bouton de paiement tant que le
+ * paiement n'est pas réellement ouvert, et « Continuer gratuitement » aussi visible que n'importe quel achat.
+ */
 function PanneauPass(props: PanneauProps) {
   if (props.app.gratuit) return <PanneauGratuit {...props} />;
   const { config, ouvrir, basculer } = props;
-  const ouvert = paiementOuvert(config.paymentLinks.perApp);
-  const promo = ouvert ? config.promotion : undefined;
+  const { closePanel } = useShell();
+  const paiementPret = paiementOuvert(config.paymentLinks.perApp);
   const membre = lireMembre();
+  const etat = etatAcces({ membre: membre?.prenom, passFin: finPassLocal() });
+
+  const agir = (offre: Offre) => {
+    switch (offre.action.cible) {
+      case 'cles':
+        return basculer('cles');
+      case 'paiement':
+        return paiementPret ? ouvrir(config.paymentLinks.perApp) : undefined;
+      case 'rejoindre':
+        return ouvrir(ADRESSE_RESEAU);
+      case 'dons':
+        return basculer('dons');
+      case 'contact':
+        window.location.href = `mailto:${CONTACT_OFFRES}?subject=${encodeURIComponent('Options et licences Alphabette')}`;
+        return undefined;
+    }
+  };
+
   return (
     <>
-      {membre ? (
-        <div className="ab-panneau">
-          <h4>🎟️ {membre.prenom}, votre accès est offert</h4>
-          <p>Vous êtes inscrit(e) avec un code d’invitation : vous n’avez rien à payer.</p>
-        </div>
-      ) : (
-        <div className="ab-panneau">
-          <h4>🎟️ Vous avez un code d’invitation ?</h4>
-          <p>L’inscription est alors gratuite, pour toutes les applications.</p>
-          <div className="ab-actions-ligne">
-            <button
-              type="button"
-              className="ab-btn ab-btn--accent ab-btn--lg"
-              onClick={() => {
-                window.location.href = lienInscription();
-              }}
-            >
-              M’inscrire avec mon code
-            </button>
-          </div>
-        </div>
-      )}
-      {!ouvert && (
-        <div className="ab-panneau" role="status">
-          <h4>🎉 Tout est gratuit jusqu’au {GRATUIT_JUSQU_AU.libelle}</h4>
-          <p>
-            Rien à payer d’ici là : les applications s’utilisent librement. Si tu le souhaites, tu peux soutenir le
-            projet par un don.
-          </p>
-        </div>
-      )}
-      {promo && (
-        <div className="ab-promo">
-          <IconStar width={16} height={16} />
-          <span>
-            {promo.badgeLabel ?? 'Offre en cours'}
-            {promo.discountPercent ? ` — ${promo.discountPercent} %` : ''}
-            {promo.couponCode ? ` avec le code ${promo.couponCode}` : ''}
-          </span>
-        </div>
-      )}
-
-      {ouvert && (
-        <div className="ab-offres">
-          <div className="ab-offre">
-            <span className="ab-etiquette">Une application</span>
-            <span className="ab-offre__prix">
-              {euros(config.perAppPerYear)} <small>/ an</small>
-            </span>
-            <ul>
-              <li>L’application de ton choix</li>
-              <li>{config.trialDays} jours d’essai avant de payer</li>
-            </ul>
-            <button type="button" className="ab-btn ab-btn--ghost ab-btn--lg" onClick={() => ouvrir(config.paymentLinks.perApp)}>
-              Abonnement {euros(config.perAppPerYear)}/an
-            </button>
-          </div>
-        </div>
-      )}
-
-      <div className="ab-actions-ligne">
-        {!ouvert && (
-          <button type="button" className="ab-btn ab-btn--don ab-btn--lg" onClick={() => basculer('dons')}>
-            ♥ Faire un don
+      <div className="ab-panneau" role="status">
+        <h4>🎉 {etat.titre}</h4>
+        <p>{etat.detail}</p>
+        <div className="ab-actions-ligne">
+          <button type="button" className="ab-btn ab-btn--accent ab-btn--lg" onClick={closePanel}>
+            Continuer gratuitement
           </button>
-        )}
-        <button type="button" className="ab-btn ab-btn--ghost ab-btn--lg" onClick={() => basculer('sites')}>
-          🧭 Voir les applications
-        </button>
+          {membre ? (
+            <button type="button" className="ab-btn ab-btn--ghost ab-btn--lg" onClick={() => basculer('compte')}>
+              Gérer mon inscription
+            </button>
+          ) : (
+            <button type="button" className="ab-btn ab-btn--ghost ab-btn--lg" onClick={() => { window.location.href = lienInscription(); }}>
+              J’ai un code d’invitation
+            </button>
+          )}
+          <button type="button" className="ab-btn ab-btn--ghost ab-btn--lg" onClick={() => ouvrir(ADRESSE_PASS)}>
+            Gérer mon Pass
+          </button>
+        </div>
       </div>
 
-      {ouvert && (
-        <div className="ab-actions-ligne">
-          <button type="button" className="ab-btn ab-btn--ghost ab-btn--lg" onClick={() => ouvrir(LIEN_CADEAU)}>
-            🎁 Offrir en cadeau
-          </button>
-        </div>
-      )}
+      <ul className="ab-engagements" aria-label="Nos engagements">
+        {ENGAGEMENTS.map((e) => (
+          <li key={e}>
+            <IconCheck width={13} height={13} /> {e}
+          </li>
+        ))}
+      </ul>
 
-      {ouvert && <p className="ab-note">Paiement sécurisé par Stripe. 12 mois, aucun renouvellement automatique.</p>}
+      {OFFRES.map((offre) => {
+        const confortFerme = offre.action.cible === 'paiement' && !paiementPret;
+        return (
+          <section key={offre.id} className="ab-offre ab-offre--carte" aria-labelledby={`ab-offre-${offre.id}`} data-offre={offre.id}>
+            <h4 id={`ab-offre-${offre.id}`}>{offre.titre}</h4>
+            <p className="ab-offre__prix">
+              <strong>{offre.prix}</strong>
+              {offre.statut === 'sur-demande' ? ' · sans engagement de votre part' : ''}
+            </p>
+            <p>{offre.resume}</p>
+            <p className="ab-note">{offre.pourQui}</p>
+            <ul>
+              {offre.inclus.map((x) => <li key={x}>{x}</li>)}
+            </ul>
+            <p className="ab-note">
+              <strong>À savoir : </strong>
+              {offre.limites.join(' ')}
+            </p>
+            {confortFerme && (
+              <p className="ab-note" role="note">
+                Le paiement en ligne n’est pas encore ouvert : rien n’est à payer pour l’instant.
+              </p>
+            )}
+            <div className="ab-actions-ligne">
+              <button type="button" className="ab-btn ab-btn--ghost ab-btn--lg" disabled={confortFerme} aria-disabled={confortFerme} onClick={() => agir(offre)}>
+                {offre.action.libelle}
+              </button>
+              {offre.id === 'soutien' && (
+                <button type="button" className="ab-btn ab-btn--don ab-btn--lg" onClick={() => basculer('dons')}>
+                  ♥ Faire un don
+                </button>
+              )}
+              {offre.id === 'confort' && paiementPret && (
+                <button type="button" className="ab-btn ab-btn--ghost ab-btn--lg" onClick={() => ouvrir(LIEN_CADEAU)}>
+                  🎁 Offrir en cadeau
+                </button>
+              )}
+            </div>
+            {offre.id === 'options' && (
+              <ul className="ab-licences" aria-label="Licences sur devis">
+                {LICENCES.map((l) => (
+                  <li key={l.id}>
+                    <strong>{l.titre}</strong> — {l.resume}{' '}
+                    <a href={lienDevis(l.id)}>Demander un devis</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        );
+      })}
     </>
   );
 }

@@ -169,7 +169,7 @@ function envoyer_mail(string $a, string $sujet, string $corps): void {
 
 function public_json(string $nom): array { return lire_json(__DIR__ . '/' . $nom, array()); }
 
-/** Un seul Pass payant : 15 €/an par application (aucun bouquet, CLAUDE.md). Les prix des Pass viennent de la configuration du hub (api/config.json), le reste de data/paiements.json. */
+/** Un seul Pass payant : 15 €/an par application (CLAUDE.md). Les prix des Pass viennent de la configuration du hub (api/config.json), le reste de data/paiements.json. */
 function produits(): array {
     $hub = public_json('config.json');
     $p = public_json('paiements.json');
@@ -373,7 +373,6 @@ function code_de(string $sid): string { return base32(hash_hmac('sha256', 'code|
 function porte_de(string $sid): string { return 'PM-' . base32(hash_hmac('sha256', 'porte|' . $sid, secret(), true), 32); }
 
 function nom_offre(array $v): string {
-    if (($v['offre'] ?? '') === 'ecosysteme') return 'Pass Écosystème — toutes les applications Alphabette';
     $apps = applis_pass();
     return 'Pass Application — ' . ($v['app'] ? ($apps[$v['app']] ?? $v['app']) : "l'application de votre choix");
 }

@@ -3,7 +3,7 @@
  *
  * Règle du jeu (décidée avec le créateur du projet) :
  *  - 15 € par application et par an (10 € pour le créateur, 5 € pour Alphabette) ;
- *  - un seul prix : aucun bouquet, aucun prorata ;
+ *  - un seul prix par application, aucun prorata ;
  *  - 7 jours d'essai offerts, clé Mistral Alphabette incluse.
  *
  * Ces valeurs remplacent les anciennes formules (39/59/99/199 €). Le hub les
@@ -151,7 +151,6 @@ interface HubCommercialConfig {
     perApp?: number;
     trialDays?: number;
     singleApp?: { byok?: number; managed?: number };
-    bouquet?: { byok?: number; managed?: number };
   };
   activePromotion?: ShellPromotion;
   stripePaymentLinks?: Record<string, string>;

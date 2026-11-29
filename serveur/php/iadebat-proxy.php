@@ -386,7 +386,7 @@ function pass_iadebat(string $jeton): ?array {
     $d = json_decode((string) base64_decode(strtr($p[0], '-_', '+/')), true);
     if (!is_array($d) || (int) ($d['f'] ?? 0) <= time() || empty($d['i'])) return null;
     $o = (string) ($d['o'] ?? '');
-    if ($o !== 'ecosysteme' && $o !== 'decouverte' && !($o === 'app' && ($d['a'] ?? '') === 'iadebat')) return null;
+    if ($o !== 'decouverte' && !($o === 'app' && ($d['a'] ?? '') === 'iadebat')) return null;
     return $d;
 }
 function quota_pass(array $pass): int {

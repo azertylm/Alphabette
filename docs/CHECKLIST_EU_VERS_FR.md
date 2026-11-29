@@ -36,8 +36,8 @@ Cette liste sert à décider sur des faits, pas à l'impression.
 - [ ] Un inconnu comprend **ce que fait l'outil en 5 secondes** (titre + une phrase, sans jargon).
 - [ ] Une personne de 70 ans, sans explication, réussit la tâche principale (test d'observation, voir fiche de test).
 - [ ] Le bouton « Donner mon avis » fonctionne (3 touches) et le contact `contact@alphabette.fr` est visible.
-- [ ] Prix cohérent : **15 €/an par application** (10 € créateur + 5 € Alphabette) ou « gratuite pour toujours ». **Aucun bouquet,
-  aucun Pass à 40 €, aucun prorata**, nulle part (texte, modale, code).
+- [ ] Prix cohérent : **15 €/an par application** (10 € créateur + 5 € Alphabette) ou « gratuite pour toujours ». **Un seul prix**, aucun prorata,
+  aucune autre formule tarifaire, nulle part (texte, modale, code).
 
 ## 5. Conformité et sécurité de base
 - [ ] Liens **Mentions légales**, **Confidentialité** et **CGV** présents et sans `[À COMPLÉTER]`.

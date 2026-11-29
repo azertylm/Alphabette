@@ -109,7 +109,7 @@
       var carte = el('section', { class: 'carte-cadeau', 'aria-label': 'Carte cadeau à imprimer' });
       carte.appendChild(el('div', { class: 'marque' }, 'Alphabette · carte cadeau'));
       carte.appendChild(el('h2', {}, 'Un an d’applications, offert'));
-      carte.appendChild(el('p', { class: 'offre' }, d.offre === 'ecosysteme' ? 'Pass Écosystème : toutes les applications Alphabette' : 'Pass ' + (d.app_nom || 'Application') + ' : 12 mois'));
+      carte.appendChild(el('p', { class: 'offre' }, 'Pass ' + (d.app_nom || 'Application') + ' : 12 mois'));
       var l1 = el('div', { class: 'ligne' }); l1.appendChild(el('span', {}, 'Pour :')); l1.appendChild(el('input', { 'aria-label': 'Pour', placeholder: 'prénom' })); carte.appendChild(l1);
       var l2 = el('div', { class: 'ligne' }); l2.appendChild(el('span', {}, 'De la part de :')); l2.appendChild(el('input', { 'aria-label': 'De la part de', placeholder: 'prénom' })); carte.appendChild(l2);
       if (d.message) carte.appendChild(el('p', { class: 'mot' }, '« ' + d.message + ' »'));

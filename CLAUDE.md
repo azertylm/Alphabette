@@ -11,7 +11,8 @@
   - Vitrine `.fr` figée (`vitrine.ref` dans `data/apps-sources.json` et `vitrine/`) : ne jamais modifier sans ordre explicite de Valentin.
 
 ## Règles Métier Non Négociables
-- **Tarification unique** : **15,00 € / an** (`1500` centimes) par application sur `alphabette.fr` = **10,00 €** (`1000` c.) créateur + **5,00 €** (`500` c.) Alphabette. **Zéro Pass/bouquet à 40 €, zéro prorata.**
+- **Tarification unique** : **15,00 € / an** (`1500` centimes) par application sur `alphabette.fr` = **10,00 €** (`1000` c.) créateur + **5,00 €** (`500` c.) Alphabette. **Aucune autre formule tarifaire, zéro prorata.**
+- **Quatre offres, zéro publicité** : Accès libre & BYOK · Confort (15 €/an par appli) · Soutien & Réseau (volontaire) · Options à la carte & licences. Catalogue unique : `packages/shell/src/offres.ts`. Aucun dark pattern (pas de case pré-cochée, pas de compte à rebours, refus aussi visible que l'acceptation).
 - **Calculs financiers** : 100 % en entiers (centimes), écritures atomiques et idempotentes.
 - **Seuil virement créateur** : **20,00 €** (`2000` centimes) minimum.
 - **Seuil `.eu` -> `.fr`** : **10 avis positifs vérifiés** avec ratio positif **≥ 75 %** (hors `flag_security_review`).

@@ -1221,3 +1221,16 @@ html[data-ab-calme="oui"] .ab-barres { transition: none; }
 .ab-transfert__qr { display: block; width: min(100%, 16rem); margin: 0.5rem auto; background: #fff; padding: 0.4rem; border-radius: 0.5rem; }
 .ab-transfert__qr svg { display: block; width: 100%; height: auto; }
 .ab-transfert__code { font: 800 1.3rem ui-monospace, monospace; letter-spacing: 0.15em; }
+
+/* ---- Page des offres (quatre offres, sans dark pattern) ---- */
+.ab-engagements { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; font-size: 14px; line-height: 1.45; color: var(--ab-ink); }
+.ab-engagements li { display: flex; gap: 6px; align-items: flex-start; }
+.ab-engagements svg { flex: none; margin-top: 3px; color: var(--ab-ok); }
+.ab-offre--carte { display: block; margin: 0 0 12px; padding: 14px; border: 1px solid var(--ab-border); border-radius: 14px; background: var(--ab-surface); }
+.ab-offre--carte h4 { margin: 0 0 4px; font-size: 17px; }
+.ab-offre--carte p { margin: 0 0 8px; font-size: 14px; line-height: 1.5; }
+.ab-offre--carte .ab-offre__prix { font-size: 15px; }
+.ab-offre--carte ul { margin: 0 0 8px; padding-left: 18px; font-size: 14px; line-height: 1.5; }
+.ab-licences { list-style: none; padding-left: 0 !important; margin-top: 10px !important; display: grid; gap: 8px; }
+.ab-licences a { font-weight: 700; text-decoration: underline; color: inherit; }
+.ab-offre--carte .ab-btn[disabled], .ab-offre--carte .ab-btn[aria-disabled='true'] { opacity: .6; cursor: not-allowed; }

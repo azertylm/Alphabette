@@ -14,6 +14,8 @@ const EN: Record<string, string> = {
   'S’abonner': 'Subscribe',
   'Mon inscription': 'My membership',
   'Faire un don': 'Donate',
+  'Afficher Octet': 'Show Octet',
+  'Masquer Octet': 'Hide Octet',
   'Passer en mode nuit': 'Switch to night mode',
   'Passer en mode jour': 'Switch to day mode',
   'Lire à voix haute': 'Read aloud',

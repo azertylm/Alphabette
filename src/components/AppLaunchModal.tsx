@@ -219,7 +219,7 @@ export const AppLaunchModal: React.FC<AppLaunchModalProps> = ({
                 </div>
               ) : (
                 <div className="space-y-3">
-                  {/* Un seul prix : 15 € / an pour cette application (10 € pour son créateur). Aucun bouquet. */}
+                  {/* Un seul prix : 15 € / an pour cette application (10 € pour son créateur). */}
                   <div 
                     onClick={() => {
                       onSelectSingleApp(app.id);

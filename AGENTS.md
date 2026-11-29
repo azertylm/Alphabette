@@ -48,7 +48,7 @@ une application.
 ## Règle nº 4 — Tarification officielle
 
 - **15 €** par application et par an.
--- 10 € pour le créateur et 5 € pour Alphabette (aucun bouquet 40 €, aucun prorata).
+- 10 € pour le créateur et 5 € pour Alphabette (aucun prorata, aucun renouvellement automatique).
 - **7 jours** d'essai offerts.
 
 Ces montants remplacent les anciennes formules. La source de vérité est le hub
