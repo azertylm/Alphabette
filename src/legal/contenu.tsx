@@ -497,6 +497,38 @@ export const Cookies: React.FC = () => (
 );
 
 /* ------------------------------------------------------------------ */
+export const CGU: React.FC = () => (
+  <>
+    <p className="legal__maj">Dernière mise à jour : 29 novembre 2026</p>
+    <p>Ces conditions décrivent comment utiliser les sites <strong>alphabette.fr</strong> et <strong>alphabette.eu</strong>, édités par Alphabette SASU.</p>
+
+    <h2>1. Deux espaces, deux rôles</h2>
+    <ul>
+      <li><strong>alphabette.fr</strong> héberge exclusivement les applications éditées et maintenues par <strong>Alphabette SASU</strong>.</li>
+      <li><strong>alphabette.eu</strong> accueille les applications en test d'Alphabette SASU ainsi que des applications proposées par des <strong>créateurs tiers indépendants</strong> (voir la <a href="/charte-createurs">charte des créateurs</a>). Ces dernières restent sous la responsabilité de leur créateur.</li>
+    </ul>
+
+    <h2>2. Utilisation</h2>
+    <p>Les outils sont gratuits d'accès, sans publicité. Vous vous engagez à ne pas détourner le service (envoi massif, contournement des limites, contenu illicite). Les résultats des outils d'IA sont indicatifs et ne remplacent pas un professionnel.</p>
+
+    <h2>3. Propriété intellectuelle des créateurs tiers</h2>
+    <p>Chaque créateur tiers conserve l'intégralité de ses droits sur son application. En la soumettant sur alphabette.eu, il accorde à Alphabette SASU une <strong>licence non exclusive</strong> d'hébergement, de test communautaire et d'amélioration assistée par les agents IA de l'atelier. Cette licence est <strong>révocable à tout moment</strong> sur simple demande de retrait adressée à <Mail />.</p>
+
+    <h2>4. Responsabilité et signalement (LCEN)</h2>
+    <p>Alphabette SASU agit comme hébergeur des applications de créateurs tiers au sens de la loi du 21 juin 2004 (LCEN). Pour signaler un contenu illicite, une faille de sécurité ou une atteinte au droit d'auteur :</p>
+    <ul>
+      <li>utilisez le bouton « Signaler » présent sous chaque application sur alphabette.eu, ou écrivez à <Mail /> en indiquant l'adresse de l'application, le motif et, si possible, vos coordonnées ;</li>
+      <li>nous examinons chaque signalement dans les meilleurs délais et pouvons <strong>dépublier immédiatement</strong> une application en attendant la vérification.</li>
+    </ul>
+
+    <h2>5. Compte communautaire</h2>
+    <p>Le compte est facultatif et anonyme : un pseudo, jamais d'e-mail public. Les points viennent de retours validés, jamais de simples clics. Vous pouvez exporter ou supprimer votre compte à tout moment (<a href="/confidentialite">confidentialité</a>).</p>
+
+    <p>Le droit français s'applique. Voir aussi les <a href="/mentions-legales">mentions légales</a>.</p>
+  </>
+);
+
+/* ------------------------------------------------------------------ */
 /*
  * Charte des créateurs du Collectif Alphabette (alphabette.eu), version du 20 novembre 2026.
  * Écrite d'après ce que fait réellement le code : Atelier qualité (scripts/labo/atelier.mjs), bac à sable des
