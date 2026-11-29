@@ -9,6 +9,15 @@
     <meta property="og:description" content="Testez en avant-première les applications d'Alphabette (IA Débat, Info Perso, France Service, jeux et outils du quotidien), donnez votre avis en un clic et aidez à les améliorer. Gratuit, sans inscription." />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#2c1a0e" />
+    <!-- PWA : installation sur l'écran d'accueil (manifeste propre à chaque domaine, servi à /manifest.webmanifest). -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Alphabette" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <!-- Design Pop / Néon : univers (.eu Labo / .fr Vitrine) et Mode Calme posés avant l'affichage (aucun flash). -->
     <script>
       (function () {
@@ -19,6 +28,9 @@
         try { if (r.dataset.univers !== 'labo' || localStorage.getItem('alphabette.codex') !== 'non') r.setAttribute('data-ab-codex', 'oui'); } catch (e) { r.setAttribute('data-ab-codex', 'oui'); }
       })();
     </script>
+    <!-- Connexion partagée .fr / .eu (SSO) : doit s'exécuter avant l'affichage. -->
+    <script src="/assets/alphabette-sso.js"></script>
+    <script src="/assets/alphabette-pwa.js" defer></script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Alphabette" />
     <meta property="og:locale" content="fr_FR" />
@@ -29,8 +41,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-Dx2psoq1.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BD4h5_FK.css">
+    <script type="module" crossorigin src="/assets/index-BW2bxT3y.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BNo7yhsQ.css">
     <link rel="canonical" href="https://alphabette.eu/" />
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-500 selection:text-white font-sans min-h-screen">

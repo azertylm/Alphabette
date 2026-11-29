@@ -3,6 +3,13 @@ Options -Indexes -MultiViews
 DirectoryIndex index.html
 # Page 404 illustrée (Lot 4) : adresses de fichiers introuvables (apps/, labo/, api/…).
 ErrorDocument 404 /404.html
+# PWA : le manifeste a son type MIME, et le service worker / le manifeste ne restent jamais longtemps en cache.
+AddType application/manifest+json .webmanifest
+<IfModule mod_headers.c>
+  <FilesMatch "^(sw\.js|manifest\.webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
 
 <IfModule mod_headers.c>
   <FilesMatch "\.json$">

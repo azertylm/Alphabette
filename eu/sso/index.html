@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <script src="/labo/capteur.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Connexion partagée — Alphabette</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4e8cf;color:#2c1a0e;font:600 18px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:24px}
+  a{color:#7a2e22}
+</style>
+</head>
+<body>
+<p id="msg">Connexion à votre compte Alphabette…<br><noscript>Activez JavaScript, ou <a href="https://alphabette.fr/">retournez à l’accueil</a>.</noscript></p>
+<script>
+/*
+ * Passerelle de connexion partagée (SSO) — https://alphabette.fr/sso/?r=<page>&n=<jeton>[&x=<ancre>]
+ *
+ * Seule page qui lit l'inscription de ce navigateur côté alphabette.fr (cookie ab_membre, copie locale) et la
+ * renvoie à la page demandeuse, dans le FRAGMENT de l'adresse de retour (#ab_sso=…) : un fragment n'est jamais
+ * transmis à un serveur ni écrit dans un journal. Le jeton « n » est tiré par la page demandeuse et vérifié
+ * par elle au retour. La destination doit appartenir à la liste blanche ci-dessous : jamais de redirection
+ * ouverte, donc jamais d'inscription envoyée à un site tiers.
+ * Pour autoriser un nouveau domaine d'application : l'ajouter à DOMAINES (et c'est tout).
+ */
+(function () {
+  var DOMAINES = ['alphabette.fr', 'alphabette.eu', 'orbitvideo.fr', 'infoperso.fr', 'proxilien.fr', 'lidarsol.fr'];
+  function autorise(hote) {
+    hote = hote.toLowerCase();
+    return DOMAINES.some(function (d) { return hote === d || hote.slice(-(d.length + 1)) === '.' + d; });
+  }
+  function lire() {
+    var m = null;
+    try { var c = document.cookie.match(/(?:^|; )ab_membre=([^;]*)/); if (c) m = JSON.parse(decodeURIComponent(c[1])); } catch (e) { m = null; }
+    if (!m) { try { m = JSON.parse(localStorage.getItem('alphabette.membre') || 'null'); } catch (e) { m = null; } }
+    if (!m || typeof m.prenom !== 'string' || !m.prenom.trim()) return null;
+    if (m.jusquau && Date.parse(m.jusquau) < Date.now()) return null;
+    return { prenom: m.prenom, role: m.role, depuis: m.depuis, code: m.code, jusquau: m.jusquau };
+  }
+  function encoder(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  var q = new URLSearchParams(location.search), cible;
+  try { cible = new URL(q.get('r') || ''); } catch (e) { cible = null; }
+  var n = q.get('n') || '', x = q.get('x') || '';
+  if (!cible || cible.protocol !== 'https:' || !autorise(cible.hostname) || !/^[a-f0-9]{16,64}$/.test(n)) { location.replace('https://alphabette.fr/'); return; }
+  var m = lire();
+  var frag = '#ab_sso=' + (m ? encoder(m) : 'none') + '&ab_n=' + n + (/^#[\w\-\/.%=&]*$/.test(x) ? '&ab_x=' + encodeURIComponent(x) : '');
+  cible.hash = '';
+  location.replace(cible.href + frag);
+})();
+</script>
+</body>
+</html>
