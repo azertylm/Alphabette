@@ -31,6 +31,19 @@
   var HUB = local ? location.origin : 'https://alphabette.fr';
   var app = { cle: d.cle || '', nom: d.nom || document.title, sousTitre: d.sousTitre || '', accent: d.accent || '#2563eb', categorie: d.categorie || '' };
 
+  // ------------------------------------------------------------ Connexion partagée (SSO) et installation (PWA)
+  // Deux petits scripts communs à tout l'écosystème (alphabette-sso.js, alphabette-pwa.js), chargés à côté de celui-ci.
+  // Le hub React les charge lui-même dans index.html : le garde-fou window.__abSso / __abPwa évite le double chargement.
+  (function communs() {
+    var base = (script && script.src) ? script.src.replace(/alphabette-barre\.js(\?.*)?$/, '') : 'https://alphabette.fr/assets/';
+    ['alphabette-sso.js', 'alphabette-pwa.js'].forEach(function (nom) {
+      var cle = nom === 'alphabette-sso.js' ? '__abSso' : '__abPwa';
+      if (window[cle] || document.querySelector('script[data-ab-commun="' + nom + '"]')) return;
+      var sc = document.createElement('script'); sc.src = base + nom; sc.async = true; sc.setAttribute('data-ab-commun', nom);
+      (document.head || document.documentElement).appendChild(sc);
+    });
+  })();
+
   // ------------------------------------------------------------ Lien recommandé (Lot 5)
   // /go/<appli>?ref=… ajoute ?clic=clk_… à l'adresse : gardé pour CET onglet seulement (sessionStorage, jamais de cookie),
   // pour que l'abonnement éventuel dans les 7 jours remercie la personne qui a recommandé l'appli.
@@ -102,6 +115,8 @@
     'Imprimer': 'Print', 'Langue': 'Language', 'Fermer': 'Close', 'Mes favoris': 'My favorites', 'Gratuit': 'Free',
   };
   var langue = prefs.lang === 'en' ? 'en' : 'fr';
+  // Page sans langue déclarée : on dit au navigateur qu'elle est en français (sinon il peut proposer de la « traduire »).
+  if (langue === 'fr' && !document.documentElement.getAttribute('lang')) document.documentElement.setAttribute('lang', 'fr');
   function T(mot) { return langue === 'en' && EN[mot] ? EN[mot] : mot; }
 
   // ------------------------------------------------------------ Taille (BIG) et thème
@@ -357,23 +372,37 @@
   window.addEventListener('pagehide', function () { if (window.alphabetteAudio) window.alphabetteAudio.stop(); });
 
   // ------------------------------------------------------------ Installer, avis, imprimer, langue
-  var installation = null;
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installation = e; });
-  window.addEventListener('appinstalled', function () { installation = null; });
-  function dejaInstallee() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+  // Installation sur l'écran d'accueil : la logique (invite native, bandeau, manifeste, service worker) est dans alphabette-pwa.js.
+  var SITE = /(^|\.)alphabette\.eu$/.test(location.hostname) ? 'eu' : 'fr';
+  var JUMEAU = SITE === 'eu' ? { nom: 'alphabette.fr', url: 'https://alphabette.fr/?installer=1' } : { nom: 'alphabette.eu', url: 'https://alphabette.eu/?installer=1' };
+  var NOM_SITE = 'alphabette.' + SITE;
+  function pwa() { return window.alphabettePwa || null; }
+  function dejaInstallee() { return pwa() ? pwa().dejaInstallee() : ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true); }
+  function plateforme() { return pwa() ? pwa().plateforme() : (/iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'ios' : /Android/i.test(navigator.userAgent) ? 'android' : 'pc'); }
   function installer() {
-    if (installation) { installation.prompt(); installation = null; return; }
-    var ua = navigator.userAgent, plate = /iPhone|iPad|iPod/i.test(ua) ? 'ios' : /Android/i.test(ua) ? 'android' : 'pc';
+    var plate = plateforme(), deja = dejaInstallee(), natif = pwa() && pwa().peutInstaller();
     var etapes = {
-      ios: ['Ouvrez cette page dans Safari.', 'Touchez le bouton Partager (le carré avec une flèche vers le haut).', 'Choisissez « Sur l’écran d’accueil », puis « Ajouter ».'],
+      ios: ['Ouvrez ce site dans Safari.', 'Touchez Partager (le carré avec une flèche vers le haut).', 'Touchez « Sur l’écran d’accueil », puis « Ajouter ».'],
       android: ['Touchez les trois points ⋮ en haut à droite du navigateur.', 'Choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».', 'Validez : l’icône apparaît parmi vos applications.'],
       pc: ['Dans la barre d’adresse, cherchez l’icône « Installer » (un écran avec une flèche).', 'Sinon, ouvrez le menu du navigateur et choisissez « Installer » ou « Créer un raccourci ».'],
     }[plate];
-    modale(T('Installer sur mon téléphone'), function (boite) {
-      var ol = el('ol', { style: 'padding-left:20px;display:grid;gap:8px;margin:0 0 12px;' }); etapes.forEach(function (t) { ol.appendChild(el('li', { text: t })); }); boite.appendChild(ol);
-      boite.appendChild(el('p', { text: 'L’installation ajoute un raccourci sur l’écran d’accueil : l’application s’ouvre ensuite en plein écran, sans passer par un magasin d’applications.' }));
+    modale(T('Installer sur mon téléphone'), function (boite, clore) {
+      boite.appendChild(el('p', { style: 'font-weight:700;', text: deja ? '✅ ' + NOM_SITE + ' est déjà installé sur cet appareil.' : 'Installer ' + NOM_SITE + ' sur l’écran d’accueil' }));
+      if (!deja) {
+        if (natif) {
+          boite.appendChild(el('button', { type: 'button', class: 'ab-btn ab-btn--accent', text: '📲 Installer ' + NOM_SITE, onclick: function () { pwa().installer(); clore(); } }));
+        } else {
+          var ol = el('ol', { style: 'padding-left:20px;display:grid;gap:8px;margin:0 0 12px;' }); etapes.forEach(function (t) { ol.appendChild(el('li', { text: t })); }); boite.appendChild(ol);
+        }
+        boite.appendChild(el('p', { style: 'margin-top:12px;color:var(--ab-muted);font-size:14px;', text: 'L’application s’ouvre ensuite en plein écran, sans magasin d’applications.' }));
+      }
+      boite.appendChild(el('hr', { style: 'border:0;border-top:1px solid var(--ab-bar-trait,#e2e8f0);margin:12px 0;' }));
+      boite.appendChild(el('p', { style: 'font-weight:700;', text: 'Le site jumeau : ' + JUMEAU.nom }));
+      boite.appendChild(el('p', { style: 'font-size:14px;color:var(--ab-muted);', text: 'Chaque site s’installe séparément : un navigateur ne peut pas installer un site depuis un autre. Ouvrez ' + JUMEAU.nom + ' pour y installer l’application aussi ; votre inscription vous y suit.' }));
+      boite.appendChild(el('a', { class: 'ab-btn', href: JUMEAU.url, text: '➜ Ouvrir ' + JUMEAU.nom }));
     });
   }
+  window.addEventListener('alphabette:installer', installer);
   function avisParMail() {
     location.href = 'mailto:contact@alphabette.fr?subject=' + encodeURIComponent('Avis sur ' + app.nom) + '&body=' + encodeURIComponent('Bonjour,\n\nMon avis sur ' + app.nom + ' :\n\n\n(Page : ' + location.href + ')');
   }
@@ -507,7 +536,7 @@
     menuEl.appendChild(entreeMenu(epingle ? '★' : '⭐', T(epingle ? 'Retirer de mes favoris' : 'Épingler cette appli'), function () { basculerFavori(app.cle || location.pathname); }, epingle));
     menuEl.appendChild(membre ? entreeMenu('👤', T('Mon inscription'), panneauMembre) : entreeMenu('🎟️', T('S’inscrire avec un code'), function () { location.href = lienInscription(); }));
     menuEl.appendChild(entreeMenu('🧘', T(simple ? 'Quitter le mode simple' : 'Mode simple'), function () { simple = !simple; ecrirePrefs({ simple: simple }); appliquerSimple(); }, simple));
-    if (!dejaInstallee()) menuEl.appendChild(entreeMenu('📲', T('Installer sur mon téléphone'), installer));
+    menuEl.appendChild(entreeMenu('📲', T('Installer sur mon téléphone'), installer));
     menuEl.appendChild(entreeMenu('💬', T('Donner mon avis'), donnerAvis));
     menuEl.appendChild(entreeMenu('🖨️', T('Imprimer'), function () { window.print(); }));
     menuEl.appendChild(entreeMenu('🌍', T('Langue'), panneauLangue));
@@ -541,7 +570,7 @@
     var eco = el('div', { class: 'ab-eco' }, [
       tip(el('a', { class: 'ab-eco__logo', href: 'https://www.alphabette.fr' }, [el('span', { class: 'ab-eco__marque', 'aria-hidden': 'true', text: 'α' }), el('span', { text: 'alphabette' })]), T('Aller sur alphabette.fr')),
       tip(el('button', { type: 'button', class: 'ab-eco__icone', text: '▦', onclick: panneauApps }), T('Toutes les applis')),
-      tip(el('button', { type: 'button', class: 'ab-eco__icone', onclick: panneauNouveautes }, [el('span', { text: '🆕' }), point]), T('Nouveautés')),
+      tip(el('button', { type: 'button', class: 'ab-eco__icone', onclick: panneauNouveautes }, [el('span', { class: 'ab-new', 'aria-hidden': 'true', text: 'NEW' }), point]), T('Nouveautés')),
       // Laboratoire d'Octet : depuis alphabette.fr il mène à alphabette.eu (on y teste et on y contribue) ; sur .eu il ouvre la section d'idées.
       tip(el('a', { class: 'ab-eco__icone ab-eco__labo', href: lienLabo(), 'data-ab-labo': '' }, [iconeOctet(), el('span', { class: 'ab-eco__labo-txt', text: T('Laboratoire') })]), T('Laboratoire d’Octet : tester et proposer des idées')),
       favorisZone,
@@ -567,7 +596,7 @@
     var vt = (app.cle || '').replace(/[^a-z0-9-]/gi, '');
     var titres = [el('span', vt ? { class: 'ab-bar__nom', text: app.nom, style: 'view-transition-name:vt-' + vt } : { class: 'ab-bar__nom', text: app.nom })]; if (app.sousTitre) titres.push(el('span', { class: 'ab-bar__sous', text: app.sousTitre }));
     var barre = el('div', { class: 'ab-bar' }, [el('div', { class: 'ab-bar__titres' }, titres), actions]);
-    var r = el('div', { id: 'ab-barres' }); r.appendChild(eco); r.appendChild(barre);
+    var r = el('div', { id: 'ab-barres', translate: 'no' }); r.appendChild(eco); r.appendChild(barre);
     return r;
   }
   function reconstruire() { fermerMenu(); var neuf = construire(); racine.replaceWith(neuf); racine = neuf; appliquerTaille(); appliquerTheme(false); majLecture(); dessinerFavoris(); majPoint(); }

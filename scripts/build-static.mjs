@@ -74,6 +74,13 @@ Options -Indexes -MultiViews
 DirectoryIndex index.html
 # Page 404 illustrée (Lot 4) : adresses de fichiers introuvables (apps/, labo/, api/…).
 ErrorDocument 404 /404.html
+# PWA : le manifeste a son type MIME, et le service worker / le manifeste ne restent jamais longtemps en cache.
+AddType application/manifest+json .webmanifest
+<IfModule mod_headers.c>
+  <FilesMatch "^(sw\\.js|manifest\\.webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
 
 <IfModule mod_headers.c>
   <FilesMatch "\\.json$">
@@ -162,6 +169,13 @@ Options -Indexes -MultiViews
 DirectoryIndex index.html
 # Page 404 illustrée (Lot 4) : adresses de fichiers introuvables (apps/, labo/, api/…).
 ErrorDocument 404 /404.html
+# PWA : le manifeste a son type MIME, et le service worker / le manifeste ne restent jamais longtemps en cache.
+AddType application/manifest+json .webmanifest
+<IfModule mod_headers.c>
+  <FilesMatch "^(sw\\.js|manifest\\.webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
 
 <IfModule mod_headers.c>
   <FilesMatch "\\.(json|php)$">
@@ -374,6 +388,18 @@ async function preparerLaboratoire() {
     if (nom === 'eu' || nom === '.htaccess' || nom === 'version.json') continue;
     await cp(path.join(sortie, nom), path.join(eu, nom), { recursive: true });
   }
+
+  // 1 bis. PWA : manifeste indépendant pour alphabette.eu (identité du Laboratoire : sépia, parchemin).
+  const manifesteFr = JSON.parse(await readFile(path.join(sortie, 'manifest.webmanifest'), 'utf8'));
+  await writeFile(path.join(eu, 'manifest.webmanifest'), JSON.stringify({
+    ...manifesteFr,
+    id: 'https://alphabette.eu/',
+    name: 'Alphabette Laboratoire',
+    short_name: 'Alphabette Labo',
+    description: "Le Laboratoire d'Alphabette : testez les nouvelles applications et proposez vos idées.",
+    background_color: '#f6ecd6',
+    theme_color: '#231710',
+  }, null, 2) + '\n');
 
   // 2. Registre du laboratoire : toutes les applications actives, adresses en .eu.
   const appsEu = actives.map((app) => {

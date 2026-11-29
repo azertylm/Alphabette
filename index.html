@@ -9,6 +9,15 @@
     <meta property="og:description" content="Écosystème officiel de solutions logicielles et d'IA souveraines édité par ALPHABETTE. Pôle solaire B2B, applications citoyennes et suite Service France en Zero-Knowledge." />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#2c1a0e" />
+    <!-- PWA : installation sur l'écran d'accueil (manifeste propre à chaque domaine, servi à /manifest.webmanifest). -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Alphabette" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <!-- Design Pop / Néon : univers (.eu Labo / .fr Vitrine) et Mode Calme posés avant l'affichage (aucun flash). -->
     <script>
       (function () {
@@ -19,6 +28,9 @@
         try { if (r.dataset.univers !== 'labo' || localStorage.getItem('alphabette.codex') !== 'non') r.setAttribute('data-ab-codex', 'oui'); } catch (e) { r.setAttribute('data-ab-codex', 'oui'); }
       })();
     </script>
+    <!-- Connexion partagée .fr / .eu (SSO) : doit s'exécuter avant l'affichage. -->
+    <script src="/assets/alphabette-sso.js"></script>
+    <script src="/assets/alphabette-pwa.js" defer></script>
     <link rel="canonical" href="https://alphabette.fr/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Alphabette" />
