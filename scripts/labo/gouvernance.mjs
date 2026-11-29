@@ -5,16 +5,16 @@
  * Source unique des règles : data/labo/gouvernance.json. Ce module calcule, pour chaque application du Laboratoire :
  *   · son STATUT : incubation → test communautaire → validée (promotion si les critères sont remplis, retour d'un cran sinon) ;
  *   · ses 3 CRITÈRES, chiffrés et lisibles : stabilité, accessibilité WCAG AAA, retours positifs de la communauté ;
- *   · sa DESTINATION : « fr » seulement pour une application du propriétaire, validée ; jamais pour un créateur tiers.
+ *   · sa DESTINATION : « fr_possible » dès qu'elle est validée, qu'elle soit du propriétaire ou d'un créateur indépendant.
  *
  *   node scripts/labo/gouvernance.mjs statuts [--feedbacks f] [--atelier dossier] [--chaos f] [--signalements f] [--sortie f]
  *       → écrit data/labo/statuts.json (publié sur alphabette.eu/api/labo/statuts.json : critères visibles sur chaque carte).
  *   node scripts/labo/gouvernance.mjs verifier-transfert <ref_de_base>
- *       → VERROU : échoue (code 1) si une PR fait entrer sur .fr une appli qui n'est pas au propriétaire ou pas « validée ».
+ *       → VERROU : échoue (code 1) si une PR fait entrer sur .fr une NOUVELLE appli qui n'est pas « validée ».
  *   node scripts/labo/gouvernance.mjs expliquer <app_id>
  *
- * Règle d'architecture impérative : seules les applications du propriétaire, validées, peuvent aller sur alphabette.fr.
- * Les applications de tiers restent sur alphabette.eu (badge « Application de créateur », auteur nommé).
+ * Règle : toute application VALIDÉE peut être transférée sur alphabette.fr, que son auteur soit le propriétaire ou un créateur indépendant.
+ * L'auteur d'une application de tiers est toujours nommé, avec le badge « Application de créateur », sur .eu comme sur .fr.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -122,14 +122,13 @@ export function evaluer(app, ctx, cfg) {
   return {
     id: app.id, nom: app.name ?? app.nom ?? app.id, statut, proprietaire,
     auteur: proprietaire ? cfg.proprietaire.marque : (app.createur ?? app.auteur ?? 'Créateur du collectif'),
-    // Règle d'architecture : jamais « fr » pour un tiers, quoi qu'il arrive.
-    destination: proprietaire && statut === 'validee' ? 'fr_possible' : 'eu',
+    destination: statut === 'validee' ? 'fr_possible' : 'eu',
     badge: proprietaire ? null : cfg.regle_architecture.badge_tiers,
     sur_fr: Boolean(app.vitrine),
     regression: Boolean(app.vitrine) && statut !== 'validee',
     criteres,
     // « Prochaine étape » lisible : ce qu'il reste à faire, critère par critère.
-    prochaine_etape: promotion === null ? (proprietaire ? 'Prête à être proposée pour alphabette.fr (sur décision de Valentin).' : 'Validée : elle reste sur alphabette.eu, mise en valeur avec son auteur.')
+    prochaine_etape: promotion === null ? (proprietaire ? 'Prête à être proposée pour alphabette.fr (sur décision de Valentin).' : 'Validée : elle peut être proposée pour alphabette.fr, avec son auteur nommé.')
       : [...new Set(promotion.flatMap((id) => criteres[id].manque))],
   };
 }
@@ -137,7 +136,6 @@ export function evaluer(app, ctx, cfg) {
 /** Peut-on la publier sur alphabette.fr ? Réponse nette, avec les raisons. Le verrou de transfert s'appuie dessus. */
 export function peutAllerSurFr(evaluation, cfg) {
   const raisons = [];
-  if (!evaluation.proprietaire) raisons.push(`« ${evaluation.nom} » est une application de créateur (${evaluation.auteur}) : elle reste sur alphabette.eu (${cfg.regle_architecture.titre})`);
   if (evaluation.statut !== 'validee') raisons.push(`statut « ${evaluation.statut} » : il faut « validée » (${[...new Set(Object.values(evaluation.criteres).flatMap((c) => c.manque))].join(' ; ') || 'critères non mesurés'})`);
   return { ok: raisons.length === 0, raisons };
 }
@@ -204,18 +202,6 @@ export function entreesSurFr(base) {
   return [...entrees.values()];
 }
 
-/** Violations de l'état COURANT des registres (garde-fou de build) : toute appli de tiers marquée pour alphabette.fr. */
-export function violationsVitrine(cfg = chargerConfig()) {
-  const out = [];
-  for (const app of lireJson('data/apps-communaute.json', { apps: [] }).apps ?? []) {
-    if (app.vitrine || app.certifie) out.push(`« ${app.name ?? app.id} » (collectif) est marquée pour alphabette.fr`);
-  }
-  for (const app of lireJson('data/apps-registry.json', { apps: [] }).apps ?? []) {
-    if (app.vitrine && !estProprietaire(app, cfg)) out.push(`« ${app.name} » (auteur : ${app.createur ?? app.auteur}) est sur alphabette.fr alors qu'elle n'est pas au propriétaire`);
-  }
-  return out;
-}
-
 /* ───────────────────────────── CLI ───────────────────────────── */
 
 const principal = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
@@ -245,13 +231,11 @@ if (principal) {
     const grad = lireJson('data/labo/graduation.json', { apps: {} }).apps ?? {};
     const tout = [...(lireJson('data/apps-registry.json', { apps: [] }).apps ?? []), ...(lireJson('data/apps-communaute.json', { apps: [] }).apps ?? []).map((a) => ({ ...a, communaute: true }))];
     let refus = 0;
-    for (const v of violationsVitrine(cfg)) { refus++; console.error(`⛔ ${v}. ${cfg.regle_architecture.texte}`); }
     const entrees = entreesSurFr(base);
     for (const { id, nouvelle } of entrees) {
       const app = tout.find((a) => a.id === id) ?? { id };
       const ev = evaluer(app, { feedbacks: [], decisions: {}, chaos: { apps: [] }, jury: {}, rapports: {}, signalements: {} }, cfg);
       const raisons = [];
-      if (!ev.proprietaire) raisons.push(`« ${ev.nom} » est une application de créateur (${ev.auteur}) : elle reste sur alphabette.eu (${cfg.regle_architecture.titre})`);
       // Une NOUVELLE entrée sur .fr exige le statut « validée » (mesuré, ou enregistré par la Graduation). Une mise à jour d'une appli déjà sur .fr : propriétaire seulement.
       if (nouvelle && statuts[id]?.statut !== 'validee' && grad[id]?.statut !== 'validee') raisons.push(`« ${ev.nom} » n'est pas au statut « validée » (data/labo/statuts.json, data/labo/graduation.json)`);
       if (raisons.length) { refus++; console.error(`⛔ ${id} ne peut pas aller sur alphabette.fr : ${raisons.join(' — ')}`); }

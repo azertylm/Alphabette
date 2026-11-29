@@ -63,6 +63,9 @@ test('File : jamais plus de 3 corrections automatiques par passage', () => {
   const avis = Array.from({ length: 8 }, (_, i) => fb(`fb_${i}`, `app${i}`, `Problème distinct numéro ${i} avec mot${i}unique`, { category: 'Autre' }));
   assert.equal(fileAttente(trier(avis)).a_traiter.length, 3);
 });
+test('Garde-fou sécurité : les jeux d\'essai des tests ne sont pas analysés', () => {
+  assert.deepEqual(scannerDiff("+++ b/tests/x.mjs\n@@ -0,0 +1,1 @@\n+eval(entree);"), []);
+});
 test('Garde-fou sécurité : secrets, eval, HTTP, speechSynthesis direct détectés sur les lignes AJOUTÉES seulement', () => {
   const diff = [
     '+++ b/src/a.ts', '@@ -1,1 +1,5 @@',

@@ -84,15 +84,16 @@ await test('Communauté : un signalement de sécurité en cours bloque la valida
 });
 
 // ---------- règle d'architecture ----------
-await test('RÈGLE : une appli de tiers parfaite est « validée » mais reste sur .eu, avec badge et auteur', () => {
+await test('RÈGLE : une appli de tiers validée peut aller sur .fr, avec son auteur et le badge', () => {
   const e = G.evaluer(TIERS, ctx('c-zoe', { feedbacks: bons('c-zoe', 30) }), cfg);
   assert.equal(e.statut, 'validee');
-  assert.equal(e.destination, 'eu');
+  assert.equal(e.destination, 'fr_possible');
   assert.equal(e.proprietaire, false);
   assert.equal(e.auteur, 'Zoé');
   assert.equal(e.badge.libelle, 'Application de créateur');
-  const v = G.peutAllerSurFr(e, cfg);
-  assert.equal(v.ok, false); assert.match(v.raisons[0], /reste sur alphabette\.eu/);
+  assert.equal(G.peutAllerSurFr(e, cfg).ok, true);
+  const pas = G.evaluer(TIERS, ctx('c-zoe', { feedbacks: bons('c-zoe', 3) }), cfg);
+  assert.equal(G.peutAllerSurFr(pas, cfg).ok, false, 'non validée = pas de .fr, tiers ou non');
 });
 await test('RÈGLE : une appli du propriétaire validée peut être proposée pour .fr ; sinon non', () => {
   const ev = G.evaluer(MOI, ctx('quiz', { feedbacks: bons('quiz', 10) }), cfg);
@@ -136,29 +137,25 @@ function depotTemporaire() {
   const verrou = () => spawnSync('node', ['scripts/labo/gouvernance.mjs', 'verifier-transfert', 'HEAD'], { cwd: dir, encoding: 'utf8' });
   return { dir, git, lire, ecrire, verrou };
 }
-await test('VERROU : l’état actuel du dépôt est conforme (aucune appli de tiers sur .fr)', () => {
+await test('VERROU : l’état actuel du dépôt est conforme', () => {
   const d = depotTemporaire();
   const r = d.verrou(); assert.equal(r.status, 0, r.stderr + r.stdout);
 });
-await test('VERROU : une appli du collectif marquée « vitrine » fait échouer la vérification', () => {
-  const d = depotTemporaire();
-  const c = d.lire('data/apps-communaute.json'); c.apps[0].vitrine = true; d.ecrire('data/apps-communaute.json', c);
-  const r = d.verrou();
-  assert.equal(r.status, 1); assert.match(r.stderr, /collectif.*alphabette\.fr|marquée pour alphabette\.fr/);
-});
-await test('VERROU : une appli du registre signée par un tiers ne peut pas être « vitrine »', () => {
-  const d = depotTemporaire();
-  const reg = d.lire('data/apps-registry.json'); const app = reg.apps.find((a) => a.status === 'actif' && !a.vitrine);
-  app.vitrine = true; app.createur = 'Zoé'; d.ecrire('data/apps-registry.json', reg);
-  const r = d.verrou(); assert.equal(r.status, 1); assert.match(r.stderr, /pas au propriétaire|créateur/);
-});
-await test('VERROU : une appli du propriétaire NON validée ne peut pas entrer sur .fr ; validée (Graduation), si', () => {
+await test('VERROU : une appli NON validée ne peut pas entrer sur .fr ; validée (Graduation), si', () => {
   const d = depotTemporaire();
   const reg = d.lire('data/apps-registry.json'); const app = reg.apps.find((a) => a.status === 'actif' && !a.vitrine);
   app.vitrine = true; d.ecrire('data/apps-registry.json', reg);
   const r1 = d.verrou(); assert.equal(r1.status, 1); assert.match(r1.stderr, /pas au statut « validée »/);
   d.ecrire('data/labo/graduation.json', { apps: { [app.id]: { statut: 'validee' } } });
   const r2 = d.verrou(); assert.equal(r2.status, 0, r2.stderr + r2.stdout);
+});
+await test('VERROU : une appli de créateur tiers validée peut entrer sur .fr ; non validée, non', () => {
+  const d = depotTemporaire();
+  const reg = d.lire('data/apps-registry.json'); const app = reg.apps.find((a) => a.status === 'actif' && !a.vitrine);
+  app.vitrine = true; app.createur = 'Zoé'; d.ecrire('data/apps-registry.json', reg);
+  assert.equal(d.verrou().status, 1, 'non validée : refusée');
+  d.ecrire('data/labo/graduation.json', { apps: { [app.id]: { statut: 'validee' } } });
+  const r = d.verrou(); assert.equal(r.status, 0, r.stderr + r.stdout);
 });
 await test('VERROU : la mise à jour d’une appli déjà sur .fr (nouvelle version figée) passe si elle est au propriétaire', () => {
   const d = depotTemporaire();
@@ -169,14 +166,4 @@ await test('VERROU : la mise à jour d’une appli déjà sur .fr (nouvelle vers
   src.apps[cle].vitrine = { ...src.apps[cle].vitrine, ref: 'f'.repeat(40) }; d.ecrire('data/apps-sources.json', src);
   const r = d.verrou(); assert.equal(r.status, 0, r.stderr + r.stdout); assert.match(r.stdout, /mise à jour/);
 });
-await test('Graduation : « preparer » refuse une appli de tiers, même avec l’ordre de forcer', () => {
-  const d = depotTemporaire();
-  mkdirSync(path.join(d.dir, 'scripts/labo'), { recursive: true });
-  cpSync(path.join(racine, 'scripts/labo/graduation.mjs'), path.join(d.dir, 'scripts/labo/graduation.mjs'));
-  const reg = d.lire('data/apps-registry.json'); const app = reg.apps.find((a) => a.status === 'actif' && !a.vitrine);
-  app.createur = 'Zoé'; d.ecrire('data/apps-registry.json', reg);
-  const r = spawnSync('node', ['scripts/labo/graduation.mjs', 'preparer', app.id, path.join(d.dir, 'x.json'), '--forcer-sur-ordre-de-valentin'], { cwd: d.dir, encoding: 'utf8' });
-  assert.equal(r.status, 6, r.stderr); assert.match(r.stderr, /reste sur alphabette\.eu/);
-});
-
 console.log(`${ok} test(s) Gouvernance réussis`);

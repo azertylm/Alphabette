@@ -75,7 +75,7 @@ une évolution, un score ; transférer une appli vers .fr.
 ## 3 bis. Pipeline automatisé (tri, garde-fous, journal)
 Le tri (`scripts/labo/retours.mjs`), les garde-fous des Pull Requests (`labo-garde-fous.yml`) et le journal public « Évolutions »
 (`scripts/labo/evolutions.mjs`) complètent ce relais : voir `docs/labo/PIPELINE-RETOURS.md`. Un Niveau 2 ne passe jamais le portail sans accord écrit de Valentin.
-Gouvernance : `docs/labo/GOUVERNANCE-EU-FR.md` (seules les applis du propriétaire, validées, vont sur alphabette.fr).
+Gouvernance : `docs/labo/GOUVERNANCE-EU-FR.md` (toute appli validée, du propriétaire ou d'un créateur indépendant, peut aller sur alphabette.fr).
 
 ## 4. Niveau 1 ou Niveau 2 ?
 - Niveau 1 : on peut décrire la correction en une phrase, elle tient dans un petit diff, elle ne change

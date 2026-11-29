@@ -11,7 +11,6 @@
  *         Avant tout, l'Agent Gardien (gardien.mjs) audite l'appli : une régression bloque le transfert.
  *
  * Conditions (gouvernance : data/labo/gouvernance.json, calculées par scripts/labo/gouvernance.mjs) :
- *   0. l'application est AU PROPRIÉTAIRE : jamais une application de créateur tiers (elles restent sur alphabette.eu) ;
  *   1. statut « validée » = stabilité (0 bug critique ouvert ni récent, 0 erreur JavaScript, contrôles de l'Atelier réussis)
  *      + accessibilité WCAG AAA mesurée + 10 avis positifs vérifiés avec 75 % d'avis positifs ;
  *   2. plus strict, conservé de l'Agent de Graduation : note moyenne ≥ 4,5/5 et au moins 20 avis vérifiés (« transfert_fr »).
@@ -68,11 +67,6 @@ if (commande === 'eligibles') {
   const app = registre.apps.find((a) => a.id === appId);
   if (!app) throw new Error(`Appli inconnue : ${appId}`);
   const b = bilan(app, ctx);
-  // Verrou d'architecture : une application de créateur tiers ne va JAMAIS sur alphabette.fr, même sur ordre pressant.
-  if (!b.evaluation.proprietaire) {
-    console.error(`⛔ ${app.name} est une application de créateur (${b.evaluation.auteur}) : elle reste sur alphabette.eu. ${CONFIG.regle_architecture.texte}`);
-    process.exit(6);
-  }
   if (!b.eligible && !process.argv.includes('--forcer-sur-ordre-de-valentin')) {
     console.error(`${app.name} ne remplit pas les conditions :`, JSON.stringify(Object.fromEntries(Object.entries(b.conditions).filter(([, c]) => !c.ok))));
     process.exit(2);

@@ -270,26 +270,6 @@ function destinataire_admin(): string {
     return ($e !== '' && strlen($e) <= 190 && filter_var($e, FILTER_VALIDATE_EMAIL) !== false) ? $e : '';
 }
 
-/**
- * RÈGLE D'ARCHITECTURE (gouvernance .eu / .fr) : seules les applications de leur propriétaire (Valentin) peuvent être
- * transférées et publiées sur alphabette.fr. Celles des autres créateurs restent sur alphabette.eu, mises en valeur
- * (badge, auteur, accompagnement des agents), sans jamais passer en « eligible_fr » ni « published_fr ».
- * Adresses : ALPHABETTE_PROPRIETAIRE_EMAILS (liste séparée par des virgules), à défaut ALPHABETTE_ADMIN_EMAIL.
- */
-function adresses_proprietaires(): array {
-    $liste = env_reglage('ALPHABETTE_PROPRIETAIRE_EMAILS');
-    $brut = $liste !== '' ? explode(',', $liste) : array(destinataire_admin());
-    $out = array();
-    foreach ($brut as $e) { $n = email_normalise((string) $e); if ($n !== '') $out[$n] = true; }
-    return array_keys($out);
-}
-function utilisateur_est_proprietaire(PDO $p, int $userId): bool {
-    $s = $p->prepare('SELECT email FROM users WHERE id = ?');
-    $s->execute(array($userId));
-    $e = email_normalise((string) $s->fetchColumn());
-    return $e !== '' && in_array($e, adresses_proprietaires(), true);
-}
-
 function envoyer_mail(string $a, string $sujet, string $corps): void {
     if ($a === '') return;
     $dir = (string) getenv('ALPHABETTE_MAIL_DIR');       // essais : le courrier est écrit dans un fichier
@@ -362,8 +342,7 @@ function recalculer(PDO $p, string $appId): array {
     $total = $pos + $neg;
     $ratio = $total > 0 ? $pos / $total : 0.0;
     $remplit = $pos >= SEUIL_AVIS_POSITIFS && $ratio >= SEUIL_RATIO;
-    $proprietaire = utilisateur_est_proprietaire($p, (int) $app['userId']);
-    if ($app['status'] === 'lab_eu' && $remplit && $proprietaire) {
+    if ($app['status'] === 'lab_eu' && $remplit) {
         $p->prepare("UPDATE submissions SET status = 'eligible_fr', updatedAt = ? WHERE id = ?")->execute(array(time(), $appId));
         $app['status'] = 'eligible_fr';
         // Lot 5 — Défi Lancement Éclair : éligible moins de 48 h après l'arrivée sur .eu → badge + boost 7 jours sur .fr.
@@ -379,14 +358,12 @@ function recalculer(PDO $p, string $appId): array {
             envoyer_mail($email, 'Votre appli est éligible à alphabette.fr', "Bonjour,\n\nBonne nouvelle : « " . $app['name'] . " » a reçu $pos avis positifs (" . round($ratio * 100) . " %). Elle peut passer sur alphabette.fr.\n\n"
                 . "Lancer le transfert (abonnement de 15 € par an, à votre rythme) :\n" . origine_publique() . "/creations/valider-transfert?token=$jeton\n\nCe lien est personnel et valable 90 jours. Le transfert est sans risque : le refaire ne change rien.\n\nAlphabette");
         }
-    } elseif ($app['status'] === 'eligible_fr' && (!$remplit || !$proprietaire)) {  // un créateur tiers n'a jamais sa place sur .fr (règle de gouvernance)
+    } elseif ($app['status'] === 'eligible_fr' && !$remplit) {
         $p->prepare("UPDATE submissions SET status = 'lab_eu', updatedAt = ? WHERE id = ?")->execute(array(time(), $appId));
         $p->prepare('DELETE FROM transfer_tokens WHERE appId = ? AND usedAt IS NULL')->execute(array($appId));
         $app['status'] = 'lab_eu';
     }
-    // « Validée par la communauté » : les critères d'avis sont atteints, mais une appli de tiers reste sur alphabette.eu (destination « eu »).
-    return array('positifs' => $pos, 'negatifs' => $neg, 'ratio' => round($ratio, 4), 'statut' => $app['status'],
-        'validee_communaute' => $remplit && !$proprietaire, 'destination' => $proprietaire ? 'fr' : 'eu');
+    return array('positifs' => $pos, 'negatifs' => $neg, 'ratio' => round($ratio, 4), 'statut' => $app['status']);
 }
 
 /** Ouvre une alerte si plus de 5 avis positifs en 10 min viennent de comptes < 24 h ou d'un même sous-réseau. DANS une transaction. */
