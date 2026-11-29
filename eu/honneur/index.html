@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <script src="/labo/capteur.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tableau d'Honneur · Alphabette</title>
+<meta name="description" content="Les membres du Laboratoire qui ont réellement amélioré les applis, affichés avec leur accord.">
+<link rel="canonical" href="https://alphabette.eu/honneur/">
+<meta property="og:title" content="Tableau d'Honneur · Alphabette"><meta property="og:description" content="Les membres du Laboratoire qui ont réellement amélioré les applis, affichés avec leur accord."><meta property="og:locale" content="fr_FR"><meta property="og:type" content="website"><meta property="og:url" content="https://alphabette.eu/honneur/">
+<meta name="twitter:card" content="summary"><meta name="robots" content="index, follow">
+<script src="/labo/codex.js"></script>
+<link rel="stylesheet" href="/labo/pages.css">
+<style>
+ body{background:#f6ecd6;color:#2b1d0b}
+ .annonce{min-height:1.5em;font-weight:700;margin:.6rem 0}.annonce.ok{color:#166534}.annonce.err{color:#991b1b}
+ .badges{display:flex;flex-wrap:wrap;gap:.6rem}.badges img{width:96px;height:96px}
+ .ligne{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+ input,select,textarea{min-height:48px;font:inherit;padding:.5rem .7rem;border:2px solid #7a5a2c;border-radius:.7rem;width:100%;box-sizing:border-box;background:#fffaf0;color:#2b1d0b}
+ button,.bouton{min-height:48px;min-width:48px}
+ .fiche{border:2px solid #7a5a2c;background:#fffaf0}
+</style>
+</head>
+<body>
+<script src="/assets/alphabette-barre.js" data-cle="honneur" data-nom="Tableau d'Honneur" data-sous-titre="Merci à celles et ceux qui aident" data-accent="#7a5a2c" data-masquer="defilement"></script>
+<main id="contenu">
+  <a class="retour" href="/">← Le Laboratoire Alphabette</a>
+  <h1>🏛️ Tableau d'Honneur</h1>
+  <p class="chapeau">Seuls les membres qui ont choisi d'apparaître sont affichés. Les points viennent uniquement de retours <strong>validés</strong> : jamais de clics, jamais de série à tenir, jamais de classement négatif.</p>
+  <div class="ligne" role="group" aria-label="Période">
+    <button class="secondaire" data-p="mois" aria-pressed="true">Ce mois-ci</button>
+    <button class="secondaire" data-p="tout" aria-pressed="false">Depuis le début</button>
+  </div>
+  <div class="ligne" role="group" aria-label="Catégorie">
+    <button class="secondaire" data-c="" aria-pressed="true">Tous</button>
+    <button class="secondaire" data-c="bugs" aria-pressed="false">Chasseurs de bugs</button>
+    <button class="secondaire" data-c="idees" aria-pressed="false">Architectes d'idées</button>
+    <button class="secondaire" data-c="accessibilite" aria-pressed="false">Sentinelles Accessibilité</button>
+    <button class="secondaire" data-c="createurs" aria-pressed="false">Créateurs de l'Atelier</button>
+  </div>
+  <div id="annonce" class="annonce" role="status" aria-live="polite"></div>
+  <div id="liste"></div>
+  <p><a class="bouton" href="/reseau/">Rejoindre le réseau</a></p>
+</main>
+<script src="/labo/communaute.js"></script>
+<script>
+(function(){var A=window.AbCommunaute,p='mois',c='';
+function m(){A.lire('honneur=1&periode='+p+'&categorie='+c).then(function(d){var l=document.getElementById('liste');
+ if(!d.membres||!d.membres.length){l.innerHTML='<p>Personne pour le moment dans cette catégorie. Le prochain nom pourrait être le vôtre.</p>';return;}
+ l.innerHTML=d.membres.map(function(x){return '<article class="carte fiche"><h2>'+A.echapper(x.pseudo)+'</h2><div class="badges">'+(x.badges||[]).map(function(b){var n=A.NOMS_BADGES[b];return n?'<img src="/labo/badges-reseau/'+n[0]+'.svg" alt="Badge '+A.echapper(n[1])+'">':'';}).join('')+'</div><p><strong>'+x.ameliorations_livrees+'</strong> amélioration'+(x.ameliorations_livrees>1?'s':'')+' livrée'+(x.ameliorations_livrees>1?'s':'')+' grâce à ses retours · <a href="/evolutions/">voir le journal « Évolutions »</a></p></article>';}).join('');
+ }).catch(function(){A.annonce('Le tableau est momentanément indisponible.',true);});}
+document.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){p=b.dataset.p;document.querySelectorAll('[data-p]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});m();};});
+document.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){c=b.dataset.c;document.querySelectorAll('[data-c]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});m();};});
+m();})();
+</script>
+</body>
+</html>

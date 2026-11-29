@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Fiche à imprimer — PETITS JEUX | Alphabette</title>
+<style>
+ body{margin:0;background:#fffaf0;color:#1c1917;font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+ .ecran{max-width:46rem;margin:0 auto;padding:1rem}
+ label{display:block;font-weight:700;margin:.8rem 0 .2rem}select,button{min-height:48px;font:inherit;padding:.4rem .8rem;border:2px solid #7a5a2c;border-radius:.7rem;background:#fff;color:#1c1917}
+ button{background:#0f766e;color:#fff;border-color:#0f766e;font-weight:800;min-width:48px}
+ :focus-visible{outline:3px solid #6d28d9;outline-offset:2px}
+ #fiche{background:#fff;color:#000;border:2px solid #000;margin:1rem auto;padding:8mm;max-width:190mm;box-sizing:border-box}
+ #fiche h1{font-size:2.2em;margin:0 0 .2em;color:#000}#fiche .sobre{font-size:.9em;margin:0 0 .8em}
+ #fiche ul{font-size:1.35em;font-weight:700;padding-left:1.2em}#fiche li{margin:.3em 0}
+ #qr{width:55mm;height:55mm}#qr svg{width:100%;height:100%}.url{font:700 1.3em monospace;word-break:break-all}
+ ol.etapes{font-size:1.1em;font-weight:600;padding-left:1.3em}.a5 #fiche{max-width:135mm;font-size:15px}
+ @media print{
+  body{background:#fff}.ecran>.regl,.ecran>p.aide{display:none!important}
+  .ecran{max-width:none;padding:0}#fiche{border:0;margin:0;max-width:none;padding:0}
+  *{-webkit-print-color-adjust:economy;print-color-adjust:economy}
+ }
+</style>
+<style id="page-taille">@page{size:A4;margin:12mm}</style>
+</head>
+<body>
+<div class="ecran" id="racine">
+ <p class="aide"><a href="https://alphabette.fr/outils/petits-jeux/">← PETITS JEUX</a></p>
+ <div class="regl">
+  <label for="variante">Pour qui est cette fiche ?</label><select id="variante"></select>
+  <label for="format">Format</label><select id="format"><option value="A4">A4</option><option value="A5">A5</option></select>
+  <p><button id="imprimer" type="button">Imprimer la fiche</button></p>
+ </div>
+ <section id="fiche" aria-label="Fiche à imprimer">
+  <h1>PETITS JEUX</h1>
+  <p class="sobre">Outil gratuit, sans pub et respectueux de votre vie privée — Alphabette</p>
+  <p id="accroche"></p>
+  <ul id="points"></ul>
+  <div style="display:flex;gap:6mm;align-items:center;flex-wrap:wrap"><div id="qr" role="img" aria-label="QR code vers PETITS JEUX"></div><div><p><strong>Ou tapez cette adresse :</strong></p><p class="url" id="courte"></p></div></div>
+  <h2>Comment faire ? 3 gestes</h2>
+  <ol class="etapes"><li>📷 Ouvrez l'appareil photo de votre téléphone.</li><li>🎯 Pointez-le vers le carré noir et blanc.</li><li>👆 Touchez le lien qui apparaît (puis ajoutez-le à l'écran d'accueil).</li></ol>
+ </section>
+</div>
+<script src="/assets/qrcode.js"></script>
+<script>
+(function(){var D={"slug":"petits-jeux","name":"PETITS JEUX","benefits":["Des petits jeux pour s'amuser et apprendre : mots rares, chiffres à deviner, mémoire, légendes du football.","Gratuit, sans publicité","Fonctionne sur téléphone, tablette et ordinateur"],"tagline":"Des petits jeux pour s'amuser et apprendre : mots rares, chiffres à deviner, mémoire, légendes du football.","origine":"https://alphabette.fr","variantes":{"famille":{"titre":"Pour un proche","accroche":"Un petit outil que j'utilise et que je voulais vous faire découvrir."},"mediatheque":{"titre":"Médiathèque & Espace numérique","accroche":"Outil gratuit à présenter lors des ateliers et accueils du public."},"mairie":{"titre":"Mairie & CCAS","accroche":"Outil gratuit à proposer aux habitants lors de l'accueil ou des permanences."},"commerce":{"titre":"Association & Commerce local","accroche":"Un outil gratuit, indépendant et sans publicité, à partager avec vos adhérents et clients."}}};var $=function(i){return document.getElementById(i);};
+function qr(t){qrcode.stringToBytes=function(s){return Array.prototype.slice.call(new TextEncoder().encode(s));};var q=qrcode(0,'H');q.addData(t,'Byte');q.make();var n=q.getModuleCount(),m=4,d='';
+ for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(q.isDark(y,x))d+='M'+(x+m)+' '+(y+m)+'h1v1h-1z';var T=n+2*m;
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+T+' '+T+'" shape-rendering="crispEdges"><rect width="'+T+'" height="'+T+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';}
+var v=$('variante');Object.keys(D.variantes).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=D.variantes[k].titre;v.appendChild(o);});
+function rendre(){var k=v.value,src='qr-'+k;var court=D.origine.replace('https://','')+'/ouvrir/'+D.slug;var lien=D.origine+'/ouvrir/'+D.slug+'/?src='+encodeURIComponent(src);
+ $('accroche').textContent=D.variantes[k].accroche;$('points').innerHTML=D.benefits.map(function(b){return '<li></li>';}).join('');
+ $('points').querySelectorAll('li').forEach(function(li,i){li.textContent=D.benefits[i];});
+ $('qr').innerHTML=qr(lien);$('courte').textContent=court;
+ var f=$('format').value;$('page-taille').textContent='@page{size:'+f+';margin:'+(f==='A5'?'8mm':'12mm')+'}';$('racine').className='ecran '+(f==='A5'?'a5':'');}
+v.onchange=$('format').onchange=rendre;$('imprimer').onclick=function(){window.print();};rendre();})();
+</script>
+</body>
+</html>

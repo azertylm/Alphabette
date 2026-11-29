@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr"><head>
+    <script src="/labo/capteur.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poste de pilotage · Alphabette</title><meta name="robots" content="noindex, nofollow">
+<style>
+body{font:17px/1.5 system-ui,sans-serif;max-width:1000px;margin:0 auto;padding:16px;color:#1c1917;background:#fffaf0}
+input,select{font:inherit;padding:10px;box-sizing:border-box;max-width:100%;min-height:48px}
+button{font:inherit;font-weight:700;padding:10px 14px;margin:4px 6px 4px 0;min-height:48px;min-width:48px;cursor:pointer}
+:focus-visible{outline:3px solid #6d28d9;outline-offset:2px}
+.carte{border:2px solid #7a5a2c;border-radius:14px;padding:12px 14px;margin:14px 0;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{border:1px solid #cbbf9f;padding:6px;text-align:left;vertical-align:top;word-break:break-word}
+.ok{color:#166534;font-weight:700}.avertissement{color:#92400e;font-weight:700}.critique,.bloque{color:#b91c1c;font-weight:700}.petit{font-size:.9rem;color:#57534e}
+</style></head>
+<body>
+<h1>Poste de pilotage</h1>
+<p class="petit">Réservé à l'administrateur. Rien n'est chargé tant que le secret serveur <code>ALPHABETTE_LABO_ADMIN_TOKEN</code> n'est pas saisi ; il reste seulement dans cet onglet (jamais enregistré).</p>
+<label>Jeton administrateur <input id="jeton" type="password" autocomplete="off" style="width:100%"></label>
+<button id="go">Ouvrir le pilotage</button>
+<p id="s" role="status" aria-live="polite"></p>
+<div id="tableau" hidden>
+<section class="carte" aria-labelledby="h1"><h2 id="h1">1. Santé &amp; disponibilité</h2><button id="diag">Relancer le diagnostic</button><div id="sante"></div></section>
+<section class="carte" aria-labelledby="h2"><h2 id="h2">2. Erreurs (sans donnée personnelle)</h2><div id="erreurs"></div></section>
+<section class="carte" aria-labelledby="h3"><h2 id="h3">3. Consommation API &amp; alertes coûts</h2><div id="couts"></div>
+ <p class="petit">Alerte : <label>avertissement % <input id="sa" type="number" min="1" max="99" value="70" style="width:6em"></label> <label>critique % <input id="sc" type="number" min="2" max="100" value="90" style="width:6em"></label> <button id="sv">Enregistrer les seuils</button></p></section>
+<section class="carte" aria-labelledby="h4"><h2 id="h4">4. Agents IA &amp; file communautaire</h2><div id="agents"></div></section>
+<section class="carte" aria-labelledby="h5"><h2 id="h5">5. Actions rapides</h2>
+ <div><label>Appli <select id="ap"></select></label> <label>Statut <select id="st"><option value="">(inchangé)</option><option>incubation</option><option>test</option><option>maintenance</option><option>publiee</option></select></label>
+ <button id="applst">Changer le statut</button></div>
+ <div><label>Bannière de maintenance <input id="bn" maxlength="160" style="width:100%" placeholder="vide = aucune bannière"></label> <button id="applbn">Appliquer la bannière</button></div>
+ <div><button id="susp">Suspendre cette appli tierce</button><button id="rep">Rétablir</button><button id="exp">Exporter le rapport de santé (JSON)</button></div></section>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)},J='',apps=[],sante={};
+function api(o){return fetch('/api/pilotage.php',{method:'POST',headers:{'Content-Type':'application/json','X-Labo-Admin':J},body:JSON.stringify(o)}).then(function(r){return r.json().then(function(d){d._s=r.status;return d})})}
+function dire(t,mal){$('s').className=mal?'bloque':'';$('s').textContent=t}
+function td(t,c){var e=document.createElement('td');e.textContent=t==null?'—':t;if(c)e.className=c;return e}
+function tab(entetes,lignes,vide){var t=document.createElement('table'),h=document.createElement('tr');entetes.forEach(function(x){var th=document.createElement('th');th.textContent=x;h.appendChild(th)});t.appendChild(h);
+ if(!lignes.length){var r=document.createElement('tr'),c=td(vide||'Rien à signaler.');c.colSpan=entetes.length;r.appendChild(c);t.appendChild(r)}
+ lignes.forEach(function(l){var r=document.createElement('tr');l.forEach(function(c){r.appendChild(c instanceof Node?c:td(c))});t.appendChild(r)});return t}
+function met(id,n){var c=$(id);c.textContent='';c.appendChild(n)}
+function chargerSante(){met('sante',tab(['Appli','Propriétaire','HTTP','ms','Certificat SSL','Service Worker','Dernière publication'],apps.map(function(a){var s=sante[a.slug]||{};
+ return [a.name+' ('+(a.statut||'')+')',a.proprietaire,td(s.code?String(s.code):'—',s.code===200?'ok':(s.code?'critique':'')),s.ms,s.ssl_jours!=null?s.ssl_jours+' j (fin '+s.ssl_fin+')':'—',s.sw,s.derniere_publication?s.derniere_publication.slice(0,10):'—']}),'Aucune appli.'))}
+function diagnostiquer(){var i=0;function suite(){if(i>=apps.length){dire('Diagnostic terminé.');return}var a=apps[i++];dire('Diagnostic '+i+'/'+apps.length+' : '+a.name+'…');api({action:'sante_app',slug:a.slug}).then(function(d){if(d._s<400)sante[a.slug]=d;chargerSante();suite()}).catch(function(){suite()})}suite()}
+function erreurs(){api({action:'erreurs'}).then(function(d){met('erreurs',tab(['Appli','Message','Navigateur','Occurrences','Dernière'],(d.erreurs||[]).map(function(x){return[x.app,x.message,x.navigateur,x.occurrences,x.derniere.slice(0,16)]}),'Aucune erreur enregistrée.'))})}
+function couts(){api({action:'couts'}).then(function(d){$('sa').value=d.seuils.avertissement;$('sc').value=d.seuils.critique;
+ met('couts',tab(['Mesure du jour','Valeur','Limite','% utilisé','Niveau'],(d.mesures||[]).map(function(m){return[m.mesure,m.valeur,m.limite,m.pourcentage,td(m.niveau,m.niveau)]}),'Pas encore de mesure aujourd\'hui.'));
+ var p=document.createElement('p');p.className='petit';p.textContent=d.note;$('couts').appendChild(p)})}
+function agents(){api({action:'agents'}).then(function(d){var c=$('agents');c.textContent='';
+ c.appendChild(tab(['Appli','Retours en attente'],Object.keys(d.retours_en_attente_par_appli||{}).map(function(k){return[k,d.retours_en_attente_par_appli[k]]}),'Aucun retour en attente.'));
+ c.appendChild(tab(['Proposition en tête','Statut','Votes'],(d.propositions_en_tete||[]).map(function(p){return[p.title,p.status,p.raw_votes]}),'Aucune proposition.'));
+ c.appendChild(tab(['Source des scans QR (ce mois)','Scans'],Object.keys(d.scans_qr_par_source||{}).map(function(k){return[k,d.scans_qr_par_source[k]]}),'Aucun scan.'));
+ var p=document.createElement('p');p.textContent='Dernière mise à jour livrée : '+(d.derniere_mise_a_jour_livree||'—')+' · Previews à valider : '+d.previews_en_attente_validation;c.appendChild(p)})}
+function agir(o,m){api(o).then(function(d){if(d._s>=400){dire(d.erreur||'Erreur',1);return}dire(m);return api({action:'manifeste'}).then(function(x){apps=x.apps;chargerSante()})})}
+$('go').onclick=function(){J=$('jeton').value;api({action:'manifeste'}).then(function(d){if(d._s>=400){dire(d.erreur||'Accès refusé',1);J='';return}
+ apps=d.apps;$('tableau').hidden=false;dire('Pilotage ouvert.');$('ap').textContent='';apps.forEach(function(a){var o=document.createElement('option');o.value=a.slug;o.textContent=a.name+' ('+a.proprietaire+')';$('ap').appendChild(o)});chargerSante();erreurs();couts();agents()})};
+$('diag').onclick=diagnostiquer;
+$('applst').onclick=function(){agir({action:'appliquer',slug:$('ap').value,statut:$('st').value||undefined},'Statut enregistré.')};
+$('applbn').onclick=function(){agir({action:'appliquer',slug:$('ap').value,bandeau:$('bn').value},'Bannière enregistrée.')};
+$('susp').onclick=function(){if(window.confirm('Suspendre immédiatement cette appli tierce ?'))agir({action:'appliquer',slug:$('ap').value,suspendue:true},'Appli suspendue.')};
+$('rep').onclick=function(){agir({action:'appliquer',slug:$('ap').value,suspendue:false},'Appli rétablie.')};
+$('sv').onclick=function(){api({action:'seuils',avertissement:+$('sa').value,critique:+$('sc').value}).then(function(d){dire(d._s<400?'Seuils enregistrés.':(d.erreur||'Erreur'),d._s>=400);couts()})};
+$('exp').onclick=function(){api({action:'rapport'}).then(function(d){d.sante_mesuree=sante;var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download='rapport-sante-alphabette.json';a.click()})};
+</script>
+</body></html>

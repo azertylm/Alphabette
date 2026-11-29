@@ -59,6 +59,7 @@ AddType application/manifest+json .webmanifest
   RewriteRule ^essai/[a-z0-9][a-z0-9-]{0,62}/?$ essai/index.html [L]
   RewriteRule ^invite/r[a-z0-9]{10}/?$ invite/index.html [L]
   RewriteRule ^admin/newsletter/?$ admin-newsletter.html [L]
+  RewriteRule ^admin/pilotage/?$ admin-pilotage.html [L]
 
   # Application monopage : toute autre adresse renvoie index.html
   RewriteCond %{REQUEST_FILENAME} !-f
