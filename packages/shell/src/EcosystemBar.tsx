@@ -80,7 +80,7 @@ export function EcosystemBar({ app, hubUrl, apps }: EcosystemBarProps) {
         data-ab-tip={t('Nouveautés')}
         aria-label={t('Nouveautés')}
       >
-        🆕
+        <span className="ab-new" aria-hidden="true">NEW</span>
         {nouveautesNonVues > 0 && <span className="ab-eco__point" aria-hidden="true" />}
       </button>
 
