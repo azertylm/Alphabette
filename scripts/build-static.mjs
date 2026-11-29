@@ -25,6 +25,7 @@ import { ficheValide, publierHebergees } from './labo/bac-a-sable.mjs';
 import { publierAtelier } from './labo/parrain.mjs';
 import { avecSentinelle } from './labo/meteo.mjs';
 import { referencerVitrine } from './labo/referencement-fr.mjs';
+import { genererLocomotives } from './labo/locomotives.mjs';
 import { publierActualites } from './info-actualites.mjs';
 
 const racine = process.cwd();
@@ -655,6 +656,12 @@ async function preparerLaboratoire() {
 
   // 6 quinquies. Référencement de la vitrine alphabette.fr : robots.txt, sitemap, données structurées, contenu sans JavaScript.
   await referencerVitrine({ sortie, vitrine, pagesFr: PAGES_FR });
+
+  // 6 sexies. Applis locomotives : /outils/<slug>/ (SEO), /partager/<slug>/ (fiche imprimable QR), /go/<slug>/ (mesure anonyme). Config : config/locomotives.config.json.
+  {
+    const registre = JSON.parse(await readFile(path.join(racine, 'data', 'apps-registry.json'), 'utf8').catch(() => '[]'));
+    await genererLocomotives({ racine, hotes: [{ dossier: sortie, origine: 'https://alphabette.fr' }, { dossier: path.join(sortie, 'eu'), origine: 'https://alphabette.eu' }], registre: Array.isArray(registre) ? registre : (registre.apps || []) });
+  }
 
   // 7. Règles .htaccess de la vitrine : adresses .fr des applications du laboratoire → .eu.
   const pagesHub = actives
