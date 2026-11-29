@@ -19,6 +19,7 @@
 - **Validation des dépôts** : manuelle par défaut (`/admin/validations`, `requireManualValidation = true`).
 
 ## Règles d'exécution Claude Code (Économie de tokens)
+- **⚠️ FUSION AUTOMATIQUE (ordre permanent de Valentin, ne jamais redemander)** : une fois lint, build et tests verts, Claude **fusionne lui-même** chaque pull request (`gh api -X PUT repos/azertylm/<repo>/pulls/<n>/merge`) et pousse sans attendre d'autorisation. Valentin ne fusionne plus jamais à la main.
 - Exécute TOUT le lot demandé d'une seule traite **sans jamais demander de confirmation intermédiaire**.
 - Ne lis jamais `node_modules/`, `dist/`, `.git/` ni `bun.lock`.
 - Privilégie des scripts automatisés pour les opérations répétitives.
