@@ -107,7 +107,7 @@
 
   // ------------------------------------------------------------ Langue de la barre
   var EN = {
-    'Aller sur alphabette.fr': 'Go to alphabette.fr', 'Laboratoire': 'Lab', 'Laboratoire d’Octet : tester et proposer des idées': 'Octet’s Lab: test apps and suggest ideas', 'Toutes les applis': 'All apps', 'Nouveautés': 'What’s new', 'S’abonner': 'Subscribe', 'Mon inscription': 'My membership', 'S’inscrire avec un code': 'Join with a code',
+    'Aller sur alphabette.fr': 'Go to alphabette.fr', 'Afficher Octet': 'Show Octet', 'Masquer Octet': 'Hide Octet', 'Laboratoire': 'Lab', 'Laboratoire d’Octet : tester et proposer des idées': 'Octet’s Lab: test apps and suggest ideas', 'Toutes les applis': 'All apps', 'Nouveautés': 'What’s new', 'S’abonner': 'Subscribe', 'Mon inscription': 'My membership', 'S’inscrire avec un code': 'Join with a code',
     'Faire un don': 'Donate', 'Passer en mode nuit': 'Switch to night mode', 'Passer en mode jour': 'Switch to day mode',
     'Lire à voix haute': 'Read aloud', 'Arrêter la lecture': 'Stop reading', 'Plus d’options': 'More options', 'Taille du texte': 'Text size',
     'Normale': 'Normal', 'Grande': 'Large', 'Très grande': 'Extra large', 'Épingler cette appli': 'Pin this app', 'Retirer de mes favoris': 'Remove from favorites',
@@ -332,6 +332,14 @@
     if (window.alphabetteAudio || document.getElementById('ab-audio-js')) return;
     var src = (script && script.src) ? script.src.replace(/alphabette-barre\.js(\?.*)?$/, 'alphabette-audio.js') : 'https://alphabette.fr/assets/alphabette-audio.js';
     var s = document.createElement('script'); s.id = 'ab-audio-js'; s.src = src; s.async = true;
+    (document.head || document.documentElement).appendChild(s);
+  })();
+  // Octet, le compagnon d'aide (accueil, aide vocale simple, suivi des retours) : alphabette-octet.js, chargé à côté de ce script.
+  // Il choisit lui-même de rester muet (pause, masqué, Mode Calme) ; la personne le contrôle depuis sa bulle et depuis le menu ⋯.
+  (function chargerOctet() {
+    if (window.AlphabetteOctet || document.getElementById('ab-octet-js')) return;
+    var src = (script && script.src) ? script.src.replace(/alphabette-barre\.js(\?.*)?$/, 'alphabette-octet.js') : 'https://alphabette.fr/assets/alphabette-octet.js';
+    var s = document.createElement('script'); s.id = 'ab-octet-js'; s.src = src; s.async = true; s.setAttribute('data-app', app.cle || '');
     (document.head || document.documentElement).appendChild(s);
   })();
   function etatVoix() { var a = window.alphabetteAudio; return a ? a.lireEtat().etat : (lectureEnCours ? 'preparation' : 'repos'); }
@@ -574,6 +582,7 @@
     menuEl.appendChild(entreeMenu('🧘', T(simple ? 'Quitter le mode simple' : 'Mode simple'), function () { simple = !simple; ecrirePrefs({ simple: simple }); appliquerSimple(); }, simple));
     menuEl.appendChild(entreeMenu('📲', T('Installer sur mon téléphone'), installer));
     menuEl.appendChild(entreeMenu('💬', T('Donner mon avis'), donnerAvis));
+    if (window.AlphabetteOctet) menuEl.appendChild(entreeMenu('👁️', T(window.AlphabetteOctet.mode() === 'masque' ? 'Afficher Octet' : 'Masquer Octet'), function () { window.AlphabetteOctet.basculer(); }));
     menuEl.appendChild(entreeMenu('🖨️', T('Imprimer'), function () { window.print(); }));
     menuEl.appendChild(entreeMenu('🌍', T('Langue'), panneauLangue));
     document.getElementById('ab-actions').appendChild(menuEl);

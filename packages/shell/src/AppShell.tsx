@@ -14,6 +14,7 @@ import { PanneauShell, infosPanneau } from './panels';
 import { ShellOverlay } from './ShellOverlay';
 import { installerMasquageDefilement } from './masquage';
 import { PanneauDebugLocal } from './DebugLocal';
+import { OctetGuide } from './octet/OctetGuide';
 import { surLeLaboratoire } from './labo/confidentialite';
 import {
   FALLBACK_CONFIG,
@@ -51,6 +52,8 @@ export interface AppShellProps {
   onOpenApiKeys?: () => void;
   /** Remplace l'ouverture par défaut du paiement. */
   onOpenPayment?: (target: 'app' | 'ecosystem') => void;
+  /** Octet, le compagnon d'aide (accueil, aide vocale, suivi des retours). Actif par défaut ; la personne peut le mettre en pause ou le masquer. */
+  octet?: boolean;
   /** Contenu de l'application. */
   children?: ReactNode;
 }
@@ -87,6 +90,7 @@ export function AppShell({
   onOpenAccount,
   onOpenApiKeys,
   onOpenPayment,
+  octet = true,
   children,
 }: AppShellProps) {
   const { theme, setTheme, toggleTheme } = useTheme(initialTheme);
@@ -343,6 +347,8 @@ export function AppShell({
         </footer>
 
         <PanneauDebugLocal />
+
+        {octet && <OctetGuide appCle={app.key} apps={apps} />}
 
         {isImmersion && (
           <button type="button" className="ab-sortie-immersion" onClick={toggleFullscreen}>

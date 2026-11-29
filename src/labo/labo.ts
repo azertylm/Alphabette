@@ -8,6 +8,7 @@
  * laboratoire (RULES_AND_MEMORY.md) : décisions, évolutions, maturité, bêtas.
  */
 
+import { memoriserAvisEnvoye } from '@alphabette/shell';
 import { cheminCourant, contexteTechnique, nettoyerTexte } from '@alphabette/shell';
 
 /** Vrai sur alphabette.eu (ou avec ?labo pour un essai en local). */
@@ -169,6 +170,7 @@ export interface NouvelAvis {
 export async function envoyerAvis(avis: NouvelAvis) {
   const { chemin, ...reste } = avis;
   const res = await envoyer<{ ok: true; id: string }>({ action: 'avis', source: 'formulaire', ...reste, pseudo: reste.pseudo?.trim() || undefined, incident_api: reste.incident_api ? { fournisseur: reste.incident_api.de, type: reste.incident_api.type, statut: reste.incident_api.statut } : undefined, comment: nettoyerTexte(reste.comment, 1000), telemetry: telemetrie(chemin) });
+  memoriserAvisEnvoye(res.id, avis.app_id);
   const l = lireLimites();
   l.avis[avis.app_id] = (l.avis[avis.app_id] ?? 0) + 1;
   ecrireLimites(l);

@@ -141,3 +141,9 @@ export { NutriBadge, NutriFiche, useNutri, chargerNutri, resultatPour, constatsD
 export { ReglagesLabo } from './ReglagesLabo';
 export { guideIaNonConfiguree, iaConfiguree, estCleManquante, useIaConfiguree, EncartIaNonConfiguree, ADRESSE_CLES_MISTRAL } from './guideIA';
 export { PanneauDebugLocal } from './DebugLocal';
+
+// Octet : compagnon d'aide de l'écosystème (accueil, aide vocale et simplifiée, suivi des retours, orientation douce).
+export * from './octet/index';
+
+// Alphabette UI : socle d'interface WCAG AAA (composants, chartes .fr/.eu, clair/Onyx, dictée et lecture).
+export * from './ui/index';
