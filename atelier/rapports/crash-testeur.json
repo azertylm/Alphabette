@@ -4,31 +4,31 @@
   "url": "https://alphabette.eu/crash-testeur/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-11-28T10:17:25.386Z",
+  "date": "2026-11-29T10:16:41.851Z",
   "scores": {
     "douanier": 100,
-    "pouce": 68,
-    "opticien": 95,
+    "pouce": 91,
+    "opticien": 99,
     "poids_plume": 95,
     "phare": 88,
     "parapluie": 81
   },
-  "controle_technique": 86,
-  "note": 88,
+  "controle_technique": 95,
+  "note": 92,
   "apte": false,
   "compte": {
     "bloquant": 0,
     "important": 2,
-    "conseil": 5
+    "conseil": 4
   },
   "problemes": [
     {
       "agent": "pouce",
       "gravite": "important",
-      "titre": "8 zones à toucher trop petites (moins de 44 px)",
-      "detail": "button.ab-pico « Faire un don » (36×36 px) ; button#ab-big.ab-pico « BIG, Taille du texte : Normale » (64×36 px) ; button#ab-theme.ab-pico « Passer en mode nuit » (38×36 px) ; button#ab-lire.ab-pico « Lire à voix haute » (38×36 px) ; button.ab-pico « Plus d’options » (36×36 px) ; input#audit-robot (185×21 px)",
+      "titre": "3 zones à toucher trop petites (moins de 44 px)",
+      "detail": "input#audit-robot (185×21 px) ; input#fichier.cache « Choisir une capture d'écran » (1×1 px) ; a.lien « Collectif Alphabette » (256×37 px)",
       "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
-      "prompt": "Mon application web « Le Crash-Testeur » a ce problème, relevé par un contrôle automatique : 8 zones à toucher trop petites (moins de 44 px) (button.ab-pico « Faire un don » (36×36 px) ; button#ab-big.ab-pico « BIG, Taille du texte : Normale » (64×36 px) ; button#ab-theme.ab-pico « Passer en mode nuit » (38×36 px) ; button#ab-lire.ab-pico « Lire à voix haute » (38×36 px) ; button.ab-pico « Plus d’options » (36×36 px) ; input#audit-robot (185×21 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « Le Crash-Testeur » a ce problème, relevé par un contrôle automatique : 3 zones à toucher trop petites (moins de 44 px) (input#audit-robot (185×21 px) ; input#fichier.cache « Choisir une capture d'écran » (1×1 px) ; a.lien « Collectif Alphabette » (256×37 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "parapluie",
@@ -39,20 +39,12 @@
       "prompt": "Mon application web « Le Crash-Testeur » a ce problème, relevé par un contrôle automatique : Pas d'avertissement sur les réponses de l'IA. Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. » Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
-      "agent": "pouce",
-      "gravite": "conseil",
-      "titre": "4 boutons trop serrés (moins de 8 px d'écart)",
-      "detail": "button.ab-pico « Faire un don » ↔ button#ab-big.ab-pico « BIG, Taille du texte : Normale » ; button#ab-big.ab-pico « BIG, Taille du texte : Normale » ↔ button#ab-theme.ab-pico « Passer en mode nuit » ; button#ab-theme.ab-pico « Passer en mode nuit » ↔ button#ab-lire.ab-pico « Lire à voix haute »",
-      "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
-      "prompt": "Mon application web « Le Crash-Testeur » a ce problème, relevé par un contrôle automatique : 4 boutons trop serrés (moins de 8 px d'écart) (button.ab-pico « Faire un don » ↔ button#ab-big.ab-pico « BIG, Taille du texte : Normale » ; button#ab-big.ab-pico « BIG, Taille du texte : Normale » ↔ button#ab-theme.ab-pico « Passer en mode nuit » ; button#ab-theme.ab-pico « Passer en mode nuit » ↔ button#ab-lire.ab-pico « Lire à voix haute »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
-    },
-    {
       "agent": "opticien",
       "gravite": "conseil",
-      "titre": "Textes peu contrastés (11 % des textes)",
-      "detail": "span « alphabette » (1.1:1) ; span « 🆕 » (1.1:1) ; span.ab-bar__nom « Le Crash-Testeur » (2.5:1) ; span.ab-bar__sous « Votre site testé en 30 secondes » (4.5:1) ; span « BIG » (2.7:1)",
-      "correction": "Fonce le texte ou éclaircis le fond : au moins 4,5:1 pour le texte courant et 3:1 pour les grands titres (règle WCAG AA).",
-      "prompt": "Mon application web « Le Crash-Testeur » a ce problème, relevé par un contrôle automatique : Textes peu contrastés (11 % des textes) (span « alphabette » (1.1:1) ; span « 🆕 » (1.1:1) ; span.ab-bar__nom « Le Crash-Testeur » (2.5:1) ; span.ab-bar__sous « Votre site testé en 30 secondes » (4.5:1) ; span « BIG » (2.7:1)). Fonce le texte ou éclaircis le fond : au moins 4,5:1 pour le texte courant et 3:1 pour les grands titres (règle WCAG AA). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "titre": "1 texte plus petit que 12 px",
+      "detail": "span.ab-new « NEW » (11 px)",
+      "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
+      "prompt": "Mon application web « Le Crash-Testeur » a ce problème, relevé par un contrôle automatique : 1 texte plus petit que 12 px (span.ab-new « NEW » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "phare",
@@ -80,15 +72,15 @@
     }
   ],
   "mesures": {
-    "poids_ko": 61,
-    "js_ko": 36,
-    "requetes": 11,
-    "dom": 177,
-    "ecoindex": 87.9,
-    "chargement_ms": 748,
+    "poids_ko": 69,
+    "js_ko": 43,
+    "requetes": 13,
+    "dom": 188,
+    "ecoindex": 87.2,
+    "chargement_ms": 751,
     "tiers": [],
     "traceurs": [],
-    "contraste_ok_pct": 89
+    "contraste_ok_pct": 100
   },
   "plume": {
     "titre": "Le Crash-Testeur — votre site testé en 30 secondes | Alphabette",
@@ -101,7 +93,7 @@
     "boutons": [
       "αalphabette",
       "▦",
-      "🆕",
+      "NEW",
       "Laboratoire",
       "⭐ S’abonner",
       "♥",
@@ -120,11 +112,11 @@
       "💥 Lancer le crash-test",
       "Collectif Alphabette"
     ],
-    "debut": "α alphabette ▦ 🆕 ⭐ S’abonner Le Crash-Testeur VOTRE SITE TESTÉ EN 30 SECONDES ♥ BIG ☀️ 🔊 ⋯ 💥 Le Crash-Testeur Votre site testé en 30 secondes. Collez l'adresse de n'importe quel site : téléphone, poids et vitesse, accessibilité, sécurité et traceurs. Une note sur 100 et les 3 points à corriger en premier. Gratuit, sans inscription. ⚡ Audit express Adresse du site Ne pas remplir RÉSULTAT 🔒 Privé rien n'est gardé 🔗 Public lien à partager (90 jours) ⚡ Lancer l'audit Aller plus loin : l'avis de 3 testeurs IA Déposez une capture d'écran ou une adresse : 3 testeurs virtuels la découvrent comme de vrais visiteurs. Vous recevez un score, 3 corrections prioritaires et un prompt prêt à coller dan"
+    "debut": "α alphabette ▦ NEW ⭐ S’abonner Le Crash-Testeur VOTRE SITE TESTÉ EN 30 SECONDES ♥ BIG ☀️ 🔊 ⋯ 💥 Le Crash-Testeur Votre site testé en 30 secondes. Collez l'adresse de n'importe quel site : téléphone, poids et vitesse, accessibilité, sécurité et traceurs. Une note sur 100 et les 3 points à corriger en premier. Gratuit, sans inscription. ⚡ Audit express Adresse du site Ne pas remplir RÉSULTAT 🔒 Privé rien n'est gardé 🔗 Public lien à partager (90 jours) ⚡ Lancer l'audit Aller plus loin : l'avis de 3 testeurs IA Déposez une capture d'écran ou une adresse : 3 testeurs virtuels la découvrent comme de vrais visiteurs. Vous recevez un score, 3 corrections prioritaires et un prompt prêt à coller da"
   },
   "temoin": {
     "capture": "captures/crash-testeur.jpg",
-    "changement": 0,
+    "changement": 23,
     "blanc": false
   }
 }
