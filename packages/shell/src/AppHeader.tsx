@@ -5,6 +5,7 @@ import { DENSITY_LABELS, DENSITY_ORDER, appliquerThemeAuDocument } from './hooks
 import { vagueTheme } from './pop/effets';
 import { useShell } from './ShellContext';
 import { IconeAudio } from './audio/BoutonEcouter';
+import { IconPartager } from './icons';
 
 interface AppHeaderProps {
   app: AlphaAppConfig;
@@ -90,6 +91,16 @@ export function AppHeader({ app, onToggleNav }: AppHeaderProps) {
           aria-label={t('Faire un don')}
         >
           ♥
+        </button>
+
+        <button
+          type="button"
+          className="ab-pico ab-pico--partage"
+          onClick={() => sh.openPanel('partager')}
+          data-ab-tip={t('Partager cette appli')}
+          aria-label={t('Partager cette appli')}
+        >
+          <IconPartager width={18} height={18} />
         </button>
 
         <button

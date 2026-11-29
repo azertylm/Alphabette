@@ -6,7 +6,7 @@ import { MOTIFS_SIGNALEMENT, envoyerSignalement } from './labo/votes';
 import { useShell } from './ShellContext';
 import type { EcosystemApp } from './apps';
 import type { AlphaAppConfig, ShellStatus } from './config';
-import { IconCheck, IconCopy, IconExternal, IconHeart, IconShield, IconSparkles, IconStar } from './icons';
+import { IconCheck, IconCopy, IconExternal, IconHeart, IconPartager, IconShield, IconSparkles, IconStar } from './icons';
 import type { ShellConfig, ShellDonation } from './pricing';
 import { GRATUIT_JUSQU_AU } from './pricing';
 
@@ -30,6 +30,7 @@ export const SHELL_PANELS: Record<ShellPanelId, { titre: string; sousTitre: stri
   signaler: { titre: 'Signaler un problème ou un abus', sousTitre: 'Nous lisons chaque signalement sans délai', icone: '🚩' },
   publier: { titre: 'Publier une appli', sousTitre: 'En 60 secondes · gagnez 10 € par an et par abonnement', icone: '🛠️' },
   inviter: { titre: 'Inviter un ami', sousTitre: 'Un lien à partager, rien d’autre', icone: '🎁' },
+  partager: { titre: 'Partager cette appli', sousTitre: 'Un lien à envoyer, sans compte ni suivi', icone: '🔗' },
 };
 
 /**
@@ -1044,38 +1045,66 @@ function PanneauPublier() {
   );
 }
 
-function PanneauInviter({ app }: PanneauProps) {
+/**
+ * Lien à partager : l'adresse de la page sans paramètre de suivi ni ancre.
+ * Une appli peut imposer une adresse officielle avec <html data-ab-url-partage="https://…">.
+ */
+function lienDePartage(): string {
+  if (typeof location === 'undefined') return 'https://alphabette.fr';
+  const force = typeof document !== 'undefined' ? document.documentElement.dataset.abUrlPartage : '';
+  if (force && /^https:\/\//i.test(force)) return force;
+  return `${location.origin}${location.pathname}`;
+}
+
+/** Panneau « Partager cette appli » (bouton ↗ de la barre 2 et entrée « Inviter un ami »). */
+function PanneauPartager({ app }: PanneauProps) {
   const [copie, setCopie] = useState(false);
-  const lien = typeof location !== 'undefined' ? `${location.origin}${location.pathname}` : 'https://alphabette.fr';
-  const texte = `Je te recommande « ${app.name} » sur Alphabette : ${lien}`;
-  const partager = async () => {
+  const lien = lienDePartage();
+  const message = `Je te recommande « ${app.name} » sur Alphabette`;
+  const texte = `${message} : ${lien}`;
+  const natif = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+  const partagerNatif = async () => {
     try {
-      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-        await navigator.share({ title: app.name, text: `Je te recommande « ${app.name} » sur Alphabette`, url: lien });
-        return;
-      }
+      await navigator.share({ title: app.name, text: message, url: lien });
     } catch {
-      return; // partage annulé par la personne
+      /* partage annulé par la personne */
     }
+  };
+  const copier = async () => {
     try {
-      await navigator.clipboard.writeText(texte);
+      await navigator.clipboard.writeText(lien);
       setCopie(true);
+      setTimeout(() => setCopie(false), 2400);
     } catch {
       setCopie(false);
     }
   };
+  const canaux: Array<[string, string]> = [
+    ['WhatsApp', `https://wa.me/?text=${encodeURIComponent(texte)}`],
+    ['SMS', `sms:?&body=${encodeURIComponent(texte)}`],
+    ['E-mail', `mailto:?subject=${encodeURIComponent(`Alphabette : ${app.name}`)}&body=${encodeURIComponent(texte)}`],
+    ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(lien)}`],
+  ];
   return (
     <div className="ab-panneau">
       <h4>Faire connaître « {app.name} »</h4>
-      <p>Un message prêt à envoyer, sans compte ni suivi :</p>
-      <p className="ab-note">{texte}</p>
+      <p className="ab-note" style={{ wordBreak: 'break-all' }}>{lien}</p>
       <div className="ab-actions-ligne">
-        <button type="button" className="ab-btn ab-btn--accent ab-btn--lg" onClick={() => void partager()}>
-          {copie ? <IconCheck width={14} height={14} /> : <IconCopy width={14} height={14} />} {copie ? 'Message copié' : 'Partager ou copier'}
+        {natif && (
+          <button type="button" className="ab-btn ab-btn--accent ab-btn--lg" onClick={() => void partagerNatif()}>
+            <IconPartager width={14} height={14} /> Partager…
+          </button>
+        )}
+        <button type="button" className={`ab-btn ${natif ? 'ab-btn--ghost' : 'ab-btn--accent'} ab-btn--lg`} onClick={() => void copier()} aria-live="polite">
+          {copie ? <IconCheck width={14} height={14} /> : <IconCopy width={14} height={14} />} {copie ? 'Lien copié' : 'Copier le lien'}
         </button>
-        <a className="ab-btn ab-btn--ghost ab-btn--lg" href={`mailto:?subject=${encodeURIComponent(`Alphabette : ${app.name}`)}&body=${encodeURIComponent(texte)}`}>
-          Par e-mail
-        </a>
+      </div>
+      <div className="ab-actions-ligne">
+        {canaux.map(([nom, href]) => (
+          <a key={nom} className="ab-btn ab-btn--ghost ab-btn--lg" href={href} target="_blank" rel="noopener noreferrer">
+            {nom}
+          </a>
+        ))}
       </div>
     </div>
   );
@@ -1105,7 +1134,8 @@ export function PanneauShell({ id, ...props }: PanneauProps & { id: ShellPanelId
     case 'publier':
       return <PanneauPublier />;
     case 'inviter':
-      return <PanneauInviter {...props} />;
+    case 'partager':
+      return <PanneauPartager {...props} />;
     default:
       return null;
   }
