@@ -151,8 +151,7 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
     for (const app of apps) {
       const r = resumes.apps[app.id];
       const positifs = r?.positifs ?? 0;
-      // Une appli de créateur reste sur alphabette.eu : jamais de fête « éligible .fr » pour elle (règle de gouvernance).
-      celebrerSiNouveau('eligible_fr', app.id, !app.communaute && positifs >= SEUIL_FR && r!.nb_notes > 0 && positifs / r!.nb_notes >= 0.75);
+      celebrerSiNouveau('eligible_fr', app.id, positifs >= SEUIL_FR && r!.nb_notes > 0 && positifs / r!.nb_notes >= 0.75);
       celebrerSiNouveau('transfert_fr', app.id, Boolean(app.vitrine));
     }
   }, [apps, resumes, etat]);

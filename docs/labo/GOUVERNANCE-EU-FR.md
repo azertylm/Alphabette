@@ -15,15 +15,13 @@ Source unique de la configuration : `data/labo/gouvernance.json`. Calcul : `scri
 2. **WCAG AAA** : contraste 7:1 sur ≥ 95 % des textes, images / boutons / champs nommés, focus visible (Atelier qualité, `mesures.accessibilite`). Mesure absente = non conforme.
 3. **Retours positifs** : avis réels et vérifiés (les avis rejetés et ceux de l'Agent Chaos ne comptent jamais).
 
-## Règle d'architecture impérative
-**Seules les applications du propriétaire, validées, vont sur alphabette.fr.** Une application de créateur tiers reste sur alphabette.eu,
-accompagnée par les agents, avec son auteur nommé et le badge « 🤝 Application de créateur ». Elle peut être « Validée » (reconnaissance de qualité) sans jamais passer sur `.fr`.
-Verrous (défense en profondeur) :
-- `serveur/php/createurs/` : promotion `.fr` réservée aux e-mails de `ALPHABETTE_PROPRIETAIRE_EMAILS` (défaut : e-mail administrateur) ;
-- `scripts/labo/graduation.mjs preparer` : refus (code 6) pour une appli de tiers, même avec `--forcer-sur-ordre-de-valentin` ;
-- CI `gardien-transfert.yml` : `gouvernance.mjs verifier-transfert` bloque toute entrée de tiers sur `.fr` et toute nouvelle entrée non « validée » ;
-- build `scripts/build-static.mjs` : échoue si une appli de tiers est marquée `vitrine` / `certifie`.
-Le transfert garde ses conditions plus strictes (`transfert_fr` : note ≥ 4,5 et ≥ 20 avis) en plus du seuil de 10 avis positifs à 75 %.
+## Règle de publication
+**Toute application « validée » peut être transférée et publiée sur alphabette.fr**, qu'elle soit du propriétaire ou d'un créateur indépendant.
+Pour une application de créateur : son auteur est toujours nommé et le badge « 🤝 Application de créateur » s'affiche (sur `.eu` comme sur `.fr`).
+Garde-fous du transfert :
+- `scripts/labo/graduation.mjs preparer` : exige le statut « validée » ; le transfert garde ses conditions plus strictes (`transfert_fr` : note ≥ 4,5 et ≥ 20 avis) ;
+- CI `gardien-transfert.yml` : `gouvernance.mjs verifier-transfert` bloque toute NOUVELLE entrée sur `.fr` qui n'est pas « validée » ;
+- le programme créateurs (`serveur/php/createurs/`) est inchangé : 10 € pour le créateur, 5 € pour Alphabette.
 
 ## Commandes
-`node scripts/labo/gouvernance.mjs statuts` · `verifier-transfert origin/main` · `expliquer <id_appli>` — tests : `bun run test:gouvernance` (20).
+`node scripts/labo/gouvernance.mjs statuts` · `verifier-transfert origin/main` · `expliquer <id_appli>` — tests : `bun run test:gouvernance` (18).

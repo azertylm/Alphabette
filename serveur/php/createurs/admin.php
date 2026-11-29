@@ -197,7 +197,6 @@ if ($action === 'publier_fr') {
         $a = charger_soumission($p, $id);
         $t = $p->prepare('SELECT 1 FROM transfers WHERE appId = ?'); $t->execute(array($id));
         if ($a['status'] !== 'eligible_fr' || !$t->fetchColumn()) erreur(409, "L'appli doit être éligible et le créateur doit avoir lancé le transfert.");
-        if (!utilisateur_est_proprietaire($p, (int) $a['userId'])) erreur(403, "Règle de gouvernance : une application de créateur tiers reste sur alphabette.eu, elle ne peut pas être publiée sur alphabette.fr.");
         $p->prepare("UPDATE submissions SET status = 'published_fr', updatedAt = ? WHERE id = ?")->execute(array(time(), $id));
         $p->prepare("UPDATE transfers SET status = 'publie' WHERE appId = ?")->execute(array($id));
         // Lot 5 : l'appli est rattachée à son créateur dans le moteur financier (10 € par abonnement vendu, versés à son solde).

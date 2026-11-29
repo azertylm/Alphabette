@@ -26,7 +26,6 @@ import { publierAtelier } from './labo/parrain.mjs';
 import { avecSentinelle } from './labo/meteo.mjs';
 import { referencerVitrine } from './labo/referencement-fr.mjs';
 import { publierActualites } from './info-actualites.mjs';
-import { violationsVitrine } from './labo/gouvernance.mjs';
 
 const racine = process.cwd();
 const dist = path.join(racine, 'dist');
@@ -245,11 +244,6 @@ async function attendreServeur() {
   throw new Error('Le serveur du hub ne répond pas (dist/server.cjs).');
 }
 
-// Gouvernance : aucune application de créateur tiers ne doit être marquée pour alphabette.fr (voir data/labo/gouvernance.json).
-{
-  const violations = violationsVitrine();
-  if (violations.length) throw new Error(`Gouvernance .eu / .fr : ${violations.join(' ; ')}. Seules les applications d'Alphabette, validées, vont sur alphabette.fr.`);
-}
 await rm(sortie, { recursive: true, force: true });
 await cp(dist, sortie, {
   recursive: true,
