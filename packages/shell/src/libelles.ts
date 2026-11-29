@@ -41,6 +41,7 @@ const EN: Record<string, string> = {
   'Signaler un problème / abus': 'Report a problem / abuse',
   'Publier une appli (Gagnez 10 €/an)': 'Publish an app (Earn €10/year)',
   'Inviter un ami': 'Invite a friend',
+  'Partager cette appli': 'Share this app',
   'Mode Calme': 'Calm mode',
 };
 

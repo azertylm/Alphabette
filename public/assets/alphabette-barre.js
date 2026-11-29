@@ -10,7 +10,7 @@
  *
  * Barre 1 : α alphabette (petit, vers www.alphabette.fr) · ▦ toutes les applis ·
  *           🆕 nouveautés · favoris · S'abonner.
- * Barre 2 : nom de l'appli · ♥ don · BIG · ☀️/🌙 · 🔊 · ⋯ (favori, mode simple,
+ * Barre 2 : nom de l’appli · ♥ don · ↗ partager · BIG · ☀️/🌙 · 🔊 · ⋯ (favori, mode simple,
  *           installer, avis, imprimer, langue).
  *
  * Option data-masquer="defilement" : les barres se masquent quand on descend dans le contenu.
@@ -112,7 +112,7 @@
     'Lire à voix haute': 'Read aloud', 'Arrêter la lecture': 'Stop reading', 'Plus d’options': 'More options', 'Taille du texte': 'Text size',
     'Normale': 'Normal', 'Grande': 'Large', 'Très grande': 'Extra large', 'Épingler cette appli': 'Pin this app', 'Retirer de mes favoris': 'Remove from favorites',
     'Mode simple': 'Simple mode', 'Quitter le mode simple': 'Leave simple mode', 'Installer sur mon téléphone': 'Install on my phone', 'Donner mon avis': 'Send feedback',
-    'Imprimer': 'Print', 'Langue': 'Language', 'Fermer': 'Close', 'Mes favoris': 'My favorites', 'Gratuit': 'Free',
+    'Imprimer': 'Print', 'Partager cette appli': 'Share this app', 'Langue': 'Language', 'Fermer': 'Close', 'Mes favoris': 'My favorites', 'Gratuit': 'Free',
   };
   var langue = prefs.lang === 'en' ? 'en' : 'fr';
   // Page sans langue déclarée : on dit au navigateur qu'elle est en français (sinon il peut proposer de la « traduire »).
@@ -226,6 +226,10 @@
     '#ab-barres{transition:margin-top .25s ease;}:root[data-ab-barres="cachees"] #ab-barres{margin-top:calc(-1 * var(--ab-hauteur-barres,0px));}',
     '@media (prefers-reduced-motion:reduce){#ab-barres{transition:none;}}',
     '@media (max-width:480px){:root[data-ab-density="xlarge"] .ab-bar{gap:6px;padding:6px 8px;}:root[data-ab-density="xlarge"] .ab-bar__actions{gap:3px;}:root[data-ab-density="xlarge"] .ab-pico{min-width:32px;height:34px;padding:0 4px;font-size:17px;}}',
+    // Six boutons dans la barre 2 (don, partager, BIG, nuit, voix, ⋯) : on resserre sur petit écran, sans jamais en masquer.
+    '@media (max-width:340px){#ab-barres .ab-bar{gap:4px;padding-inline:6px;}#ab-barres .ab-bar__actions{gap:3px;}#ab-barres .ab-pico{min-width:40px;padding:0 4px;}}',
+    '@media (max-width:480px){:root[data-ab-density="xlarge"] #ab-barres .ab-bar__actions{gap:2px;}:root[data-ab-density="xlarge"] #ab-barres .ab-pico{min-width:30px;height:36px;padding:0 3px;font-size:16px;}:root[data-ab-density="xlarge"] #ab-barres .ab-pico--big{font-size:12px;}}',
+    '@media (max-width:340px){:root[data-ab-density="xlarge"] #ab-barres .ab-pico{min-width:26px;padding:0 2px;font-size:15px;}:root[data-ab-density="xlarge"] #ab-barres .ab-bar{padding-inline:3px;gap:2px;}}',
     '@media (max-width:760px){.ab-eco__favoris{display:none;}.ab-menu{grid-template-columns:1fr;}.ab-bar__nom{font-size:18px;}.ab-pico{min-width:36px;height:36px;padding:0 6px;}.ab-bar__actions{gap:4px;}}',
   ].join('\n');
   var style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
@@ -458,6 +462,38 @@
     });
   }
 
+  // ------------------------------------------------------------ Partager cette appli
+  // Lien = adresse de la page sans paramètre de suivi ni ancre. Une appli peut imposer son adresse officielle :
+  // data-url-partage="https://…" sur la balise de ce script, ou <html data-ab-url-partage="https://…">.
+  function lienDePartage() {
+    var force = d.urlPartage || document.documentElement.dataset.abUrlPartage || '';
+    if (/^https:\/\//i.test(force)) return force;
+    return location.origin + location.pathname;
+  }
+  function partager() {
+    var lien = lienDePartage(), message = 'Je te recommande « ' + app.nom + ' » sur Alphabette', texte = message + ' : ' + lien;
+    modale(T('Partager cette appli'), function (boite) {
+      boite.appendChild(el('p', { style: 'word-break:break-all;font-weight:700;', text: lien }));
+      var actions = el('div', { class: 'ab-modale__actions' });
+      if (navigator.share) {
+        actions.appendChild(el('button', { type: 'button', class: 'ab-btn ab-btn--accent', text: '↗ Partager…', onclick: function () {
+          try { navigator.share({ title: app.nom, text: message, url: lien }).catch(function () {}); } catch (e) {}
+        } }));
+      }
+      var copier = el('button', { type: 'button', class: 'ab-btn' + (navigator.share ? '' : ' ab-btn--accent'), text: '📋 Copier le lien' });
+      copier.addEventListener('click', function () { copierTexte(lien, copier, 'lien'); });
+      actions.appendChild(copier);
+      boite.appendChild(actions);
+      var canaux = el('div', { class: 'ab-modale__actions' });
+      [['WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(texte)], ['SMS', 'sms:?&body=' + encodeURIComponent(texte)],
+       ['E-mail', 'mailto:?subject=' + encodeURIComponent('Alphabette : ' + app.nom) + '&body=' + encodeURIComponent(texte)],
+       ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(lien)]].forEach(function (c) {
+        canaux.appendChild(el('a', { class: 'ab-btn', href: c[1], target: '_blank', rel: 'noopener noreferrer', text: c[0] }));
+      });
+      boite.appendChild(canaux);
+    });
+  }
+
   // ------------------------------------------------------------ Dons (virement, aucun paiement en ligne)
   function copierTexte(texte, bouton, libelle) {
     var avant = bouton.textContent;
@@ -562,6 +598,11 @@
     img.onerror = function () { var a = img.parentNode; if (a) { a.classList.add('ab-eco__labo--txt'); a.removeChild(img); } };
     return img;
   }
+  function boutonPartage() {
+    var b = el('button', { type: 'button', class: 'ab-pico ab-pico--partage', id: 'ab-partage', onclick: partager });
+    b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5 15.4 6.5M8.6 13.5l6.8 4"/></svg>';
+    return b;
+  }
   function tip(b, mot) { b.dataset.abTip = mot; b.setAttribute('aria-label', mot); return b; }
 
   function construire() {
@@ -582,6 +623,7 @@
     big.addEventListener('click', function () { indexTaille = (indexTaille + 1) % TAILLES.length; ecrirePrefs({ density: TAILLES[indexTaille].cle }); appliquerTaille(); cacherBulle(); montrerBulle(big, 1600); });
     var actions = el('div', { class: 'ab-bar__actions', id: 'ab-actions' }, [
       tip(el('button', { type: 'button', class: 'ab-pico ab-pico--don', text: '♥', onclick: ouvrirDon }), T('Faire un don')),
+      tip(boutonPartage(), T('Partager cette appli')),
       big,
       el('button', { type: 'button', class: 'ab-pico', id: 'ab-theme', onclick: function (ev) {
         var suivant = theme === 'nuit' ? 'jour' : 'nuit';

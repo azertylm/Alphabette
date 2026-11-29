@@ -13,8 +13,14 @@ La base fournit, pour chaque application :
 
 ```
 [Barre 1 — écosystème]  ◉ ALPHABETTE · ♥ DON · 5 sites · 3/16 (7 essai) ·⭐ Abonnement 15 €/an → paiement
-[Barre 2 — application] ☰ Nom App + sous-titre · ♥ DON · Mon Compte · BIG · Clé API · Plein Écran · ☀ Jour
+[Barre 2 — application] ☰ Nom App + sous-titre · ♥ DON · ↗ PARTAGER · Mon Compte · BIG · Clé API · Plein Écran · ☀ Jour
 ```
+
+Le bouton **↗ Partager** fait partie de la barre 2 de **toute** application, y compris celles de créateurs
+externes : il ouvre un panneau (partage natif du téléphone, copier le lien, WhatsApp, SMS, e-mail, Facebook).
+Le lien est l'adresse de la page sans paramètre ; pour imposer une adresse officielle, ajouter
+`data-url-partage="https://…"` à la balise de `alphabette-barre.js` (ou `<html data-ab-url-partage="…">`).
+Ne jamais le retirer ni le masquer, même sur petit écran.
 
 Créer une application :
 
