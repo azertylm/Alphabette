@@ -20,7 +20,8 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      // Seulement les anciens caches de Bon Plan : sur alphabette.eu, l'origine est partagée avec les autres applis.
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('bonplan-') && k !== VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
