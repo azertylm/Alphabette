@@ -4,21 +4,22 @@
   "url": "https://alphabette.eu/apps/revolution/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-11-29T10:15:56.224Z",
+  "date": "2026-11-30T11:30:44.904Z",
   "scores": {
     "douanier": 92,
     "pouce": 60,
     "opticien": 90,
     "poids_plume": 86,
-    "phare": 60,
+    "phare": 80,
     "parapluie": 100
   },
   "controle_technique": 79,
-  "note": 81,
+  "note": 85,
   "apte": false,
+  "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
-    "important": 3,
+    "important": 2,
     "conseil": 6
   },
   "problemes": [
@@ -26,25 +27,17 @@
       "agent": "pouce",
       "gravite": "important",
       "titre": "31 zones à toucher trop petites (moins de 44 px)",
-      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » (95×17 px) ; button.ab-eco__icone « Toutes les applis » (32×32 px) ; button.ab-eco__icone « Nouveautés » (32×32 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (32×32 px) ; button.ab-meteo__pastille « Météo du Labo : Évolutions » (32×32 px) ; button.ab-abonner « ⭐ S’abonner » (123×32 px)",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » (95×17 px) ; button.ab-eco__icone « Toutes les applis » (32×32 px) ; button.ab-eco__icone « Nouveautés » (32×32 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (32×32 px) ; button.ab-meteo__pastille « Météo du Labo : Labo OK » (32×32 px) ; button.ab-abonner « ⭐ S’abonner » (123×32 px)",
       "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
-      "prompt": "Mon application web « RÉVOLUTION » a ce problème, relevé par un contrôle automatique : 31 zones à toucher trop petites (moins de 44 px) (a.ab-eco__logo « Aller sur alphabette.fr » (95×17 px) ; button.ab-eco__icone « Toutes les applis » (32×32 px) ; button.ab-eco__icone « Nouveautés » (32×32 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (32×32 px) ; button.ab-meteo__pastille « Météo du Labo : Évolutions » (32×32 px) ; button.ab-abonner « ⭐ S’abonner » (123×32 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « RÉVOLUTION » a ce problème, relevé par un contrôle automatique : 31 zones à toucher trop petites (moins de 44 px) (a.ab-eco__logo « Aller sur alphabette.fr » (95×17 px) ; button.ab-eco__icone « Toutes les applis » (32×32 px) ; button.ab-eco__icone « Nouveautés » (32×32 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (32×32 px) ; button.ab-meteo__pastille « Météo du Labo : Labo OK » (32×32 px) ; button.ab-abonner « ⭐ S’abonner » (123×32 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
       "gravite": "important",
-      "titre": "47 textes plus petits que 12 px",
-      "detail": "span « alphabette » (11.52 px) ; span.text-[11px] « mis à jour il y a 1 h · plusieurs fois p » (11 px) ; span.inline-flex « 🏥 Santé » (11 px)",
+      "titre": "45 textes plus petits que 12 px",
+      "detail": "span « alphabette » (11.52 px) ; span.text-[11px] « mis à jour il y a 12 h · plusieurs fois  » (11 px) ; span.inline-flex « 🏠 Logement » (11 px)",
       "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
-      "prompt": "Mon application web « RÉVOLUTION » a ce problème, relevé par un contrôle automatique : 47 textes plus petits que 12 px (span « alphabette » (11.52 px) ; span.text-[11px] « mis à jour il y a 1 h · plusieurs fois p » (11 px) ; span.inline-flex « 🏥 Santé » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
-    },
-    {
-      "agent": "phare",
-      "gravite": "important",
-      "titre": "5 liens morts",
-      "detail": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxQc0R2S0tXX3NyVWc2TW1JTHJOSWg4ajYwWnJRcFZWbkl2VjhXTnRwOVBjTUxPY1pBZGRTZGFLVEdtSjd6WHk5d01TTEtwWkNiY1FpTGRFY190NVBMallwbzFxNEtITHF6TVZHOTdaNzZtbS1TSXQyY2tudS1XS3haR2tfdHE5cjE2dEFhN3FCOVhkZkd0cmtmNkFoQUpmNGtwdzhFak9seVpjdksxMDE5SjRxNjJiemxON2FaNmtvUTVHS3pJU0JYUWJud0FaY29felUzaV9peWFYM3VzSTJlM1pYZndxZURRS0E0aFozS1hMQmdKc3dyaEpQX19mRmxvYnBWVjJBUnlHVVNCN2tPWFhuektDNmo2LWE5RXZ0SGNOTVJ4amE4czR4NTRjSGp0NmtqMW9LS2liTkhwTW1wcXAwdw?oc=5 (503), https://news.google.com/rss/articles/CBMigwJBVV95cUxPZDlsWVdLemFIbGFSSV9veTVXVkhySm1QRmozZGpiTTllVXdPVmcyYm4wd2RqSkl1dVhOYVhBTjdoNndJTVg5S2hOa3dMbFRqZzd6VGh2MWZrQ1o0V2lyVGxaSEV1eDRSMGN2Z01nVjlZRmNQc0pMWjZBZVJJVDAzTmJNc3FIR09wSGZ4N1ppRndJTkpxZGNhV2ZMaTFpWS1neFRDcC1Ldzd2NTlsUEFFX0d1VmdUMmdZS2xhVGRCQ3pldW84SE44MVM5UlhtM25rV0FPVnNPV2QxZk03NGZ0TllxR044akc2bmFTNy1yUS1EaFgxOTJYdXZucXFWb09lOTI0?oc=5 (503), https://news.google.com/rss/articles/CBMi4wFBVV95cUxPMHZNclN5LWl3RzVtdWlZNDhFUmxCX013SUZkaEFsNW00RFIyUDdZOFFHQkZvU0xZZXNtWjYzZjBUNmJZSGthWlgwOWVoRGpoaVVxSGxGX3ZTeW9leVdoWG1xY0V1a1hqMU8yU2tabHZNV09aNlQ5UTVMQTdYTElQOGJ1bjBqUkh3M3pTQjBXVFVxSFVCd3VCMVNkRUFWZFJrSjhDU2JtYlZ6YjFnTy1fV3hXbWhnZjNkaDV5a040Qzdya3ExSGFWWS14a0tzWWxtZkhZTWtIa2ZUTnQxOThrQXhjZw?oc=5 (503), https://news.google.com/rss/articles/CBMirwJBVV95cUxNZFYzZU81dllpQ1NNeE1MMHNHX2Q5WFk4X0daeDktSVJORWZyNlJfSjJ1N3RoUWY4S3p0NmNPLTBHSFR5VndLVGtQMkRvS0dUTE1EMnYzNmZfQUx3eDR0SnJlR3ozbW9VMU5ZYjVQMjd3UnBMcW9aeGxyeVZlb2FkdHZLbjgwamRETTZHVDBoVkRVZ3ZOOERBU2hiZ1o4cmJsRGZpVTRiV0pMLTEzNTVPbUYtRGhldWktZVVMR0RBbUVXZ09xV29QVVRPeTcwa2RlbnJqRjNKVUdKazVUYW95QS1DVk4yeU15c2tTODR6eTVzM0gwWjVWUVRFa1Q1M2U0VlBPVVRBSGxVX3pzbzMyNUhqcUFCekEzWlhIbG8wSXFYa194LXdOOWpsNEdtaGM?oc=5 (503)",
-      "correction": "Corrige ou retire ces liens.",
-      "prompt": "Mon application web « RÉVOLUTION » a ce problème, relevé par un contrôle automatique : 5 liens morts (https://news.google.com/rss/articles/CBMiwwJBVV95cUxQc0R2S0tXX3NyVWc2TW1JTHJOSWg4ajYwWnJRcFZWbkl2VjhXTnRwOVBjTUxPY1pBZGRTZGFLVEdtSjd6WHk5d01TTEtwWkNiY1FpTGRFY190NVBMallwbzFxNEtITHF6TVZHOTdaNzZtbS1TSXQyY2tudS1XS3haR2tfdHE5cjE2dEFhN3FCOVhkZkd0cmtmNkFoQUpmNGtwdzhFak9seVpjdksxMDE5SjRxNjJiemxON2FaNmtvUTVHS3pJU0JYUWJud0FaY29felUzaV9peWFYM3VzSTJlM1pYZndxZURRS0E0aFozS1hMQmdKc3dyaEpQX19mRmxvYnBWVjJBUnlHVVNCN2tPWFhuektDNmo2LWE5RXZ0SGNOTVJ4amE4czR4NTRjSGp0NmtqMW9LS2liTkhwTW1wcXAwdw?oc=5 (503), https://news.google.com/rss/articles/CBMigwJBVV95cUxPZDlsWVdLemFIbGFSSV9veTVXVkhySm1QRmozZGpiTTllVXdPVmcyYm4wd2RqSkl1dVhOYVhBTjdoNndJTVg5S2hOa3dMbFRqZzd6VGh2MWZrQ1o0V2lyVGxaSEV1eDRSMGN2Z01nVjlZRmNQc0pMWjZBZVJJVDAzTmJNc3FIR09wSGZ4N1ppRndJTkpxZGNhV2ZMaTFpWS1neFRDcC1Ldzd2NTlsUEFFX0d1VmdUMmdZS2xhVGRCQ3pldW84SE44MVM5UlhtM25rV0FPVnNPV2QxZk03NGZ0TllxR044akc2bmFTNy1yUS1EaFgxOTJYdXZucXFWb09lOTI0?oc=5 (503), https://news.google.com/rss/articles/CBMi4wFBVV95cUxPMHZNclN5LWl3RzVtdWlZNDhFUmxCX013SUZkaEFsNW00RFIyUDdZOFFHQkZvU0xZZXNtWjYzZjBUNmJZSGthWlgwOWVoRGpoaVVxSGxGX3ZTeW9leVdoWG1xY0V1a1hqMU8yU2tabHZNV09aNlQ5UTVMQTdYTElQOGJ1bjBqUkh3M3pTQjBXVFVxSFVCd3VCMVNkRUFWZFJrSjhDU2JtYlZ6YjFnTy1fV3hXbWhnZjNkaDV5a040Qzdya3ExSGFWWS14a0tzWWxtZkhZTWtIa2ZUTnQxOThrQXhjZw?oc=5 (503), https://news.google.com/rss/articles/CBMirwJBVV95cUxNZFYzZU81dllpQ1NNeE1MMHNHX2Q5WFk4X0daeDktSVJORWZyNlJfSjJ1N3RoUWY4S3p0NmNPLTBHSFR5VndLVGtQMkRvS0dUTE1EMnYzNmZfQUx3eDR0SnJlR3ozbW9VMU5ZYjVQMjd3UnBMcW9aeGxyeVZlb2FkdHZLbjgwamRETTZHVDBoVkRVZ3ZOOERBU2hiZ1o4cmJsRGZpVTRiV0pMLTEzNTVPbUYtRGhldWktZVVMR0RBbUVXZ09xV29QVVRPeTcwa2RlbnJqRjNKVUdKazVUYW95QS1DVk4yeU15c2tTODR6eTVzM0gwWjVWUVRFa1Q1M2U0VlBPVVRBSGxVX3pzbzMyNUhqcUFCekEzWlhIbG8wSXFYa194LXdOOWpsNEdtaGM?oc=5 (503)). Corrige ou retire ces liens. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « RÉVOLUTION » a ce problème, relevé par un contrôle automatique : 45 textes plus petits que 12 px (span « alphabette » (11.52 px) ; span.text-[11px] « mis à jour il y a 12 h · plusieurs fois  » (11 px) ; span.inline-flex « 🏠 Logement » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "douanier",
@@ -66,9 +59,9 @@
       "agent": "pouce",
       "gravite": "conseil",
       "titre": "5 boutons trop serrés (moins de 8 px d'écart)",
-      "detail": "button.ab-meteo__pastille « Météo du Labo : Évolutions » ↔ button.ab-abonner « ⭐ S’abonner » ; button.ab-pico « Faire un don » ↔ button.ab-pico « BIG, Taille du texte : Normale » ; button.ab-pico « BIG, Taille du texte : Normale » ↔ button.ab-pico « Passer en mode jour »",
+      "detail": "button.ab-meteo__pastille « Météo du Labo : Labo OK » ↔ button.ab-abonner « ⭐ S’abonner » ; button.ab-pico « Faire un don » ↔ button.ab-pico « BIG, Taille du texte : Normale » ; button.ab-pico « BIG, Taille du texte : Normale » ↔ button.ab-pico « Passer en mode jour »",
       "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
-      "prompt": "Mon application web « RÉVOLUTION » a ce problème, relevé par un contrôle automatique : 5 boutons trop serrés (moins de 8 px d'écart) (button.ab-meteo__pastille « Météo du Labo : Évolutions » ↔ button.ab-abonner « ⭐ S’abonner » ; button.ab-pico « Faire un don » ↔ button.ab-pico « BIG, Taille du texte : Normale » ; button.ab-pico « BIG, Taille du texte : Normale » ↔ button.ab-pico « Passer en mode jour »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « RÉVOLUTION » a ce problème, relevé par un contrôle automatique : 5 boutons trop serrés (moins de 8 px d'écart) (button.ab-meteo__pastille « Météo du Labo : Labo OK » ↔ button.ab-abonner « ⭐ S’abonner » ; button.ab-pico « Faire un don » ↔ button.ab-pico « BIG, Taille du texte : Normale » ; button.ab-pico « BIG, Taille du texte : Normale » ↔ button.ab-pico « Passer en mode jour »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "poids_plume",
@@ -96,12 +89,12 @@
     }
   ],
   "mesures": {
-    "poids_ko": 554,
+    "poids_ko": 562,
     "js_ko": 469,
     "requetes": 20,
-    "dom": 352,
-    "ecoindex": 77.3,
-    "chargement_ms": 926,
+    "dom": 349,
+    "ecoindex": 77.4,
+    "chargement_ms": 1583,
     "tiers": [
       "apis.google.com",
       "gen-lang-client-0692358943.firebaseapp.com",
@@ -109,7 +102,14 @@
       "identitytoolkit.googleapis.com"
     ],
     "traceurs": [],
-    "contraste_ok_pct": 100
+    "contraste_ok_pct": 100,
+    "contraste_aaa_pct": 88,
+    "accessibilite": {
+      "sans_alt": 0,
+      "sans_etiquette": 0,
+      "sans_nom": 0,
+      "focus_visible": 1
+    }
   },
   "plume": {
     "titre": "Révolution — alphabette.fr",
@@ -122,7 +122,7 @@
       "▦",
       "🆕",
       "Laboratoire",
-      "⛅Évolutions",
+      "☀️Labo OK",
       "⭐ S’abonner",
       "♥",
       "BIG",
@@ -139,11 +139,11 @@
       "Lire l’article ↗",
       "Beaucoup"
     ],
-    "debut": "α alphabette ▦ 🆕 ⛅ Évolutions ⭐ S’abonner Révolution ♥ BIG 🌙 ⋯ RÉVOLUTION L’actualité, ton avis, celui des autres. Comment ça marche ? RÉVOLUTION REPART DE ZÉRO. Ici, pas de faux votes : chaque question vient de l’actualité du jour ou d’une organisation qui veut connaître ton avis. Tu réponds en un geste, les résultats s’affichent ensuite. CHOISIR MA RÉGION ET MES SUJETS PLUS TARD CE MATIN, L’ACTUALITÉ mis à jour il y a 1 h · plusieurs fois par jour Pour toi Ma région National Déjà répondu (0) 🏥 SANTÉ 📍 BRETAGNE À Briec, un automobiliste transporté à l’hôpital de Quimper après une perte de contrôle Le Télégramme · il y a 1 h · Lire l’article ↗ Ce sujet compte-t-il pour vous ? Beaucoup Un"
+    "debut": "α alphabette ▦ 🆕 ☀️ Labo OK ⭐ S’abonner Révolution ♥ BIG 🌙 ⋯ RÉVOLUTION L’actualité, ton avis, celui des autres. Comment ça marche ? RÉVOLUTION REPART DE ZÉRO. Ici, pas de faux votes : chaque question vient de l’actualité du jour ou d’une organisation qui veut connaître ton avis. Tu réponds en un geste, les résultats s’affichent ensuite. CHOISIR MA RÉGION ET MES SUJETS PLUS TARD CE MATIN, L’ACTUALITÉ mis à jour il y a 12 h · plusieurs fois par jour Pour toi Ma région National Déjà répondu (0) 🏠 LOGEMENT 📍 GRAND EST SOREC Immobilier, 60 ans d’expertise et un titre de meilleure agence du Grand Est Le Republicain Lorrain · il y a 12 h · Lire l’article ↗ Ce sujet compte-t-il pour vous ? Beau"
   },
   "temoin": {
     "capture": "captures/revolution.jpg",
-    "changement": 5,
+    "changement": 3,
     "blanc": false
   }
 }

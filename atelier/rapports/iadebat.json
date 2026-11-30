@@ -4,18 +4,19 @@
   "url": "https://alphabette.eu/apps/iadebat/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-11-29T10:14:37.692Z",
+  "date": "2026-11-30T11:29:11.947Z",
   "scores": {
     "douanier": 92,
     "pouce": 50,
     "opticien": 94,
-    "poids_plume": 89,
+    "poids_plume": 88,
     "phare": 83,
     "parapluie": 96
   },
-  "controle_technique": 78,
+  "controle_technique": 77,
   "note": 84,
   "apte": false,
+  "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
     "important": 1,
@@ -57,10 +58,10 @@
     {
       "agent": "pouce",
       "gravite": "conseil",
-      "titre": "Les bandeaux fixes cachent 52 % de l'écran",
+      "titre": "Les bandeaux fixes cachent 53 % de l'écran",
       "detail": "",
       "correction": "Réduis les barres fixes ou masque-les quand on fait défiler la page, pour laisser la place au contenu.",
-      "prompt": "Mon application web « IADÉBAT » a ce problème, relevé par un contrôle automatique : Les bandeaux fixes cachent 52 % de l'écran. Réduis les barres fixes ou masque-les quand on fait défiler la page, pour laisser la place au contenu. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « IADÉBAT » a ce problème, relevé par un contrôle automatique : Les bandeaux fixes cachent 53 % de l'écran. Réduis les barres fixes ou masque-les quand on fait défiler la page, pour laisser la place au contenu. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
@@ -104,19 +105,26 @@
     }
   ],
   "mesures": {
-    "poids_ko": 492,
-    "js_ko": 458,
-    "requetes": 22,
-    "dom": 485,
-    "ecoindex": 71.7,
-    "chargement_ms": 1094,
+    "poids_ko": 505,
+    "js_ko": 471,
+    "requetes": 25,
+    "dom": 499,
+    "ecoindex": 70.6,
+    "chargement_ms": 1569,
     "tiers": [
       "apis.google.com",
       "gen-lang-client-0692358943.firebaseapp.com",
       "googleapis.com"
     ],
     "traceurs": [],
-    "contraste_ok_pct": 95
+    "contraste_ok_pct": 95,
+    "contraste_aaa_pct": 95,
+    "accessibilite": {
+      "sans_alt": 0,
+      "sans_etiquette": 1,
+      "sans_nom": 0,
+      "focus_visible": 1
+    }
   },
   "plume": {
     "titre": "Iadébat — Table Ronde d'Intelligences Artificielles",
@@ -129,6 +137,7 @@
       "Laboratoire",
       "⭐ S’abonner",
       "♥",
+      "Partager cette appli",
       "BIG",
       "☀️",
       "🔊",
@@ -141,14 +150,13 @@
       "Fichier HTMLHTML",
       "Partager",
       "S'inscrire",
-      "Tarifs & BouquetTarifs15 € · 40 €",
-      "Compacter"
+      "Tarifs & BouquetTarifs15 € · 40 €"
     ],
     "debut": "α alphabette ▦ NEW ⭐ S’abonner IA Débat DÉBATS EN DIRECT ENTRE IA ♥ BIG ☀️ 🔊 ⋯ S'abonner A IADÉBAT DIRECT STUDIO DÉBAT ARCHIVES (0) HTML PARTAGER S'INSCRIRE TARIFS 15 € · 40 € DÉMOCRATIE & POUVOIR • SESSION 3 • Ton : Incisif COMPACTER LE SUJET DU DÉBAT Faut-il laisser l'IA gouverner nos décisions collectives ? Des algorithmes peuvent analyser des milliards de données pour optimiser les politiques publiques. Mais qui contrôle la machine ? Et qui décide pour l'humanité ? GRATUIT Accès immédiat · 0 € ✦ PREMIUM ChatGPT, Claude, Gemini… Modèles gratuits d'OpenRouter, sans clé ni compte · 10 débat(s) gratuit(s) restant(s) aujourd'hui. Chaque réplique indique le modèle qui l'a écrite. LANCER LE DÉ"
   },
   "temoin": {
     "capture": "captures/iadebat.jpg",
-    "changement": 28,
+    "changement": 2,
     "blanc": false
   }
 }
