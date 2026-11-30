@@ -1,8 +1,8 @@
 ## Le Concierge et L'Économe
 
-- ⚠️ **Certificat HTTPS illisible : proxilien.eu** — ECONNRESET
+- ⚠️ **Certificat HTTPS illisible : proxilien.eu** — ECONNREFUSED
   Vérifier dans l'espace OVH (Hébergement → Multisite) que le domaine est rattaché avec le SSL activé.
-- ⚠️ **Sauvegarde des avis arrêtée depuis 49 h** — dernier export : 2026-11-27T01:54:51Z
+- ⚠️ **Sauvegarde des avis arrêtée depuis 73 h** — dernier export : 2026-11-27T01:54:51Z
   Relancer le workflow « labo-avis » et vérifier que feedback.php répond.
 - ⚠️ **Crédit OpenRouter épuisé** — débats Premium offerts et Crash-Testeur Premium arrêtés ; le Mode Gratuit continue
   Ajouter du crédit sur https://openrouter.ai/settings/credits (10 $ suffisent pour lever la limite des modèles gratuits).
@@ -11,13 +11,13 @@
 
 | Domaine | Certificat (jours) | Nom de domaine (jours) |
 |---|---|---|
-| alphabette.eu | 79 | — (registre RDAP inconnu) |
-| alphabette.fr | 29 | 1035 |
-| atelier.alphabette.fr | 71 | — |
-| iadebat.alphabette.fr | 71 | — |
-| infosperso.alphabette.fr | 71 | — |
-| proxilien.alphabette.fr | 71 | — |
+| alphabette.eu | 78 | — (registre RDAP inconnu) |
+| alphabette.fr | 28 | 1034 |
+| atelier.alphabette.fr | 70 | — |
+| iadebat.alphabette.fr | 70 | — |
+| infosperso.alphabette.fr | 70 | — |
+| proxilien.alphabette.fr | 70 | — |
 | proxilien.eu | — | — (registre RDAP inconnu) |
-| proxilien.fr | 71 | 1035 |
+| proxilien.fr | 70 | 1034 |
 
 IA : 0 débat(s) gratuit(s), 0 Premium, 0 visiteur(s) aujourd'hui ; crédit : epuise.
