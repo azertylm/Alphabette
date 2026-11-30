@@ -1,6 +1,6 @@
 {
   "_aide": "Calculé par scripts/labo/gouvernance.mjs depuis data/labo/gouvernance.json. Publié sur alphabette.eu/api/labo/statuts.json. Ne pas modifier à la main.",
-  "genere_le": "2026-11-29T23:19:45.453Z",
+  "genere_le": "2026-11-30T16:51:16.676Z",
   "version": 1,
   "regle": {
     "titre": "Qui peut aller sur alphabette.fr ?",
@@ -45,8 +45,8 @@
     }
   },
   "compte": {
-    "incubation": 28,
-    "test_communautaire": 0,
+    "incubation": 24,
+    "test_communautaire": 4,
     "validee": 0
   },
   "apps": {
@@ -76,14 +76,18 @@
           ]
         },
         "accessibilite": {
-          "ok": false,
-          "mesure": null,
+          "ok": true,
+          "mesure": {
+            "contraste_aaa_pct": 98,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
-          "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
-          ]
+          "manque": []
         },
         "communaute": {
           "ok": false,
@@ -103,8 +107,7 @@
         }
       },
       "prochaine_etape": [
-        "0/3 contrôles quotidiens réussis cette semaine",
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "0/3 contrôles quotidiens réussis cette semaine"
       ]
     },
     "proxilien": {
@@ -134,12 +137,18 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 40,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 40 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -161,7 +170,7 @@
       },
       "prochaine_etape": [
         "0/3 contrôles quotidiens réussis cette semaine",
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 40 % des textes (objectif 95 %)"
       ]
     },
     "iadebat": {
@@ -191,12 +200,18 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 95,
+            "sans_alt": 0,
+            "sans_etiquette": 1,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "1 champ sans étiquette"
           ]
         },
         "communaute": {
@@ -218,7 +233,7 @@
       },
       "prochaine_etape": [
         "0/3 contrôles quotidiens réussis cette semaine",
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "1 champ sans étiquette"
       ]
     },
     "infos-perso": {
@@ -248,12 +263,20 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 76,
+            "sans_alt": 0,
+            "sans_etiquette": 1,
+            "sans_nom": 1,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 76 % des textes (objectif 95 %)",
+            "1 champ sans étiquette",
+            "1 bouton ou lien sans nom"
           ]
         },
         "communaute": {
@@ -275,7 +298,9 @@
       },
       "prochaine_etape": [
         "0/3 contrôles quotidiens réussis cette semaine",
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 76 % des textes (objectif 95 %)",
+        "1 champ sans étiquette",
+        "1 bouton ou lien sans nom"
       ]
     },
     "oeil-atelier": {
@@ -305,12 +330,18 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 78,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 78 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -332,7 +363,7 @@
       },
       "prochaine_etape": [
         "0/3 contrôles quotidiens réussis cette semaine",
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 78 % des textes (objectif 95 %)"
       ]
     },
     "france-service": {
@@ -362,12 +393,19 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 13,
+            "sans_alt": 0,
+            "sans_etiquette": 1,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 13 % des textes (objectif 95 %)",
+            "1 champ sans étiquette"
           ]
         },
         "communaute": {
@@ -389,7 +427,8 @@
       },
       "prochaine_etape": [
         "0/3 contrôles quotidiens réussis cette semaine",
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 13 % des textes (objectif 95 %)",
+        "1 champ sans étiquette"
       ]
     },
     "revolution": {
@@ -419,12 +458,18 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 88,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 88 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -446,7 +491,7 @@
       },
       "prochaine_etape": [
         "0/3 contrôles quotidiens réussis cette semaine",
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 88 % des textes (objectif 95 %)"
       ]
     },
     "bonplansenior": {
@@ -476,12 +521,18 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 83,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 83 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -503,7 +554,7 @@
       },
       "prochaine_etape": [
         "0/3 contrôles quotidiens réussis cette semaine",
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 83 % des textes (objectif 95 %)"
       ]
     },
     "frigoplacard": {
@@ -533,12 +584,18 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 79,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 79 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -560,7 +617,7 @@
       },
       "prochaine_etape": [
         "0/3 contrôles quotidiens réussis cette semaine",
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 79 % des textes (objectif 95 %)"
       ]
     },
     "bonplan": {
@@ -590,12 +647,18 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 80,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 80 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -617,7 +680,7 @@
       },
       "prochaine_etape": [
         "0/3 contrôles quotidiens réussis cette semaine",
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 80 % des textes (objectif 95 %)"
       ]
     },
     "ecobatisol": {
@@ -647,12 +710,18 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 91,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 91 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -674,7 +743,7 @@
       },
       "prochaine_etape": [
         "0/3 contrôles quotidiens réussis cette semaine",
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 91 % des textes (objectif 95 %)"
       ]
     },
     "promptmagic": {
@@ -704,12 +773,18 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 23,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 23 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -731,7 +806,7 @@
       },
       "prochaine_etape": [
         "0/3 contrôles quotidiens réussis cette semaine",
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 23 % des textes (objectif 95 %)"
       ]
     },
     "info": {
@@ -761,12 +836,19 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 19,
+            "sans_alt": 0,
+            "sans_etiquette": 1,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 19 % des textes (objectif 95 %)",
+            "1 champ sans étiquette"
           ]
         },
         "communaute": {
@@ -788,7 +870,8 @@
       },
       "prochaine_etape": [
         "0/3 contrôles quotidiens réussis cette semaine",
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 19 % des textes (objectif 95 %)",
+        "1 champ sans étiquette"
       ]
     },
     "wikicom": {
@@ -818,12 +901,18 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 86,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 0.92
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 86 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -845,7 +934,7 @@
       },
       "prochaine_etape": [
         "0/3 contrôles quotidiens réussis cette semaine",
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 86 % des textes (objectif 95 %)"
       ]
     },
     "dico-loufoque": {
@@ -862,7 +951,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 4,
+            "controles_aptes_7j": 5,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -873,12 +962,18 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 88,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 88 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -899,7 +994,7 @@
         }
       },
       "prochaine_etape": [
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 88 % des textes (objectif 95 %)"
       ]
     },
     "juste-chiffre": {
@@ -916,7 +1011,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 4,
+            "controles_aptes_7j": 5,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -927,12 +1022,18 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 88,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 88 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -953,7 +1054,7 @@
         }
       },
       "prochaine_etape": [
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 88 % des textes (objectif 95 %)"
       ]
     },
     "memo-meninges": {
@@ -970,7 +1071,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 4,
+            "controles_aptes_7j": 5,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -981,12 +1082,18 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 92,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 92 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -1007,7 +1114,7 @@
         }
       },
       "prochaine_etape": [
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 92 % des textes (objectif 95 %)"
       ]
     },
     "orbit": {
@@ -1070,7 +1177,7 @@
     "petits-jeux": {
       "id": "petits-jeux",
       "nom": "PETITS JEUX",
-      "statut": "incubation",
+      "statut": "test_communautaire",
       "proprietaire": true,
       "auteur": "Alphabette",
       "destination": "eu",
@@ -1081,7 +1188,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 4,
+            "controles_aptes_7j": 5,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -1091,14 +1198,18 @@
           "manque": []
         },
         "accessibilite": {
-          "ok": false,
-          "mesure": null,
+          "ok": true,
+          "mesure": {
+            "contraste_aaa_pct": 98,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
-          "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
-          ]
+          "manque": []
         },
         "communaute": {
           "ok": false,
@@ -1118,7 +1229,7 @@
         }
       },
       "prochaine_etape": [
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "0/10 avis positifs vérifiés"
       ]
     },
     "ou-cest": {
@@ -1135,7 +1246,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 4,
+            "controles_aptes_7j": 5,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -1146,12 +1257,18 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 89,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 89 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -1172,13 +1289,13 @@
         }
       },
       "prochaine_etape": [
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 89 % des textes (objectif 95 %)"
       ]
     },
     "podcasts": {
       "id": "podcasts",
       "nom": "PODCASTS",
-      "statut": "incubation",
+      "statut": "test_communautaire",
       "proprietaire": true,
       "auteur": "Alphabette",
       "destination": "eu",
@@ -1189,7 +1306,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 4,
+            "controles_aptes_7j": 5,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -1199,14 +1316,18 @@
           "manque": []
         },
         "accessibilite": {
-          "ok": false,
-          "mesure": null,
+          "ok": true,
+          "mesure": {
+            "contraste_aaa_pct": 99,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
-          "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
-          ]
+          "manque": []
         },
         "communaute": {
           "ok": false,
@@ -1226,7 +1347,7 @@
         }
       },
       "prochaine_etape": [
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "0/10 avis positifs vérifiés"
       ]
     },
     "ou-cest-france": {
@@ -1243,7 +1364,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 4,
+            "controles_aptes_7j": 5,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -1254,12 +1375,18 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 89,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 89 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -1280,7 +1407,7 @@
         }
       },
       "prochaine_etape": [
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 89 % des textes (objectif 95 %)"
       ]
     },
     "quiz-famille": {
@@ -1297,7 +1424,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 4,
+            "controles_aptes_7j": 5,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -1308,12 +1435,18 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 94,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 94 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -1334,13 +1467,13 @@
         }
       },
       "prochaine_etape": [
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 94 % des textes (objectif 95 %)"
       ]
     },
     "quiz-musique": {
       "id": "quiz-musique",
       "nom": "QUIZ MUSIQUE",
-      "statut": "incubation",
+      "statut": "test_communautaire",
       "proprietaire": true,
       "auteur": "Alphabette",
       "destination": "eu",
@@ -1351,7 +1484,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 4,
+            "controles_aptes_7j": 5,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -1361,14 +1494,18 @@
           "manque": []
         },
         "accessibilite": {
-          "ok": false,
-          "mesure": null,
+          "ok": true,
+          "mesure": {
+            "contraste_aaa_pct": 100,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
-          "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
-          ]
+          "manque": []
         },
         "communaute": {
           "ok": false,
@@ -1388,7 +1525,7 @@
         }
       },
       "prochaine_etape": [
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "0/10 avis positifs vérifiés"
       ]
     },
     "quiz-extraordinaires": {
@@ -1405,7 +1542,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 4,
+            "controles_aptes_7j": 5,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -1416,12 +1553,18 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 94,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 94 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -1442,7 +1585,7 @@
         }
       },
       "prochaine_etape": [
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 94 % des textes (objectif 95 %)"
       ]
     },
     "quiz-femmes": {
@@ -1459,7 +1602,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 4,
+            "controles_aptes_7j": 5,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -1470,12 +1613,18 @@
         },
         "accessibilite": {
           "ok": false,
-          "mesure": null,
+          "mesure": {
+            "contraste_aaa_pct": 94,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+            "contraste AAA sur 94 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -1496,7 +1645,7 @@
         }
       },
       "prochaine_etape": [
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "contraste AAA sur 94 % des textes (objectif 95 %)"
       ]
     },
     "omnistat": {
@@ -1525,14 +1674,18 @@
           ]
         },
         "accessibilite": {
-          "ok": false,
-          "mesure": null,
+          "ok": true,
+          "mesure": {
+            "contraste_aaa_pct": 98,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
-          "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
-          ]
+          "manque": []
         },
         "communaute": {
           "ok": false,
@@ -1552,14 +1705,13 @@
         }
       },
       "prochaine_etape": [
-        "0/3 contrôles quotidiens réussis cette semaine",
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "0/3 contrôles quotidiens réussis cette semaine"
       ]
     },
     "c-tranche-vite": {
       "id": "c-tranche-vite",
       "nom": "Tranche-Vite",
-      "statut": "incubation",
+      "statut": "test_communautaire",
       "proprietaire": true,
       "auteur": "Alphabette",
       "destination": "eu",
@@ -1570,7 +1722,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 4,
+            "controles_aptes_7j": 5,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -1580,14 +1732,18 @@
           "manque": []
         },
         "accessibilite": {
-          "ok": false,
-          "mesure": null,
+          "ok": true,
+          "mesure": {
+            "contraste_aaa_pct": 100,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
           "seuil": {
             "contraste_aaa_pct": 95
           },
-          "manque": [
-            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
-          ]
+          "manque": []
         },
         "communaute": {
           "ok": false,
@@ -1607,7 +1763,7 @@
         }
       },
       "prochaine_etape": [
-        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+        "0/10 avis positifs vérifiés"
       ]
     }
   }
