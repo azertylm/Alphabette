@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-11-29T09:21:38.202Z",
+  "genere_le": "2026-11-30T10:31:59.490Z",
   "base": "https://alphabette.eu",
   "agent": "Agent Chaos",
   "apps": [
@@ -7,13 +7,36 @@
       "app_id": "info",
       "nom": "ALPHABETTE INFO",
       "url": "https://alphabette.eu/info.html",
-      "anomalies": []
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "chargement",
+          "detail": "Défilement horizontal de 3px à 280px de large",
+          "elements": [
+            "button.ab-pico (283px)"
+          ],
+          "ecran": "280x653",
+          "ticket": "[Agent Chaos] ALPHABETTE INFO — debordement (chargement, 280x653) : Défilement horizontal de 3px à 280px de large"
+        }
+      ]
     },
     {
       "app_id": "bonplan",
       "nom": "BON PLAN",
       "url": "https://alphabette.eu/apps/bonplan/",
-      "anomalies": []
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "chargement",
+          "detail": "Défilement horizontal de 3px à 280px de large",
+          "elements": [
+            "button.ab-pico (283px)",
+            "button.btn (329px)"
+          ],
+          "ecran": "280x653",
+          "ticket": "[Agent Chaos] BON PLAN — debordement (chargement, 280x653) : Défilement horizontal de 3px à 280px de large"
+        }
+      ]
     },
     {
       "app_id": "ecobatisol",
@@ -25,7 +48,18 @@
       "app_id": "quiz-femmes",
       "nom": "FEMMES EXTRAORDINAIRES",
       "url": "https://alphabette.eu/quiz-femmes/",
-      "anomalies": []
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "chargement",
+          "detail": "Défilement horizontal de 3px à 280px de large",
+          "elements": [
+            "button.ab-pico (283px)"
+          ],
+          "ecran": "280x653",
+          "ticket": "[Agent Chaos] FEMMES EXTRAORDINAIRES — debordement (chargement, 280x653) : Défilement horizontal de 3px à 280px de large"
+        }
+      ]
     },
     {
       "app_id": "frigoplacard",
@@ -37,7 +71,18 @@
       "app_id": "quiz-extraordinaires",
       "nom": "GENS EXTRAORDINAIRES",
       "url": "https://alphabette.eu/quiz-extraordinaires/",
-      "anomalies": []
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "chargement",
+          "detail": "Défilement horizontal de 3px à 280px de large",
+          "elements": [
+            "button.ab-pico (283px)"
+          ],
+          "ecran": "280x653",
+          "ticket": "[Agent Chaos] GENS EXTRAORDINAIRES — debordement (chargement, 280x653) : Défilement horizontal de 3px à 280px de large"
+        }
+      ]
     },
     {
       "app_id": "goat-chevre-the-king",
@@ -49,13 +94,36 @@
       "app_id": "iadebat",
       "nom": "IADÉBAT",
       "url": "https://alphabette.eu/apps/iadebat/",
-      "anomalies": []
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "chargement",
+          "detail": "Défilement horizontal de 3px à 280px de large",
+          "elements": [
+            "button.ab-pico (283px)"
+          ],
+          "ecran": "280x653",
+          "ticket": "[Agent Chaos] IADÉBAT — debordement (chargement, 280x653) : Défilement horizontal de 3px à 280px de large"
+        }
+      ]
     },
     {
       "app_id": "infos-perso",
       "nom": "INFOS PERSO",
       "url": "https://alphabette.eu/apps/infosperso/",
-      "anomalies": []
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "rage-click",
+          "detail": "Défilement horizontal de 34px à 320px de large",
+          "elements": [
+            "button.ab-pico (354px)",
+            "div.ab-octet__bulle (385px)"
+          ],
+          "ecran": "320x568",
+          "ticket": "[Agent Chaos] INFOS PERSO — debordement (rage-click, 320x568) : Défilement horizontal de 34px à 320px de large"
+        }
+      ]
     },
     {
       "app_id": "oeil-atelier",
@@ -67,19 +135,52 @@
       "app_id": "dico-loufoque",
       "nom": "LE DICO LOUFOQUE",
       "url": "https://alphabette.eu/dico-loufoque/",
-      "anomalies": []
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "chargement",
+          "detail": "Défilement horizontal de 3px à 280px de large",
+          "elements": [
+            "button.ab-pico (283px)"
+          ],
+          "ecran": "280x653",
+          "ticket": "[Agent Chaos] LE DICO LOUFOQUE — debordement (chargement, 280x653) : Défilement horizontal de 3px à 280px de large"
+        }
+      ]
     },
     {
       "app_id": "juste-chiffre",
       "nom": "LE JUSTE CHIFFRE",
       "url": "https://alphabette.eu/juste-chiffre/",
-      "anomalies": []
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "chargement",
+          "detail": "Défilement horizontal de 3px à 280px de large",
+          "elements": [
+            "button.ab-pico (283px)"
+          ],
+          "ecran": "280x653",
+          "ticket": "[Agent Chaos] LE JUSTE CHIFFRE — debordement (chargement, 280x653) : Défilement horizontal de 3px à 280px de large"
+        }
+      ]
     },
     {
       "app_id": "memo-meninges",
       "nom": "MÉMO-MÉNINGES",
       "url": "https://alphabette.eu/memo-meninges/",
-      "anomalies": []
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "chargement",
+          "detail": "Défilement horizontal de 3px à 280px de large",
+          "elements": [
+            "button.ab-pico (283px)"
+          ],
+          "ecran": "280x653",
+          "ticket": "[Agent Chaos] MÉMO-MÉNINGES — debordement (chargement, 280x653) : Défilement horizontal de 3px à 280px de large"
+        }
+      ]
     },
     {
       "app_id": "omnistat",
@@ -97,25 +198,69 @@
       "app_id": "ou-cest",
       "nom": "OÙ C'EST ?",
       "url": "https://alphabette.eu/ou-cest/",
-      "anomalies": []
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "chargement",
+          "detail": "Défilement horizontal de 3px à 280px de large",
+          "elements": [
+            "button.ab-pico (283px)"
+          ],
+          "ecran": "280x653",
+          "ticket": "[Agent Chaos] OÙ C'EST ? — debordement (chargement, 280x653) : Défilement horizontal de 3px à 280px de large"
+        }
+      ]
     },
     {
       "app_id": "ou-cest-france",
       "nom": "OÙ C'EST EN FRANCE ?",
       "url": "https://alphabette.eu/ou-cest-france/",
-      "anomalies": []
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "chargement",
+          "detail": "Défilement horizontal de 3px à 280px de large",
+          "elements": [
+            "button.ab-pico (283px)"
+          ],
+          "ecran": "280x653",
+          "ticket": "[Agent Chaos] OÙ C'EST EN FRANCE ? — debordement (chargement, 280x653) : Défilement horizontal de 3px à 280px de large"
+        }
+      ]
     },
     {
       "app_id": "petits-jeux",
       "nom": "PETITS JEUX",
       "url": "https://alphabette.eu/petits-jeux/",
-      "anomalies": []
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "chargement",
+          "detail": "Défilement horizontal de 3px à 280px de large",
+          "elements": [
+            "button.ab-pico (283px)"
+          ],
+          "ecran": "280x653",
+          "ticket": "[Agent Chaos] PETITS JEUX — debordement (chargement, 280x653) : Défilement horizontal de 3px à 280px de large"
+        }
+      ]
     },
     {
       "app_id": "podcasts",
       "nom": "PODCASTS",
       "url": "https://alphabette.eu/podcasts/",
-      "anomalies": []
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "chargement",
+          "detail": "Défilement horizontal de 3px à 280px de large",
+          "elements": [
+            "button.ab-pico (283px)"
+          ],
+          "ecran": "280x653",
+          "ticket": "[Agent Chaos] PODCASTS — debordement (chargement, 280x653) : Défilement horizontal de 3px à 280px de large"
+        }
+      ]
     },
     {
       "app_id": "promptmagic",
@@ -133,13 +278,35 @@
       "app_id": "quiz-famille",
       "nom": "QUIZ EN FAMILLE",
       "url": "https://alphabette.eu/quiz-famille/",
-      "anomalies": []
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "chargement",
+          "detail": "Défilement horizontal de 3px à 280px de large",
+          "elements": [
+            "button.ab-pico (283px)"
+          ],
+          "ecran": "280x653",
+          "ticket": "[Agent Chaos] QUIZ EN FAMILLE — debordement (chargement, 280x653) : Défilement horizontal de 3px à 280px de large"
+        }
+      ]
     },
     {
       "app_id": "quiz-musique",
       "nom": "QUIZ MUSIQUE",
       "url": "https://alphabette.eu/quiz-musique/",
-      "anomalies": []
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "chargement",
+          "detail": "Défilement horizontal de 3px à 280px de large",
+          "elements": [
+            "button.ab-pico (283px)"
+          ],
+          "ecran": "280x653",
+          "ticket": "[Agent Chaos] QUIZ MUSIQUE — debordement (chargement, 280x653) : Défilement horizontal de 3px à 280px de large"
+        }
+      ]
     },
     {
       "app_id": "revolution",
@@ -163,13 +330,37 @@
       "app_id": "wikicom",
       "nom": "WIKICOM",
       "url": "https://alphabette.eu/wikicom/",
-      "anomalies": []
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "chargement",
+          "detail": "Défilement horizontal de 3px à 280px de large",
+          "elements": [
+            "button.ab-pico (283px)",
+            "button.action-pill-btn (302px)",
+            "div.modal-box (287px)"
+          ],
+          "ecran": "280x653",
+          "ticket": "[Agent Chaos] WIKICOM — debordement (chargement, 280x653) : Défilement horizontal de 3px à 280px de large"
+        }
+      ]
     },
     {
       "app_id": "crash-testeur",
       "nom": "Le Crash-Testeur",
       "url": "https://alphabette.eu/crash-testeur/",
-      "anomalies": []
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "chargement",
+          "detail": "Défilement horizontal de 3px à 280px de large",
+          "elements": [
+            "button.ab-pico (283px)"
+          ],
+          "ecran": "280x653",
+          "ticket": "[Agent Chaos] Le Crash-Testeur — debordement (chargement, 280x653) : Défilement horizontal de 3px à 280px de large"
+        }
+      ]
     },
     {
       "app_id": "c-tranche-vite",
@@ -178,5 +369,5 @@
       "anomalies": []
     }
   ],
-  "total": 0
+  "total": 17
 }
