@@ -242,6 +242,17 @@
       @media (max-width: 560px) { .search-box .btn-go { display: none; } }
       html[data-ab-taille="grand"] .search-box .btn-go, html[data-ab-taille="tres-grand"] .search-box .btn-go { display: none; }
       html { overflow-x: clip; }
+      /* Téléphone et BIG : la barre du Créateur de Packs et les fenêtres tiennent dans l'écran (Agent Chaos, 30/11). */
+      #pack-bar { width: max-content; max-width: calc((100vw - 16px) / var(--ab-zoom, 1)); flex-wrap: wrap; justify-content: center; }
+      #pack-bar:not(.show) { visibility: hidden; } /* sur deux lignes, bottom:-80px ne la cache plus entièrement */
+      .modal-overlay { grid-template-columns: minmax(0, 1fr); }
+      .modal-box { min-width: 0; max-height: calc((100dvh - 40px) / var(--ab-zoom, 1)); overflow-y: auto; }
+      .modal-actions { flex-wrap: wrap; }
+      @media (max-width: 480px) {
+        #pack-bar { gap: 8px; padding: 10px 14px; border-radius: 24px; }
+        .modal-overlay { padding: 12px; }
+        .modal-box { padding: 18px; }
+      }
       .section-head { flex-wrap: wrap; gap: 8px; }
       .section-head .count { flex-wrap: wrap; }
     </style>

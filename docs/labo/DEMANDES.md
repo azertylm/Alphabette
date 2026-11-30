@@ -3,6 +3,52 @@
 Écrites par le cycle du laboratoire (`/cycle-labo`) : demandes de Niveau 2 et propositions de transfert vers
 alphabette.fr. Réponse dans n'importe quelle conversation : « oui pour fb_… » ou « non pour fb_… (raison) ».
 
+## 30/11/2026 — Passage quotidien : la barre commune déborde depuis le bouton « Partager » (correctif prêt, ton ordre), 5 corrections faites
+
+### ⏳ Attend ton ordre — Barre commune : les 6 boutons sortent de l'écran (16 anomalies de l'Agent Chaos)
+- **Résumé** : depuis l'ajout du bouton « Partager » (29/11), la barre du haut dépasse de 3 px à 280 px sur 16 pages
+  du Laboratoire. En mode BIG c'est bien pire : jusqu'à 71 px en « Grande » à 280 px, 31 px à 320 px, 41 px à 360 px.
+  La bulle d'Octet sort aussi de l'écran en BIG (c'est l'anomalie d'Info Perso, appli en pause, non touchée).
+- **Mon avis critique** : vrai défaut, et il touche d'abord les personnes qui agrandissent le texte (BIG), notre
+  public prioritaire. La cause : les règles de « petit écran » ne voient pas le zoom BIG. Le correctif mesure la place
+  réelle de la barre ; les boutons restent assez grands au doigt (le zoom les agrandit). Cette barre sert aussi
+  alphabette.fr : je ne publie pas sans toi.
+- **Ce que j'ai fait** : correctif préparé et testé (0 débordement de 280 à 600 px dans les 3 tailles BIG, menu ⋯,
+  fenêtre Partager et masquage au défilement vérifiés), validé par qa-verifier :
+  [docs/labo/correctifs/](https://github.com/azertylm/alphabette/tree/main/docs/labo/correctifs).
+  **Pour l'appliquer, dis-moi : « OK pour appliquer le correctif de la barre commune du 30/11 ».**
+
+### ✅ Fait — Bon Plan : la fenêtre « Réglages » tient dans l'écran (Agent Chaos, Niveau 1)
+- **Résumé** : à 280 et 320 px, le bouton « Enregistrer » de la clé IA sortait de l'écran, sans moyen de l'atteindre.
+- **Mon avis critique** : bloquant pour régler la clé sur un petit téléphone. Au passage, le service worker de Bon Plan
+  effaçait à chaque mise à jour le hors-ligne des autres applis d'alphabette.eu : corrigé aussi.
+- **Ce que j'ai fait** : bouton qui passe sous le champ ; [commit c3b7173](https://github.com/azertylm/bonplan-alphabette.fr/commit/c3b717378150c3227a67781508e51107de3b00fc),
+  [Bon Plan](https://alphabette.eu/apps/bonplan/). « OK pour publier » de qa-verifier.
+
+### ✅ Fait — Wikicom (copie du Laboratoire) : barre « Créateur de Pack » et fenêtres dans l'écran (Agent Chaos, Niveau 1)
+- **Résumé** : la barre du Créateur de Pack (340 px de large) était coupée des deux côtés sur téléphone ; les fenêtres
+  « Ajouter » et « Note » sortaient de l'écran en BIG.
+- **Mon avis critique** : 1re version refusée par qa-verifier (la barre cachée dépassait en bas de l'écran) ; la 2e est
+  bonne. Seule la copie d'alphabette.eu est changée ; Wikicom sur alphabette.fr reste figé.
+- **Ce que j'ai fait** : [Wikicom](https://alphabette.eu/wikicom/), dans le commit « Labo : cycle du 2026-11-30 » du hub.
+
+### ✅ Fait — Pollinisation : 3 applis installables ouvraient l'accueil du Labo au lieu de l'appli
+- **Résumé** : Goat, Révolution et Frigo-Placard avaient un manifeste en « / » : une fois installées depuis
+  alphabette.eu, elles s'ouvraient sur l'accueil du hub.
+- **Mon avis critique** : même famille de défaut que celui de Bon Plan (applis installables) ; correction sans risque,
+  identique à la racine d'un domaine propre.
+- **Ce que j'ai fait** : chemins en « ./ » ; [Goat 3ee079a](https://github.com/azertylm/goatchevretheking.alphabette.fr/commit/3ee079a1c0c880788463b07dd2c84a8d5ae09b23),
+  [Révolution 304ee8a](https://github.com/azertylm/revolution.alphabette.fr/commit/304ee8ad31a17c439fc4c5fe4317e6b0039b9c93),
+  [Frigo-Placard 573919e](https://github.com/azertylm/frigoplacard-alphabette.fr/commit/573919e1f8e20483bcb52f803a2f596e260f2b87).
+
+### Pour information
+- 0 avis nouveau à trier, 0 rejeté, 0 Niveau 2, aucune réponse nouvelle dans `autorisations.json`.
+- Repéré, pas encore corrigé : en BIG « Très grande » à 280-320 px, le contenu de quelques pages du hub dépasse
+  (Podcasts, Mémo-Méninges, Dico loufoque, Petits jeux, quiz Femmes / Gens extraordinaires). À reprendre au prochain passage.
+- Alerte « sauvegarde des avis arrêtée depuis 73 h » du Concierge : fausse alerte (le robot tourne, il n'y a juste
+  pas d'avis nouveau). Crédit OpenRouter toujours épuisé ([ajouter du crédit](https://openrouter.ai/settings/credits)).
+- alphabette.eu n'est pas joignable depuis la tâche planifiée : vérification en ligne par l'Agent Chaos de cette nuit.
+
 ## 27/11/2026 (soir) — Passage quotidien : Orbit réparé en ligne, 2 corrections de l'Atelier qualité, rien n'attend ton ordre
 
 ### ✅ Fait — Orbit : les 2 anomalies de l'Agent Chaos ont disparu en ligne
