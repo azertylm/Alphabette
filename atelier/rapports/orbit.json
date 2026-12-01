@@ -4,12 +4,12 @@
   "url": "https://alphabette.eu/orbit/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-11-30T11:29:54.047Z",
+  "date": "2026-12-01T19:10:38.818Z",
   "scores": {
     "douanier": 92,
     "pouce": 60,
     "opticien": 73,
-    "poids_plume": 74,
+    "poids_plume": 73,
     "phare": 80,
     "parapluie": 88
   },
@@ -58,10 +58,10 @@
     {
       "agent": "douanier",
       "gravite": "conseil",
-      "titre": "Appels vers 7 services tiers non déclarés",
-      "detail": "gstatic.com, accounts.google.com, i.ytimg.com, apis.google.com, gen-lang-client-0151337684.firebaseapp.com, googleapis.com",
+      "titre": "Appels vers 8 services tiers non déclarés",
+      "detail": "gstatic.com, accounts.google.com, i.ytimg.com, apis.google.com, google.com, gen-lang-client-0151337684.firebaseapp.com",
       "correction": "Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle.",
-      "prompt": "Mon application web « ORBIT » a ce problème, relevé par un contrôle automatique : Appels vers 7 services tiers non déclarés (gstatic.com, accounts.google.com, i.ytimg.com, apis.google.com, gen-lang-client-0151337684.firebaseapp.com, googleapis.com). Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « ORBIT » a ce problème, relevé par un contrôle automatique : Appels vers 8 services tiers non déclarés (gstatic.com, accounts.google.com, i.ytimg.com, apis.google.com, google.com, gen-lang-client-0151337684.firebaseapp.com). Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
@@ -137,12 +137,12 @@
     }
   ],
   "mesures": {
-    "poids_ko": 940,
+    "poids_ko": 941,
     "js_ko": 790,
-    "requetes": 27,
+    "requetes": 29,
     "dom": 749,
-    "ecoindex": 58.9,
-    "chargement_ms": 1592,
+    "ecoindex": 58.5,
+    "chargement_ms": 1296,
     "tiers": [
       "fonts.googleapis.com",
       "gstatic.com",
@@ -150,6 +150,7 @@
       "i.ytimg.com",
       "fonts.gstatic.com",
       "apis.google.com",
+      "google.com",
       "gen-lang-client-0151337684.firebaseapp.com",
       "googleapis.com",
       "firestore.googleapis.com"

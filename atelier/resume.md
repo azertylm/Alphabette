@@ -4,7 +4,7 @@
 |---|---|---|---|---|
 | ALPHABETTE INFO | 78/100 | 72/100 | 0 | 2 |
 | BON PLAN | 82/100 | 75/100 | 0 | 2 |
-| ÉCOBÂTISOL | 87/100 | 81/100 | 0 | 2 |
+| ÉCOBÂTISOL | 88/100 | 82/100 | 0 | 2 |
 | FEMMES EXTRAORDINAIRES | 94/100 | 98/100 | 0 | 0 |
 | FRIGO-PLACARD | 85/100 | 83/100 | 0 | 1 |
 | GENS EXTRAORDINAIRES | 93/100 | 98/100 | 0 | 0 |
@@ -26,8 +26,8 @@
 | QUIZ EN FAMILLE | 95/100 | 98/100 | 0 | 0 |
 | QUIZ MUSIQUE | 94/100 | 98/100 | 0 | 0 |
 | RÉVOLUTION | 85/100 | 79/100 | 0 | 2 |
-| SENIOR BON PLAN | 86/100 | 81/100 | 0 | 1 |
+| SENIOR BON PLAN | 87/100 | 81/100 | 0 | 1 |
 | SERVICE FRANCE | 80/100 | 66/100 | 0 | 3 |
-| WIKICOM | 85/100 | 80/100 | 0 | 2 |
+| WIKICOM | 86/100 | 80/100 | 0 | 2 |
 | Le Crash-Testeur | 92/100 | 95/100 | 0 | 2 |
 | Tranche-Vite | 100/100 | 99/100 | 0 | 0 |

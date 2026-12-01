@@ -4,7 +4,7 @@
   "url": "https://alphabette.eu/apps/infosperso/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-11-30T11:29:17.037Z",
+  "date": "2026-12-01T19:10:04.067Z",
   "scores": {
     "douanier": 92,
     "pouce": 50,
@@ -50,18 +50,18 @@
     {
       "agent": "poids_plume",
       "gravite": "important",
-      "titre": "Page très lourde (2.3 Mo au chargement)",
+      "titre": "Page très lourde (2.5 Mo au chargement)",
       "detail": "",
       "correction": "Allège la page d'accueil : images compressées (WebP, 1 200 px de large au plus), bibliothèques inutiles retirées, chargement différé du reste.",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Page très lourde (2.3 Mo au chargement). Allège la page d'accueil : images compressées (WebP, 1 200 px de large au plus), bibliothèques inutiles retirées, chargement différé du reste. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Page très lourde (2.5 Mo au chargement). Allège la page d'accueil : images compressées (WebP, 1 200 px de large au plus), bibliothèques inutiles retirées, chargement différé du reste. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "poids_plume",
       "gravite": "important",
-      "titre": "Chargement lent (7.6 s)",
+      "titre": "Chargement lent (7.4 s)",
       "detail": "",
       "correction": "Affiche l'essentiel tout de suite : moins de scripts au démarrage, images différées (loading=\"lazy\").",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Chargement lent (7.6 s). Affiche l'essentiel tout de suite : moins de scripts au démarrage, images différées (loading=\"lazy\"). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Chargement lent (7.4 s). Affiche l'essentiel tout de suite : moins de scripts au démarrage, images différées (loading=\"lazy\"). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "douanier",
@@ -74,10 +74,10 @@
     {
       "agent": "douanier",
       "gravite": "conseil",
-      "titre": "Appels vers 8 services tiers non déclarés",
-      "detail": "apis.google.com, images.unsplash.com, io-fsly-bfmtv.cdn.nextradiotv.com, img.lemde.fr, gen-lang-client-0692358943.firebaseapp.com, i.f1g.fr",
+      "titre": "Appels vers 7 services tiers non déclarés",
+      "detail": "apis.google.com, i.f1g.fr, io-fsly-bfmtv.cdn.nextradiotv.com, franceinfo.fr, gen-lang-client-0692358943.firebaseapp.com, firestore.googleapis.com",
       "correction": "Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle.",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Appels vers 8 services tiers non déclarés (apis.google.com, images.unsplash.com, io-fsly-bfmtv.cdn.nextradiotv.com, img.lemde.fr, gen-lang-client-0692358943.firebaseapp.com, i.f1g.fr). Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Appels vers 7 services tiers non déclarés (apis.google.com, i.f1g.fr, io-fsly-bfmtv.cdn.nextradiotv.com, franceinfo.fr, gen-lang-client-0692358943.firebaseapp.com, firestore.googleapis.com). Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
@@ -114,10 +114,10 @@
     {
       "agent": "poids_plume",
       "gravite": "conseil",
-      "titre": "1 image de plus de 300 Ko",
-      "detail": "i.f1g.[masqué].jpg (497 Ko)",
+      "titre": "2 images de plus de 300 Ko",
+      "detail": "i.f1g.[masqué].JPG (396 Ko), i.f1g.[masqué].jpg (353 Ko)",
       "correction": "Recompresse ces images (WebP ou AVIF, largeur adaptée à l'écran).",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 1 image de plus de 300 Ko (i.f1g.[masqué].jpg (497 Ko)). Recompresse ces images (WebP ou AVIF, largeur adaptée à l'écran). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 2 images de plus de 300 Ko (i.f1g.[masqué].JPG (396 Ko), i.f1g.[masqué].jpg (353 Ko)). Recompresse ces images (WebP ou AVIF, largeur adaptée à l'écran). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "poids_plume",
@@ -169,23 +169,22 @@
     }
   ],
   "mesures": {
-    "poids_ko": 2380,
+    "poids_ko": 2605,
     "js_ko": 852,
     "requetes": 39,
     "dom": 2112,
-    "ecoindex": 34.7,
-    "chargement_ms": 7608,
+    "ecoindex": 34.2,
+    "chargement_ms": 7368,
     "tiers": [
       "fonts.googleapis.com",
       "fonts.gstatic.com",
       "apis.google.com",
-      "images.unsplash.com",
-      "io-fsly-bfmtv.cdn.nextradiotv.com",
-      "img.lemde.fr",
-      "gen-lang-client-0692358943.firebaseapp.com",
       "i.f1g.fr",
-      "googleapis.com",
-      "firestore.googleapis.com"
+      "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "franceinfo.fr",
+      "gen-lang-client-0692358943.firebaseapp.com",
+      "firestore.googleapis.com",
+      "googleapis.com"
     ],
     "traceurs": [],
     "contraste_ok_pct": 76,
@@ -223,11 +222,11 @@
       "Simulateur de rentabilitéPoint Mort",
       "L'Œil de l'AtelierChantiers"
     ],
-    "debut": "α alphabette ▦ NEW ⭐ S’abonner Info Perso VOS INFOS, À VOTRE FAÇON ♥ BIG ☀️ 🔊 ⋯ IA : votre clé API Info Perso Clé NAVIGATION Mon flux d'actualités Articles sauvegardés 0 Mon Compte & Synchro MOBILE Simulateur de rentabilité Point Mort L'Œil de l'Atelier Chantiers Abonnements Suite 15€ / 40€ Tarifs & soutien Bientôt Clé API Mistral Clé à ajouter CATÉGORIES IA Technologie Culture Local / Occitanie Design Économie Médias TAGS ACTIFS #Claude API #LLM #Occitanie #Startup #React #OpenAI #Benchmark #Design Actualiser le flux Découvrir toutes les applications sur alphabette.fr ↗ Réglages Score Récents Live (255) ≤5 Photo Standard RSS 🎭 HUMEUR DE PLUME (7 STYLES) : ✍️ Humain 😄 Humour 🌶️ Sarcastiq"
+    "debut": "α alphabette ▦ NEW ⭐ S’abonner Info Perso VOS INFOS, À VOTRE FAÇON ♥ BIG ☀️ 🔊 ⋯ IA : votre clé API Info Perso Clé NAVIGATION Mon flux d'actualités Articles sauvegardés 0 Mon Compte & Synchro MOBILE Simulateur de rentabilité Point Mort L'Œil de l'Atelier Chantiers Abonnements Suite 15€ / 40€ Tarifs & soutien Bientôt Clé API Mistral Clé à ajouter CATÉGORIES IA Technologie Culture Local / Occitanie Design Économie Médias TAGS ACTIFS #Claude API #LLM #Occitanie #Startup #React #OpenAI #Benchmark #Design Actualiser le flux Découvrir toutes les applications sur alphabette.fr ↗ Réglages Score Récents Live (253) ≤5 Photo Standard RSS 🎭 HUMEUR DE PLUME (7 STYLES) : ✍️ Humain 😄 Humour 🌶️ Sarcastiq"
   },
   "temoin": {
     "capture": "captures/infos-perso.jpg",
-    "changement": 19,
+    "changement": 6,
     "blanc": false
   }
 }
