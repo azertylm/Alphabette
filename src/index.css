@@ -594,8 +594,18 @@ html[data-ab-theme='nuit'] .carte-labo .carte-labo__avis-bouton { color: var(--p
 @media (max-width: 22rem) { .carte-labo__vignette { width: 60px; height: 60px; } }
 html[data-ab-density='large'] .carte-labo__actions, html[data-ab-density='xlarge'] .carte-labo__actions { flex-wrap: wrap; }
 html[data-ab-density='large'] .carte-labo__tiroir-titre, html[data-ab-density='xlarge'] .carte-labo__tiroir-titre { white-space: normal; }
-/* La barre flottante (⚙, Pause / Masquer) ne recouvre jamais la dernière carte ni son bouton d'avis. */
-:root[data-univers='labo'] .accueil, html[data-ab-theme] .accueil:has(.accueil__tuiles--labo) { padding-bottom: 110px; }
+/* alphabette.eu : plus aucun bouton flottant en bas (⚙ et Pause / Masquer sont dans le menu « … »), la dernière carte reste libre. */
+:root[data-univers='labo'] .accueil, html[data-ab-theme] .accueil:has(.accueil__tuiles--labo) { padding-bottom: 2rem; }
+
+/* Jauge de passage vers alphabette.eu → .fr : une ligne de texte + une barre fine, chiffres réels. */
+.carte-labo__jauge { display: flex; flex-direction: column; gap: 0.3rem; }
+.carte-labo__jauge-texte { margin: 0; font-size: 0.9rem; font-weight: 700; line-height: 1.3; color: var(--acc-encre); }
+.carte-labo__jauge-piste { position: relative; width: 100%; min-height: 0.6rem; border-radius: 999px; border: 2px solid var(--acc); background: var(--acc-carte); overflow: hidden; }
+.carte-labo__jauge-barre { min-height: 0.6rem; background: var(--acc); border-radius: 999px; transition: width 0.4s ease; }
+@media (prefers-reduced-motion: reduce) { .carte-labo__jauge-barre { transition: none; } }
+/* Preuve d'impact : ce que les retours ont déjà changé (2 lignes au plus, fermée par le tiroir « Détails Labo » si besoin). */
+.carte-labo__impact { margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 0.92rem; line-height: 1.35; }
+.carte-labo__impact-date { opacity: 1; font-weight: 400; }
 
 /* Promesse du Labo, une phrase, sous la bannière (alphabette.eu). */
 .accueil__promesse-labo { margin: 0.75rem 0 0; font-size: 1.05rem; line-height: 1.4; font-weight: 700; color: var(--acc-encre); max-width: 46rem; }

@@ -10,7 +10,7 @@ import { BoiteIdees } from '../labo/BoiteIdees';
 import { CarteLabo } from '../labo/CarteLabo';
 import { Signaler } from '../labo/Signaler';
 import { chargerSoutiens, dejaSoutenu, soutenir } from '../labo/collectif';
-import { BadgeMetal, CarteSquelette, EcranVide, FioleLabo, NutriBadge, celebrerSiNouveau, cleCategorie, resultatPour, useNutri } from '@alphabette/shell';
+import { installerRetourTest, BadgeMetal, CarteSquelette, EcranVide, FioleLabo, NutriBadge, celebrerSiNouveau, cleCategorie, resultatPour, useNutri } from '@alphabette/shell';
 import { SurprendsMoi } from './SurprendsMoi';
 import { CommentCaMarche } from './CommentCaMarche';
 
@@ -108,7 +108,8 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
     if (!MODE_LABO) return undefined;
     const maj = () => { chargerAvis(); };
     window.addEventListener('alphabette:avis-envoye', maj);
-    return () => window.removeEventListener('alphabette:avis-envoye', maj);
+    const retour = installerRetourTest(); // bulle d'Octet, une seule fois, au retour d'un test
+    return () => { window.removeEventListener('alphabette:avis-envoye', maj); retour(); };
   }, []);
   // Collectif (alphabette.eu) : filtres, soutiens, proposition d'application.
   const [filtre, setFiltre] = useState<FiltreCollectif>('toutes');

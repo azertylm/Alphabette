@@ -1,7 +1,7 @@
 import React from 'react';
 import type { RegistryApp } from '../types';
 import { RegistryIcon } from '../components/RegistryIcon';
-import { BadgeMetal, FioleLabo, NutriBadge, NutriFiche } from '@alphabette/shell';
+import { BadgeMetal, NutriBadge, NutriFiche, noterTest } from '@alphabette/shell';
 import type { ResultatNutri } from '@alphabette/shell';
 import { GouvernanceFiche, PastilleStatut } from './GouvernanceFiche';
 import { LaboAvis } from './LaboAvis';
@@ -44,6 +44,22 @@ export interface CarteLaboProps {
   onAvantApres: () => void;
   onSignaler: () => void;
 }
+
+/** Une ligne : « 2 / 10 avis pour passer sur alphabette.fr » + barre. Le chiffre est le nombre réel d'avis positifs (4-5 étoiles) reçus. */
+const JaugePassage: React.FC<{ positifs: number; seuil: number }> = ({ positifs, seuil }) => {
+  const n = Math.max(0, Math.min(positifs, seuil));
+  const atteint = positifs >= seuil;
+  const texte = atteint ? `✓ ${seuil} / ${seuil} avis : prête à passer sur alphabette.fr` : `${n} / ${seuil} avis pour passer sur alphabette.fr`;
+  return (
+    <div className="carte-labo__jauge">
+      <p className="carte-labo__jauge-texte" id={`jauge-${n}-${seuil}`}>{texte}</p>
+      <div className="carte-labo__jauge-piste" role="progressbar" aria-valuemin={0} aria-valuemax={seuil} aria-valuenow={n}
+        aria-valuetext={`${n} avis positifs sur ${seuil} pour passer sur alphabette.fr`} title="Avis positifs (4 ou 5 étoiles) reçus">
+        <div className="carte-labo__jauge-barre" style={{ width: `${(n / seuil) * 100}%` }} />
+      </div>
+    </div>
+  );
+};
 
 export const CarteLabo: React.FC<CarteLaboProps> = ({
   app, nom, createur, createurHref, cheminApp, resultatNutri, resume, seuilFr, gouv, atelier, passage, soutiens, dejaSoutenu, messageSoutien,
@@ -101,6 +117,8 @@ export const CarteLabo: React.FC<CarteLaboProps> = ({
 
       {app.description && <p className="carte-labo__desc">{app.description}</p>}
 
+      {!app.vitrine && seuilFr > 0 && <JaugePassage positifs={resume?.positifs ?? 0} seuil={seuilFr} />}
+
       <LaboAvis
         appId={app.id}
         nom={nom}
@@ -110,7 +128,7 @@ export const CarteLabo: React.FC<CarteLaboProps> = ({
         serveurOk={serveurAvis}
         actions={
           <div className="carte-labo__actions">
-            <a className="labo__bouton carte-labo__tester" href={lien} data-ab-prefetch="" {...externe}>
+            <a className="labo__bouton carte-labo__tester" href={lien} data-ab-prefetch="" {...externe} onClick={() => noterTest({ appId: app.id, nom, chemin: cheminApp })}>
               <span aria-hidden="true">▶</span> Tester l'appli
             </a>
             <button type="button" className="labo__bouton carte-labo__coeur" disabled={dejaSoutenu} onClick={onSoutenir}
@@ -146,7 +164,6 @@ export const CarteLabo: React.FC<CarteLaboProps> = ({
                     </span>
                   )}
                 </p>
-                <FioleLabo valeur={resume?.positifs ?? 0} max={seuilFr} libelle="avis positifs avant alphabette.fr" />
                 <NutriFiche resultat={resultatNutri} />
                 {fiche && gouv && <GouvernanceFiche fiche={fiche} donnees={gouv} dansTiroir />}
                 <div className="carte-labo__outils">

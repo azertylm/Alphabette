@@ -224,7 +224,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         $liste = array();
         foreach ($tous as $a) {
             if ($a['app_id'] === $app && commentaire_utile($a['comment']) && in_array($a['status'], STATUTS_OUVERTS, true)) {
-                $liste[] = array('id' => $a['id'], 'category' => $a['category'], 'comment' => $a['comment'], 'upvotes' => $a['upvotes'], 'status' => $a['status']);
+                $liste[] = array('id' => $a['id'], 'category' => $a['category'], 'comment' => $a['comment'], 'upvotes' => $a['upvotes'], 'status' => $a['status'], 'timestamp' => isset($a['timestamp']) ? $a['timestamp'] : '');
             }
         }
         usort($liste, function ($x, $y) { return $y['upvotes'] - $x['upvotes']; });

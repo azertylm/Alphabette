@@ -16,6 +16,8 @@ import { installerMasquageDefilement } from './masquage';
 import { PanneauDebugLocal } from './DebugLocal';
 import { OctetGuide } from './octet/OctetGuide';
 import { cheminCourant, surLeLaboratoire } from './labo/confidentialite';
+import { libererBasEcran } from './labo/basLibre';
+import { surveillerUtilisation } from './labo/retourTest';
 import { ouvrirTiroirAvis } from './labo/tiroirAvis';
 import {
   FALLBACK_CONFIG,
@@ -123,6 +125,13 @@ export function AppShell({
   // Règle d'or 2 : en descendant dans le contenu, la double barre (et la Météo du Labo) se masque ; elle revient dès qu'on remonte.
   // Réservé à alphabette.eu (la vitrine .fr garde sa présentation) ; le Mode Calme ne change rien : c'est déjà plus calme.
   useEffect(() => (surLeLaboratoire() ? installerMasquageDefilement() : undefined), []);
+  // alphabette.eu : bas d'écran libre (⚙ Confort et Pause / Masquer d'Octet passent dans le menu « … »).
+  useEffect(() => { libererBasEcran(); }, []);
+  // Bulle d'Octet après 45 s d'utilisation (une seule fois par appli ; les applis de créateurs ont déjà leur bandeau d'avis).
+  useEffect(() => {
+    if (!surLeLaboratoire() || app.voteId || app.key === 'alphabette') return undefined;
+    return surveillerUtilisation({ appId: app.key, nom: app.name, chemin: cheminCourant() });
+  }, [app.key, app.name, app.voteId]);
   const installation = useInstallation();
   const [remoteConfig, setRemoteConfig] = useState<ShellConfig>(config ?? FALLBACK_CONFIG);
   const [panel, setPanel] = useState<ShellPanelId | null>(null);
