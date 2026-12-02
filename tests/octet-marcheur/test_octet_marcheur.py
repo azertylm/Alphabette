@@ -95,9 +95,9 @@ with sync_playwright() as p:
                 return s.display === 'none' || s.visibility === 'hidden' || r.width === 0 || parseFloat(s.opacity) === 0; }""")
             ok(cache, f'{tag} Octet reste rangé après rechargement')
             if site == 'fr':
-                btn = page.get_by_role('button', name='Réveiller Octet')
-                ok(btn.count() == 1, f'{tag} lien « Réveiller Octet » dans le pied de page')
-                btn.first.scroll_into_view_if_needed(); btn.first.click(); page.wait_for_timeout(800)
+                # Ordre de Valentin (02/12/2026) : plus de lien « Mettre Octet au repos » dans le pied de page de la vitrine.
+                ok(page.get_by_role('button', name=re.compile('Réveiller Octet|Mettre Octet au repos')).count() == 0, f'{tag} aucun lien de repos dans le pied de page')
+                page.evaluate("window.AlphabetteOctet.reveiller()"); page.wait_for_timeout(800)
                 ok(json.loads(page.evaluate("localStorage.getItem('alphabette_octet_v1')")).get('repos') is False, f'{tag} Octet réveillé et mémorisé')
             ctx.close()
     # mouvement réduit : Octet immobile

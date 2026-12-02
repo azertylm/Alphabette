@@ -49,7 +49,7 @@
     return el('section', { 'aria-labelledby': 'ab-socle-t1' }, [
       el('h3', { id: 'ab-socle-t1', texte: 'Confort de lecture' }),
       interrupteur('ab-socle-texte', 'Texte agrandi (+20 %)', c.texte, function (v) { var x = lireConfort(); x.texte = v; ecrireConfort(x); appliquer(x); }),
-      (window.AlphabetteOctet ? interrupteur('ab-socle-octet', 'Octet au repos', window.AlphabetteOctet.estAuRepos(), function (v) { if (v) window.AlphabetteOctet.auRepos(); else window.AlphabetteOctet.reveiller(); }) : null),
+      (window.AlphabetteOctet && !/(^|\.)alphabette\.fr$/i.test(location.hostname) ? interrupteur('ab-socle-octet', 'Octet au repos', window.AlphabetteOctet.estAuRepos(), function (v) { if (v) window.AlphabetteOctet.auRepos(); else window.AlphabetteOctet.reveiller(); }) : null),
       interrupteur('ab-socle-contraste', 'Contraste renforcé', c.contraste, function (v) { var x = lireConfort(); x.contraste = v; ecrireConfort(x); appliquer(x); }),
     ]);
   }
@@ -166,6 +166,8 @@
   function monter() {
     if (window.__abTiroir || window.top !== window.self) return;
     window.__abTiroir = true;
+    // alphabette.fr : plus de bouton flottant ⚙ en bas à gauche (le tiroir reste ouvrable via AlphabetteTiroir.ouvrir()).
+    if (/(^|\.)alphabette\.fr$/i.test(location.hostname)) return;
     bouton = el('button', { type: 'button', class: 'ab-socle-bouton no-print', 'aria-label': 'Réglages et confort', 'aria-haspopup': 'dialog', 'aria-expanded': 'false' }, [
       el('span', { 'aria-hidden': 'true', texte: '⚙' }), el('span', { class: 'ab-socle-bouton-lib', texte: 'Confort' }),
     ]);

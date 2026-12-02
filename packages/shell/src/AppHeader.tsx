@@ -1,5 +1,5 @@
 import { basculerAffichageOctet } from './octet/dock';
-import { lireMode as lireModeOctet } from './octet/etat';
+import { lireMode as lireModeOctet, octetMasquableIci } from './octet/etat';
 import { surLeLaboratoire } from './labo/confidentialite';
 import { basculerMasqueOctet, basculerPauseOctet, confortDisponible, octetEnPause, octetMasque, octetReglable, ouvrirConfort } from './labo/basLibre';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -186,7 +186,7 @@ export function AppHeader({ app, onToggleNav }: AppHeaderProps) {
                 {entree('⏸️', octetEnPause() ? t('Octet : reprendre') : t('Octet : pause'), basculerPauseOctet, octetEnPause())}
                 {entree('👁️', octetMasque() ? t('Afficher Octet') : t('Masquer Octet'), basculerMasqueOctet, octetMasque())}
               </>
-            ) : (
+            ) : octetMasquableIci() && (
               entree('👁️', lireModeOctet() === 'masque' ? t('Afficher Octet') : t('Masquer Octet'), basculerAffichageOctet)
             )}
             {entree('🖨️', t('Imprimer'), sh.imprimer)}

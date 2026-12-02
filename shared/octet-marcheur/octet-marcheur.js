@@ -15,6 +15,8 @@
   function lire(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function ecrire(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
+  // alphabette.fr : Octet reste toujours affiché (ordre de Valentin, 02/12/2026) : plus de repos, ancien état effacé.
+  var fr = /(^|\.)alphabette\.fr$/i.test(location.hostname);
   var eu = /(^|\.)alphabette\.eu$/i.test(location.hostname) || /[?&]labo(=|&|$)/.test(location.search);
   var ASTUCES = eu ? [
     'Ici, c’est le Labo : les applications sont en test. Essayez celle du jeudi et dites-nous ce que vous en pensez.',
@@ -23,24 +25,24 @@
     'Une idée d’application ? Proposez-la dans « Quelle prochaine appli ? ».'
   ] : [
     'Toutes les applications sont sans pub et sans pistage : vos données restent sur votre appareil.',
-    'Pour agrandir le texte, ouvrez « Confort » en bas à gauche.',
-    'Envie de voir ce qui arrive ? Passez au Labo, sur alphabette.eu.',
-    'Je vous gêne ? Dites « Mettre Octet au repos », je me rangerai.'
+    'Envie de voir ce qui arrive ? Passez au Labo, sur alphabette.eu.'
   ];
   var ctx = window.OCTET_APP_CONTEXT = window.OCTET_APP_CONTEXT || {};
   if (!ctx.tips) ctx.tips = ASTUCES;
 
   // Au chargement : le repos mémorisé s'applique avant que le moteur ne démarre.
   var v1 = lire(CLE), pref = lire(PREF) || {};
+  if (fr) { pref.hidden = false; pref.paused = false; ecrire(PREF, pref); ecrire(CLE, { repos: false }); v1 = { repos: false }; }
   if (v1 && v1.repos === true && !pref.hidden) { pref.hidden = true; ecrire(PREF, pref); }
   else if (!v1) ecrire(CLE, { repos: !!pref.hidden });
 
-  function estAuRepos() { var p = lire(PREF) || {}; return !!p.hidden; }
+  function estAuRepos() { if (fr) return false; var p = lire(PREF) || {}; return !!p.hidden; }
   function notifier() {
     ecrire(CLE, { repos: estAuRepos() });
     try { window.dispatchEvent(new CustomEvent('alphabette:octet-change')); } catch (e) {}
   }
   function basculer(voulu) {
+    if (fr) { ecrire(CLE, { repos: false }); notifier(); return; }
     if (estAuRepos() === voulu) { notifier(); return; }
     var b = document.getElementById('btn-octet-hide');
     if (b) { b.click(); setTimeout(notifier, 80); return; }

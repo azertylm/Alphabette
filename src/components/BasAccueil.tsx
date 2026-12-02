@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BoutonModeCalme, GRATUIT_JUSQU_AU, useShell } from '@alphabette/shell';
 import { MODE_LABO } from '../labo/labo';
-import { OctetRepos } from './OctetRepos';
 import { dateLongue, decouverteDejaOuverte, decouverteTerminee, etatOffres, lancerDecouverte, passActif, tempsRestant } from '../labo/pass';
 
 /**
@@ -147,7 +146,6 @@ export const BasAccueil: React.FC<BasAccueilProps> = ({ gratuites }) => {
         <p>
           <BoutonModeCalme />
         </p>
-        <p><OctetRepos /></p>
         <p className="accueil__legal">
           <a href="/mentions-legales">Mentions légales</a>
           <a href="/confidentialite">Confidentialité</a>
