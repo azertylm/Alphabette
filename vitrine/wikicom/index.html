@@ -1,1134 +1,890 @@
 <!doctype html>
-<html lang="fr" data-theme="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wikicom · l'annuaire des bons outils du web</title>
-    <meta name="description" content="Un annuaire de sites et de logiciels utiles, libres et légaux : vie privée, IA, éducation, lecture, Linux, macOS." />
-    <!-- Manifest PWA embarqué -->
-    <link rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;Wikicom&quot;,&quot;short_name&quot;:&quot;Wikicom&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#0b0d13&quot;,&quot;theme_color&quot;:&quot;#6c8cff&quot;}">
-    <style>
-      /* ============================================================
-         WIKICOM — Thèmes & Variables CSS
-         ============================================================ */
-      :root[data-theme="dark"] {
-        --bg: #0b0d13; --bg-soft: #11141d; --card: #161a26; --card-hover: #1c2130;
-        --border: #232941; --text: #e8ebf4; --text-dim: #9aa3b8; --text-faint: #6b7490;
-        --accent: #6c8cff; --accent-2: #a06cff; --accent-3: #ff6ca8;
-      }
-      :root[data-theme="light"] {
-        --bg: #f7f5f0; --bg-soft: #efece4; --card: #ffffff; --card-hover: #f3f0e8;
-        --border: #ddd8cc; --text: #1c1917; --text-dim: #4a4540; --text-faint: #6b655d;
-        --accent: #0d9488; --accent-2: #7c3aed; --accent-3: #be185d;
-      }
-      :root[data-theme="onyx"] {
-        --bg: #000000; --bg-soft: #080808; --card: #121212; --card-hover: #1a1a1a;
-        --border: #222222; --text: #ffffff; --text-dim: #a0a0a0; --text-faint: #555555;
-        --accent: #3b82f6; --accent-2: #8b5cf6; --accent-3: #ec4899;
-      }
-      :root[data-theme="cyber"] {
-        --bg: #050511; --bg-soft: #0b0b1a; --card: #101026; --card-hover: #181836;
-        --border: #2a2a5e; --text: #f0f0ff; --text-dim: #a3a3cc; --text-faint: #666699;
-        --accent: #00ffcc; --accent-2: #ff007f; --accent-3: #7928ca;
-      }
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wikicom · l'annuaire communautaire</title>
+<meta name="description" content="L'annuaire communautaire : explorez 13 catégories et recherchez instantanément parmi 283 liens et outils sélectionnés." />
+<style>
+/* ============================================================
+   WIKICOM × ALPHABETTE — Feuille de style
+   Double Barre : dimensions en px fixes (insensibles au mode BIG)
+   ============================================================ */
+:root{
+  --bg:#f6f8fc; --bg-soft:#eaeff7; --card:#ffffff; --card-hover:#f1f5fb; --border:#b9c4d6;
+  --text:#0b1220; --text-dim:#2b3850; --text-faint:#475569;
+  --accent:#2f43b8; --accent-2:#6d28d9; --accent-3:#be185d; --focus:#1d4ed8;
+  --radius:16px; --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bar2-bg:#ffffff; --bar2-border:#e2e8f0; --chip-bg:#f1f5f9; --chip-ic:#334155;
+}
+html.dark{
+  --bg:#05070c; --bg-soft:#0d1220; --card:#0f1524; --card-hover:#161e33; --border:#3a4766;
+  --text:#f4f7ff; --text-dim:#d3dbee; --text-faint:#a9b5d0;
+  --accent:#9db4ff; --accent-2:#c4a2ff; --accent-3:#ff9cc6; --focus:#9db4ff;
+  --bar2-bg:#0f172a; --bar2-border:#334155; --chip-bg:#1e293b; --chip-ic:#fbbf24;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;overflow-x:hidden}
+html.dark body{background-image:radial-gradient(ellipse 60% 40% at 20% -10%,rgba(108,140,255,.12),transparent),radial-gradient(ellipse 50% 35% at 85% 0%,rgba(160,108,255,.09),transparent);background-repeat:no-repeat}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+button{font-family:var(--font);cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-      :root { --radius: 16px; --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+/* ---------- En-tête de page (la double barre vient du shell Alphabette) ---------- */
+.nav{display:flex;align-items:center;gap:18px;padding:12px 0;flex-wrap:wrap}
+.nav .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.03em;text-decoration:none;color:var(--text);min-height:44px}
+.nav .logo i{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#2f43b8,#6d28d9);color:#fff;font-style:normal;font-weight:900}
+.nav .links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav .links a{color:var(--text-dim);text-decoration:none;font-weight:600;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px}
+.nav .links a:hover{color:var(--text);background:var(--card)}
+.menu-unused{display:none}
 
-      * { margin: 0; padding: 0; box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        font-family: var(--font); background: var(--bg); color: var(--text);
-        line-height: 1.6; min-height: 100vh; transition: background 0.3s, color 0.3s;
-        background-image:
-          radial-gradient(ellipse 60% 40% at 20% -10%, rgba(108, 140, 255, 0.12), transparent),
-          radial-gradient(ellipse 50% 35% at 85% 0%, rgba(160, 108, 255, 0.08), transparent);
-        background-repeat: no-repeat;
-      }
+/* ---------- Contenu ---------- */
+#app{font-size:16px}
+#app h1{font-size:1.9em;line-height:1.15}
+.hero{padding:2.2em 0 1em;text-align:center}
+.hero h1{font-size:clamp(1.7em,6vw,2.8em);font-weight:900;letter-spacing:-.04em;margin-bottom:.4em}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lead{color:var(--text-dim);max-width:600px;margin:0 auto 1.4em;font-size:1.05em}
+.octet{width:76px;height:76px;margin:0 auto .4em;display:block;background:none;border:0;border-radius:50%}
+.octet svg{width:100%;height:100%;overflow:visible}
+.octet:hover svg{animation:wob .6s ease}
+@keyframes wob{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.search-box{display:flex;align-items:center;gap:6px;max-width:620px;margin:0 auto;background:var(--card);border:2px solid var(--border);border-radius:999px;padding:4px 6px 4px 18px}
+.search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(99,102,241,.2)}
+.search-box svg{flex-shrink:0;color:var(--text-faint)}
+.search-box input{flex:1;min-width:0;background:none;border:none;outline:none;color:var(--text);font-size:1em;font-family:var(--font);min-height:44px}
+.search-box input::placeholder{color:var(--text-faint)}
+.btn-clear{display:none;background:none;border:0;color:var(--text-dim);font-size:1.2em;min-width:44px;min-height:44px;border-radius:50%}
+.btn-clear:hover{background:var(--bg-soft)}
+.btn-go{border:0;background:linear-gradient(135deg,#2f43b8,#6d28d9);color:#fff;font-weight:700;font-size:.9em;padding:0 20px;min-height:44px;border-radius:999px}
+.actions,.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:760px;margin:12px auto 0}
+.act{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:.9em;display:inline-flex;align-items:center;gap:6px}
+.act:hover{border-color:var(--accent);background:var(--card-hover)}
+.act[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+html.dark .act[aria-pressed=true]{color:#05070c}
+.act.primary{background:#2f43b8;border-color:#2f43b8;color:#fff}
+html.dark .act.primary{background:#3b4fcf;color:#fff}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--border);background:var(--bg-soft);color:var(--text);font-weight:600;font-size:.85em}
+.chip[aria-pressed=true]{background:#182334;border-color:#182334;color:#fff}
+html.dark .chip[aria-pressed=true]{background:#e8ebf4;border-color:#e8ebf4;color:#05070c}
+.viewsw{display:inline-flex;border:2px solid var(--border);border-radius:999px;overflow:hidden}
+.viewsw button{min-height:40px;min-width:44px;padding:0 12px;border:0;background:var(--card);color:var(--text);font-weight:700;font-size:.85em}
+.viewsw button[aria-pressed=true]{background:#182334;color:#fff}
+html.dark .viewsw button[aria-pressed=true]{background:#e8ebf4;color:#05070c}
 
-      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.section-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:2.2em 0 .9em}
+.section-head h2{font-size:1.45em;font-weight:800;letter-spacing:-.02em}
+.section-head .count{color:var(--text-faint);font-size:.9em}
+.section-head .viewsw{margin-left:auto}
 
-      /* ---------- En-tête ---------- */
-      header {
-        position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px);
-        background: var(--bg); border-bottom: 1px solid var(--border); opacity: 0.95;
-      }
-      .nav { display: flex; align-items: center; gap: 16px; padding: 14px 0; }
-      .logo {
-        display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px;
-        cursor: pointer; user-select: none;
-        background: linear-gradient(90deg, var(--accent), var(--accent-2));
-        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-      }
-      .logo-badge {
-        width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
-        background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-size: 16px; font-weight: 900;
-        -webkit-text-fill-color: #fff;
-      }
-      .nav-links { margin-left: auto; display: flex; gap: 6px; align-items: center; }
-      .nav-links a {
-        color: var(--text-dim); text-decoration: none; font-size: 14px;
-        padding: 7px 14px; border-radius: 999px; transition: 0.2s; cursor: pointer;
-      }
-      .nav-links a:hover { color: var(--text); background: var(--card); }
-      .theme-select {
-        background: var(--card); border: 1px solid var(--border); color: var(--text-dim);
-        padding: 6px 12px; border-radius: 999px; font-size: 13px; font-family: var(--font); cursor: pointer; outline: none;
-      }
+details.box{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-top:1.4em;padding:0 14px}
+details.box>summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05em}
+details.box>summary::-webkit-details-marker{display:none}
+details.box>summary::after{content:"▾";margin-left:auto;color:var(--text-faint)}
+details.box[open]>summary::after{content:"▴"}
+details.box .inner{padding:4px 0 14px}
+.rrow{border-top:1px solid var(--border);padding:8px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.rrow .nm{font-weight:700;text-decoration:none;color:var(--text)}
+.rrow .nm:hover{text-decoration:underline}
+.rrow .ct{font-size:.78em;color:var(--text-faint)}
+.rrow .rb{margin-left:auto;display:flex;gap:2px}
+.rrow .pn{flex:0 0 100%;font-size:.88em;color:var(--text-dim);background:var(--bg-soft);border-radius:8px;padding:6px 10px}
+.ib{min-width:44px;min-height:44px;border:0;background:none;color:var(--text-dim);font-size:1.1em;border-radius:10px}
+.ib:hover{background:var(--bg-soft);color:var(--text)}
+.ib.on{color:#b45309}
+html.dark .ib.on{color:#fbbf24}
 
-      /* ---------- Recherche & Filtres ---------- */
-      .search-zone { padding: 46px 0 20px; text-align: center; }
-      .search-zone h1 {
-        font-size: clamp(32px, 5.5vw, 52px); font-weight: 900; letter-spacing: -1.5px; line-height: 1.15; margin-bottom: 12px;
-      }
-      .search-zone h1 .grad {
-        background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
-        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-      }
-      .search-zone p { color: var(--text-dim); max-width: 580px; margin: 0 auto 20px; font-size: 16px; }
-      
-      .search-container { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-      .search-box {
-        display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--border);
-        border-radius: 999px; padding: 6px 8px 6px 20px; transition: 0.2s;
-      }
-      .search-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.15); }
-      .search-box svg { flex-shrink: 0; color: var(--text-faint); }
-      .search-box input {
-        flex: 1; background: none; border: none; outline: none; color: var(--text); font-size: 15px; font-family: var(--font);
-      }
-      .search-box input::placeholder { color: var(--text-faint); }
-      .search-actions { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
-      .action-pill-btn {
-        background: var(--bg-soft); border: 1px solid var(--border); color: var(--text-dim);
-        padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.18s;
-        font-family: var(--font); display: inline-flex; align-items: center; gap: 6px;
-      }
-      .action-pill-btn:hover { background: var(--card); color: var(--text); border-color: var(--accent); }
-      .action-pill-btn.active-pack { background: var(--accent); color: #fff; border-color: var(--accent); }
-      
-      .search-box .btn-clear { background: none; border: none; color: var(--text-faint); cursor: pointer; font-size: 18px; padding: 0 8px; display: none; }
-      .search-box .btn-clear:hover { color: var(--text); }
-      .search-box .btn-go {
-        border: none; cursor: pointer; background: linear-gradient(135deg, var(--accent), var(--accent-2));
-        color: #fff; font-weight: 700; font-size: 14px; padding: 9px 20px; border-radius: 999px; font-family: var(--font);
-      }
+/* ---------- Catégories ---------- */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.grid.list-view{grid-template-columns:1fr;gap:10px}
+.cat-card{display:block;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.4em;transition:.2s;position:relative;overflow:hidden}
+.cat-card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--c1),var(--c2));opacity:0;transition:opacity .25s}
+.cat-card:hover{transform:translateY(-3px);border-color:var(--c1)}
+.cat-card:hover::before{opacity:.08}
+.cat-card>*{position:relative}
+.cat-top{display:flex;align-items:center;gap:14px;margin-bottom:10px;padding-right:30px}
+.cat-icon{width:46px;height:46px;border-radius:13px;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));color:#0b1220}
+.cat-icon svg{width:22px;height:22px}
+.cat-card h3{font-size:1.1em;font-weight:800;letter-spacing:-.02em}
+.cat-card p{color:var(--text-dim);font-size:.9em}
+.cat-arrow{position:absolute;top:20px;right:20px;color:var(--text-faint);transition:.2s;font-size:1.15em}
+.cat-card:hover .cat-arrow{color:var(--text);transform:translateX(3px)}
+.cat-meta{margin-top:14px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cat-tag{font-size:.78em;color:var(--text-dim);background:var(--bg-soft);border:1px solid var(--border);padding:3px 10px;border-radius:999px}
+.cat-count-badge{margin-left:auto;font-size:.78em;font-weight:800;color:var(--text)}
+.grid.list-view .cat-card{padding:.9em 1.2em}
+.grid.list-view .cat-card p,.grid.list-view .cat-meta .cat-tag{display:none}
+.grid.list-view .cat-top{margin-bottom:0}
 
-      .quick-tags { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; justify-content: center; flex-wrap: wrap; }
-      .quick-tags::-webkit-scrollbar { display: none; }
-      .q-tag {
-        font-size: 12px; font-weight: 600; color: var(--text-dim); background: var(--card); border: 1px solid var(--border);
-        padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: 0.15s; white-space: nowrap;
-      }
-      .q-tag:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
+/* ---------- Vue catégorie & entrées ---------- */
+.breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:1.6em 0 .2em;color:var(--text-faint);font-size:.9em}
+.breadcrumb a{color:var(--text-dim);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.breadcrumb a:hover{color:var(--text);text-decoration:underline}
+.cat-hero{display:flex;align-items:center;gap:18px;padding:1.2em 0 .5em}
+.cat-hero .cat-icon{width:60px;height:60px;border-radius:17px}
+.cat-hero .cat-icon svg{width:30px;height:30px}
+.cat-hero h1{font-size:1.9em;font-weight:900;letter-spacing:-.03em}
+.cat-hero p{color:var(--text-dim)}
+.src-link{display:inline-flex;align-items:center;margin-top:10px;min-height:44px;color:var(--text);font-size:.85em;font-weight:700;text-decoration:none;border:2px solid var(--c1,var(--border));background:var(--bg-soft);padding:0 16px;border-radius:999px}
+.src-link:hover{background:var(--card)}
+.subsec{margin-top:2em}
+.subsec-head{display:flex;align-items:center;gap:10px;margin-bottom:.8em}
+.subsec-head h3{font-size:1.2em;font-weight:800}
+.subsec-head::after{content:"";flex:1;height:1px;background:var(--border)}
+.entries{display:grid;gap:10px}
+.entries.grid-view{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.entry{display:flex;align-items:center;gap:8px 12px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:6px 8px 6px 16px;min-height:52px;transition:.18s}
+.entry:hover{background:var(--card-hover);border-color:var(--c1)}
+.entry .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.entry a.entry-link{color:var(--text);text-decoration:none;font-weight:700;font-size:.95em;flex:0 1 auto;min-width:0;overflow-wrap:anywhere;min-height:44px;display:inline-flex;align-items:center}
+.entry a.entry-link:hover{text-decoration:underline}
+.entry .note{color:var(--text-dim);font-size:.85em;flex:1;min-width:0}
+.act svg{width:18px;height:18px;flex-shrink:0}
+.entry .badges{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.entry .acts{display:flex;align-items:center;flex-shrink:0}
+.entry .cat-pill{font-size:.72em;font-weight:700;color:var(--text);background:var(--bg-soft);border:1px solid var(--border);padding:4px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:30px;display:inline-flex;align-items:center}
+.entry .cat-pill:hover{border-color:var(--c1)}
+.entry .tag{font-size:.7em;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--text);background:var(--bg-soft);border:1px solid var(--c1);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.entry .pk{width:26px;height:26px;accent-color:#2f43b8;flex-shrink:0}
+.entry.placeholder{border-style:dashed;justify-content:center;text-align:center;background:transparent;color:var(--text-faint)}
+.entries.grid-view .entry{flex-wrap:wrap;align-items:flex-start}
+.entries.grid-view .entry .note{flex:0 0 100%;width:100%;order:3}
+.entry .pnote{flex:0 0 100%;order:4;font-size:.85em;background:var(--bg-soft);border-radius:8px;padding:6px 10px;color:var(--text-dim)}
 
-      /* ---------- Grilles & Vues (Liste / Grille compacte) ---------- */
-      .section-head { display: flex; align-items: baseline; gap: 14px; margin: 38px 0 16px; }
-      .section-head h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
-      .section-head .count { color: var(--text-faint); font-size: 14px; margin-left: auto; display: flex; gap: 10px; align-items: center; }
-      .view-toggle-btn { background: none; border: none; cursor: pointer; color: var(--text-dim); font-size: 16px; padding: 2px 6px; border-radius: 6px; }
-      .view-toggle-btn.active { background: var(--card); color: var(--accent); }
+.empty-msg{text-align:center;color:var(--text-dim);padding:3em 0;font-size:1.05em}
+main#app{padding-bottom:100px}
+footer{margin-top:3em;border-top:1px solid var(--border);padding:2em 0 100px;color:var(--text-dim);font-size:.9em;text-align:center}
+footer a{color:var(--text);min-height:44px;display:inline-flex;align-items:center}
 
-      .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
-      .cat-card {
-        background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
-        cursor: pointer; transition: 0.22s; position: relative; overflow: hidden;
-      }
-      .cat-card::before {
-        content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, var(--c1), var(--c2)); opacity: 0; transition: 0.25s;
-      }
-      .cat-card:hover { transform: translateY(-4px); border-color: var(--c1); }
-      .cat-card:hover::before { opacity: 0.07; }
-      .cat-card > * { position: relative; }
-      .cat-top { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
-      .cat-icon {
-        width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0; display: grid; place-items: center;
-        background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff;
-      }
-      .cat-icon svg { width: 22px; height: 22px; }
-      .cat-card h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
-      .cat-card p { color: var(--text-dim); font-size: 14px; }
-      .cat-meta { margin-top: 14px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-      .cat-tag { font-size: 12px; color: var(--text-dim); background: var(--bg-soft); border: 1px solid var(--border); padding: 3px 10px; border-radius: 999px; }
-      .cat-count-badge { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--c1); }
+/* Bouton flottant Pack (bas gauche) */
+.fab{position:fixed;left:14px;bottom:16px;z-index:35;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:#182334;color:#fff;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none;align-items:center;gap:8px}
+html.dark .fab{background:#e8ebf4;color:#05070c}
+.fab.show{display:inline-flex}
 
-      /* Entrées de liens (Vue Liste vs Vue Grille) */
-      .entries { display: grid; gap: 10px; }
-      .entries.view-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-      
-      .entry {
-        display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--border);
-        border-radius: 12px; padding: 12px 16px; transition: 0.18s; cursor: pointer; position: relative;
-      }
-      .entry:hover { background: var(--card-hover); border-color: var(--accent); transform: translateX(2px); }
-      .entries.view-grid .entry { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; }
-      
-      .entry-checkbox { display: none; accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
-      body.selecting-packs .entry-checkbox { display: inline-block; }
+/* Modales */
+.mback{position:fixed;inset:0;z-index:100;background:rgba(5,8,16,.65);display:flex;align-items:center;justify-content:center;padding:14px}
+.modal{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:18px;width:100%;max-width:520px;max-height:88vh;overflow:auto;padding:20px 20px 16px;font-size:16px}
+.modal h2{font-size:20px;margin-bottom:10px}
+.modal p{margin:6px 0;color:var(--text-dim);font-size:15px}
+.modal .mrow{display:flex;align-items:center;gap:10px;border-top:1px solid var(--border);padding:4px 0}
+.modal .mrow a{flex:1;text-decoration:none;color:var(--text);min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.modal .mrow a b{font-size:15px}.modal .mrow a span{font-size:13px;color:var(--text-dim)}
+.modal .mfoot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+.modal label{display:block;font-weight:700;font-size:14px;margin-top:10px}
+.modal input,.modal select,.modal textarea{width:100%;min-height:44px;margin-top:4px;padding:8px 12px;border-radius:10px;border:2px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:15px}
+.modal textarea{min-height:90px}
+.price{display:grid;gap:8px;margin:10px 0}
+.price div{border:2px solid #f59e0b;border-radius:12px;padding:10px 14px;font-weight:700;color:var(--text)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#182334;color:#fff;padding:10px 18px;border-radius:999px;z-index:120;font-size:14px;font-weight:600;max-width:90vw;text-align:center}
+.pitem{display:flex;gap:8px;align-items:center;border-top:1px solid var(--border);padding:2px 0}
+.pitem span{flex:1;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.udel{min-width:44px;min-height:44px;border:0;background:none;color:#b91c1c;font-size:1.2em;border-radius:10px}
 
-      .entry-favicon { width: 20px; height: 20px; border-radius: 4px; flex-shrink: 0; object-fit: contain; background: var(--bg-soft); }
-      .entry-title { color: var(--text); text-decoration: none; font-weight: 700; font-size: 15px; flex-shrink: 0; }
-      .entry:hover .entry-title { color: var(--accent); text-decoration: underline; }
-      .entry .note { color: var(--text-dim); font-size: 13px; flex: 1; }
-      .entries.view-grid .entry .note { width: 100%; font-size: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media(max-width:720px){
+  .wrap{padding:0 14px}
+  .grid{grid-template-columns:1fr}
+  .entries.grid-view{grid-template-columns:1fr}
+  .entry{flex-wrap:wrap;align-items:center}
+  .entry .note{flex:0 0 100%;width:100%;order:3;margin-top:2px}
+  .entry a.entry-link,.entry span.entry-link{flex:1 1 0}
+  .entry .badges{margin-left:auto;order:2}
+  .entry .acts{order:2}
+  .cat-hero{gap:12px}.cat-hero h1{font-size:1.5em}
+  .section-head .viewsw{margin-left:0}
+}
+@media print{.no-print,.fab,.actions,.chips{display:none!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<script src="/assets/alphabette-barre.js" data-masquer="defilement" data-cle="wikicom" data-nom="Wikicom" data-sous-titre="L'annuaire communautaire" data-accent="#0d9488"></script>
+<header class="no-print"><div class="wrap nav"><a class="logo" href="#/" aria-label="Wikicom, accueil"><i aria-hidden="true">W</i>wikicom</a><nav class="links" aria-label="Navigation Wikicom"><a href="#/">Accueil</a><a href="#/guide">Guide</a><a href="#/contribuer">Contribuer</a></nav></div></header>
 
-      .entry-actions-right { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-      .entries.view-grid .entry-actions-right { margin-left: 0; width: 100%; justify-content: space-between; margin-top: 4px; border-top: 1px solid var(--border); padding-top: 8px; }
+<main class="wrap" id="app" tabindex="-1"></main>
 
-      .fav-btn, .copy-btn, .note-btn { background: none; border: none; cursor: pointer; font-size: 15px; color: var(--text-faint); transition: 0.15s; padding: 3px; }
-      .fav-btn:hover, .fav-btn.favorited { color: #f59e0b; transform: scale(1.15); }
-      .copy-btn:hover { color: var(--accent); }
-      .note-btn:hover, .note-btn.has-note { color: var(--accent-2); }
+<footer>
+  <div class="wrap">
+    wikicom — annuaire communautaire propulsé par les ressources FMHY · Construit avec ❤ ·
+    <a href="#/contribuer">Comment contribuer</a><br>
+    Zéro publicité · zéro traqueur · vos données restent 100 % sur votre appareil.
+  </div>
+</footer>
 
-      .entry .cat-pill { font-size: 11px; font-weight: 600; color: var(--text-dim); background: rgba(255,255,255,0.04); border: 1px solid var(--border); padding: 2px 8px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
-      .entry .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--accent); background: var(--bg-soft); border: 1px solid var(--border); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+<button class="fab no-print" id="fab" aria-label="Ouvrir mon pack personnalisé"></button>
+<div id="modal-root"></div>
 
-      /* Surlignage de recherche */
-      mark { background: rgba(108, 140, 255, 0.3); color: var(--text); border-radius: 3px; padding: 0 2px; }
-
-      /* Barre flottante Packs */
-      #pack-bar {
-        position: fixed; bottom: -80px; left: 50%; transform: translateX(-50%); background: var(--card); border: 1px solid var(--accent);
-        padding: 12px 24px; border-radius: 999px; display: flex; align-items: center; gap: 16px; z-index: 90;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.6); transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      }
-      #pack-bar.show { bottom: 30px; }
-
-      /* Guide interactif Checklist */
-      .checklist-item { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; user-select: none; }
-      .checklist-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; }
-      .checklist-item.done span { text-decoration: line-through; opacity: 0.5; }
-      .progress-bar { width: 100%; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 24px; }
-      .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); width: 0%; transition: width 0.3s; }
-
-      /* Modales */
-      .modal-overlay {
-        position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
-        display: grid; place-items: center; padding: 20px; opacity: 0; pointer-events: none; transition: 0.2s;
-      }
-      .modal-overlay.open { opacity: 1; pointer-events: auto; }
-      .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); width: 100%; max-width: 480px; padding: 26px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
-      .modal-box h3 { font-size: 20px; font-weight: 800; margin-bottom: 16px; }
-      .form-group { margin-bottom: 14px; }
-      .form-group label { display: block; font-size: 13px; color: var(--text-dim); margin-bottom: 6px; font-weight: 600; }
-      .form-group input, .form-group select, .form-group textarea {
-        width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
-        color: var(--text); font-size: 14px; font-family: var(--font); outline: none; transition: 0.2s;
-      }
-      .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); }
-      .modal-actions { display: flex; gap: 10px; margin-top: 20px; justify-content: flex-end; }
-      .btn-cancel { background: var(--bg-soft); border: 1px solid var(--border); color: var(--text-dim); padding: 9px 18px; border-radius: 999px; cursor: pointer; font-weight: 700; }
-      .btn-submit { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: none; color: #fff; padding: 9px 22px; border-radius: 999px; cursor: pointer; font-weight: 700; }
-
-      #toast {
-        position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
-        background: var(--card); border: 1px solid var(--accent); color: var(--text); padding: 12px 24px;
-        border-radius: 999px; font-weight: 700; font-size: 14px; z-index: 200; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      }
-      #toast.show { transform: translateX(-50%) translateY(0); }
-
-      footer { margin-top: 80px; border-top: 1px solid var(--border); padding: 34px 0 44px; color: var(--text-faint); font-size: 14px; text-align: center; }
-      footer a { color: var(--text-dim); }
-      .empty-msg { text-align: center; color: var(--text-faint); padding: 60px 0; font-size: 16px; }
-
-      @media (max-width: 720px) {
-        .nav-links { display: none; }
-        .grid { grid-template-columns: 1fr; }
-        .entry { flex-wrap: wrap; }
-        .entry .note { width: 100%; order: 3; margin-top: 4px; }
-      }
-          /* Téléphone et grande taille (BIG) : la recherche est instantanée, le bouton « Chercher » n'est pas nécessaire. */
-      .search-box input { min-width: 0; }
-      @media (max-width: 560px) { .search-box .btn-go { display: none; } }
-      html[data-ab-taille="grand"] .search-box .btn-go, html[data-ab-taille="tres-grand"] .search-box .btn-go { display: none; }
-      html { overflow-x: clip; }
-      .section-head { flex-wrap: wrap; gap: 8px; }
-      .section-head .count { flex-wrap: wrap; }
-    </style>
-  </head>
-  <body>
-    <script src="/assets/alphabette-barre.js" data-cle="wikicom" data-nom="Wikicom" data-sous-titre="L'annuaire des bons outils du web" data-accent="#0d9488"></script>
-    <header>
-      <div class="wrap nav">
-        <div class="logo" onclick="go('')">
-          <span class="logo-badge">W</span> wikicom
-        </div>
-        <nav class="nav-links">
-          <a onclick="go('')">Accueil</a>
-          <a onclick="go('guide')">Guide interactif</a>
-          <a onclick="go('contribuer')">Contribuer</a>
-          <select class="theme-select" onchange="changerTheme(this.value)" id="theme-selector" title="Choisir le thème">
-            <option value="light">☀️ Jour</option>
-            <option value="dark">🌙 Nuit</option>
-            <option value="onyx">🖤 Onyx AMOLED</option>
-            <option value="cyber">⚡ Cyber Neon</option>
-          </select>
-          <a class="action-pill-btn" onclick="ouvrirModalAjout()" style="padding:7px 14px">＋ Ajouter</a>
-        </nav>
-      </div>
-    </header>
-
-    <main class="wrap" id="app"></main>
-
-    <!-- Barre flottante pour le Créateur de Packs -->
-    <div id="pack-bar">
-      <span id="pack-count" style="font-weight: 700; font-size: 14px;">0 lien(s) sélectionné(s)</span>
-      <button class="action-pill-btn" onclick="copierPackSelectionne()" style="background:var(--accent); color:#fff; border:none;">📋 Copier la sélection</button>
-      <button class="action-pill-btn" onclick="basculerModePack()">✕ Quitter</button>
-    </div>
-
-    <!-- Notification Toast -->
-    <div id="toast">Action réussie !</div>
-
-    <!-- Modale d'ajout de lien -->
-    <div class="modal-overlay" id="modal-ajout">
-      <div class="modal-box">
-        <h3>Ajouter une ressource</h3>
-        <form onsubmit="soumettreNouveauLien(event)">
-          <div class="form-group">
-            <label>Nom du site / outil</label>
-            <input type="text" id="n-nom" required placeholder="Ex: Mon super outil" />
-          </div>
-          <div class="form-group">
-            <label>URL (Lien web)</label>
-            <input type="url" id="n-url" required placeholder="https://..." />
-          </div>
-          <div class="form-group">
-            <label>Catégorie cible</label>
-            <select id="n-cat" required></select>
-          </div>
-          <div class="form-group">
-            <label>Courte description (Note)</label>
-            <input type="text" id="n-note" placeholder="Ex: Un outil formidable pour..." />
-          </div>
-          <div class="form-group">
-            <label>Tag (ex: Gratuit, Open Source...)</label>
-            <input type="text" id="n-tag" placeholder="Personnel" />
-          </div>
-          <div class="modal-actions">
-            <button type="button" class="btn-cancel" onclick="fermerModalAjout()">Annuler</button>
-            <button type="submit" class="btn-submit">Ajouter</button>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <!-- Modale de Note Personnelle -->
-    <div class="modal-overlay" id="modal-note">
-      <div class="modal-box">
-        <h3>📝 Mémo personnel sur l'outil</h3>
-        <p id="note-target-name" style="color:var(--text-dim); font-size:14px; margin-bottom:14px;"></p>
-        <div class="form-group">
-          <textarea id="note-text" rows="4" placeholder="Écris ton mémo ici (ex: Astuce de configuration, raccourci...)"></textarea>
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn-cancel" onclick="fermerModalNote()">Annuler</button>
-          <button type="button" class="btn-submit" onclick="sauvegarderNotePerso()">Enregistrer</button>
-        </div>
-      </div>
-    </div>
-
-    <footer>
-      <div class="wrap">
-        Wikicom, une application de l'écosystème <a href="https://alphabette.fr">Alphabette</a> · Uniquement des outils légaux ·
-        <a onclick="go('contribuer')" style="cursor:pointer">Comment contribuer</a>
-      </div>
-    </footer>
-
-    <script>
-      /* ============================================================
-         WIKICOM — DONNÉES ET GESTION LOCALE (20 IDÉES INTÉGRÉES)
-         ============================================================ */
-      const WIKI_BASE = [
+<script>
+/* ============================================================
+   WIKICOM — ZONE DE DONNÉES COMPLÈTE (SOURCE : wikicomneutre.html)
+   Aucune modification, hormis la correction « Blocage ».
+   ============================================================ */
+const WIKI = [
         {
-          "id": "adblock",
-          "nom": "Blocage de pub / Vie privée",
-          "desc": "Bloqueurs de publicités, anti-traçage, DNS, VPN et navigateurs pour protéger votre vie privée.",
-          "couleurs": [
-            "#2dd4bf",
-            "#22d3ee"
+          id: "adblock",
+          nom: "Blocage de pub / Vie privée",
+          desc: "Bloqueurs de publicités, anti-traçage, DNS, VPN et navigateurs pour protéger votre vie privée.",
+          couleurs: ["#2dd4bf", "#22d3ee"],
+          icone: "bouclier",
+          source: "https://share.google/LpaFL0qGSH5NAhoig",
+          sections: [
+            {
+              titre: "Bloqueurs de publicités",
+              items: [
+                { nom: "Adblocking / Privacy • freemediaheckyeah", url: "https://share.google/LpaFL0qGSH5NAhoig", note: "Portail complet FMHY sur le blocage de publicités et la confidentialité", tag: "Index FMHY" },
+                { nom: "uBlock Origin", url: "https://ublockorigin.com/", note: "Le bloqueur de publicités et de traqueurs open-source le plus efficace du web", tag: "Incontournable" },
+                { nom: "SponsorBlock", url: "https://sponsor.ajay.app/", note: "Passe automatiquement les segments sponsorisés, intros et rappels dans les vidéos YouTube", tag: "YouTube" },
+                { nom: "AdGuard DNS", url: "https://adguard-dns.io/fr/public-dns.html", note: "Serveurs DNS gratuits bloquant les publicités et traqueurs sur tout votre appareil", tag: "DNS" },
+                { nom: "NextDNS", url: "https://nextdns.io/", note: "Pare-feu DNS personnalisable pour bloquer publicités, traqueurs et sites malveillants", tag: "DNS Cloud" },
+                { nom: "Pi-hole", url: "https://pi-hole.net/", note: "Bloqueur de publicités à installer à l'échelle de tout votre réseau domestique", tag: "Self-Hosted" },
+                { nom: "DeArrow", url: "https://dearrow.ajay.app/", note: "Remplace les miniatures et titres putaclic sur YouTube par des aperçus neutres", tag: "Extension" },
+                { nom: "Return YouTube Dislike", url: "https://returnyoutubedislike.com/", note: "Réaffiche le compteur de « Je n'aime pas » sur les vidéos YouTube", tag: "Extension" }
+              ]
+            },
+            {
+              titre: "Outils anti-traçage & Vie privée",
+              items: [
+                { nom: "FMHY Privacy Index", url: "https://fmhy.net/privacy", note: "Index direct FMHY des outils de chiffrement, VPN, DNS et sécurité", tag: "Lien Direct" },
+                { nom: "PrivacyGuides", url: "https://www.privacyguides.org/fr/", note: "Guide francophone indépendant recommandant les meilleurs outils respectueux de la vie privée", tag: "Guide" },
+                { nom: "Privacy Badger", url: "https://privacybadger.org/", note: "Extension de l'EFF bloquant automatiquement les traqueurs invisibles inter-sites", tag: "Anti-Tracker" },
+                { nom: "ClearURLs", url: "https://docs.clearurls.xyz/", note: "Supprime automatiquement les paramètres de pistage (utm, fbclid) dans les adresses URL", tag: "Open Source" },
+                { nom: "Violentmonkey", url: "https://violentmonkey.github.io/", note: "Gestionnaire de scripts utilisateurs open-source pour automatiser et nettoyer le web", tag: "Userscripts" },
+                { nom: "SimpleLogin", url: "https://simplelogin.io/", note: "Générateur d'alias e-mail open-source pour masquer votre véritable adresse électronique", tag: "Alias Email" },
+                { nom: "addy.io (AnonAddy)", url: "https://addy.io/", note: "Transfert d'e-mails anonyme et création illimitée d'alias gratuits", tag: "Alias Email" },
+                { nom: "Proton Mail", url: "https://proton.me/fr/mail", note: "Messagerie électronique sécurisée et chiffrée de bout en bout basée en Suisse", tag: "Webmail" },
+                { nom: "Mullvad VPN", url: "https://mullvad.net/fr", note: "VPN ultra-confidentiel sans adresse e-mail ni données personnelles requises", tag: "VPN" },
+                { nom: "Proton VPN", url: "https://protonvpn.com/fr", note: "VPN suisse open-source disposant d'une offre gratuite sans limite de données", tag: "VPN Gratuit" },
+                { nom: "Cover Your Tracks", url: "https://coveryourtracks.eff.org/", note: "Testez la résistance de votre navigateur contre le pistage et le fingerprinting", tag: "Audit" }
+              ]
+            },
+            {
+              titre: "Navigateurs axés confidentialité",
+              items: [
+                { nom: "Mullvad Browser", url: "https://mullvad.net/fr/browser", note: "Navigateur développé avec le projet Tor pour éliminer l'empreinte numérique (fingerprinting)", tag: "Ultra Privé" },
+                { nom: "LibreWolf", url: "https://librewolf.net/", note: "Fork indépendant de Firefox préconfiguré pour la sécurité, sans aucune télémétrie", tag: "Desktop" },
+                { nom: "Brave Browser", url: "https://brave.com/fr/", note: "Navigateur rapide basé sur Chromium avec bloqueur de publicités et de pistage intégré", tag: "Chromium" },
+                { nom: "Zen Browser", url: "https://zen-browser.app/", note: "Navigateur moderne basé sur Firefox axé sur le design, la productivité et la vie privée", tag: "Moderne" },
+                { nom: "Tor Browser", url: "https://www.torproject.org/fr/download/", note: "Navigation anonyme via le réseau décentralisé multicouche Tor", tag: "Anonymat" },
+                { nom: "Cromite", url: "https://github.com/uazo/cromite", note: "Successeur de Bromite : navigateur Chromium dégooglisé avec Adblock intégré (PC & Android)", tag: "Open Source" }
+              ]
+            },
           ],
-          "icone": "bouclier",
-          "sections": [
-            {
-              "titre": "Bloqueurs de publicités",
-              "items": [
-                {
-                  "nom": "uBlock Origin",
-                  "url": "https://ublockorigin.com/",
-                  "note": "Le bloqueur de publicités et de traqueurs open-source le plus efficace du web",
-                  "tag": "Incontournable"
-                },
-                {
-                  "nom": "SponsorBlock",
-                  "url": "https://sponsor.ajay.app/",
-                  "note": "Passe automatiquement les segments sponsorisés, intros et rappels dans les vidéos YouTube",
-                  "tag": "YouTube"
-                },
-                {
-                  "nom": "AdGuard DNS",
-                  "url": "https://adguard-dns.io/fr/public-dns.html",
-                  "note": "Serveurs DNS gratuits bloquant les publicités et traqueurs sur tout votre appareil",
-                  "tag": "DNS"
-                }
-              ]
-            },
-            {
-              "titre": "Outils anti-traçage & Vie privée",
-              "items": [
-                {
-                  "nom": "PrivacyGuides",
-                  "url": "https://www.privacyguides.org/fr/",
-                  "note": "Guide francophone indépendant recommandant les meilleurs outils respectueux de la vie privée",
-                  "tag": "Guide"
-                },
-                {
-                  "nom": "Privacy Badger",
-                  "url": "https://privacybadger.org/",
-                  "note": "Extension de l'EFF bloquant automatiquement les traqueurs invisibles inter-sites",
-                  "tag": "Anti-Tracker"
-                },
-                {
-                  "nom": "ClearURLs",
-                  "url": "https://docs.clearurls.xyz/",
-                  "note": "Supprime automatiquement les paramètres de pistage dans les adresses URL",
-                  "tag": "Open Source"
-                },
-                {
-                  "nom": "Mullvad VPN",
-                  "url": "https://mullvad.net/fr",
-                  "note": "VPN ultra-confidentiel sans adresse e-mail ni données personnelles requises",
-                  "tag": "VPN"
-                }
-              ]
-            },
-            {
-              "titre": "Navigateurs axés confidentialité",
-              "items": [
-                {
-                  "nom": "Mullvad Browser",
-                  "url": "https://mullvad.net/fr/browser",
-                  "note": "Navigateur développé avec le projet Tor pour éliminer l'empreinte numérique",
-                  "tag": "Ultra Privé"
-                },
-                {
-                  "nom": "LibreWolf",
-                  "url": "https://librewolf.net/",
-                  "note": "Fork indépendant de Firefox préconfiguré pour la sécurité, sans aucune télémétrie",
-                  "tag": "Desktop"
-                },
-                {
-                  "nom": "Brave Browser",
-                  "url": "https://brave.com/fr/",
-                  "note": "Navigateur rapide basé sur Chromium avec bloqueur de publicités et de pistage intégré",
-                  "tag": "Chromium"
-                }
-              ]
-            }
-          ]
         },
         {
-          "id": "ia",
-          "nom": "Intelligence artificielle",
-          "desc": "Assistants IA, LLM locaux, génération d'images/audio et outils de productivité.",
-          "couleurs": [
-            "#6c8cff",
-            "#a06cff"
+          id: "ia",
+          nom: "Intelligence artificielle",
+          desc: "Assistants IA, LLM locaux, génération d'images/audio et outils de productivité.",
+          couleurs: ["#6c8cff", "#a06cff"],
+          icone: "robot",
+          source: "https://share.google/Oy05kdCrBGD3RzA8r",
+          sections: [
+            {
+              titre: "Assistants conversationnels",
+              items: [
+                { nom: "Artificial Intelligence • freemediaheckyeah", url: "https://share.google/Oy05kdCrBGD3RzA8r", note: "L'annuaire complet FMHY de tous les chatbots gratuits, API et outils IA", tag: "Index FMHY" },
+                { nom: "FMHY AI Directory", url: "https://fmhy.net/ai", note: "Lien direct vers la page Intelligence Artificielle de freemediaheckyeah", tag: "Lien Direct" },
+                { nom: "ChatGPT", url: "https://chatgpt.com/", note: "L'assistant conversationnel multimodal de référence développé par OpenAI", tag: "Populaire" },
+                { nom: "Claude AI", url: "https://claude.ai/", note: "Modèle d'Anthropic réputé pour la programmation, la rédaction et l'analyse de longs documents", tag: "Code & Texte" },
+                { nom: "Google AI Studio", url: "https://aistudio.google.com/", note: "Environnement développeur donnant un accès gratuit aux modèles Gemini Pro avec grande fenêtre de contexte", tag: "Gratuit / Dev" },
+                { nom: "DeepSeek Chat", url: "https://chat.deepseek.com/", note: "Assistant IA open-weights ultra-performant en raisonnement logique et programmation", tag: "Raisonnement" },
+                { nom: "Le Chat Mistral", url: "https://chat.mistral.ai/", note: "Assistant IA français rapide avec recherche web, génération d'images et exécution de code", tag: "Français" },
+                { nom: "HuggingChat", url: "https://huggingface.co/chat/", note: "Interface gratuite et open-source permettant d'interroger Llama, Qwen, Mistral et Cohere", tag: "Open Source" },
+                { nom: "DuckDuckGo AI Chat", url: "https://duck.ai/", note: "Accès anonyme, gratuit et sans compte à plusieurs modèles IA (GPT-4o mini, Claude, Llama)", tag: "Anonyme" },
+                { nom: "LMSYS Chatbot Arena", url: "https://lmarena.ai/", note: "Testez gratuitement et comparez à l'aveugle les meilleurs modèles IA du monde", tag: "Comparateur" }
+              ]
+            },
+            {
+              titre: "Génération d'images & Médias",
+              items: [
+                { nom: "ComfyUI", url: "https://github.com/comfyanonymous/ComfyUI", note: "Interface nodale ultra-optimisée pour faire tourner Flux, SDXL et générations vidéo en local", tag: "Local / Pro" },
+                { nom: "Stable Diffusion WebUI Forge", url: "https://github.com/lllyasviel/stable-diffusion-webui-forge", note: "Version accélérée et optimisée en mémoire de l'interface AUTOMATIC1111", tag: "Local" },
+                { nom: "Fooocus", url: "https://github.com/lllyasviel/Fooocus", note: "Générateur d'images local ultra-simple combinant la qualité de Midjourney et la gratuité de SDXL", tag: "Simple" },
+                { nom: "Civitai", url: "https://civitai.com/", note: "La plus grande bibliothèque communautaire de modèles IA, checkpoints et LoRAs", tag: "Modèles" },
+                { nom: "Ideogram", url: "https://ideogram.ai/", note: "Générateur d'images excellant dans le rendu de typographies, logos et textes", tag: "Design" },
+                { nom: "Raphael AI / Flux", url: "https://raphael.app/", note: "Génération d'images gratuite propulsée par le modèle Flux.1-Dev", tag: "Flux" },
+                { nom: "Suno", url: "https://suno.com/", note: "Création de chansons complètes (voix, paroles et instruments) à partir d'une description texte", tag: "Musique IA" },
+                { nom: "Udio", url: "https://www.udio.com/", note: "Générateur musical IA haute fidélité pour tous les styles musicaux", tag: "Musique IA" }
+              ]
+            },
+            {
+              titre: "Outils de productivité & IA Locale",
+              items: [
+                { nom: "Ollama", url: "https://ollama.com/", note: "Lancez et gérez des LLM (Mistral, Llama, Qwen, Gemma) en local en une seule commande", tag: "IA Locale" },
+                { nom: "LM Studio", url: "https://lmstudio.ai/", note: "Application de bureau complète pour télécharger et utiliser des modèles GGUF hors-ligne", tag: "IA Locale" },
+                { nom: "Open WebUI", url: "https://openwebui.com/", note: "Interface web auto-hébergée riche en fonctionnalités compatible avec Ollama et les API OpenAI", tag: "Self-Hosted" },
+                { nom: "Perplexity AI", url: "https://www.perplexity.ai/", note: "Moteur de recherche IA répondant avec des sources web vérifiables en temps réel", tag: "Recherche" },
+                { nom: "NotebookLM", url: "https://notebooklm.google.com/", note: "Carnet de recherche IA de Google analysant vos PDF, notes et générant des résumés audio", tag: "Synthèse" },
+                { nom: "Pinokio", url: "https://pinokio.computer/", note: "Navigateur permettant d'installer et lancer en un clic des dizaines d'outils IA complexes en local", tag: "Installateur" },
+                { nom: "Whisper Web / Buzz", url: "https://github.com/chidiwilliams/buzz", note: "Transcription et traduction audio/vidéo hors-ligne propulsées par OpenAI Whisper", tag: "Transcription" }
+              ]
+            },
           ],
-          "icone": "robot",
-          "sections": [
-            {
-              "titre": "Assistants conversationnels",
-              "items": [
-                {
-                  "nom": "ChatGPT",
-                  "url": "https://chatgpt.com/",
-                  "note": "L'assistant conversationnel multimodal de référence développé par OpenAI",
-                  "tag": "Populaire"
-                },
-                {
-                  "nom": "Claude AI",
-                  "url": "https://claude.ai/",
-                  "note": "Modèle d'Anthropic réputé pour la programmation, la rédaction et l'analyse de longs documents",
-                  "tag": "Code & Texte"
-                },
-                {
-                  "nom": "Google AI Studio",
-                  "url": "https://aistudio.google.com/",
-                  "note": "Environnement développeur donnant un accès gratuit aux modèles Gemini Pro",
-                  "tag": "Gratuit / Dev"
-                }
-              ]
-            },
-            {
-              "titre": "Génération d'images & Médias",
-              "items": [
-                {
-                  "nom": "ComfyUI",
-                  "url": "https://github.com/comfyanonymous/ComfyUI",
-                  "note": "Interface nodale ultra-optimisée pour faire tourner Flux, SDXL et générations vidéo en local",
-                  "tag": "Local / Pro"
-                },
-                {
-                  "nom": "Suno",
-                  "url": "https://suno.com/",
-                  "note": "Création de chansons complètes (voix, paroles et instruments) à partir d'une description texte",
-                  "tag": "Musique IA"
-                }
-              ]
-            },
-            {
-              "titre": "Outils de productivité & IA Locale",
-              "items": [
-                {
-                  "nom": "Ollama",
-                  "url": "https://ollama.com/",
-                  "note": "Lancez et gérez des LLM (Mistral, Llama, Qwen, Gemma) en local en une seule commande",
-                  "tag": "IA Locale"
-                },
-                {
-                  "nom": "Perplexity AI",
-                  "url": "https://www.perplexity.ai/",
-                  "note": "Moteur de recherche IA répondant avec des sources web vérifiables en temps réel",
-                  "tag": "Recherche"
-                },
-                {
-                  "nom": "NotebookLM",
-                  "url": "https://notebooklm.google.com/",
-                  "note": "Carnet de recherche IA de Google analysant vos PDF, notes et générant des résumés audio",
-                  "tag": "Synthèse"
-                }
-              ]
-            }
-          ]
         },
         {
-          "id": "musique",
-          "nom": "Musique & Podcasts",
-          "desc": "Radios du monde entier et podcasts, à écouter librement.",
-          "couleurs": [
-            "#f472b6",
-            "#a06cff"
-          ],
-          "icone": "musique",
-          "sections": [
+          id: "streaming",
+          nom: "Streaming",
+          desc: "Regarder ou télécharger films, séries, animés et documentaires en haute définition.",
+          couleurs: ["#f59e0b", "#ef4444"],
+          icone: "play",
+          source: "https://fmhy.net/video",
+          sections: [
             {
-              "titre": "Musique & Radios",
-              "items": [
-                {
-                  "nom": "Radio Garden",
-                  "url": "https://radio.garden/",
-                  "note": "Faites tourner le globe terrestre pour écouter en direct n'importe quelle radio locale du monde",
-                  "tag": "Radio Monde ⭐"
-                }
+              titre: "Films",
+              items: [
+                { nom: "Movies / TV / Anime • freemediaheckyeah", url: "https://fmhy.net/video", note: "La référence mondiale FMHY répertoriant tous les meilleurs sites de streaming vidéo", tag: "Index FMHY" },
+                { nom: "Stremio", url: "https://www.stremio.com/", note: "Application média multiplateforme incontournable permettant de streamer en 4K via les add-ons communautaires", tag: "Application ⭐" },
+                { nom: "Cineby", url: "https://www.cineby.app/", note: "Plateforme de streaming rapide avec interface soignée, 1080p/4K et sous-titres multilingues", tag: "Recommandé ⭐" },
+                { nom: "BrocoFlix", url: "https://brocoflix.com/", note: "Agrégateur multi-serveurs sans inscription pour regarder films et séries en haute définition", tag: "Multi-Serveurs" },
+                { nom: "HydraHD", url: "https://hydrahd.com/", note: "Lecteur multi-sources fiable avec vaste catalogue de films récents et classiques", tag: "HD" },
+                { nom: "Rive", url: "https://rivestream.live/", note: "Plateforme moderne avec suivi de lecture, téléchargement direct et mode Watch Party", tag: "Moderne" },
+                { nom: "Freek", url: "https://freek.to/", note: "Interface fluide regroupant films, séries et animés avec changement rapide de serveur", tag: "Tout-en-un" },
+                { nom: "Kodi", url: "https://kodi.tv/", note: "Centre multimédia open-source ultra-personnalisable pour téléviseurs et ordinateurs", tag: "Home Cinema" }
               ]
             },
             {
-              "titre": "Podcasts & Livres Audio",
-              "items": [
-                {
-                  "nom": "AntennaPod",
-                  "url": "https://antennapod.org/",
-                  "note": "Le meilleur lecteur de podcasts open-source, sans publicité et respectueux de votre vie privée",
-                  "tag": "Open Source ⭐"
-                },
-                {
-                  "nom": "Listen Notes",
-                  "url": "https://www.listennotes.com/",
-                  "note": "Moteur de recherche permettant de chercher un sujet ou une personne dans des millions de podcasts",
-                  "tag": "Moteur"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "jeux",
-          "nom": "Jeux vidéo",
-          "desc": "Émulateurs, lanceurs et mods pour les jeux que vous possédez.",
-          "couleurs": [
-            "#4ade80",
-            "#22d3ee"
-          ],
-          "icone": "manette",
-          "sections": [
-            {
-              "titre": "Émulation",
-              "items": [
-                {
-                  "nom": "RetroArch",
-                  "url": "https://www.retroarch.com/",
-                  "note": "Interface unifiée multiplateforme regroupant les moteurs (cores) de dizaines de consoles",
-                  "tag": "Tout-en-un"
-                }
+              titre: "Séries & TV en direct",
+              items: [
+                { nom: "Binge", url: "https://binged.live/", note: "Streaming rapide dédié aux séries télévisées avec passage automatique à l'épisode suivant", tag: "Séries ⭐" },
+                { nom: "hexa.watch", url: "https://hexa.watch/", note: "Interface minimaliste haute vitesse pour les séries et les films", tag: "Rapide" },
+                { nom: "TVGarden", url: "https://tv.garden/", note: "Regardez des milliers de chaînes de télévision en direct du monde entier classées par pays", tag: "Live TV" },
+                { nom: "DaddyLiveHD / StreamEast", url: "https://fmhy.net/video#live-tv-sports", note: "Sélection FMHY des meilleures plateformes de chaînes TV et retransmissions sportives en direct", tag: "Sport & TV" },
+                { nom: "Simkl", url: "https://simkl.com/", note: "Suivez l'avancement de toutes vos séries, films et animés au même endroit", tag: "Tracker" },
+                { nom: "Trakt.tv", url: "https://trakt.tv/", note: "Synchronisez automatiquement votre historique de visionnage avec Stremio et Kodi", tag: "Sync" },
+                { nom: "OpenSubtitles", url: "https://www.opensubtitles.com/fr", note: "La plus grande base de données de sous-titres multilingues pour films et séries", tag: "Sous-titres" }
               ]
             },
             {
-              "titre": "Mods, Lanceurs & Outils",
-              "items": [
-                {
-                  "nom": "Playnite",
-                  "url": "https://playnite.link/",
-                  "note": "Gestionnaire de bibliothèque open-source unifiant Steam, Epic, GOG et émulateurs",
-                  "tag": "Launcher ⭐"
-                },
-                {
-                  "nom": "Nexus Mods",
-                  "url": "https://www.nexusmods.com/",
-                  "note": "La plus grande plateforme mondiale de création et partage de mods pour jeux PC",
-                  "tag": "Mods ⭐"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lecture",
-          "nom": "Lecture",
-          "desc": "Livres du domaine public et bibliothèques numériques en accès libre.",
-          "couleurs": [
-            "#a3e635",
-            "#4ade80"
-          ],
-          "icone": "livre",
-          "sections": [
-            {
-              "titre": "Livres & Ebooks",
-              "items": [
-                {
-                  "nom": "Project Gutenberg",
-                  "url": "https://www.gutenberg.org/",
-                  "note": "Plus de 70 000 œuvres littéraires classiques libres de droits à télécharger gratuitement",
-                  "tag": "Domaine Public"
-                },
-                {
-                  "nom": "Gallica (BnF)",
-                  "url": "https://gallica.bnf.fr/",
-                  "note": "La bibliothèque numérique de la Bibliothèque nationale de France : livres, journaux, cartes et images en accès libre",
-                  "tag": "Domaine public ⭐"
-                },
-                {
-                  "nom": "Wikisource",
-                  "url": "https://fr.wikisource.org/",
-                  "note": "Bibliothèque libre de textes du domaine public, relus par des bénévoles",
-                  "tag": "Libre"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "telechargement",
-          "nom": "Sécurité & partage de fichiers",
-          "desc": "Vérifier un fichier suspect, protéger ses mots de passe et envoyer de gros fichiers.",
-          "couleurs": [
-            "#38bdf8",
-            "#6c8cff"
-          ],
-          "icone": "telecharger",
-          "sections": [
-            {
-              "titre": "Cybersécurité & Utilitaires",
-              "items": [
-                {
-                  "nom": "VirusTotal",
-                  "url": "https://www.virustotal.com/",
-                  "note": "Analysez gratuitement tout fichier ou lien suspect avec plus de 70 moteurs antivirus",
-                  "tag": "Antivirus Web ⭐"
-                },
-                {
-                  "nom": "Bitwarden",
-                  "url": "https://bitwarden.com/",
-                  "note": "Gestionnaire de mots de passe open-source sécurisé et synchronisé sur tous vos appareils",
-                  "tag": "Mots de passe ⭐"
-                }
+              titre: "Animés",
+              items: [
+                { nom: "FMHY Anime Section", url: "https://fmhy.net/video#anime-streaming", note: "Liste FMHY constamment mise à jour des meilleurs sites de streaming d'animés", tag: "Index Anime" },
+                { nom: "Miruro", url: "https://www.miruro.tv/", note: "Interface moderne multi-sources avec synchronisation AniList et détection des intros", tag: "Recommandé ⭐" },
+                { nom: "HiAnime", url: "https://hianime.to/", note: "Immense catalogue d'animés en VOST et doublés avec calendrier des sorties", tag: "Populaire ⭐" },
+                { nom: "AnimeKai", url: "https://animekai.to/", note: "Streaming d'animés en haute qualité (hard-subs et soft-subs) avec téléchargement", tag: "HD" },
+                { nom: "AnimePahe", url: "https://animepahe.ru/", note: "Épisodes encodés de manière ultra-légère tout en conservant une excellente qualité d'image", tag: "Léger" },
+                { nom: "AniList", url: "https://anilist.co/", note: "Créez et gérez votre liste d'animés et de mangas avec statistiques détaillées", tag: "Base de données" }
               ]
             },
             {
-              "titre": "Hébergeurs & Partage de fichiers",
-              "items": [
-                {
-                  "nom": "GoFile",
-                  "url": "https://gofile.io/",
-                  "note": "Hébergeur de fichiers gratuit, rapide et sans limite de bande passante pour le partage",
-                  "tag": "Hébergeur ⭐"
-                },
-                {
-                  "nom": "SwissTransfer",
-                  "url": "https://www.swisstransfer.com/fr-fr",
-                  "note": "Envoyez jusqu'à 50 Go de fichiers gratuitement, sans inscription et hébergé en Suisse",
-                  "tag": "Jusqu'à 50 Go ⭐"
-                }
+              titre: "Documentaires",
+              items: [
+                { nom: "Arte.tv", url: "https://www.arte.tv/fr/", note: "Catalogue culturel, scientifique, historique et géopolitique gratuit en français", tag: "Incontournable" },
+                { nom: "IHavenotv", url: "https://ihavenotv.com/", note: "Des milliers de documentaires triés sur le volet par catégories thématiques", tag: "Documentaires" },
+                { nom: "Documentary Heaven", url: "https://documentaryheaven.com/", note: "Agrégateur de documentaires gratuits accessibles en un clic", tag: "Archive" },
+                { nom: "Internet Archive Movies", url: "https://archive.org/details/movies", note: "Archives historiques, courts-métrages et films classiques du domaine public", tag: "Domaine Public" }
               ]
-            }
-          ]
+            },
+          ],
         },
         {
-          "id": "education",
-          "nom": "Éducation",
-          "desc": "Cours universitaires, MOOCs, apprentissage des langues, programmation et outils académiques.",
-          "couleurs": [
-            "#fbbf24",
-            "#f59e0b"
-          ],
-          "icone": "diplome",
-          "sections": [
+          id: "musique",
+          nom: "Musique & Podcasts",
+          desc: "Écouter, streamer ou télécharger de la musique en lossless, des radios mondiales et des podcasts.",
+          couleurs: ["#f472b6", "#a06cff"],
+          icone: "musique",
+          source: "https://share.google/HjuPgYqB3COHo0bLn",
+          sections: [
             {
-              "titre": "Cours en ligne",
-              "items": [
-                {
-                  "nom": "Khan Academy",
-                  "url": "https://fr.khanacademy.org/",
-                  "note": "Association offrant des milliers de cours et exercices interactifs gratuits",
-                  "tag": "Gratuit ⭐"
-                }
+              titre: "Musique & Radios",
+              items: [
+                { nom: "Music / Podcasts / Radio • freemediaheckyeah", url: "https://share.google/HjuPgYqB3COHo0bLn", note: "Répertoire complet FMHY pour le streaming musical, les radios et le téléchargement audio", tag: "Index FMHY" },
+                { nom: "FMHY Audio Directory", url: "https://fmhy.net/audio", note: "Lien direct vers la section Audio et Musique de freemediaheckyeah", tag: "Lien Direct" },
+                { nom: "Radio Garden", url: "https://radio.garden/", note: "Faites tourner le globe terrestre pour écouter en direct n'importe quelle radio locale du monde", tag: "Radio Monde ⭐" },
+                { nom: "Radiooooo", url: "https://radiooooo.com/", note: "Machine à remonter le temps musicale : choisissez un pays et une décennie (de 1900 à aujourd'hui)", tag: "Découverte" },
+                { nom: "Spotube", url: "https://spotube.krtirtho.dev/", note: "Client musical open-source multiplateforme sans publicité utilisant les métadonnées de playlists", tag: "Open Source" },
+                { nom: "Nuclear", url: "https://nuclear.js.org/", note: "Lecteur de streaming musical libre sur ordinateur agrégeant plusieurs sources gratuites", tag: "Desktop" },
+                { nom: "Bandcamp", url: "https://bandcamp.com/", note: "Découvrez et écoutez les albums d'artistes et labels indépendants du monde entier", tag: "Indé" },
+                { nom: "SomaFM", url: "https://somafm.com/", note: "Plus de 30 stations de radio indépendantes sans publicité (ambient, chill, synthwave, indie)", tag: "Webradio" }
               ]
             },
             {
-              "titre": "Programmation",
-              "items": [
-                {
-                  "nom": "CS50 (Harvard)",
-                  "url": "https://cs50.harvard.edu/x/",
-                  "note": "Le célèbre cours d'introduction à l'informatique, au code et au web de l'Université Harvard",
-                  "tag": "Harvard ⭐"
-                },
-                {
-                  "nom": "freeCodeCamp",
-                  "url": "https://www.freecodecamp.org/",
-                  "note": "Apprenez à coder gratuitement (HTML/CSS, JS, Python) via des exercices dans le navigateur",
-                  "tag": "Interactif ⭐"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "mobile",
-          "nom": "Android / iOS",
-          "desc": "Applications libres pour Android et installation sur iPhone.",
-          "couleurs": [
-            "#34d399",
-            "#2dd4bf"
-          ],
-          "icone": "mobile",
-          "sections": [
-            {
-              "titre": "Applications Android",
-              "items": [
-                {
-                  "nom": "F-Droid",
-                  "url": "https://f-droid.org/fr/",
-                  "note": "Le catalogue d'applications Android libres et open-source, sans pisteurs",
-                  "tag": "Open Source ⭐"
-                }
+              titre: "Podcasts & Livres Audio",
+              items: [
+                { nom: "AntennaPod", url: "https://antennapod.org/", note: "Le meilleur lecteur de podcasts open-source, sans publicité et respectueux de votre vie privée", tag: "Open Source ⭐" },
+                { nom: "Pocket Casts", url: "https://pocketcasts.com/", note: "Plateforme de podcasts complète désormais open-source sur mobile", tag: "Multiplateforme" },
+                { nom: "Listen Notes", url: "https://www.listennotes.com/", note: "Moteur de recherche permettant de chercher un sujet ou une personne dans des millions de podcasts", tag: "Moteur" },
+                { nom: "AudioBookBay", url: "https://fmhy.net/reading#audiobooks", note: "Section FMHY regroupant les plateformes de téléchargement et d'écoute de livres audio", tag: "Audiobooks" },
+                { nom: "LibriVox", url: "https://librivox.org/", note: "Des milliers de livres audio du domaine public lus par des bénévoles en plusieurs langues", tag: "Domaine Public" }
               ]
             },
             {
-              "titre": "Applications iOS",
-              "items": [
-                {
-                  "nom": "AltStore / SideStore",
-                  "url": "https://sidestore.io/",
-                  "note": "Installez et rafraîchissez des applications externes (.ipa) sur votre iPhone ou iPad sans jailbreak",
-                  "tag": "Sideloading ⭐"
-                }
+              titre: "Téléchargement & Outils audio",
+              items: [
+                { nom: "Lucida", url: "https://lucida.to/", note: "Téléchargez gratuitement des titres et albums en qualité originale (FLAC / 320kbps) depuis Qobuz, Tidal, etc.", tag: "Lossless ⭐" },
+                { nom: "DoubleDouble", url: "https://doubledouble.top/", note: "Téléchargeur web rapide multi-plateformes pour récupérer de la musique en haute qualité", tag: "Téléchargeur" },
+                { nom: "Soulseek / Nicotine+", url: "https://nicotine-plus.org/", note: "Client moderne pour le réseau pair-à-pair Soulseek, la plus grande mine d'or musicale au monde", tag: "P2P Audio ⭐" },
+                { nom: "UVR5 (Ultimate Vocal Remover)", url: "https://ultimatevocalremover.com/", note: "Logiciel gratuit utilisant l'IA pour séparer parfaitement la voix et l'instrumentale d'un morceau", tag: "Séparation IA" },
+                { nom: "Audacity / Tenacity", url: "https://www.audacityteam.org/", note: "Éditeur et enregistreur audio multipiste gratuit de référence", tag: "Éditeur" },
+                { nom: "MusicBrainz Picard", url: "https://picard.musicbrainz.org/", note: "Identifie et corrige automatiquement les tags, titres et pochettes de votre bibliothèque MP3/FLAC", tag: "Tagger" },
+                { nom: "Spicetify", url: "https://spicetify.app/", note: "Outil en ligne de commande pour personnaliser les thèmes et ajouter des extensions au client Spotify Desktop", tag: "Custom" }
               ]
-            }
-          ]
+            },
+          ],
         },
         {
-          "id": "desktop",
-          "nom": "Linux / macOS",
-          "desc": "Le $HOME de Linux et macOS : dépôts d'applications, outils terminal, gaming et personnalisation.",
-          "couleurs": [
-            "#60a5fa",
-            "#38bdf8"
-          ],
-          "icone": "terminal",
-          "sections": [
+          id: "jeux",
+          nom: "Jeux vidéo",
+          desc: "Jeux PC, repacks, émulation rétro, lanceurs open-source, mods et bases de données.",
+          couleurs: ["#4ade80", "#22d3ee"],
+          icone: "manette",
+          source: "https://share.google/3Tx6LUKvSUiduFHak",
+          sections: [
             {
-              "titre": "Logiciels Linux",
-              "items": [
-                {
-                  "nom": "Flathub",
-                  "url": "https://flathub.org/fr",
-                  "note": "La boutique centrale d'applications Linux (Flatpak) compatible avec toutes les distributions",
-                  "tag": "App Store ⭐"
-                },
-                {
-                  "nom": "ArchWiki",
-                  "url": "https://wiki.archlinux.org/",
-                  "note": "La meilleure documentation technique du monde Linux, précieuse quelle que soit votre distribution",
-                  "tag": "Bible Linux ⭐"
-                }
+              titre: "Jeux PC",
+              items: [
+                { nom: "Gaming / Emulation • freemediaheckyeah", url: "https://share.google/3Tx6LUKvSUiduFHak", note: "Le portail complet FMHY listant tous les sites de téléchargement de jeux, repacks et outils", tag: "Index FMHY" },
+                { nom: "FMHY Gaming Directory", url: "https://fmhy.net/gaming", note: "Lien direct vers la page Jeux Vidéo et Émulation de freemediaheckyeah", tag: "Lien Direct" },
+                { nom: "FitGirl Repacks", url: "https://fitgirl-repacks.site/", note: "Le site officiel de référence pour les jeux PC compressés (vérifiez toujours l'URL officielle)", tag: "Repacks ⭐" },
+                { nom: "DODI Repacks", url: "https://dodi-repacks.site/", note: "Archives de jeux PC compressées offrant une installation très rapide", tag: "Repacks ⭐" },
+                { nom: "SteamRIP", url: "https://steamrip.com/", note: "Jeux PC pré-installés vérifiés prêts à être lancés directement après décompression", tag: "Pré-installé ⭐" },
+                { nom: "GOG Games", url: "https://gog-games.to/", note: "Catalogue d'installateurs officiels sans DRM issus de la plateforme GOG", tag: "Sans DRM" },
+                { nom: "My Abandonware", url: "https://www.myabandonware.com/", note: "Plus de 27 000 jeux vidéo rétro et classiques introuvables dans le commerce", tag: "Abandonware" },
+                { nom: "Flashpoint Archive", url: "https://flashpointarchive.org/", note: "Projet de préservation permettant de jouer à plus de 170 000 jeux et animations Flash/Web", tag: "Jeux Web" }
               ]
             },
             {
-              "titre": "Logiciels macOS",
-              "items": [
-                {
-                  "nom": "Homebrew",
-                  "url": "https://brew.sh/fr/",
-                  "note": "Le gestionnaire de paquets indispensable sur macOS pour installer outils et applications",
-                  "tag": "Incontournable ⭐"
-                },
-                {
-                  "nom": "Raycast",
-                  "url": "https://www.raycast.com/",
-                  "note": "Remplaçant surpuissant de Spotlight avec presse-papiers, gestion de fenêtres et extensions",
-                  "tag": "Productivité ⭐"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "multilingue",
-          "nom": "Multilingue",
-          "desc": "Services libres francophones et outils de traduction.",
-          "couleurs": [
-            "#f87171",
-            "#f472b6"
-          ],
-          "icone": "globe",
-          "sections": [
-            {
-              "titre": "Français",
-              "items": [
-                {
-                  "nom": "Framasoft",
-                  "url": "https://framasoft.org/",
-                  "note": "Association française proposant des dizaines de services web libres, gratuits et éthiques",
-                  "tag": "Libre FR"
-                }
+              titre: "Émulation & ROMs",
+              items: [
+                { nom: "r/ROMs Megathread", url: "https://r-roms.github.io/", note: "L'archive communautaire de référence pour télécharger les ROMs de toutes les consoles rétro", tag: "ROMs ⭐" },
+                { nom: "Emulation General Wiki", url: "https://emulation.gametechwiki.com/", note: "L'encyclopédie complète indiquant quel est le meilleur émulateur pour chaque console", tag: "Wiki ⭐" },
+                { nom: "RetroArch", url: "https://www.retroarch.com/", note: "Interface unifiée multiplateforme regroupant les moteurs (cores) de dizaines de consoles", tag: "Tout-en-un" },
+                { nom: "PCSX2", url: "https://pcsx2.net/", note: "Émulateur PlayStation 2 open-source permettant de jouer en 4K à tout le catalogue PS2", tag: "PS2" },
+                { nom: "Dolphin Emulator", url: "https://fr.dolphin-emu.org/", note: "Émulateur haute performance pour les jeux Nintendo GameCube et Wii", tag: "GC / Wii" },
+                { nom: "RPCS3", url: "https://rpcs3.net/", note: "Émulateur PlayStation 3 open-source pour PC, Linux et macOS", tag: "PS3" },
+                { nom: "DuckStation", url: "https://www.duckstation.org/", note: "Émulateur PlayStation 1 moderne avec amélioration graphique et lissage des textures", tag: "PS1" },
+                { nom: "Azahar / Citra", url: "https://emulation.gametechwiki.com/index.php/Nintendo_3DS_emulators", note: "Les meilleurs émulateurs actifs pour les jeux Nintendo 3DS sur PC et Android", tag: "3DS" },
+                { nom: "Vimm's Lair", url: "https://vimm.net/", note: "Sanctuaire dédié à la nostalgie des consoles classiques, manuels et émulateurs", tag: "Rétro" }
               ]
             },
             {
-              "titre": "Traduction",
-              "items": [
-                {
-                  "nom": "Immersive Translate",
-                  "url": "https://immersivetranslate.com/",
-                  "note": "Extension traduisant côte à côte les pages web étrangères, PDF, EPUB et sous-titres vidéo",
-                  "tag": "Incontournable ⭐"
-                }
+              titre: "Mods, Lanceurs & Outils",
+              items: [
+                { nom: "Playnite", url: "https://playnite.link/", note: "Gestionnaire de bibliothèque open-source unifiant Steam, Epic, GOG et vos émulateurs", tag: "Launcher ⭐" },
+                { nom: "Heroic Games Launcher", url: "https://heroicgameslauncher.com/", note: "Client open-source léger remplaçant le lanceur Epic Games, GOG et Amazon Games", tag: "Open Source" },
+                { nom: "Hydra Launcher", url: "https://github.com/hydralauncher/hydra", note: "Lanceur de jeux open-source moderne avec gestionnaire de téléchargement intégré", tag: "Launcher" },
+                { nom: "Nexus Mods", url: "https://www.nexusmods.com/", note: "La plus grande plateforme mondiale de création et partage de mods pour jeux PC", tag: "Mods ⭐" },
+                { nom: "Modrinth", url: "https://modrinth.com/", note: "Plateforme open-source rapide pour les mods, shaders et modpacks Minecraft", tag: "Minecraft" },
+                { nom: "Prism Launcher", url: "https://prismlauncher.org/", note: "Lanceur Minecraft open-source permettant de gérer facilement instances et modpacks", tag: "Minecraft" },
+                { nom: "PCGamingWiki", url: "https://www.pcgamingwiki.com/", note: "Solutions aux bugs, emplacements des sauvegardes et patchs widescreen pour tous les jeux PC", tag: "Wiki" },
+                { nom: "SteamDB", url: "https://steamdb.info/", note: "Historique des prix, statistiques de joueurs et suivi des mises à jour sur Steam", tag: "Base de données" }
               ]
-            }
-          ]
+            },
+          ],
         },
         {
-          "id": "divers",
-          "nom": "Divers",
-          "desc": "Index, boîte à outils web, actualités, cartes, cuisine, voyage et expériences interactives.",
-          "couleurs": [
-            "#c084fc",
-            "#f472b6"
-          ],
-          "icone": "etoile",
-          "sections": [
+          id: "lecture",
+          nom: "Lecture",
+          desc: "Livres, ebooks, mangas, bandes dessinées, comics, articles scientifiques et presse.",
+          couleurs: ["#a3e635", "#4ade80"],
+          icone: "livre",
+          source: "https://fmhy.net/reading",
+          sections: [
             {
-              "titre": "Annuaires & Outils",
-              "items": [
-                {
-                  "nom": "Awesome Lists",
-                  "url": "https://github.com/sindresorhus/awesome",
-                  "note": "Méga-répertoire GitHub recensant les listes communautaires « Awesome » sur tous les sujets",
-                  "tag": "GitHub ⭐"
-                },
-                {
-                  "nom": "Stirling-PDF",
-                  "url": "https://stirlingpdf.io/",
-                  "note": "Boîte à outils complète et open-source pour fusionner, découper, compresser et convertir vos PDF",
-                  "tag": "Outil PDF ⭐"
-                }
+              titre: "Livres & Ebooks",
+              items: [
+                { nom: "Books / Comics / Manga • freemediaheckyeah", url: "https://fmhy.net/reading", note: "L'annuaire complet FMHY de toutes les bibliothèques numériques, mangas et revues", tag: "Index FMHY" },
+                { nom: "Anna's Archive", url: "https://annas-archive.org/", note: "Le plus grand moteur de recherche de bibliothèques fantômes au monde (Z-Lib, LibGen, Sci-Hub)", tag: "Méga-Archive ⭐" },
+                { nom: "Library Genesis (LibGen)", url: "https://libgen.is/", note: "Bibliothèque historique de millions de livres, ouvrages scientifiques et bandes dessinées", tag: "Archive ⭐" },
+                { nom: "Z-Library", url: "https://z-library.sk/", note: "Immense catalogue d'ebooks multilingues (EPUB, PDF) avec recommandations", tag: "Ebooks ⭐" },
+                { nom: "Project Gutenberg", url: "https://www.gutenberg.org/", note: "Plus de 70 000 œuvres littéraires classiques libres de droits à télécharger gratuitement", tag: "Domaine Public" },
+                { nom: "Open Library", url: "https://openlibrary.org/", note: "Bibliothèque numérique mondiale de l'Internet Archive permettant d'emprunter des millions de livres", tag: "Emprunt" },
+                { nom: "Standard Ebooks", url: "https://standardebooks.org/", note: "Éditions du domaine public soigneusement mises en page et typographiées pour liseuses", tag: "Qualité" },
+                { nom: "Calibre", url: "https://calibre-ebook.com/", note: "Le logiciel libre indispensable pour gérer, convertir (EPUB/MOBI/PDF) et transférer vos ebooks", tag: "Logiciel ⭐" }
               ]
             },
             {
-              "titre": "Voyage, Cartes & Nourriture",
-              "items": [
-                {
-                  "nom": "Based Cooking",
-                  "url": "https://based.cooking/",
-                  "note": "Recettes de cuisine communautaires sans aucune publicité et sans blabla inutile",
-                  "tag": "Cuisine ⭐"
-                },
-                {
-                  "nom": "Organic Maps",
-                  "url": "https://organicmaps.app/fr/",
-                  "note": "Cartes et navigation GPS 100 % hors-ligne, open-source, ultra-rapides et sans aucun pistage",
-                  "tag": "GPS Hors-ligne ⭐"
-                }
+              titre: "Mangas & Webtoons",
+              items: [
+                { nom: "MangaDex", url: "https://mangadex.org/", note: "La plateforme communautaire de référence pour lire des mangas sans publicité (VF et VA)", tag: "Sans Pub ⭐" },
+                { nom: "Comick", url: "https://comick.io/", note: "Immense base de données et lecteur rapide de mangas, manhwas et manhuas", tag: "Populaire ⭐" },
+                { nom: "Mihon", url: "https://mihon.app/", note: "Le successeur officiel open-source de Tachiyomi pour lire tous vos mangas sur Android", tag: "App Android ⭐" },
+                { nom: "Kotatsu", url: "https://kotatsu.app/", note: "Lecteur de mangas open-source pour Android avec des centaines de sources pré-intégrées", tag: "App Android" },
+                { nom: "Hakuneko", url: "https://hakuneko.download/", note: "Logiciel open-source sur ordinateur pour télécharger des chapitres de mangas et webtoons", tag: "Desktop" }
               ]
-            }
-          ]
-        }
+            },
+            {
+              titre: "Bandes dessinées & Comics",
+              items: [
+                { nom: "GetComics", url: "https://getcomics.org/", note: "Téléchargement direct (CBR/CBZ) de milliers de comics Marvel, DC, Image et indépendants", tag: "Téléchargement ⭐" },
+                { nom: "ReadComicOnline", url: "https://readcomiconline.li/", note: "Vaste catalogue de comics américains et romans graphiques à lire en ligne (uBlock requis)", tag: "Streaming BD" },
+                { nom: "CDisplayEx", url: "https://www.cdisplayex.com/", note: "Le lecteur de bandes dessinées le plus fluide sur Windows et Android pour fichiers CBR/CBZ", tag: "Lecteur BD" },
+                { nom: "YACReader", url: "https://www.yacreader.com/", note: "Gestionnaire et lecteur open-source multiplateforme pour organiser vos collections de BD", tag: "Open Source" },
+                { nom: "Komga", url: "https://komga.org/", note: "Serveur média auto-hébergé pour lire vos BD, mangas et magazines depuis n'importe quel navigateur", tag: "Self-Hosted" }
+              ]
+            },
+            {
+              titre: "Presse, Magazines & Science",
+              items: [
+                { nom: "Sci-Hub", url: "https://sci-hub.se/", note: "Accès libre à plus de 88 millions d'articles et publications scientifiques universitaires", tag: "Science ⭐" },
+                { nom: "Bypass Paywalls Clean", url: "https://gitflic.ru/project/magnolia1234/bpc_uploads", note: "Extension de navigateur open-source pour lire les articles des grands journaux mondiaux", tag: "Extension ⭐" },
+                { nom: "archive.today", url: "https://archive.ph/", note: "Outil d'archivage de pages web permettant de sauvegarder et consulter des articles de presse", tag: "Archive Web" },
+                { nom: "PDF Magazine Downloads", url: "https://fmhy.net/reading#magazines", note: "Section FMHY dédiée au téléchargement de magazines et revues internationales en PDF", tag: "Magazines" },
+                { nom: "Gallica (BnF)", url: "https://gallica.bnf.fr/", note: "Millions de livres, journaux anciens, manuscrits et cartes de la Bibliothèque nationale de France", tag: "Patrimoine FR" }
+              ]
+            },
+          ],
+        },
+        {
+          id: "telechargement",
+          nom: "Téléchargement",
+          desc: "Logiciels, utilitaires open-source, téléchargeurs vidéo, cybersécurité et hébergeurs de fichiers.",
+          couleurs: ["#38bdf8", "#6c8cff"],
+          icone: "telecharger",
+          source: "https://share.google/srCs8kXnKI3ZtXDjg",
+          sections: [
+            {
+              titre: "Logiciels & Téléchargeurs",
+              items: [
+                { nom: "Downloading • freemediaheckyeah", url: "https://share.google/srCs8kXnKI3ZtXDjg", note: "Répertoire complet FMHY pour le téléchargement direct (DDL), logiciels et moteurs de recherche", tag: "Index FMHY" },
+                { nom: "FMHY Downloading Directory", url: "https://fmhy.net/downloading", note: "Lien direct vers la page Téléchargement de freemediaheckyeah", tag: "Lien Direct" },
+                { nom: "Cobalt", url: "https://cobalt.tools/", note: "Le meilleur outil web open-source et sans pub pour télécharger vidéos/audios (YouTube, TikTok, X, Insta)", tag: "Vidéo / Audio ⭐" },
+                { nom: "yt-dlp", url: "https://github.com/yt-dlp/yt-dlp", note: "L'outil en ligne de commande ultime pour télécharger des vidéos depuis plus de 1000 sites web", tag: "CLI ⭐" },
+                { nom: "JDownloader 2", url: "https://jdownloader.org/jdownloader2", note: "Gestionnaire de téléchargement automatisé open-source gérant les liens multiples et captchas", tag: "Gestionnaire ⭐" },
+                { nom: "AB Download Manager", url: "https://abdownloadmanager.com/", note: "Gestionnaire de téléchargement moderne et open-source accélérant vos téléchargements directs", tag: "Open Source" },
+                { nom: "UniGetUI (WingetUI)", url: "https://www.marticliment.com/unigetui/", note: "Interface graphique permettant d'installer et mettre à jour tous vos logiciels Windows en un clic", tag: "Gestionnaire App" },
+                { nom: "Ninite", url: "https://ninite.com/", note: "Sélectionnez vos logiciels essentiels et installez-les tous d'un coup sans barres d'outils indésirables", tag: "Installateur" },
+                { nom: "AlternativeTo", url: "https://alternativeto.net/", note: "Trouvez des alternatives gratuites et open-source à n'importe quel logiciel propriétaire", tag: "Comparateur" }
+              ]
+            },
+            {
+              titre: "Cybersécurité & Utilitaires",
+              items: [
+                { nom: "VirusTotal", url: "https://www.virustotal.com/", note: "Analysez gratuitement tout fichier ou lien suspect avec plus de 70 moteurs antivirus", tag: "Antivirus Web ⭐" },
+                { nom: "Bitwarden", url: "https://bitwarden.com/", note: "Gestionnaire de mots de passe open-source sécurisé et synchronisé sur tous vos appareils", tag: "Mots de passe ⭐" },
+                { nom: "KeePassXC", url: "https://keepassxc.org/", note: "Coffre-fort de mots de passe open-source stocké 100 % en local sur votre machine", tag: "Local" },
+                { nom: "MAS (Microsoft Activation Scripts)", url: "https://massgrave.dev/", note: "Scripts open-source de référence hébergés sur GitHub pour l'activation Windows et Office", tag: "Outil Système ⭐" },
+                { nom: "Rufus", url: "https://rufus.ie/fr/", note: "Utilitaire léger et rapide pour créer des clés USB démarrables (Windows, Linux)", tag: "USB Boot" },
+                { nom: "Ventoy", url: "https://www.ventoy.net/", note: "Copiez simplement plusieurs fichiers ISO sur une seule clé USB et choisissez sur lequel démarrer", tag: "Multi-ISO ⭐" },
+                { nom: "7-Zip / NanaZip", url: "https://www.7-zip.org/", note: "Archiveur de fichiers libre à haut taux de compression (7z, ZIP, RAR, TAR)", tag: "Compression" }
+              ]
+            },
+            {
+              titre: "Hébergeurs & Partage de fichiers",
+              items: [
+                { nom: "GoFile", url: "https://gofile.io/", note: "Hébergeur de fichiers gratuit, rapide et sans limite de bande passante pour le partage", tag: "Hébergeur ⭐" },
+                { nom: "Buzzheavier", url: "https://buzzheavier.com/", note: "Hébergeur de fichiers haute vitesse sans temps d'attente ni limitation", tag: "Haute Vitesse ⭐" },
+                { nom: "Pixeldrain", url: "https://pixeldrain.com/", note: "Partage rapide de fichiers, images et vidéos avec prévisualisation directe", tag: "Populaire" },
+                { nom: "SwissTransfer", url: "https://www.swisstransfer.com/fr-fr", note: "Envoyez jusqu'à 50 Go de fichiers gratuitement, sans inscription et hébergé en Suisse", tag: "Jusqu'à 50 Go ⭐" },
+                { nom: "LocalSend", url: "https://localsend.org/fr", note: "Application open-source (type AirDrop universel) pour envoyer des fichiers entre PC, Android, iOS et Mac en Wi-Fi", tag: "Local P2P ⭐" },
+                { nom: "PairDrop", url: "https://pairdrop.net/", note: "Partage de fichiers pair-à-pair instantané directement dans le navigateur web", tag: "Web P2P" },
+                { nom: "Catbox.moe", url: "https://catbox.moe/", note: "Hébergement permanent et gratuit de fichiers multimédias jusqu'à 200 Mo", tag: "Média" }
+              ]
+            },
+          ],
+        },
+        {
+          id: "torrent",
+          nom: "Torrent",
+          desc: "Téléchargement via le protocole BitTorrent : clients open-source, moteurs d'indexation et guides P2P.",
+          couleurs: ["#94a3b8", "#64748b"],
+          icone: "magnet",
+          source: "https://share.google/SaTOP5YHsJj6iPJXc",
+          sections: [
+            {
+              titre: "Clients BitTorrent & Indexeurs",
+              items: [
+                { nom: "Torrenting • freemediaheckyeah", url: "https://share.google/SaTOP5YHsJj6iPJXc", note: "L'index complet FMHY des meilleurs sites torrents, trackers, clients et outils d'automatisation", tag: "Index FMHY" },
+                { nom: "FMHY Torrenting Directory", url: "https://fmhy.net/torrenting", note: "Lien direct vers la page BitTorrent de freemediaheckyeah", tag: "Lien Direct" },
+                { nom: "qBittorrent", url: "https://www.qbittorrent.org/", note: "Le client BitTorrent de référence : open-source, sans aucune publicité et doté d'un moteur de recherche Python", tag: "Incontournable ⭐" },
+                { nom: "Transmission", url: "https://transmissionbt.com/", note: "Client BitTorrent libre, ultra-léger et parfaitement intégré sur macOS et Linux", tag: "Léger" },
+                { nom: "Deluge", url: "https://deluge-torrent.org/", note: "Client BitTorrent modulaire fonctionnant aussi bien sur bureau qu'en serveur distant", tag: "Open Source" },
+                { nom: "1337x", url: "https://1337x.to/", note: "Annuaire généraliste majeur de torrents (films, séries, musique, jeux)", tag: "Tracker Général" },
+                { nom: "Nyaa.si", url: "https://nyaa.si/", note: "La plus grande référence mondiale de torrents dédiée aux animés, mangas et médias asiatiques", tag: "Anime ⭐" },
+                { nom: "EXT Torrents / BTDigg", url: "https://btdig.com/", note: "Moteur de recherche DHT parcourant directement le réseau décentralisé BitTorrent", tag: "Moteur DHT" },
+                { nom: "Prowlarr", url: "https://prowlarr.com/", note: "Gestionnaire d'indexeurs open-source s'intégrant à qBittorrent et à la suite *Arr (Radarr/Sonarr)", tag: "Automatisation ⭐" }
+              ]
+            },
+            {
+              titre: "Guides & bonnes pratiques",
+              items: [
+                { nom: "Torrenting • freemediaheckyeah (Guide)", url: "https://share.google/SaTOP5YHsJj6iPJXc", note: "Consultez les listes de trackers vérifiés et les tutoriels de sécurité P2P sur FMHY", tag: "Guide FMHY" },
+                { nom: "Guide Liaison VPN (Binding)", url: "https://www.reddit.com/r/VPNTorrents/comments/ssy8vv/guide_bind_vpn_network_interface_to_qbittorrent/", note: "Comment lier l'interface réseau de votre VPN dans qBittorrent pour empêcher toute fuite d'IP", tag: "Crucial ⭐" },
+                { nom: "Plugins de recherche qBittorrent", url: "https://github.com/qbittorrent/search-plugins/wiki/Unofficial-search-plugins", note: "Ajoutez des dizaines de moteurs de recherche directement à l'intérieur de qBittorrent sans visiter les sites", tag: "Astuce ⭐" },
+                { nom: "IPLeak.net", url: "https://ipleak.net/", note: "Outil permettant de vérifier que votre adresse IP, votre DNS et WebRTC ne fuient pas", tag: "Test Fuite" },
+                { nom: "Trash Guides", url: "https://trash-guides.info/", note: "Guides de configuration optimaux pour automatiser sa médiathèque avec Radarr, Sonarr et qBittorrent", tag: "Media Server" }
+              ]
+            },
+          ],
+        },
+        {
+          id: "education",
+          nom: "Éducation",
+          desc: "Cours universitaires, MOOCs, apprentissage des langues, programmation et outils académiques.",
+          couleurs: ["#fbbf24", "#f59e0b"],
+          icone: "diplome",
+          source: "https://fmhy.net/educational",
+          sections: [
+            {
+              titre: "Cours en ligne",
+              items: [
+                { nom: "Educational • freemediaheckyeah", url: "https://fmhy.net/educational", note: "Répertoire complet FMHY pour l'éducation, les sciences, l'histoire et l'auto-apprentissage", tag: "Index FMHY" },
+                { nom: "Khan Academy", url: "https://fr.khanacademy.org/", note: "Association offrant des milliers de cours et exercices interactifs gratuits (maths, physique, économie)", tag: "Gratuit ⭐" },
+                { nom: "MIT OpenCourseWare", url: "https://ocw.mit.edu/", note: "Les cours, vidéos et supports complets du MIT mis gratuitement à disposition du monde entier", tag: "Université ⭐" },
+                { nom: "Class Central", url: "https://www.classcentral.com/", note: "Agrégateur permettant de trouver des milliers de MOOCs gratuits issus des meilleures universités", tag: "Moteur MOOC" },
+                { nom: "FUN MOOC", url: "https://www.fun-mooc.fr/fr/", note: "Plateforme publique française proposant les cours en ligne des universités et grandes écoles", tag: "France" },
+                { nom: "PhET Simulations", url: "https://phet.colorado.edu/fr/", note: "Simulations interactives gratuites de physique, chimie, biologie et mathématiques", tag: "Sciences" }
+              ]
+            },
+            {
+              titre: "Langues",
+              items: [
+                { nom: "Anki", url: "https://apps.ankiweb.net/", note: "Le meilleur logiciel open-source de mémorisation par répétition espacée (flashcards)", tag: "Incontournable ⭐" },
+                { nom: "Language Transfer", url: "https://www.languagetransfer.org/", note: "Méthode audio 100 % gratuite et remarquable pour comprendre la mécanique d'une langue rapidement", tag: "Audio ⭐" },
+                { nom: "Language Reactor", url: "https://www.languagereactor.com/", note: "Extension affichant des doubles sous-titres interactifs avec dictionnaire sur YouTube et Netflix", tag: "Immersion" },
+                { nom: "Forvo", url: "https://fr.forvo.com/", note: "Écoutez la prononciation exacte de n'importe quel mot enregistrée par des locuteurs natifs", tag: "Prononciation" },
+                { nom: "Tatoeba", url: "https://tatoeba.org/fr/", note: "Grande base de données collaborative de phrases d'exemples traduites dans des centaines de langues", tag: "Exemples" }
+              ]
+            },
+            {
+              titre: "Programmation",
+              items: [
+                { nom: "CS50 (Harvard)", url: "https://cs50.harvard.edu/x/", note: "Le célèbre cours d'introduction à l'informatique, au code et au web de l'Université Harvard", tag: "Harvard ⭐" },
+                { nom: "freeCodeCamp", url: "https://www.freecodecamp.org/", note: "Apprenez à coder gratuitement (HTML/CSS, JS, React, Python, Data) via des exercices dans le navigateur", tag: "Interactif ⭐" },
+                { nom: "The Odin Project", url: "https://www.theodinproject.com/", note: "Cursus open-source complet et rigoureux pour devenir développeur web full-stack (JS / Node)", tag: "Full-Stack ⭐" },
+                { nom: "Full Stack Open", url: "https://fullstackopen.com/", note: "Cours gratuit de l'Université d'Helsinki dédié à React, TypeScript, Node.js et GraphQL", tag: "React / TS" },
+                { nom: "Roadmap.sh", url: "https://roadmap.sh/", note: "Parcours d'apprentissage visuels détaillant toutes les compétences à acquérir par métier tech", tag: "Feuille de route" },
+                { nom: "Exercism", url: "https://exercism.org/", note: "Maîtrisez plus de 70 langages de programmation grâce à des exercices pratiques et du mentorat gratuit", tag: "Exercices" },
+                { nom: "MDN Web Docs", url: "https://developer.mozilla.org/fr/", note: "La documentation technique de référence pour les technologies du web (HTML, CSS, JavaScript, API)", tag: "Documentation" }
+              ]
+            },
+            {
+              titre: "Ressources pour étudiants",
+              items: [
+                { nom: "Zotero", url: "https://www.zotero.org/", note: "Outil open-source génial pour gérer votre bibliographie, annoter des PDF et générer vos citations", tag: "Bibliographie ⭐" },
+                { nom: "Obsidian", url: "https://obsidian.md/", note: "Application de prise de notes en Markdown local permettant de relier ses idées en graphe", tag: "Notes ⭐" },
+                { nom: "Desmos / GeoGebra", url: "https://www.desmos.com/?lang=fr", note: "Calculatrice graphique avancée et outils de géométrie dynamique gratuits en ligne", tag: "Maths" },
+                { nom: "WolframAlpha", url: "https://www.wolframalpha.com/", note: "Moteur de calcul formel résolvant intégrales, équations, statistiques et requêtes scientifiques", tag: "Calcul" },
+                { nom: "Overleaf", url: "https://fr.overleaf.com/", note: "Éditeur LaTeX collaboratif en ligne pour rédiger rapports, mémoires et présentations scientifiques", tag: "LaTeX" }
+              ]
+            },
+          ],
+        },
+        {
+          id: "mobile",
+          nom: "Android / iOS",
+          desc: "Stores alternatifs, applications open-source (FOSS), patchs sans pub et émulation sur mobile.",
+          couleurs: ["#34d399", "#2dd4bf"],
+          icone: "mobile",
+          source: "https://share.google/zJp388Rj5w52DT0nb",
+          sections: [
+            {
+              titre: "Applications Android",
+              items: [
+                { nom: "Android / iOS • freemediaheckyeah", url: "https://share.google/zJp388Rj5w52DT0nb", note: "L'annuaire complet FMHY des meilleures applications Android/iOS, mods et dépôts FOSS", tag: "Index FMHY" },
+                { nom: "FMHY Mobile Directory", url: "https://fmhy.net/android-ios", note: "Lien direct vers la page Mobile (Android & iOS) de freemediaheckyeah", tag: "Lien Direct" },
+                { nom: "ReVanced Manager", url: "https://revanced.app/", note: "Patchez vos applications officielles (YouTube, Reddit, X) pour bloquer les pubs et activer la lecture écran éteint", tag: "Incontournable ⭐" },
+                { nom: "Droid-ify (F-Droid)", url: "https://github.com/Droid-ify/client", note: "Client moderne avec interface Material Design pour parcourir la boutique d'applications libres F-Droid", tag: "Store FOSS ⭐" },
+                { nom: "Obtainium", url: "https://github.com/ImranR98/Obtainium", note: "Installez et mettez à jour vos applications Android directement depuis les pages Releases de GitHub", tag: "GitHub Updater ⭐" },
+                { nom: "NewPipe / Tubular", url: "https://github.com/Polymorphicshade/Tubular", note: "Client YouTube open-source léger avec téléchargement, lecture en arrière-plan et SponsorBlock intégré", tag: "YouTube FOSS" },
+                { nom: "Seal", url: "https://github.com/JunkFood02/Seal", note: "Téléchargeur vidéo et audio open-source sur Android propulsé par yt-dlp avec une superbe interface", tag: "Téléchargeur ⭐" },
+                { nom: "Aurora Store", url: "https://auroraoss.com/", note: "Client open-source permettant de télécharger les applications du Google Play Store sans compte Google", tag: "Play Store" },
+                { nom: "SD Maid SE", url: "https://github.com/d4rken-org/sdmaid-se", note: "Outil de nettoyage système open-source pour Android, sans publicité ni faux diagnostic", tag: "Nettoyage" },
+                { nom: "Breezy Weather", url: "https://github.com/breezy-weather/breezy-weather", note: "Application météo Android open-source au design magnifique et sans aucun traqueur", tag: "Météo FOSS" }
+              ]
+            },
+            {
+              titre: "Applications iOS",
+              items: [
+                { nom: "AltStore / SideStore", url: "https://sidestore.io/", note: "Installez et rafraîchissez des applications externes (.ipa) sur votre iPhone ou iPad sans jailbreak", tag: "Sideloading ⭐" },
+                { nom: "TrollStore", url: "https://github.com/opa334/TrollStore", note: "Installation permanente d'applications IPA signées sur les versions compatibles d'iOS", tag: "Outil iOS" },
+                { nom: "Orion Browser", url: "https://kagi.com/orion/", note: "Navigateur ultra-rapide sur iOS capable d'installer les extensions uBlock Origin et SponsorBlock", tag: "Adblock iOS ⭐" },
+                { nom: "Yattee", url: "https://github.com/yattee/yattee", note: "Lecteur vidéo open-source alternatif pour iOS, macOS et Apple TV utilisant Invidious/Piped", tag: "Vidéo iOS" },
+                { nom: "Aidoku / Tachimanga", url: "https://aidoku.app/", note: "Lecteurs de mangas modernes et gratuits spécialement conçus pour iPhone et iPad", tag: "Manga iOS" }
+              ]
+            },
+            {
+              titre: "Jeux mobiles & Émulation",
+              items: [
+                { nom: "MiniReview", url: "https://minireview.io/", note: "Base de données filtrable pour dénicher les vrais bons jeux mobiles sans pubs abusives ni pay-to-win", tag: "Sélection ⭐" },
+                { nom: "Delta Emulator", url: "https://deltaemulator.com/", note: "L'émulateur tout-en-un de référence sur iOS (GBA, NDS, N64, SNES, NES)", tag: "Émulation iOS ⭐" },
+                { nom: "PPSSPP", url: "https://www.ppsspp.org/", note: "Émulateur PSP ultra-optimisé sur Android et iOS fonctionnant même sur des appareils modestes", tag: "PSP" },
+                { nom: "Lemuroid", url: "https://github.com/Swordfish90/Lemuroid", note: "Émulateur rétro multi-consoles open-source simple et sans publicité pour Android", tag: "Multi-Consoles" },
+                { nom: "Winlator", url: "https://github.com/brunodev85/winlator", note: "Exécutez vos applications et jeux PC Windows directement sur votre smartphone Android (Wine/Box64)", tag: "Jeux PC sur Android" }
+              ]
+            },
+          ],
+        },
+        {
+          id: "desktop",
+          nom: "Linux / macOS",
+          desc: "Le $HOME de Linux et macOS : dépôts d'applications, outils terminal, gaming et personnalisation.",
+          couleurs: ["#60a5fa", "#38bdf8"],
+          icone: "terminal",
+          source: "https://share.google/vKO8zF4nwjvVk9gko",
+          sections: [
+            {
+              titre: "Logiciels Linux",
+              items: [
+                { nom: "Linux / macOS • freemediaheckyeah", url: "https://share.google/vKO8zF4nwjvVk9gko", note: "Toutes les ressources FMHY pour les utilisateurs Linux, macOS, BSD et amateurs de ligne de commande", tag: "Index FMHY" },
+                { nom: "FMHY Linux / macOS Directory", url: "https://fmhy.net/linux-macos", note: "Lien direct vers la page Linux et macOS de freemediaheckyeah", tag: "Lien Direct" },
+                { nom: "Flathub", url: "https://flathub.org/fr", note: "La boutique centrale d'applications Linux (Flatpak) compatible avec toutes les distributions", tag: "App Store ⭐" },
+                { nom: "ArchWiki", url: "https://wiki.archlinux.org/", note: "La meilleure documentation technique du monde Linux, précieuse quelle que soit votre distribution", tag: "Bible Linux ⭐" },
+                { nom: "ProtonDB", url: "https://www.protondb.com/", note: "Rapports communautaires et astuces pour faire tourner les jeux Steam/Windows sur Linux et Steam Deck", tag: "Gaming ⭐" },
+                { nom: "Bottles", url: "https://usebottles.com/", note: "Gérez et lancez facilement des logiciels et jeux Windows sur Linux dans des environnements isolés", tag: "Wine GUI" },
+                { nom: "Lutris", url: "https://lutris.net/", note: "Plateforme de jeu open-source pour Linux automatisant l'installation de vos jeux PC et rétro", tag: "Gaming" },
+                { nom: "Linux Journey", url: "https://linuxjourney.com/", note: "Site interactif gratuit pour apprendre pas à pas le fonctionnement de Linux et du terminal", tag: "Apprendre" },
+                { nom: "btop++", url: "https://github.com/aristocratos/btop", note: "Moniteur système visuel ultra-complet dans le terminal (CPU, RAM, disques, réseau, processus)", tag: "Terminal" }
+              ]
+            },
+            {
+              titre: "Logiciels macOS",
+              items: [
+                { nom: "Homebrew", url: "https://brew.sh/fr/", note: "Le gestionnaire de paquets indispensable sur macOS pour installer outils et applications en une commande", tag: "Incontournable ⭐" },
+                { nom: "IINA", url: "https://iina.io/", note: "Le meilleur lecteur vidéo pour macOS : open-source, basé sur mpv et au design natif Apple", tag: "Vidéo ⭐" },
+                { nom: "Raycast", url: "https://www.raycast.com/", note: "Remplaçant surpuissant de Spotlight avec presse-papiers, gestion de fenêtres et centaines d'extensions", tag: "Productivité ⭐" },
+                { nom: "AppCleaner", url: "https://freemacsoft.net/appcleaner/", note: "Petit utilitaire gratuit supprimant proprement les applications Mac et tous leurs fichiers résiduels", tag: "Nettoyage" },
+                { nom: "Rectangle", url: "https://rectangleapp.com/", note: "Application open-source permettant d'organiser et aimanter vos fenêtres sur macOS au clavier ou à la souris", tag: "Fenêtres" },
+                { nom: "Maccy", url: "https://maccy.app/", note: "Gestionnaire d'historique du presse-papiers léger, open-source et pilotable au clavier pour Mac", tag: "Presse-papiers" },
+                { nom: "Whisky / Kegworks", url: "https://getwhisky.app/", note: "Interfaces modernes basées sur Wine et Game Porting Toolkit pour lancer des jeux Windows sur Apple Silicon", tag: "Gaming Mac" }
+              ]
+            },
+            {
+              titre: "Personnalisation & Terminal",
+              items: [
+                { nom: "r/unixporn", url: "https://www.reddit.com/r/unixporn/", note: "La communauté de référence pour admirer et récupérer les configurations (dotfiles) de bureaux Linux/macOS", tag: "Ricing ⭐" },
+                { nom: "Starship", url: "https://starship.rs/fr-FR/", note: "Prompt de terminal ultra-rapide, minimaliste et personnalisable en Rust pour n'importe quel shell", tag: "Shell ⭐" },
+                { nom: "Nerd Fonts", url: "https://www.nerdfonts.com/", note: "Polices de programmation enrichies de milliers d'icônes pour votre éditeur de code et votre terminal", tag: "Typographie" },
+                { nom: "Gnome-Look / Pling", url: "https://www.gnome-look.org/", note: "Des milliers de thèmes, packs d'icônes, curseurs et fonds d'écran pour les environnements Linux", tag: "Thèmes" },
+                { nom: "Fastfetch", url: "https://github.com/fastfetch-cli/fastfetch", note: "Affiche instantanément les informations de votre système et le logo de votre OS dans le terminal", tag: "CLI" }
+              ]
+            },
+          ],
+        },
+        {
+          id: "multilingue",
+          nom: "Multilingue",
+          desc: "Ressources francophones, hispanophones et internationales : streaming, lecture et traduction.",
+          couleurs: ["#f87171", "#f472b6"],
+          icone: "globe",
+          source: "https://share.google/Kyd5d6CJAIqt36goB",
+          sections: [
+            {
+              titre: "Français",
+              items: [
+                { nom: "Non-English • freemediaheckyeah", url: "https://share.google/Kyd5d6CJAIqt36goB", note: "Le portail international FMHY regroupant les ressources gratuites dans plus de 40 langues", tag: "Index FMHY" },
+                { nom: "Section Française FMHY", url: "https://fmhy.net/non-english#french-francais", note: "Accès direct à tous les sites francophones vérifiés : streaming VF/VOSTFR, DDL, torrents et ebooks", tag: "FR Direct ⭐" },
+                { nom: "Wiki r/FrancePirate", url: "https://francepirate.gitbook.io/wikitipiak", note: "Le Wiki Tipiak communautaire francophone recensant les sites de streaming, téléchargement et presse en français", tag: "Wiki FR ⭐" },
+                { nom: "Framasoft", url: "https://framasoft.org/", note: "Association française proposant des dizaines de services web libres, gratuits et éthiques (Framapad, Framacalc)", tag: "Libre FR" },
+                { nom: "TV5Monde Plus", url: "https://www.tv5mondeplus.com/", note: "Plateforme VOD francophone gratuite proposant films, séries, documentaires et émissions", tag: "VOD Gratuite" },
+                { nom: "NosLivres.net", url: "https://noslivres.net/", note: "Agrégateur recensant plus de 14 000 livres électroniques francophones du domaine public", tag: "Ebooks FR" }
+              ]
+            },
+            {
+              titre: "Espagnol",
+              items: [
+                { nom: "Section Espagnole FMHY", url: "https://fmhy.net/non-english#spanish-espanol", note: "Répertoire complet FMHY des sites de streaming, lecture, sport et téléchargement en espagnol", tag: "ES Direct ⭐" },
+                { nom: "Epublibre", url: "https://www.epublibre.org/", note: "L'une des plus grandes bibliothèques communautaires de livres numériques en langue espagnole", tag: "Ebooks ES" },
+                { nom: "RTVE Play", url: "https://www.rtve.es/play/", note: "Plateforme gratuite de films, séries, documentaires et chaînes en direct en espagnol", tag: "VOD ES" }
+              ]
+            },
+            {
+              titre: "Autres langues & Traduction",
+              items: [
+                { nom: "Immersive Translate", url: "https://immersivetranslate.com/", note: "Extension traduisant côte à côte les pages web étrangères, les PDF, les EPUB et les sous-titres vidéo", tag: "Incontournable ⭐" },
+                { nom: "DeepL", url: "https://www.deepl.com/fr/translator", note: "Traducteur neuronal réputé pour la justesse et le naturel de ses traductions", tag: "Traduction ⭐" },
+                { nom: "LibreTranslate", url: "https://libretranslate.com/", note: "Traducteur automatique 100 % open-source pouvant être utilisé en ligne ou auto-hébergé", tag: "Open Source" },
+                { nom: "Reverso Context", url: "https://context.reverso.net/traduction/", note: "Dictionnaire contextuel traduisant les expressions idiomatiques à partir d'exemples réels", tag: "Dictionnaire" }
+              ]
+            },
+          ],
+        },
+        {
+          id: "divers",
+          nom: "Divers",
+          desc: "Index, boîte à outils web, actualités, cartes, cuisine, voyage et expériences interactives.",
+          couleurs: ["#c084fc", "#f472b6"],
+          icone: "etoile",
+          source: "https://share.google/V1mAL1hg65gSS5odw",
+          sections: [
+            {
+              titre: "Index, Annuaires & Boîtes à outils",
+              items: [
+                { nom: "Miscellaneous • freemediaheckyeah", url: "https://share.google/V1mAL1hg65gSS5odw", note: "La caverne d'Ali Baba de FMHY : santé, cuisine, shopping, OSINT, cartes et curiosités du web", tag: "Index FMHY" },
+                { nom: "FMHY Misc Directory", url: "https://fmhy.net/misc", note: "Lien direct vers la page Divers (Miscellaneous) de freemediaheckyeah", tag: "Lien Direct" },
+                { nom: "FMHY Tools (Outils Système & Web)", url: "https://fmhy.net/system-tools", note: "Des centaines d'outils gratuits pour Windows, l'édition d'images, le texte et le web", tag: "Boîte à outils ⭐" },
+                { nom: "Awesome Lists", url: "https://github.com/sindresorhus/awesome", note: "Méga-répertoire GitHub recensant les listes communautaires « Awesome » sur tous les sujets", tag: "GitHub ⭐" },
+                { nom: "Omni Calculator", url: "https://www.omnicalculator.com/", note: "Plus de 3 700 calculateurs gratuits pour la physique, la finance, le bricolage, la cuisine et la santé", tag: "Calculateurs" },
+                { nom: "Stirling-PDF", url: "https://stirlingpdf.io/", note: "Boîte à outils complète et open-source pour fusionner, découper, compresser et convertir vos PDF", tag: "Outil PDF ⭐" },
+                { nom: "Excalidraw", url: "https://excalidraw.com/", note: "Tableau blanc virtuel open-source pour dessiner rapidement des schémas, architectures et croquis", tag: "Tableau Blanc" },
+                { nom: "CyberChef", url: "https://gchq.github.io/CyberChef/", note: "Le « couteau suisse » du développeur pour convertir, décoder, chiffrer et analyser des données", tag: "DevTool" }
+              ]
+            },
+            {
+              titre: "Actualités & Veille",
+              items: [
+                { nom: "Hacker News", url: "https://news.ycombinator.com/", note: "Le forum de veille technologique de référence sur le développement, l'IA et les sciences", tag: "Tech ⭐" },
+                { nom: "Inoreader / Feeder", url: "https://www.inoreader.com/", note: "Lecteur de flux RSS moderne pour suivre vos sites, blogs et chaînes YouTube sans algorithme", tag: "Lecteur RSS" },
+                { nom: "Ground News / AllSides", url: "https://ground.news/", note: "Comparez la couverture médiatique d'une même actualité à travers la presse internationale", tag: "Médias" },
+                { nom: "lobste.rs", url: "https://lobste.rs/", note: "Communauté de partage de liens axée sur la programmation, l'architecture logicielle et Linux", tag: "Code" }
+              ]
+            },
+            {
+              titre: "Voyage, Cartes & Nourriture",
+              items: [
+                { nom: "Based Cooking", url: "https://based.cooking/", note: "Recettes de cuisine communautaires sans aucune publicité, sans pop-up et sans blabla inutile", tag: "Cuisine ⭐" },
+                { nom: "SuperCook", url: "https://www.supercook.com/#/desktop", note: "Cochez les ingrédients présents dans votre frigo et découvrez les recettes que vous pouvez cuisiner", tag: "Anti-Gaspi ⭐" },
+                { nom: "Organic Maps", url: "https://organicmaps.app/fr/", note: "Cartes et navigation GPS 100 % hors-ligne, open-source, ultra-rapides et sans aucun pistage", tag: "GPS Hors-ligne ⭐" },
+                { nom: "OpenStreetMap", url: "https://www.openstreetmap.org/", note: "La carte du monde libre et collaborative modifiable par tous", tag: "Cartographie" },
+                { nom: "Flightradar24 / ADS-B Exchange", url: "https://globe.adsbexchange.com/", note: "Suivez en temps réel et sans filtre tous les avions en vol autour de la planète", tag: "Aviation" },
+                { nom: "WikiVoyage", url: "https://fr.wikivoyage.org/", note: "Guide de voyage mondial libre et non commercial rédigé par des voyageurs bénévoles", tag: "Guide Voyage" },
+                { nom: "Rome2Rio", url: "https://www.rome2rio.com/fr/", note: "Comparez instantanément tous les moyens de transport (train, bus, avion, ferry) entre deux villes", tag: "Itinéraires" }
+              ]
+            },
+            {
+              titre: "Sites amusants & Curiosités",
+              items: [
+                { nom: "Neal.fun", url: "https://neal.fun/", note: "Créations web interactives cultes (Infinite Craft, The Deep Sea, Spend Bill Gates' Money, Asteroid Launcher)", tag: "Incontournable ⭐" },
+                { nom: "Wayback Machine", url: "https://web.archive.org/", note: "Explorez plus de 860 milliards de pages web sauvegardées depuis les débuts d'Internet", tag: "Mémoire du Web ⭐" },
+                { nom: "WindowSwap", url: "https://www.window-swap.com/", note: "Ouvrez une fenêtre au hasard dans le monde et admirez la vue filmée par un habitant", tag: "Relaxant" },
+                { nom: "City Guesser", url: "https://virtualvacation.us/guess", note: "Devinez dans quelle ville du monde vous vous trouvez à partir d'une vidéo de marche en immersion", tag: "Jeu Géo" },
+                { nom: "My90sTV / MyRetroTVs", url: "https://www.myretrotvs.com/", note: "Zappez sur un téléviseur cathodique diffusant les pubs, clips et dessins animés des années 60 à 2000", tag: "Nostalgie" },
+                { nom: "Earth Nullschool", url: "https://earth.nullschool.net/", note: "Visualisation 3D interactive en temps réel des vents, courants marins et températures sur Terre", tag: "Globe 3D" },
+                { nom: "GeoFS", url: "https://www.geo-fs.com/", note: "Simulateur de vol gratuit en plein écran dans votre navigateur avec météo réelle", tag: "Simulateur" }
+              ]
+            },
+          ],
+        },
       ];
 
-      /* Stockage & États globaux */
-      let WIKI = JSON.parse(JSON.stringify(WIKI_BASE));
-      let favoris = JSON.parse(localStorage.getItem("wikicom_favs") || "[]");
-      let recents = JSON.parse(localStorage.getItem("wikicom_recents") || "[]");
-      let ajoutsPerso = JSON.parse(localStorage.getItem("wikicom_perso") || "[]");
-      let notesPerso = JSON.parse(localStorage.getItem("wikicom_notes") || "{}"); // { url: "note..." }
-      let currentTheme = localStorage.getItem("wikicom_theme") || "dark";
-      let currentView = localStorage.getItem("wikicom_view") || "list"; // list | grid
-      let isSelectingPacks = false;
-      let selectedPackLinks = [];
-      let currentNoteUrl = null;
-
-      document.documentElement.setAttribute("data-theme", currentTheme);
-
-      function changerTheme(theme) {
-        currentTheme = theme;
-        document.documentElement.setAttribute("data-theme", theme);
-        localStorage.setItem("wikicom_theme", theme);
-      }
-
-      // Le bouton ☀️/🌙 de la double barre pilote aussi le thème : jour = clair, nuit = sombre.
-      window.addEventListener("alphabette:theme", (e) => {
-        const voulu = e.detail === "nuit" ? (currentTheme === "light" ? "dark" : currentTheme) : "light";
-        if (voulu !== currentTheme) { changerTheme(voulu); const sel = document.getElementById("theme-selector"); if (sel) sel.value = voulu; }
-      });
-
-      function basculerVue(vue) {
-        currentView = vue;
-        localStorage.setItem("wikicom_view", vue);
-        render(window.location.hash.replace(/^#\//, ""));
-      }
-
-      function fusionnerPerso() {
-        WIKI = JSON.parse(JSON.stringify(WIKI_BASE));
-        ajoutsPerso.forEach(item => {
-          let catObj = WIKI.find(c => c.id === item.catId);
-          if (catObj && catObj.sections.length > 0) {
-            catObj.sections[0].items.unshift(item);
-          }
-        });
-      }
-      fusionnerPerso();
-
-      function sauvegarderPerso() {
-        localStorage.setItem("wikicom_perso", JSON.stringify(ajoutsPerso));
-      }
-
-      function toggleFav(e, url) {
-        e.stopPropagation();
-        if (favoris.includes(url)) {
-          favoris = favoris.filter(f => f !== url);
-          montrerToast("Retiré des favoris");
-        } else {
-          favoris.push(url);
-          montrerToast("Ajouté aux favoris ⭐");
-        }
-        localStorage.setItem("wikicom_favs", JSON.stringify(favoris));
-        render(window.location.hash.replace(/^#\//, ""));
-      }
-
-      function copierLienDirect(e, url, nom) {
-        e.stopPropagation();
-        navigator.clipboard.writeText(url).then(() => {
-          montrerToast(`🔗 Lien copié : ${nom}`);
-        });
-      }
-
-      function ouvrirNotePerso(e, url, nom) {
-        e.stopPropagation();
-        currentNoteUrl = url;
-        document.getElementById("note-target-name").textContent = `Outil : ${nom}`;
-        document.getElementById("note-text").value = notesPerso[url] || "";
-        document.getElementById("modal-note").classList.add("open");
-      }
-
-      function fermerModalNote() {
-        document.getElementById("modal-note").classList.remove("open");
-        currentNoteUrl = null;
-      }
-
-      function sauvegarderNotePerso() {
-        if (!currentNoteUrl) return;
-        const txt = document.getElementById("note-text").value.trim();
-        if (txt) {
-          notesPerso[currentNoteUrl] = txt;
-        } else {
-          delete notesPerso[currentNoteUrl];
-        }
-        localStorage.setItem("wikicom_notes", JSON.stringify(notesPerso));
-        fermerModalNote();
-        montrerToast("Mémo personnel enregistré !");
-        render(window.location.hash.replace(/^#\//, ""));
-      }
-
-      function ajouterRecent(item) {
-        recents = recents.filter(r => r.url !== item.url);
-        recents.unshift({ nom: item.nom, url: item.url, note: item.note || "", tag: item.tag || "" });
-        if (recents.length > 5) recents.pop();
-        localStorage.setItem("wikicom_recents", JSON.stringify(recents));
-      }
-
-      function ouvrirLien(e, url, item) {
-        if (isSelectingPacks) {
-          e.preventDefault();
-          const chk = e.currentTarget.querySelector('.entry-checkbox');
-          if (chk) {
-            chk.checked = !chk.checked;
-            gererSelectionPack(url, chk.checked);
-          }
-          return;
-        }
-        e.preventDefault();
-        ajouterRecent(item);
-        try {
-          const win = window.open(url, '_blank');
-          if (!win || win.closed || typeof win.closed == 'undefined') {
-            window.location.href = url;
-          }
-        } catch (err) {
-          window.location.href = url;
-        }
-      }
-
-      function basculerModePack() {
-        isSelectingPacks = !isSelectingPacks;
-        selectedPackLinks = [];
-        document.body.classList.toggle("selecting-packs", isSelectingPacks);
-        const bar = document.getElementById("pack-bar");
-        if (isSelectingPacks) {
-          bar.classList.add("show");
-          montrerToast("Mode Pack activé : cochez les liens à regrouper");
-        } else {
-          bar.classList.remove("show");
-        }
-        render(window.location.hash.replace(/^#\//, ""));
-      }
-
-      function gererSelectionPack(url, checked) {
-        if (checked) {
-          if (!selectedPackLinks.includes(url)) selectedPackLinks.push(url);
-        } else {
-          selectedPackLinks = selectedPackLinks.filter(u => u !== url);
-        }
-        document.getElementById("pack-count").textContent = `${selectedPackLinks.length} lien(s) sélectionné(s)`;
-      }
-
-      function copierPackSelectionne() {
-        if (selectedPackLinks.length === 0) {
-          montrerToast("Aucun lien sélectionné !");
-          return;
-        }
-        let texte = "📦 Mon Pack de ressources Wikicom :\n\n";
-        WIKI.forEach(c => c.sections.forEach(s => s.items.forEach(i => {
-          if (selectedPackLinks.includes(i.url)) {
-            texte += `• ${i.nom} : ${i.url}\n`;
-          }
-        })));
-        navigator.clipboard.writeText(texte).then(() => {
-          montrerToast("Pack copié dans le presse-papiers !");
-          basculerModePack();
-        });
-      }
-
-      function montrerToast(msg) {
-        const t = document.getElementById("toast");
-        t.textContent = msg;
-        t.classList.add("show");
-        setTimeout(() => t.classList.remove("show"), 2500);
-      }
-
-      /* Surlignage du texte recherché */
-      function surligner(texte, q) {
-        if (!q) return texte;
-        const regex = new RegExp(`(${q.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&')})`, 'gi');
-        return texte.replace(regex, '<mark>$1</mark>');
-      }
-
-      /* Pages simples (Guide interactif & Contribuer) */
-      const PAGES = {
+const PAGES = {
         guide: {
-          titre: "Guide interactif & Starter Pack",
+          titre: "Guide du débutant",
           html: `
-            <p style="color:var(--text-dim);max-width:640px; margin-bottom:20px;">Cochez les étapes de sécurisation et de configuration de votre appareil pour valider votre mise en route.</p>
-            <div class="progress-bar"><div class="progress-fill" id="checklist-progress"></div></div>
+            <p style="color:var(--text-dim);max-width:640px">Bienvenue sur wikicom ! Voici comment tirer le meilleur de cet annuaire communautaire basé sur freemediaheckyeah (FMHY).</p>
             <div class="subsec">
-              <div class="subsec-head"><h3>Checklist de sécurisation</h3></div>
-              <div class="entries" style="gap:12px;">
-                <div class="entry checklist-item" onclick="cocherChecklist(this)">
-                  <input type="checkbox" />
-                  <div>
-                    <strong style="color:var(--text)">1. Installer un bloqueur de publicités</strong>
-                    <div class="note">Installez l'extension uBlock Origin pour naviguer sans pubs ni traqueurs.</div>
-                  </div>
-                </div>
-                <div class="entry checklist-item" onclick="cocherChecklist(this)">
-                  <input type="checkbox" />
-                  <div>
-                    <strong style="color:var(--text)">2. Sécuriser votre navigateur</strong>
-                    <div class="note">Utilisez Brave, LibreWolf ou Mullvad Browser pour éliminer le fingerprinting.</div>
-                  </div>
-                </div>
-                <div class="entry checklist-item" onclick="cocherChecklist(this)">
-                  <input type="checkbox" />
-                  <div>
-                    <strong style="color:var(--text)">3. Adopter un gestionnaire de mots de passe</strong>
-                    <div class="note">Installez Bitwarden pour chiffrer et générer des mots de passe uniques.</div>
-                  </div>
-                </div>
-                <div class="entry checklist-item" onclick="cocherChecklist(this)">
-                  <input type="checkbox" />
-                  <div>
-                    <strong style="color:var(--text)">4. Vérifier un fichier avant de l'ouvrir</strong>
-                    <div class="note">Un doute sur une pièce jointe ou un téléchargement ? Passez-le dans VirusTotal avant de l'ouvrir.</div>
-                  </div>
-                </div>
+              <div class="subsec-head"><h3>Comment ça marche ?</h3></div>
+              <div class="entries">
+                <div class="entry"><span class="dot"></span><span><b>Recherche directe :</b> Tapez n'importe quel mot-clé (ex. <i>manga, flac, vpn, linux, torrent, pdf</i>) dans la barre d'accueil pour afficher instantanément les liens directs.</span></div>
+                <div class="entry"><span class="dot"></span><span><b>Parcourir par thème :</b> Cliquez sur une catégorie pour explorer ses sous-sections et ses outils recommandés (marqués d'une étoile ⭐).</span></div>
+                <div class="entry"><span class="dot"></span><span><b>Répertoires FMHY :</b> En haut de chaque catégorie, un bouton vous permet d'ouvrir l'index complet correspondant sur freemediaheckyeah.</span></div>
+              </div>
+            </div>
+            <div class="subsec">
+              <div class="subsec-head"><h3>Règles d'or & Sécurité</h3></div>
+              <div class="entries">
+                <div class="entry"><span class="dot"></span><span><b>1. Bloqueur de pub obligatoire :</b> N'explorez jamais des sites de streaming ou de téléchargement sans avoir installé <b>uBlock Origin</b>.</span></div>
+                <div class="entry"><span class="dot"></span><span><b>2. Vérifiez vos fichiers :</b> Passez toujours les exécutables douteux sur <b>VirusTotal</b> et privilégiez les projets open-source.</span></div>
+                <div class="entry"><span class="dot"></span><span><b>3. Protégez votre P2P :</b> Pour le BitTorrent, utilisez <b>qBittorrent</b> et liez (bind) l'interface réseau de votre VPN dans les paramètres avancés.</span></div>
               </div>
             </div>`,
         },
         contribuer: {
-          titre: "Contribuer & Sauvegarde",
+          titre: "Contribuer",
           html: `
-            <p style="color:var(--text-dim);max-width:640px">Gérez vos données locales et exportez vos favoris vers votre navigateur ou vos applications.</p>
+            <p style="color:var(--text-dim);max-width:640px">wikicom est un projet communautaire évolutif : tu peux ajouter tes propres trouvailles en quelques secondes.</p>
             <div class="subsec">
-              <div class="subsec-head"><h3>Outils de sauvegarde & Export</h3></div>
-              <div class="entries" style="gap:14px">
-                <div class="entry" style="cursor:pointer" onclick="exporterDonneesJSON()">
-                  <span class="dot"></span>
-                  <span class="entry-title">Exporter mes favoris et notes (.json)</span>
-                  <span class="note">— Sauvegarde complète de vos données Wikicom</span>
-                </div>
-                <div class="entry" style="cursor:pointer" onclick="exporterMarquePagesHTML()">
-                  <span class="dot"></span>
-                  <span class="entry-title">Exporter en Marque-pages navigateur (.html)</span>
-                  <span class="note">— Prêt à être importé dans Chrome, Brave ou Firefox</span>
-                </div>
-                <div class="entry" style="cursor:pointer" onclick="document.getElementById('import-file').click()">
-                  <span class="dot"></span>
-                  <span class="entry-title">Importer un fichier de sauvegarde JSON</span>
-                  <span class="note">— Restaure vos favoris et liens personnalisés</span>
-                </div>
-                <input type="file" id="import-file" style="display:none" accept=".json" onchange="importerDonneesJSON(event)" />
+              <div class="subsec-head"><h3>Comment ajouter un lien ?</h3></div>
+              <div class="entries">
+                <div class="entry"><span class="dot"></span><span>Ouvre le code source du fichier et repère le tableau <b>const WIKI = [ ... ]</b>.</span></div>
+                <div class="entry"><span class="dot"></span><span>Ajoute une ligne dans la sous-section souhaitée au format :<br><code>{ nom: "Nom du site", url: "https://...", note: "Courte description", tag: "Tag" }</code></span></div>
+                <div class="entry"><span class="dot"></span><span>Enregistre et rafraîchis la page : le lien est immédiatement indexé dans la catégorie et dans le moteur de recherche !</span></div>
               </div>
             </div>`,
         },
       };
 
-      /* Gestion de la Checklist interactive */
-      function cocherChecklist(el) {
-        const chk = el.querySelector('input');
-        chk.checked = !chk.checked;
-        el.classList.toggle('done', chk.checked);
-        mettreAJourProgressionChecklist();
-      }
-
-      function mettreAJourProgressionChecklist() {
-        const items = document.querySelectorAll('.checklist-item');
-        const checked = document.querySelectorAll('.checklist-item input:checked');
-        const pct = (checked.length / items.length) * 100;
-        const fill = document.getElementById('checklist-progress');
-        if (fill) fill.style.width = `${pct}%`;
-      }
-
-      /* Icônes SVG */
-      const ICONES = {
+const ICONES = {
         bouclier: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
         robot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></svg>',
         play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
@@ -1143,432 +899,287 @@
         globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
         etoile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>',
       };
+</script>
+<script>
+/* ============================================================
+   Moteur Wikicom × Alphabette
+   ============================================================ */
+(function(){
+"use strict";
+var LS={get:function(k,d){try{var v=localStorage.getItem("wikicom."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("wikicom."+k,JSON.stringify(v))}catch(e){}}};
+var $=function(s,r){return (r||document).querySelector(s)};
+var app=$("#app");
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var icone=function(n){return ICONES[n]||ICONES.etoile};
+var accent=function(c){return "--c1:"+c.couleurs[0]+";--c2:"+c.couleurs[1]};
 
-      const app = document.getElementById("app");
-      const icone = (n) => ICONES[n] || ICONES.etoile;
-      const accent = (c) => `--c1:${c.couleurs[0]};--c2:${c.couleurs[1]}`;
+/* ---------- État ---------- */
+var S={q:LS.get("q",""),filter:"",favOnly:false,view:LS.get("view","grid"),packMode:false,
+  favs:LS.get("favs",[]),recents:LS.get("recents",[]),notes:LS.get("notes",{}),user:LS.get("userLinks",[]),pack:LS.get("pack",[])};
+S.q="";
 
-      function getFavicon(url) {
-        try {
-          const domain = new URL(url).hostname;
-          return `https://icons.duckduckgo.com/ip3/${domain}.ico`;
-        } catch(e) {
-          return "";
-        }
-      }
+/* ---------- Catalogue (WIKI + liens utilisateur) ---------- */
+var _cats=null,_idx=null;
+function invalidate(){_cats=null;_idx=null}
+function cats(){
+  if(_cats)return _cats;
+  _cats=WIKI.map(function(c){
+    var ex=S.user.filter(function(u){return u.cat===c.id});
+    if(!ex.length)return c;
+    return Object.assign({},c,{sections:c.sections.concat([{titre:"Mes ajouts",user:true,items:ex.map(function(u){return {nom:u.nom,url:u.url,note:u.note,tag:u.tag||"Perso",_u:u.id}})}])});
+  });
+  return _cats;
+}
+function allEntries(){
+  var out=[];
+  cats().forEach(function(c){c.sections.forEach(function(s){s.items.forEach(function(i){out.push({item:i,cat:c,sec:s})})})});
+  return out;
+}
+function index(){
+  if(_idx)return _idx;
+  _idx={};allEntries().forEach(function(e){if(e.item.url&&!_idx[e.item.url])_idx[e.item.url]=e});
+  return _idx;
+}
+function totalItems(c){return c.sections.reduce(function(n,s){return n+s.items.length},0)}
+function baseTotal(){return WIKI.reduce(function(n,c){return n+c.sections.reduce(function(m,s){return m+s.items.length},0)},0)}
 
-      function totalItems(cat) {
-        return cat.sections.reduce((n, s) => n + s.items.length, 0);
-      }
+/* ---------- Utilitaires ---------- */
+function toast(msg){
+  var t=document.createElement("div");t.className="toast no-print";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);
+  setTimeout(function(){t.remove()},2600);
+}
+function copy(txt,okMsg){
+  var done=function(){toast(okMsg||"Copié !")};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fb()})}else fb();
+  function fb(){var a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){toast("Copie impossible")}a.remove()}
+}
+function download(name,txt,mime){
+  var b=new Blob([txt],{type:mime||"text/plain"}),u=URL.createObjectURL(b),a=document.createElement("a");
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000);
+}
 
-      function cardHTML(cat) {
-        const tags = cat.sections.slice(0, 3).map((s) => `<span class="cat-tag">${s.titre}</span>`).join("");
-        const nb = totalItems(cat);
-        return `
-          <div class="cat-card" style="${accent(cat)}" onclick="go('${cat.id}')">
-            <div class="cat-top">
-              <div class="cat-icon">${icone(cat.icone)}</div>
-              <h3>${cat.nom}</h3>
-            </div>
-            <p>${cat.desc}</p>
-            <div class="cat-meta">
-              ${tags}
-              <span class="cat-count-badge">${nb} liens</span>
-            </div>
-            <span class="cat-arrow">→</span>
-          </div>`;
-      }
+/* ---------- Modales ---------- */
+var lastFocus=null;
+function closeModal(){var r=$("#modal-root");r.innerHTML="";if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
+function openModal(title,body,foot){
+  lastFocus=document.activeElement;
+  var r=$("#modal-root");
+  r.innerHTML='<div class="mback" data-close="1"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">'+esc(title)+'</h2><div id="mbody">'+body+'</div><div class="mfoot">'+(foot||"")+'<button class="act" data-close="1">Fermer</button></div></div></div>';
+  var f=r.querySelector("input,textarea,select,button.act,a");if(f)f.focus();
+}
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){if($("#modal-root").firstChild)closeModal();closeMenu()}
+  if(e.key==="Tab"&&$("#modal-root").firstChild){
+    var m=$("#modal-root .modal"),f=m.querySelectorAll("a,button,input,select,textarea");if(!f.length)return;
+    var a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+  }
+  if((e.key==="Enter"||e.key===" ")&&e.target.getAttribute&&e.target.getAttribute("data-act")&&e.target.tagName!=="BUTTON"){e.preventDefault();e.target.click()}
+});
 
-      function entryHTML(item, cat, secTitre = null, q = "") {
-        const isFav = favoris.includes(item.url);
-        const hasNote = Boolean(notesPerso[item.url]);
-        const isChecked = selectedPackLinks.includes(item.url);
-        const faviconUrl = getFavicon(item.url);
-        const faviconImg = faviconUrl ? `<img class="entry-favicon" src="${faviconUrl}" onerror="this.style.display='none'" alt="" />` : "";
-        const catPill = secTitre ? `<span class="cat-pill" onclick="event.stopPropagation(); go('${cat.id}')">${cat.nom}</span>` : "";
-        const noteText = notesPerso[item.url] || item.note || "";
-        
-        return `
-          <div class="entry" style="${accent(cat)}" onclick="ouvrirLien(event, '${item.url}', ${escapeItem(item)})">
-            <input type="checkbox" class="entry-checkbox" ${isChecked ? 'checked' : ''} onclick="event.stopPropagation(); gererSelectionPack('${item.url}', this.checked)" />
-            ${faviconImg}
-            <span class="dot" style="${faviconUrl ? 'display:none' : ''}"></span>
-            <span class="entry-title">${surligner(item.nom, q)}</span>
-            ${noteText ? `<span class="note">— ${surligner(noteText, q)}</span>` : ""}
-            <div class="entry-actions-right">
-              ${catPill}
-              ${item.tag ? `<span class="tag">${item.tag}</span>` : ""}
-              <button class="note-btn ${hasNote ? 'has-note' : ''}" onclick="ouvrirNotePerso(event, '${item.url}', '${item.nom}')" title="Mémo perso">✏️</button>
-              <button class="copy-btn" onclick="copierLienDirect(event, '${item.url}', '${item.nom}')" title="Copier le lien">🔗</button>
-              <button class="fav-btn ${isFav ? 'favorited' : ''}" onclick="toggleFav(event, '${item.url}')" title="Favori">★</button>
-            </div>
-          </div>`;
-      }
+/* ---------- Thème : suit celui du shell Alphabette (Clair / Nuit Onyx) ---------- */
+function syncTheme(th){document.documentElement.classList.toggle("dark",th==="nuit")}
+syncTheme(document.documentElement.dataset.abTheme);
+window.addEventListener("alphabette:theme",function(e){syncTheme(e.detail)});
+function closeMenu(){}
 
-      function escapeItem(item) {
-        return JSON.stringify(item).replace(/"/g, '&quot;');
-      }
+/* ============================================================
+   Rendu
+   ============================================================ */
+var FILTERS=[
+ {id:"star",label:"⭐ Incontournables",re:/⭐|incontournable/},
+ {id:"oss",label:"Open Source",re:/open[\s-]?source|\bfoss\b|libre/},
+ {id:"gratuit",label:"Gratuit",re:/gratuit|\bfree\b|gratis|sans pub|sans publicit|open[\s-]?source|libre/},
+ {id:"android",label:"Android",re:/android|mobile/},
+ {id:"local",label:"Local",re:/local|self-hosted|auto-h[ée]berg|hors[\s-]?ligne|offline/}
+];
+function hayOf(e){return (e.item.nom+" "+(e.item.note||"")+" "+(e.item.tag||"")+" "+e.sec.titre+" "+e.cat.nom+(e.item.url?" "+e.item.url:"")).toLowerCase()}
+function matches(e){
+  var h=hayOf(e);
+  if(S.q){var toks=S.q.toLowerCase().split(/\s+/).filter(Boolean);for(var i=0;i<toks.length;i++)if(h.indexOf(toks[i])<0)return false}
+  if(S.filter){var f=FILTERS.filter(function(x){return x.id===S.filter})[0];if(!f.re.test(h))return false}
+  if(S.favOnly&&S.favs.indexOf(e.item.url)<0)return false;
+  return true;
+}
+function cardHTML(cat){
+  var tags=cat.sections.slice(0,3).map(function(s){return '<span class="cat-tag">'+esc(s.titre)+'</span>'}).join("");
+  return '<a class="cat-card" style="'+accent(cat)+'" href="#/'+cat.id+'" aria-label="'+esc(cat.nom)+', '+totalItems(cat)+' liens"><div class="cat-top"><div class="cat-icon">'+icone(cat.icone)+'</div><h3>'+esc(cat.nom)+'</h3></div><p>'+esc(cat.desc)+'</p><div class="cat-meta">'+tags+'<span class="cat-count-badge">'+totalItems(cat)+' liens</span></div><span class="cat-arrow" aria-hidden="true">→</span></a>';
+}
+function entryHTML(item,cat,sec,showPill){
+  var url=item.url;
+  var lien=url?'<a class="entry-link" data-rec="1" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.nom)+'</a>':'<span class="entry-link">'+esc(item.nom)+'</span>';
+  var pill=showPill?'<span class="cat-pill" role="link" tabindex="0" data-act="go" data-id="'+cat.id+'" title="Voir la catégorie '+esc(cat.nom)+'">'+esc(cat.nom)+' · '+esc(sec.titre)+'</span>':"";
+  var fav=S.favs.indexOf(url)>-1;
+  var pk=S.packMode&&url?'<input class="pk" type="checkbox" data-act="pk" data-u="'+esc(url)+'" '+(S.pack.indexOf(url)>-1?"checked":"")+' aria-label="Ajouter '+esc(item.nom)+' au pack">':"";
+  var del=item._u?'<button class="udel" data-act="udel" data-id="'+esc(item._u)+'" aria-label="Supprimer mon lien '+esc(item.nom)+'">✕</button>':"";
+  var pn=S.notes[url]?'<div class="pnote">✎ '+esc(S.notes[url])+'</div>':"";
+  return '<div class="entry" style="'+accent(cat)+'">'+pk+'<span class="dot" aria-hidden="true"></span>'+lien+(item.note?'<span class="note">— '+esc(item.note)+'</span>':"")+'<div class="badges">'+pill+(item.tag?'<span class="tag">'+esc(item.tag)+'</span>':"")+'</div><div class="acts">'+(url?'<button class="ib'+(fav?" on":"")+'" data-act="fav" data-u="'+esc(url)+'" aria-pressed="'+fav+'" aria-label="'+(fav?"Retirer des favoris : ":"Mettre en favori : ")+esc(item.nom)+'">'+(fav?"★":"☆")+'</button>':"")+del+'</div>'+pn+'</div>';
+}
+function rowHTML(url,snap){
+  var e=index()[url],nm=e?e.item.nom:(snap&&snap.nom)||url,ct=e?e.cat.nom:(snap&&snap.cat)||"";
+  var fav=S.favs.indexOf(url)>-1;
+  return '<div class="rrow"><a class="nm" data-rec="1" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(nm)+'</a><span class="ct">'+esc(ct)+'</span><div class="rb"><button class="ib" data-act="note" data-u="'+esc(url)+'" aria-label="Note personnelle pour '+esc(nm)+'">✎</button><button class="ib" data-act="copy" data-u="'+esc(url)+'" aria-label="Copier le lien de '+esc(nm)+'">⧉</button><button class="ib'+(fav?" on":"")+'" data-act="fav" data-u="'+esc(url)+'" aria-pressed="'+fav+'" aria-label="'+(fav?"Retirer des favoris : ":"Mettre en favori : ")+esc(nm)+'">'+(fav?"★":"☆")+'</button></div>'+(S.notes[url]?'<div class="pn">✎ '+esc(S.notes[url])+'</div>':"")+'</div>';
+}
+var OCTET='<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c8cff"/><stop offset="1" stop-color="#a06cff"/></linearGradient></defs><path d="M20 62c-8 6-10 18-4 24M34 68c-4 8-2 16 4 20M50 70v20M66 68c4 8 2 16-4 20M80 62c8 6 10 18 4 24" stroke="url(#og)" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="50" cy="44" rx="31" ry="30" fill="url(#og)"/><circle cx="39" cy="42" r="8" fill="#fff"/><circle cx="61" cy="42" r="8" fill="#fff"/><circle cx="41" cy="44" r="4" fill="#0b1220"/><circle cx="63" cy="44" r="4" fill="#0b1220"/><path d="M42 58q8 7 16 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
 
-      function renderHome() {
-        let favItems = [];
-        if (favoris.length > 0) {
-          WIKI.forEach(cat => {
-            cat.sections.forEach(sec => {
-              sec.items.forEach(item => {
-                if (favoris.includes(item.url) && !favItems.some(f => f.item.url === item.url)) {
-                  favItems.push({ item, cat, secTitre: sec.titre });
-                }
-              });
-            });
-          });
-        }
+function renderHome(){
+  var nb=baseTotal();
+  app.innerHTML=
+   '<section class="hero" aria-labelledby="h-home">'+
+   '<button class="octet no-print" data-act="pepite" aria-label="Octet, la mascotte : tirer une pépite aléatoire">'+OCTET+'</button>'+
+   '<h1 id="h-home">Bienvenue sur <span class="grad">wikicom</span></h1>'+
+   "<p class=\"lead\">L'annuaire communautaire : explorez "+WIKI.length+" catégories et recherchez instantanément parmi <b>"+nb+" liens et outils sélectionnés</b>.</p>"+
+   '<div class="search-box" role="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>'+
+   '<input id="q" type="search" autocomplete="off" aria-label="Rechercher un site, un outil ou un thème" placeholder="Rechercher (ex: uBlock, FLAC, Manga…)" />'+
+   '<button class="btn-clear" id="btn-clear" aria-label="Effacer la recherche">✕</button><button class="btn-go" id="btn-go">Rechercher</button></div>'+
+   '<div class="actions no-print">'+
+   '<button class="act primary" data-act="pepite">🎲 Pépite Aléatoire</button>'+
+   '<button class="act" data-act="packmode" id="b-pack" aria-pressed="'+S.packMode+'">📦 Créateur de Pack</button>'+
+   '<button class="act" data-act="adduser">＋ Ajouter un lien</button>'+
+   '<button class="act" data-act="favonly" id="b-fav" aria-pressed="'+S.favOnly+'">★ Favoris</button>'+
+   '<button class="act" data-act="share">↗ Partager</button></div>'+
+   '<div class="chips no-print" role="group" aria-label="Filtres rapides">'+FILTERS.map(function(f){return '<button class="chip" data-act="filter" data-f="'+f.id+'" aria-pressed="false">'+f.label+'</button>'}).join("")+'</div>'+
+   '</section>'+
+   '<div id="favs-wrap"></div><div id="rec-wrap"></div>'+
+   '<div id="direct-results-wrap" style="display:none"><div class="section-head"><h2>Liens &amp; Ressources trouvés</h2><span class="count" id="links-count" aria-live="polite">0 lien</span></div><div class="entries" id="links-results"></div></div>'+
+   '<div class="section-head" id="cat-section-head"><h2>Parcourir les catégories</h2><span class="count" id="count" aria-live="polite">'+WIKI.length+' catégories</span>'+
+   '<div class="viewsw no-print" role="group" aria-label="Affichage des catégories"><button data-act="view" data-v="grid" aria-pressed="'+(S.view==="grid")+'">▦ Grille</button><button data-act="view" data-v="list" aria-pressed="'+(S.view==="list")+'">☰ Liste</button></div></div>'+
+   '<div class="grid" id="grid"></div><div class="empty-msg" id="empty" style="display:none">Aucun résultat trouvé pour cette recherche.</div>';
+  var qi=$("#q");qi.value=S.q;
+  qi.addEventListener("input",function(){S.q=this.value;refresh()});
+  $("#btn-clear").onclick=function(){S.q="";qi.value="";refresh();qi.focus()};
+  $("#btn-go").onclick=function(){qi.focus()};
+  refreshBoxes();refresh();
+}
+function refreshBoxes(){
+  var fw=$("#favs-wrap"),rw=$("#rec-wrap");if(!fw||!rw)return;
+  var small=window.matchMedia("(max-width:720px)").matches;
+  fw.innerHTML=S.favs.length?'<details class="box"'+(small?"":" open")+'><summary>⭐ Mes favoris <span class="cat-tag">'+S.favs.length+'</span></summary><div class="inner">'+S.favs.map(function(u){return rowHTML(u)}).join("")+'</div></details>':"";
+  rw.innerHTML=S.recents.length?'<details class="box"'+(small?"":" open")+'><summary>🕘 Récemment consultés <span class="cat-tag">'+S.recents.length+'</span></summary><div class="inner">'+S.recents.map(function(r){return rowHTML(r.url,r)}).join("")+'<div style="padding-top:8px"><button class="act" data-act="clearrec">Effacer l\'historique</button></div></div></details>':"";
+}
+function refresh(){
+  var q=S.q.trim();S.q=S.q;
+  var bc=$("#btn-clear");if(bc)bc.style.display=S.q?"block":"none";
+  var active=!!(S.q.trim()||S.filter||S.favOnly);
+  var matched=active?allEntries().filter(matches):[];
+  var dw=$("#direct-results-wrap");if(!dw)return;
+  if(active&&matched.length){
+    dw.style.display="block";
+    $("#links-results").innerHTML=matched.map(function(m){return entryHTML(m.item,m.cat,m.sec,true)}).join("");
+    $("#links-count").textContent=matched.length+(matched.length>1?" ressources":" ressource");
+  }else{dw.style.display="none";$("#links-results").innerHTML=""}
+  var ql=S.q.trim().toLowerCase();
+  var vis=cats().filter(function(c){
+    if(S.filter||S.favOnly)return matched.some(function(m){return m.cat.id===c.id});
+    if(!ql)return true;
+    var toks=ql.split(/\s+/);
+    return toks.every(function(t){return c.nom.toLowerCase().indexOf(t)>-1||c.desc.toLowerCase().indexOf(t)>-1||c.sections.some(function(s){return s.titre.toLowerCase().indexOf(t)>-1||s.items.some(function(i){return (i.nom+" "+(i.note||"")+" "+(i.tag||"")).toLowerCase().indexOf(t)>-1})})});
+  });
+  var g=$("#grid");g.className="grid"+(S.view==="list"?" list-view":"");
+  g.innerHTML=vis.map(cardHTML).join("");
+  $("#count").textContent=vis.length+(vis.length>1?" catégories":" catégorie");
+  $("#cat-section-head").style.display=vis.length?"flex":"none";
+  $("#empty").style.display=(!vis.length&&!matched.length)?"block":"none";
+  document.querySelectorAll('[data-act=filter]').forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-f")===S.filter?"true":"false")});
+  var bf=$("#b-fav");if(bf)bf.setAttribute("aria-pressed",S.favOnly?"true":"false");
+  document.querySelectorAll('[data-act=view]').forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===S.view?"true":"false")});
+}
+function renderCategory(cat){
+  var vw=LS.get("catview","list");
+  var secs=cat.sections.map(function(s){
+    var items=s.items.length?s.items.map(function(i){return entryHTML(i,cat,s,false)}).join(""):'<div class="entry placeholder">＋ Emplacement libre — ajoute tes ressources ici</div>';
+    return '<div class="subsec"><div class="subsec-head"><h3>'+esc(s.titre)+'</h3></div><div class="entries'+(vw==="grid"?" grid-view":"")+'">'+items+'</div></div>';
+  }).join("");
+  var src=cat.source?'<a class="src-link" href="'+esc(cat.source)+'" target="_blank" rel="noopener noreferrer">↗ Consulter le répertoire complet sur freemediaheckyeah</a>':"";
+  app.innerHTML='<div class="breadcrumb"><a href="#/">Accueil</a> <span>/</span> <span>'+esc(cat.nom)+'</span></div>'+
+   '<div class="cat-hero" style="'+accent(cat)+'"><div class="cat-icon">'+icone(cat.icone)+'</div><div><h1>'+esc(cat.nom)+'</h1><p>'+esc(cat.desc)+' <span class="count">('+totalItems(cat)+' liens)</span></p>'+src+'</div></div>'+
+   '<div class="actions no-print" style="justify-content:flex-start"><div class="viewsw" role="group" aria-label="Affichage des liens"><button data-act="cview" data-v="grid" aria-pressed="'+(vw==="grid")+'">▦ Grille</button><button data-act="cview" data-v="list" aria-pressed="'+(vw==="list")+'">☰ Liste</button></div>'+
+   '<button class="act" data-act="packmode" aria-pressed="'+S.packMode+'">📦 Créateur de Pack</button></div>'+
+   secs+'<div style="margin-top:3em"><a href="#/" style="color:var(--accent);font-weight:700;min-height:44px;display:inline-flex;align-items:center">← Retour à l\'accueil</a></div>';
+}
+function renderPage(p){
+  app.innerHTML='<div class="breadcrumb"><a href="#/">Accueil</a> <span>/</span> <span>'+esc(p.titre)+'</span></div><div class="cat-hero"><div><h1>'+esc(p.titre)+'</h1></div></div>'+p.html+'<div style="margin-top:3em"><a href="#/" style="color:var(--accent);font-weight:700;min-height:44px;display:inline-flex;align-items:center">← Retour à l\'accueil</a></div>';
+}
+function render(route){
+  window.scrollTo(0,0);
+  var cat=cats().filter(function(c){return c.id===route})[0];
+  if(cat)renderCategory(cat);else if(PAGES[route])renderPage(PAGES[route]);else renderHome();
+  updateFab();
+}
+function route(){return (location.hash||"").replace(/^#\/?/,"")}
+window.addEventListener("hashchange",function(){if(window.alphabetteAudio&&window.alphabetteAudio.stop)window.alphabetteAudio.stop();render(route())});
 
-        const viewClass = currentView === 'grid' ? 'view-grid' : '';
+/* ---------- Pack ---------- */
+function updateFab(){
+  var f=$("#fab");f.classList.toggle("show",S.packMode||S.pack.length>0);
+  f.textContent="📦 Mon pack ("+S.pack.length+")";
+}
+function packList(){return S.pack.map(function(u){var e=index()[u];return {nom:e?e.item.nom:u,url:u,note:e?e.item.note||"":"",cat:e?e.cat.nom:""}})}
+function showPack(){
+  var l=packList();
+  var body=l.length?l.map(function(p){return '<div class="pitem"><span><b>'+esc(p.nom)+'</b><br>'+esc(p.url)+'</span><button class="udel" data-act="pkrm" data-u="'+esc(p.url)+'" aria-label="Retirer '+esc(p.nom)+' du pack">✕</button></div>'}).join(""):'<p>Votre pack est vide. Activez « Créateur de Pack » puis cochez des liens.</p>';
+  openModal("Mon pack personnalisé ("+l.length+")",'<div id="packbody">'+body+'</div>',
+    '<button class="act" data-act="pkcopy">Copier</button><button class="act" data-act="pkexp">Exporter</button><button class="act" data-act="pkclear">Vider</button>');
+}
+$("#fab").onclick=showPack;
+function packMd(){return "# Mon pack Wikicom\n\n"+packList().map(function(p){return "- ["+p.nom+"]("+p.url+")"+(p.note?" — "+p.note:"")}).join("\n")+"\n"}
 
-        app.innerHTML = `
-          <div class="search-zone">
-            <h1>Bienvenue sur <span class="grad">wikicom</span></h1>
-            <p>L'annuaire des bons outils du web : des sites et des logiciels utiles, libres et légaux.</p>
-            
-            <div class="search-container">
-              <div class="search-box">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
-                <input id="q" type="text" placeholder="Rechercher (ex : uBlock, podcast, Linux…)" oninput="filtrer(this.value)" />
-                <button class="btn-clear" id="btn-clear" onclick="effacerRecherche()" title="Effacer">✕</button>
-                <button class="btn-go" onclick="document.getElementById('q').focus()">Chercher</button>
-              </div>
-
-              <div class="search-actions">
-                <button class="action-pill-btn" onclick="pepiteAleatoire()">🎲 Pépite Aléatoire</button>
-                <button class="action-pill-btn" onclick="basculerModePack()">📦 Créateur de Pack</button>
-                <button class="action-pill-btn" onclick="ouvrirModalAjout()">＋ Ajouter un lien</button>
-              </div>
-
-              <div class="quick-tags">
-                <span class="q-tag" onclick="filtrerTag('⭐')">⭐ Incontournables</span>
-                <span class="q-tag" onclick="filtrerTag('Open Source')">Open Source</span>
-                <span class="q-tag" onclick="filtrerTag('Gratuit')">Gratuit</span>
-                
-                <span class="q-tag" onclick="filtrerTag('App Android')">Android</span>
-                <span class="q-tag" onclick="filtrerTag('Local')">Local</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Section Favoris -->
-          <div id="fav-section" style="${favItems.length ? '' : 'display:none'}">
-            <div class="section-head">
-              <h2>⭐ Mes Favoris épinglés</h2>
-              <span class="count">${favItems.length} favori(s)</span>
-            </div>
-            <div class="entries ${viewClass}">
-              ${favItems.map(f => entryHTML(f.item, f.cat, f.secTitre)).join("")}
-            </div>
-          </div>
-
-          <!-- Section Récents -->
-          <div id="recent-section" style="${recents.length ? '' : 'display:none'}">
-            <div class="section-head">
-              <h2>⏱️ Récemment consultés</h2>
-              <span class="count">Derniers clics</span>
-            </div>
-            <div class="entries ${viewClass}">
-              ${recents.map(r => {
-                let foundCat = WIKI[0];
-                let foundSec = "Général";
-                WIKI.forEach(c => c.sections.forEach(s => {
-                  if(s.items.some(i => i.url === r.url)) { foundCat = c; foundSec = s.titre; }
-                }));
-                return entryHTML(r, foundCat, foundSec);
-              }).join("")}
-            </div>
-          </div>
-
-          <!-- Résultats de recherche directe -->
-          <div id="direct-results-wrap" style="display:none">
-            <div class="section-head">
-              <h2>Résultats de recherche</h2>
-              <span class="count" id="links-count">0 lien</span>
-            </div>
-            <div class="entries ${viewClass}" id="links-results"></div>
-          </div>
-
-          <div class="section-head" id="cat-section-head">
-            <h2>Parcourir les catégories</h2>
-            <div class="count">
-              <span id="count">${WIKI.length} catégories</span>
-              <button class="view-toggle-btn ${currentView === 'list' ? 'active' : ''}" onclick="basculerVue('list')" title="Vue Liste">☰</button>
-              <button class="view-toggle-btn ${currentView === 'grid' ? 'active' : ''}" onclick="basculerVue('grid')" title="Vue Grille">⊞</button>
-            </div>
-          </div>
-          <div class="grid" id="grid"></div>
-          <div class="empty-msg" id="empty" style="display:none">Aucun résultat trouvé pour cette recherche.</div>`;
-
-        document.getElementById("theme-selector").value = currentTheme;
-        document.getElementById("grid").innerHTML = WIKI.map(cardHTML).join("");
-      }
-
-      function effacerRecherche() {
-        const input = document.getElementById("q");
-        if (input) {
-          input.value = "";
-          filtrer("");
-          input.focus();
-        }
-      }
-
-      function filtrerTag(tag) {
-        const input = document.getElementById("q");
-        if (input) {
-          input.value = tag;
-          filtrer(tag);
-          input.focus();
-        }
-      }
-
-      function filtrer(rawQ) {
-        const q = rawQ.trim().toLowerCase();
-        const btnClear = document.getElementById("btn-clear");
-        if (btnClear) btnClear.style.display = q ? "block" : "none";
-
-        const directWrap = document.getElementById("direct-results-wrap");
-        const linksResults = document.getElementById("links-results");
-        const linksCount = document.getElementById("links-count");
-        const catHead = document.getElementById("cat-section-head");
-        const favSec = document.getElementById("fav-section");
-        const recentSec = document.getElementById("recent-section");
-
-        if (favSec) favSec.style.display = q ? "none" : (favoris.length ? "block" : "none");
-        if (recentSec) recentSec.style.display = q ? "none" : (recents.length ? "block" : "none");
-
-        let matchedLinks = [];
-        if (q) {
-          WIKI.forEach((cat) => {
-            cat.sections.forEach((sec) => {
-              sec.items.forEach((item) => {
-                const notePerso = notesPerso[item.url] || "";
-                const hay = (item.nom + " " + (item.note || "") + " " + notePerso + " " + (item.tag || "") + " " + sec.titre + " " + cat.nom).toLowerCase();
-                if (hay.includes(q)) {
-                  matchedLinks.push({ item, cat, secTitre: sec.titre });
-                }
-              });
-            });
-          });
-        }
-
-        const viewClass = currentView === 'grid' ? 'view-grid' : '';
-
-        if (q && matchedLinks.length > 0) {
-          directWrap.style.display = "block";
-          linksResults.className = `entries ${viewClass}`;
-          linksResults.innerHTML = matchedLinks.map((m) => entryHTML(m.item, m.cat, m.secTitre, q)).join("");
-          linksCount.textContent = matchedLinks.length + (matchedLinks.length > 1 ? " ressources" : " ressource");
-        } else {
-          directWrap.style.display = "none";
-          linksResults.innerHTML = "";
-        }
-
-        const visibleCats = WIKI.filter(
-          (c) =>
-            !q ||
-            c.nom.toLowerCase().includes(q) ||
-            c.desc.toLowerCase().includes(q) ||
-            c.sections.some(
-              (s) =>
-                s.titre.toLowerCase().includes(q) ||
-                s.items.some((i) => (i.nom + " " + (i.note || "") + " " + (i.tag || "")).toLowerCase().includes(q))
-            )
-        );
-
-        document.getElementById("grid").innerHTML = visibleCats.map(cardHTML).join("");
-        document.getElementById("count").textContent = visibleCats.length + (visibleCats.length > 1 ? " catégories" : " catégorie");
-
-        if (catHead) {
-          catHead.style.display = visibleCats.length ? "flex" : "none";
-        }
-
-        const rienTrouve = visibleCats.length === 0 && matchedLinks.length === 0;
-        document.getElementById("empty").style.display = rienTrouve ? "block" : "none";
-      }
-
-      function pepiteAleatoire() {
-        let tousLesLiens = [];
-        WIKI.forEach(cat => {
-          cat.sections.forEach(sec => {
-            sec.items.forEach(item => {
-              tousLesLiens.push({ item, cat, secTitre: sec.titre });
-            });
-          });
-        });
-        if (tousLesLiens.length > 0) {
-          const rand = tousLesLiens[Math.floor(Math.random() * tousLesLiens.length)];
-          montrerToast(`🎲 Découverte : ${rand.item.nom}`);
-          window.open(rand.item.url, '_blank');
-          ajouterRecent(rand.item);
-        }
-      }
-
-      function renderCategory(cat) {
-        const viewClass = currentView === 'grid' ? 'view-grid' : '';
-        const sections = cat.sections
-          .map((s) => {
-            const items = s.items.length
-              ? s.items.map((i) => entryHTML(i, cat)).join("")
-              : `<div class="entry placeholder">＋ Emplacement libre</div>`;
-            return `
-              <div class="subsec">
-                <div class="subsec-head"><h3>${s.titre}</h3></div>
-                <div class="entries ${viewClass}">${items}</div>
-              </div>`;
-          })
-          .join("");
-
-        const sourceBtn = cat.source
-          ? ''
-          : "";
-
-        app.innerHTML = `
-          <div class="breadcrumb">
-            <a onclick="go('')">Accueil</a> <span>/</span> <span>${cat.nom}</span>
-          </div>
-          <div class="cat-hero" style="${accent(cat)}">
-            <div class="cat-icon">${icone(cat.icone)}</div>
-            <div>
-              <h1>${cat.nom}</h1>
-              <p>${cat.desc}</p>
-              ${sourceBtn}
-            </div>
-          </div>
-          ${sections}
-          <div style="margin-top:50px">
-            <a onclick="go('')" style="color:var(--accent);cursor:pointer;font-size:15px">← Retour à l'accueil</a>
-          </div>`;
-      }
-
-      function renderPage(p) {
-        app.innerHTML = `
-          <div class="breadcrumb">
-            <a onclick="go('')">Accueil</a> <span>/</span> <span>${p.titre}</span>
-          </div>
-          <div class="cat-hero">
-            <div><h1>${p.titre}</h1></div>
-          </div>
-          ${p.html}
-          <div style="margin-top:50px">
-            <a onclick="go('')" style="color:var(--accent);cursor:pointer;font-size:15px">← Retour à l'accueil</a>
-          </div>`;
-          if(window.location.hash.includes('guide')) {
-            mettreAJourProgressionChecklist();
-          }
-      }
-
-      function render(route) {
-        window.scrollTo(0, 0);
-        const cat = WIKI.find((c) => c.id === route);
-        if (cat) renderCategory(cat);
-        else if (PAGES[route]) renderPage(PAGES[route]);
-        else renderHome();
-      }
-
-      function go(route) {
-        window.location.hash = route ? "#/" + route : "#/";
-        render(route);
-      }
-
-      window.addEventListener("hashchange", () => {
-        render(window.location.hash.replace(/^#\//, ""));
-      });
-
-      /* Raccourci / ou Ctrl+K */
-      window.addEventListener("keydown", (e) => {
-        if ((e.key === "/" || (e.ctrlKey && e.key.toLowerCase() === 'k')) && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
-          e.preventDefault();
-          go('');
-          setTimeout(() => {
-            const input = document.getElementById("q");
-            if (input) input.focus();
-          }, 50);
-        }
-      });
-
-      /* Gestion modale d'ajout */
-      function ouvrirModalAjout() {
-        const select = document.getElementById("n-cat");
-        select.innerHTML = WIKI.map(c => `<option value="${c.id}">${c.nom}</option>`).join("");
-        document.getElementById("modal-ajout").classList.add("open");
-      }
-      function fermerModalAjout() {
-        document.getElementById("modal-ajout").classList.remove("open");
-      }
-      function soumettreNouveauLien(e) {
-        e.preventDefault();
-        const nom = document.getElementById("n-nom").value.trim();
-        const url = document.getElementById("n-url").value.trim();
-        const catId = document.getElementById("n-cat").value;
-        const note = document.getElementById("n-note").value.trim();
-        const tag = document.getElementById("n-tag").value.trim() || "Personnel";
-
-        ajoutsPerso.push({ nom, url, note, tag, catId });
-        sauvegarderPerso();
-        fusionnerPerso();
-        fermerModalAjout();
-        montrerToast("Lien ajouté sur cet appareil.");
-        render(window.location.hash.replace(/^#\//, ""));
-      }
-
-      /* Export / Import JSON & Marque-pages HTML */
-      function exporterDonneesJSON() {
-        const data = { favoris, ajoutsPerso, notesPerso };
-        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url; a.download = "wikicom-sauvegarde.json"; a.click();
-        montrerToast("Sauvegarde JSON exportée !");
-      }
-
-      function exporterMarquePagesHTML() {
-        let html = `<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>Bookmarks</TITLE>\n<H1>Bookmarks</H1>\n<DL><p>\n`;
-        WIKI.forEach(cat => {
-          html += `    <DT><H3>${cat.nom}</H3>\n    <DL><p>\n`;
-          cat.sections.forEach(sec => {
-            sec.items.forEach(item => {
-              html += `        <DT><A HREF="${item.url}">${item.nom}</A>\n`;
-            });
-          });
-          html += `    </DL><p>\n`;
-        });
-        html += `</DL><p>\n`;
-        const blob = new Blob([html], { type: "text/html" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url; a.download = "wikicom-bookmarks.html"; a.click();
-        montrerToast("Marque-pages HTML exportés !");
-      }
-
-      function importerDonneesJSON(e) {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function(evt) {
-          try {
-            const data = JSON.parse(evt.target.result);
-            if (data.favoris) favoris = data.favoris;
-            if (data.ajoutsPerso) ajoutsPerso = data.ajoutsPerso;
-            if (data.notesPerso) notesPerso = data.notesPerso;
-            localStorage.setItem("wikicom_favs", JSON.stringify(favoris));
-            localStorage.setItem("wikicom_notes", JSON.stringify(notesPerso));
-            sauvegarderPerso();
-            fusionnerPerso();
-            montrerToast("Données restaurées avec succès !");
-            render("");
-          } catch(err) {
-            alert("Erreur lors de l'importation du fichier JSON.");
-          }
-        };
-        reader.readAsText(file);
-      }
-
-      render(window.location.hash.replace(/^#\//, ""));
-    </script>
-  </body>
+/* ---------- Pépite aléatoire ---------- */
+function pepite(){
+  var all=allEntries().filter(function(e){return e.item.url});
+  var e=all[Math.floor(Math.random()*all.length)];
+  openModal("🎲 Pépite du jour",'<p style="font-size:18px;color:var(--text);font-weight:800;margin-top:0">'+esc(e.item.nom)+'</p><p>'+esc(e.item.note||"")+'</p><p><span class="cat-tag">'+esc(e.cat.nom)+' · '+esc(e.sec.titre)+'</span></p>',
+   '<button class="act" data-act="pepite2">Une autre</button><a class="act primary" data-rec="1" href="'+esc(e.item.url)+'" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Ouvrir ↗</a>');
+}
+/* ---------- Ajouter un lien ---------- */
+function addUserForm(){
+  openModal("Ajouter un lien",'<label for="u-n">Nom</label><input id="u-n" maxlength="80"><label for="u-u">Adresse (URL)</label><input id="u-u" type="url" placeholder="https://…"><label for="u-d">Description</label><input id="u-d" maxlength="200"><label for="u-t">Tag</label><input id="u-t" maxlength="24" placeholder="Perso"><label for="u-c">Catégorie</label><select id="u-c">'+WIKI.map(function(c){return '<option value="'+c.id+'">'+esc(c.nom)+'</option>'}).join("")+'</select><p id="u-err" role="alert" style="color:#b91c1c"></p>',
+   '<button class="act primary" data-act="usave">Enregistrer</button>');
+}
+/* ---------- Clics délégués ---------- */
+document.addEventListener("click",function(e){
+  if(e.target.closest("[data-close]")&&(e.target.hasAttribute("data-close")||e.target.closest("button[data-close]"))){closeModal();return}
+  var rec=e.target.closest("a[data-rec]");
+  if(rec){var u=rec.getAttribute("href"),ent=index()[u];
+    S.recents=S.recents.filter(function(r){return r.url!==u});S.recents.unshift({url:u,nom:ent?ent.item.nom:rec.textContent,cat:ent?ent.cat.nom:""});S.recents=S.recents.slice(0,12);LS.set("recents",S.recents);
+    if(route()===""&&$("#rec-wrap"))setTimeout(refreshBoxes,50);return}
+  var t=e.target.closest("[data-act]");if(!t)return;
+  var a=t.getAttribute("data-act"),u=t.getAttribute("data-u");
+  switch(a){
+   case "go":location.hash="#/"+t.getAttribute("data-id");break;
+   case "fav":
+     var i=S.favs.indexOf(u);if(i>-1)S.favs.splice(i,1);else S.favs.unshift(u);LS.set("favs",S.favs);
+     if(route()===""){refreshBoxes();refresh()}else{var on=S.favs.indexOf(u)>-1;t.textContent=on?"★":"☆";t.classList.toggle("on",on);t.setAttribute("aria-pressed",on)}
+     break;
+   case "copy":copy(u,"Lien copié");break;
+   case "note":var cur=S.notes[u]||"",v=window.prompt("Votre note personnelle :",cur);if(v!==null){if(v.trim())S.notes[u]=v.trim();else delete S.notes[u];LS.set("notes",S.notes);refreshBoxes();if(route()==="")refresh()}break;
+   case "clearrec":S.recents=[];LS.set("recents",[]);refreshBoxes();break;
+   case "filter":var f=t.getAttribute("data-f");S.filter=S.filter===f?"":f;refresh();break;
+   case "favonly":S.favOnly=!S.favOnly;refresh();break;
+   case "view":S.view=t.getAttribute("data-v");LS.set("view",S.view);refresh();break;
+   case "cview":LS.set("catview",t.getAttribute("data-v"));render(route());break;
+   case "pepite":pepite();break;
+   case "pepite2":pepite();break;
+   case "packmode":S.packMode=!S.packMode;if(!S.packMode&&!S.pack.length){}render(route());if(route()===""&&S.q)refresh();toast(S.packMode?"Cochez les liens à ajouter à votre pack":"Sélection terminée");break;
+   case "pk":var j=S.pack.indexOf(u);if(t.checked&&j<0)S.pack.push(u);else if(!t.checked&&j>-1)S.pack.splice(j,1);LS.set("pack",S.pack);updateFab();break;
+   case "pkrm":S.pack=S.pack.filter(function(x){return x!==u});LS.set("pack",S.pack);updateFab();showPack();break;
+   case "pkcopy":copy(packMd(),"Pack copié");break;
+   case "pkexp":download("mon-pack-wikicom.json",JSON.stringify({pack:"Wikicom",date:new Date().toISOString(),liens:packList()},null,2),"application/json");download("mon-pack-wikicom.md",packMd(),"text/markdown");break;
+   case "pkclear":S.pack=[];LS.set("pack",[]);updateFab();closeModal();render(route());if(route()===""&&(S.q||S.filter||S.favOnly))refresh();break;
+   case "adduser":addUserForm();break;
+   case "usave":
+     var nm=$("#u-n").value.trim(),ur=$("#u-u").value.trim();
+     if(!nm||!/^https?:\/\/[^\s]+\.[^\s]+/i.test(ur)){$("#u-err").textContent="Indiquez un nom et une adresse valide (https://…).";return}
+     S.user.push({id:"u"+Date.now(),nom:nm,url:ur,note:$("#u-d").value.trim(),tag:$("#u-t").value.trim(),cat:$("#u-c").value});LS.set("userLinks",S.user);invalidate();closeModal();render(route());toast("Lien ajouté et indexé");break;
+   case "udel":if(window.confirm("Supprimer ce lien personnel ?")){S.user=S.user.filter(function(x){return x.id!==t.getAttribute("data-id")});LS.set("userLinks",S.user);invalidate();render(route())}break;
+   case "share":
+     var d={title:"Wikicom — L'annuaire communautaire",text:"Wikicom : "+baseTotal()+" liens et outils sélectionnés.",url:location.href.split("#")[0]};
+     if(navigator.share)navigator.share(d).catch(function(){});else copy(d.url,"Adresse copiée");break;
+  }
+});
+window.addEventListener("resize",function(){});
+render(route());
+})();
+</script>
+</body>
 </html>
