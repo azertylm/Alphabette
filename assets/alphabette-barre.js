@@ -222,23 +222,26 @@ function paletteBarre(couleur, theme, site) {
   const h = base.h;
   const eu = site === "eu";
   if (theme === "jour") {
-    const S2 = borne(base.s, 0.4, 0.85);
+    const S2 = borne(base.s, 0.4, 0.7);
     let lmax = 40;
     while (lmax > 8 && contrasteBarre(BLANC, hslVersHex(h, S2, lmax)) < MIN) lmax--;
-    const primary2 = hslVersHex(h, S2, eu ? lmax : Math.max(7, Math.round(lmax * 0.6)));
-    const doux2 = clarteTenant(h, S2 * 0.6, 88, 99, [primary2], MIN);
-    const secondary2 = hslVersHex(h, S2 * 0.9, eu ? 95 : 89);
-    const chip2 = hslVersHex(h, S2 * 0.9, eu ? 89 : 83);
-    const chipH2 = hslVersHex(h, S2 * 0.9, eu ? 84 : 78);
+    const pFr = Math.max(6, Math.round(lmax * 0.5));
+    const pEu = Math.min(lmax - 1, Math.max(pFr + 4, lmax - 8));
+    const P = eu ? pEu : pFr;
+    const L2 = Math.min(lmax, P + 5);
+    const primary2 = hslVersHex(h, S2, P);
+    const secondary2 = hslVersHex(h, S2 * 0.95, L2);
+    const chip2 = hslVersHex(h, S2 * 0.9, Math.max(3, L2 - 5));
+    const chipH2 = hslVersHex(h, S2 * 0.9, Math.max(2, L2 - 9));
     const fonds2 = [secondary2, chip2, chipH2];
-    const text22 = clarteTenant(h, S2, 22, 3, fonds2, MIN);
-    const muted22 = clarteTenant(h, S2 * 0.8, 32, 3, fonds2, MIN);
-    const border2 = clarteTenant(h, S2, 52, 4, [secondary2, chip2], MIN_UI + 0.8);
-    const siteOn2 = hslVersHex(h, S2 * 0.7, 92);
-    const onSiteOn2 = clarteTenant(h, S2, 20, 3, [siteOn2], MIN);
-    return { primary: primary2, secondary: secondary2, text: BLANC, doux: doux2, text2: text22, muted2: muted22, border: border2, chip: chip2, chipH: chipH2, accent: primary2, onAccent: BLANC, siteOn: siteOn2, onSiteOn: onSiteOn2, focus: BLANC, focus2: text22 };
+    const doux2 = clarteTenant(h, S2 * 0.5, 90, 99, [primary2], MIN);
+    const muted22 = clarteTenant(h, S2 * 0.5, 88, 99, fonds2, MIN);
+    const border2 = clarteTenant(h, S2 * 0.7, 55, 95, [secondary2, chip2], MIN_UI + 0.8);
+    const accent2 = hslVersHex(h, S2 * 0.8, 90);
+    const onAccent2 = clarteTenant(h, S2, 16, 3, [accent2], 7.4);
+    return { primary: primary2, secondary: secondary2, text: BLANC, doux: doux2, text2: BLANC, muted2: muted22, border: border2, chip: chip2, chipH: chipH2, accent: accent2, onAccent: onAccent2, siteOn: accent2, onSiteOn: onAccent2, focus: BLANC, focus2: BLANC };
   }
-  const S = borne(base.s, 0.4, 0.75);
+  const S = borne(base.s * 0.8, 0.3, 0.55);
   const niveau = (s, cibleEu, cibleFr, min) => {
     const c = plafondSousBlanc(h, s, min);
     return eu ? Math.min(cibleEu, c) : Math.min(cibleFr, Math.round(c * 0.7));

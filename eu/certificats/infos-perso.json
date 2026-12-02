@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-02T13:09:41.265Z",
-  "empreinte_page_sha256": "e441b1563605300d69cb5a7b7e67cbdecd258a97b9c03be19e37914b3ae757b7",
+  "audite_le": "2026-12-02T13:43:54.914Z",
+  "empreinte_page_sha256": "4d2e6bcef836e775313a4f1b1dd83d0df0fa3b3b49e691270e44d5c4946a289f",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,8 +63,8 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 662,
-      "bloquees": 662,
+      "requetes": 339,
+      "bloquees": 339,
       "types": [
         "image",
         "fetch"
@@ -73,8 +73,17 @@
     {
       "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
       "classe": "tierce",
-      "requetes": 7,
-      "bloquees": 7,
+      "requetes": 5,
+      "bloquees": 5,
+      "types": [
+        "image"
+      ]
+    },
+    {
+      "hote": "i.f1g.fr",
+      "classe": "tierce",
+      "requetes": 3,
+      "bloquees": 3,
       "types": [
         "image"
       ]
@@ -107,16 +116,7 @@
       ]
     },
     {
-      "hote": "www.franceinfo.fr",
-      "classe": "tierce",
-      "requetes": 1,
-      "bloquees": 1,
-      "types": [
-        "image"
-      ]
-    },
-    {
-      "hote": "i.f1g.fr",
+      "hote": "cdn8.futura-sciences.com",
       "classe": "tierce",
       "requetes": 1,
       "bloquees": 1,
@@ -133,13 +133,13 @@
     "tiers_contactes": [
       "images.unsplash.com",
       "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "i.f1g.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
       "www.google.com",
-      "www.franceinfo.fr",
-      "i.f1g.fr"
+      "cdn8.futura-sciences.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "c7cacb11e2767368e0569954014843080ea39b07236b31f165dd5d322b268aee"
+  "empreinte_certificat_sha256": "8728f71ba2e813a4ec7a0e7ffd3d5455f66cbdb0d60bebf6a95956b26519fb7b"
 }
