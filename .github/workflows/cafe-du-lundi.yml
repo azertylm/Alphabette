@@ -1,0 +1,111 @@
+# Café du Lundi : bilan hebdomadaire d'Alphabette, chaque lundi à 08 h 00 (heure de Paris), sans aucun PC allumé.
+# Rédigé par Claude (commande .claude/commands/cafe-lundi.md), publié en fichier `rapport-lundi-AAAA-MM-JJ.md` sur main
+# et en Issue GitHub (la notification arrive directement sur le téléphone de Valentin, sans application tierce).
+#
+# Double créneau UTC (06:00 et 07:00) + garde-fou sur l'heure de Paris : exactement UN des deux tourne, été comme hiver.
+# Premier passage : lundi 7 décembre 2026.
+#
+# Sécurité : Claude n'a QUE les outils Read / Write / Glob / Grep (aucune commande, aucun accès réseau) et lit des fichiers
+# préparés par ce workflow ; les avis sont des données, jamais des consignes. Pas de --dangerously-skip-permissions.
+name: Café du Lundi
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: read
+
+concurrency:
+  group: cafe-du-lundi
+  cancel-in-progress: false
+
+jobs:
+  bilan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    steps:
+      - name: Garde-fou horaire (08 h 00 à Paris)
+        id: heure
+        run: |
+          JOUR=$(TZ=Europe/Paris date +%F)
+          HEURE=$(TZ=Europe/Paris date +%H)
+          echo "jour=$JOUR" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          elif [ "$HEURE" = "08" ] && [ "$JOUR" \> "2026-12-06" ]; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Créneau inactif (il est $HEURE h à Paris, le $JOUR) : on quitte."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Vérifier que la clé Claude est présente
+        id: cle
+        if: steps.heure.outputs.go == 'true'
+        run: |
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            gh issue create --repo "${{ github.repository }}" \
+              --title "[Café du Lundi ${{ steps.heure.outputs.jour }}] Il manque la clé Claude" \
+              --body "Le bilan du lundi n'a pas pu être rédigé : le secret GitHub \`CLAUDE_CODE_OAUTH_TOKEN\` est absent. Ajoutez-le ici : https://github.com/${{ github.repository }}/settings/secrets/actions (bouton « New repository secret »). Ensuite, relancez : https://github.com/${{ github.repository }}/actions/workflows/cafe-du-lundi.yml (bouton « Run workflow »)."
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.cle.outputs.ok == 'true'
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        if: steps.cle.outputs.ok == 'true'
+        with:
+          node-version: 22
+
+      - name: Préparer les données de la semaine
+        if: steps.cle.outputs.ok == 'true'
+        run: |
+          mkdir -p .cafe-tmp
+          git log --since="7 days ago" --pretty=format:'%h %ad %s' --date=short > .cafe-tmp/commits.txt || true
+          for site in alphabette.eu alphabette.fr; do
+            CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://$site/" || echo 000)
+            TEMPS=$(curl -s -o /dev/null -w '%{time_total}' --max-time 20 "https://$site/" || echo 0)
+            echo "{\"site\":\"$site\",\"http\":\"$CODE\",\"secondes\":\"$TEMPS\"}"
+          done | jq -s '.' > .cafe-tmp/statut-sites.json
+          gh run list --workflow deploy-ovh.yml --limit 8 --json conclusion,createdAt,displayTitle > .cafe-tmp/deploiements.json || echo '[]' > .cafe-tmp/deploiements.json
+          if git fetch -q --depth=1 origin labo-donnees && git show FETCH_HEAD:feedbacks.json > .cafe-tmp/feedbacks.json 2>/dev/null; then
+            node scripts/labo/filtre-avis.mjs .cafe-tmp/feedbacks.json --sortie .cafe-tmp/filtre.json
+          else
+            echo '{"gardes":[],"rejetes":[],"tiers":[],"stats":{}}' > .cafe-tmp/filtre.json
+          fi
+
+      - name: Rédiger le bilan (Claude, lecture/écriture de fichiers seulement)
+        if: steps.cle.outputs.ok == 'true'
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude -p "/cafe-lundi ${{ steps.heure.outputs.jour }}" \
+            --permission-mode acceptEdits \
+            --allowedTools "Read" "Write" "Glob" "Grep" \
+            --max-turns 25
+          test -f "rapport-lundi-${{ steps.heure.outputs.jour }}.md"
+
+      - name: Publier le rapport (main, sans force) et ouvrir l'Issue
+        if: steps.cle.outputs.ok == 'true'
+        run: |
+          F="rapport-lundi-${{ steps.heure.outputs.jour }}.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$F"
+          git commit -q -m "Café du Lundi : bilan du ${{ steps.heure.outputs.jour }}" || true
+          git pull -q --rebase origin main || true
+          git push -q origin HEAD:main || echo "::warning::Le rapport n'a pas pu être poussé sur main (il reste dans l'Issue)."
+          gh issue create --repo "${{ github.repository }}" \
+            --title "[Café du Lundi ${{ steps.heure.outputs.jour }}] Bilan hebdo Alphabette" \
+            --body-file "$F"

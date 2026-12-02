@@ -128,6 +128,29 @@ function ecrireLimites(l: Limites) {
 
 export const AVIS_PAR_JOUR = 3;
 export const avisRestants = (appId: string) => AVIS_PAR_JOUR - (lireLimites().avis[appId] ?? 0);
+
+/* ---------- Anti-spam invisible (boîte à avis) : délai humain et anti-rafale, tout reste sur l'appareil ---------- */
+/** En dessous de ce délai après l'ouverture du formulaire, l'envoi est ignoré en silence (un humain n'écrit pas aussi vite). */
+export const DELAI_HUMAIN_MS = 2000;
+/** Anti-rafale : au plus 3 avis par heure et par appareil (toutes applis confondues). */
+export const AVIS_PAR_HEURE = 3;
+const CLE_AVIS_HEURE = 'labo_avis_heure';
+const avisDeLHeure = (): number[] => {
+  try {
+    const l = JSON.parse(localStorage.getItem(CLE_AVIS_HEURE) || '[]');
+    return Array.isArray(l) ? l.filter((t) => typeof t === 'number' && Date.now() - t < 3600000) : [];
+  } catch {
+    return [];
+  }
+};
+export const avisCetteHeure = () => avisDeLHeure().length;
+export const noterAvisHeure = () => {
+  try {
+    localStorage.setItem(CLE_AVIS_HEURE, JSON.stringify([...avisDeLHeure(), Date.now()]));
+  } catch {
+    /* navigation privée : le serveur limite aussi */
+  }
+};
 export const dejaPlus1 = (id: string) => lireLimites().plus1.includes(id);
 export const dejaVoteAb = (appId: string) => lireLimites().ab.includes(appId);
 

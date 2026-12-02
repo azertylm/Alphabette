@@ -540,3 +540,7 @@ html[data-ab-theme='nuit'] .octet__etoiles label { color: #fbbf24; }
 /* Pas d'animation du tout pour Octet : images fixes, transitions nulles. */
 .octet-msg, .octet-msg *, .octet-aide, .octet-aide * { animation: none !important; transition: none !important; }
 @media print { .octet-aide__fond, .octet-aide__bouton { display: none; } }
+
+/* Boîte à avis en 10 secondes : trois boutons rapides, grandes zones tactiles (WCAG AAA, seniors). */
+.labo__rapide { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 0.75rem; }
+.labo__puce--rapide { min-height: 44px; min-width: 44px; padding: 0.6rem 1rem; font-size: 1rem; font-weight: 600; cursor: pointer; }
