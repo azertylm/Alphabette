@@ -399,9 +399,15 @@ async function preparerLaboratoire() {
     name: 'Alphabette Laboratoire',
     short_name: 'Alphabette Labo',
     description: "Le Laboratoire d'Alphabette : testez les nouvelles applications et proposez vos idées.",
-    background_color: '#f6ecd6',
-    theme_color: '#231710',
+    background_color: '#fdf8ea',
+    theme_color: '#5a3b27',
   }, null, 2) + '\n');
+  // 1 ter. Icônes propres à alphabette.eu (fond clair + repère LAB) : public/icons-eu/ remplace eu/icons/ ; le dossier
+  // source n'est publié nulle part tel quel (ni sur .eu ni sur .fr).
+  await rm(path.join(eu, 'icons'), { recursive: true, force: true });
+  await cp(path.join(sortie, 'icons-eu'), path.join(eu, 'icons'), { recursive: true });
+  await rm(path.join(eu, 'icons-eu'), { recursive: true, force: true });
+  await rm(path.join(sortie, 'icons-eu'), { recursive: true, force: true });
 
   // 2. Registre du laboratoire : toutes les applications actives, adresses en .eu.
   const appsEu = actives.map((app) => {

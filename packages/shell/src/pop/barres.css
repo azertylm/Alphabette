@@ -11,82 +11,82 @@
 
 /* ------------------------------------------------------------------ Variables */
 html[data-univers='labo'] {
-  --abu-eco-fond: #3a2417;   /* sépia profond */
-  --abu-eco-encre: #fbf1dc;
-  --abu-eco-doux: #ecdcb8;
+  --abu-eco-fond: #5a3b27;   /* sépia profond */
+  --abu-eco-encre: #fff7e6;
+  --abu-eco-doux: #f3e3c0;
   --abu-eco-puce: rgba(251, 241, 220, .14);
   --abu-eco-puce-h: rgba(251, 241, 220, .26);
-  --abu-fond: #f6ecd6;       /* parchemin */
+  --abu-fond: #fdf8ea;       /* parchemin */
   --abu-encre: #2e1c10;
-  --abu-doux: #5e4128;
+  --abu-doux: #5a3d25;
   --abu-trait: #c9a97a;
-  --abu-puce: #ecdcb8;
-  --abu-puce-h: #e1cb9d;
+  --abu-puce: #f3e6c6;
+  --abu-puce-h: #ead8ad;
   --abu-accent: #7a1c2a;     /* bordeaux */
-  --abu-sur-accent: #fbf1dc;
+  --abu-sur-accent: #fffaf0;
   --abu-don: #8a1f2f;
   --abu-big: #5a3a1e;
-  --abu-or: #d9b45c;         /* or patiné */
+  --abu-or: #e6c06a;         /* or patiné */
   --abu-or-encre: #2b1a08;
   --abu-or-clair: #f0cf85;
   --abu-police: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif;
 }
 html[data-univers='labo'][data-ab-theme='nuit'] {
-  --abu-eco-fond: #231710;
-  --abu-eco-encre: #fbf1dc;
-  --abu-eco-doux: #e6d3ab;
-  --abu-fond: #2a1b12;
-  --abu-encre: #f3e4c4;
-  --abu-doux: #d2b88f;
-  --abu-trait: #4d3624;
-  --abu-puce: #3a2819;
-  --abu-puce-h: #4a3422;
-  --abu-accent: #ecc979;
-  --abu-sur-accent: #1c1109;
+  --abu-eco-fond: #3a281c;
+  --abu-eco-encre: #fff3dc;
+  --abu-eco-doux: #ecd9b2;
+  --abu-fond: #33241a;
+  --abu-encre: #fbf0d9;
+  --abu-doux: #e0c9a0;
+  --abu-trait: #6a4f37;
+  --abu-puce: #46332a;
+  --abu-puce-h: #574032;
+  --abu-accent: #f2d089;
+  --abu-sur-accent: #241710;
   --abu-don: #a32b3c;
-  --abu-big: #e3bd6a;
-  --abu-or: #e3bd6a;
-  --abu-or-encre: #1c1109;
+  --abu-big: #ecc979;
+  --abu-or: #ecc979;
+  --abu-or-encre: #241710;
   --abu-or-clair: #f0cf85;
 }
 
 html[data-univers='vitrine'] {
-  --abu-eco-fond: #2c1a0e;   /* noyer, comme l'encre du mode Codex */
+  --abu-eco-fond: #1f1209;   /* noyer, comme l'encre du mode Codex */
   --abu-eco-encre: #f4e8cf;
   --abu-eco-doux: #e6d3ae;
   --abu-eco-puce: rgba(244, 232, 207, .14);
   --abu-eco-puce-h: rgba(244, 232, 207, .26);
-  --abu-fond: #f4e8cf;       /* crème du Codex */
+  --abu-fond: #ecdcb8;       /* crème du Codex */
   --abu-encre: #2c1a0e;
-  --abu-doux: #4a2e1b;
-  --abu-trait: #9c7b55;
-  --abu-puce: #e6d3ae;
-  --abu-puce-h: #dbc397;
-  --abu-accent: #7a2e22;     /* sanguine */
+  --abu-doux: #432916;
+  --abu-trait: #8a6a42;
+  --abu-puce: #dcc596;
+  --abu-puce-h: #cfb682;
+  --abu-accent: #611d13;     /* sanguine */
   --abu-sur-accent: #fff8ea;
-  --abu-don: #8a2434;
-  --abu-big: #4a2e1b;
+  --abu-don: #7d1f2e;
+  --abu-big: #432916;
   --abu-or: #d9b45e;         /* laiton clair */
   --abu-or-encre: #2c1a0e;
   --abu-or-clair: #ecca7e;
   --abu-police: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 html[data-univers='vitrine'][data-ab-theme='nuit'] {
-  --abu-eco-fond: #20140b;
+  --abu-eco-fond: #170d06;
   --abu-eco-encre: #f4e8cf;
   --abu-eco-doux: #e6d3ae;
-  --abu-fond: #2c1d11;
+  --abu-fond: #21140a;
   --abu-encre: #f4e8cf;
   --abu-doux: #e6d3ae;
   --abu-trait: #7d6240;
-  --abu-puce: #3a2818;
-  --abu-puce-h: #4a3422;
+  --abu-puce: #32210f;
+  --abu-puce-h: #432d19;
   --abu-accent: #f0b8a8;
-  --abu-sur-accent: #20140b;
+  --abu-sur-accent: #170d06;
   --abu-don: #a32b3c;
   --abu-big: #f0b8a8;
   --abu-or: #d9b45e;
-  --abu-or-encre: #20140b;
+  --abu-or-encre: #170d06;
   --abu-or-clair: #ecca7e;
 }
 
@@ -102,7 +102,7 @@ html[data-univers] .ab-eco__brand { color: var(--abu-eco-encre); opacity: 1; fon
 html[data-univers='labo'] .ab-eco__logo span:last-child,
 html[data-univers='labo'] .ab-eco__brand span:last-child { font-style: italic; letter-spacing: .01em; }
 html[data-univers] .ab-eco__marque,
-html[data-univers] .ab-eco__brand-mark { background: var(--abu-or); color: var(--abu-or-encre); }
+html[data-univers] .ab-eco__brand-mark { background: transparent; color: inherit; }
 html[data-univers] .ab-eco__icone { background: var(--abu-eco-puce); color: var(--abu-eco-encre); }
 html[data-univers] .ab-eco__icone:hover { background: var(--abu-eco-puce-h); }
 html[data-univers] .ab-site { color: var(--abu-eco-doux); }

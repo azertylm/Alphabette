@@ -5,9 +5,9 @@
  * installée affiche un message clair au lieu de l'erreur du navigateur quand le réseau manque.
  * Les anciennes applications qui ont leur propre service worker (portée plus étroite) ne sont pas touchées.
  */
-const VERSION = 'alphabette-pwa-v1';
+const VERSION = 'alphabette-pwa-v2';
 const HORS_LIGNE = '/hors-ligne.html';
-const GARDES = [HORS_LIGNE, '/icons/icon-192.png', '/icons/icon-512.png'];
+const GARDES = [HORS_LIGNE, '/icons/icon-192.png?v=2', '/icons/icon-512.png?v=2'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(GARDES)).then(() => self.skipWaiting()));
