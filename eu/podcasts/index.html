@@ -25,7 +25,9 @@
   .onglets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
   /* Petits téléphones : les 3 onglets tiennent sans défilement de côté (320 px : 2 + 1). */
   @media (max-width: 380px) { .onglets button { font-size: 17px; padding: 12px 4px; } }
-  @media (max-width: 330px) { .onglets { grid-template-columns: 1fr 1fr; } .onglets button:last-child { grid-column: 1 / -1; } }
+  /* Place réelle (zoom BIG compris) : requête de conteneur, @media ne voit pas le zoom. 298 px = l'ancien seuil de 330 px d'écran. */
+  main { container: podcasts / inline-size; }
+  @container podcasts (max-width: 298px) { .onglets { grid-template-columns: repeat(2, minmax(0, 1fr)); } .onglets button:last-child { grid-column: 1 / -1; } }
   .onglets button { font-weight: 800; padding: 14px 6px; border-radius: 14px; border: 2px solid var(--trait); background: var(--carte); cursor: pointer; }
   .onglets button[aria-selected="true"] { border-color: var(--acc); background: var(--accfond); color: var(--acc); }
   .bouton { font-weight: 800; padding: 12px 18px; border-radius: 14px; border: 2px solid var(--acc); background: var(--acc); color: #fff; cursor: pointer; }
@@ -43,7 +45,7 @@
   .pod img, .pochette { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: var(--accfond); display: block; }
   .pod strong { font-size: 18px; line-height: 1.2; overflow-wrap: anywhere; }
   .liste { display: flex; flex-direction: column; gap: 10px; }
-  .ligne { display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: start; background: var(--carte); border: 1px solid var(--trait); border-radius: 18px; padding: 12px; }
+  .ligne { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: start; background: var(--carte); border: 1px solid var(--trait); border-radius: 18px; padding: 12px; }
   .ligne .pochette { width: 72px; height: 72px; }
   .ligne h3 { font-size: 19px; line-height: 1.25; overflow-wrap: anywhere; }
   .meta { color: var(--doux); font-size: 16px; }
@@ -106,6 +108,9 @@
   .form-liste select { padding: 10px; border-radius: 14px; border: 2px solid var(--trait); background: var(--carte); font-size: 22px; }
   [hidden] { display: none !important; }
   @media (max-width: 480px) { h1 { font-size: 28px; } .tete { grid-template-columns: 90px 1fr; } .tete .pochette { width: 90px; } .commandes button { font-size: 15px; } }
+  /* Très petite place (280-320 px en grande taille BIG) : placés en fin de feuille pour passer après les règles de base. */
+  @container podcasts (max-width: 240px) { .ligne { grid-template-columns: minmax(0, 1fr); } }
+  @container podcasts (max-width: 200px) { .onglets { grid-template-columns: minmax(0, 1fr); } .carte { padding: 12px 10px; } .champ { flex-wrap: wrap; } .champ input { flex-basis: 100%; } h2 { font-size: 18px; overflow-wrap: break-word; hyphens: auto; } .puces button, .bouton { padding-inline: 10px; font-size: 17px; } .case { overflow-wrap: anywhere; } }
   @media print { #lecteur { display: none; } }
 </style>
 </head>

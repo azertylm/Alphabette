@@ -29,6 +29,11 @@
   .menu .ico { font-size: 34px; }
   .menu strong { display: block; font-size: 22px; }
   .menu span span { color: var(--doux); font-size: 17px; }
+  /* Place réelle (zoom BIG compris) : requête de conteneur, @media ne voit pas le zoom. */
+  main { container: memo / inline-size; }
+  .menu { grid-template-columns: minmax(0, 1fr); }
+  .menu button > span { min-width: 0; overflow-wrap: break-word; }
+  @container memo (max-width: 200px) { .carte { padding: 14px 12px; } .menu button { padding: 12px 10px; flex-wrap: wrap; } .gros { padding-inline: 10px; font-size: 18px; } }
   /* Paires */
   .paires { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .paires button { aspect-ratio: 1; font-size: 40px; border-radius: 16px; border: 2px solid var(--trait); background: color-mix(in srgb, var(--acc) 14%, var(--carte)); color: var(--encre); cursor: pointer; display: flex; align-items: center; justify-content: center; }

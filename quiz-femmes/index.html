@@ -49,6 +49,9 @@
   .pied a { color: var(--acc); font-weight: 700; }
   [hidden] { display: none !important; }
   @media (max-width: 480px) { h1 { font-size: 28px; } .question { font-size: 22px; } }
+  /* Très grande taille (BIG) à 280-320 px : le titre suit la place réelle (vw ÷ zoom BIG) et coupe un mot trop long. */
+  h1 { overflow-wrap: break-word; hyphens: auto; }
+  @media (max-width: 480px) { h1 { font-size: min(28px, calc(100vw / var(--ab-zoom, 1) / 9.5)); } }
 </style>
 </head>
 <body>
