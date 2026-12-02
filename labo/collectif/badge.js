@@ -19,13 +19,14 @@
     b.style.cssText = [
       'box-sizing:border-box', 'width:100%', 'padding:10px 14px', 'margin:0', 'text-align:center',
       'font:600 14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
-      'background:' + (sombre ? '#0b1220' : '#fbf8f3'), 'color:' + (sombre ? '#cbd5e1' : '#44403c'),
-      'border-top:1px solid ' + (sombre ? '#24324d' : '#e7e5e4'),
+      // Palette de la charte Alphabette (mode Codex) : parchemin / encre sépia en clair, espresso / crème en sombre (contraste AAA).
+      'background:' + (sombre ? '#20140b' : '#f4e8cf'), 'color:' + (sombre ? '#e6d3ae' : '#4a2e1b'),
+      'border-top:1px solid ' + (sombre ? '#7d6240' : '#9c7b55'),
     ].join(';');
     var a = document.createElement('a');
     a.href = lien;
     a.rel = 'noopener';
-    a.style.cssText = 'color:' + (sombre ? '#5eead4' : '#0f766e') + ';font-weight:800;text-decoration:underline;text-underline-offset:3px;display:inline-block;min-height:24px;padding:2px 0';
+    a.style.cssText = 'color:' + (sombre ? '#e8b27a' : '#7a2e22') + ';font-weight:800;text-decoration:underline;text-underline-offset:3px;display:inline-block;min-height:24px;padding:2px 0';
     a.textContent = 'Découvrir une autre application';
     b.appendChild(document.createTextNode('Membre du collectif '));
     var nom = document.createElement('a');
