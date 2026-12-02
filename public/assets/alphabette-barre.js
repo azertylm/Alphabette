@@ -154,6 +154,157 @@
   appliquerTaille(); appliquerTheme(false); appliquerSimple(); // tout de suite, avant l'affichage
   document.addEventListener('DOMContentLoaded', function () { window.dispatchEvent(new CustomEvent('alphabette:theme', { detail: theme })); });
 
+  // ------------------------------------------------------------ Couleurs de la double barre (propres à chaque application, WCAG AAA)
+  /* BARRE-COULEUR:DEBUT (généré par scripts/sync-barre-couleur.mjs depuis packages/shell/src/ui/barreCouleur.ts : ne pas modifier ici) */
+const MIN = 7.2;
+const MIN_UI = 3.2;
+const BLANC = "#ffffff";
+function borne(v, a, b) {
+  return Math.max(a, Math.min(b, v));
+}
+function hexVersRgb(hex) {
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex).trim());
+  if (!m) return null;
+  let h = m[1];
+  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+function hexVersHsl(hex) {
+  const rgb = hexVersRgb(hex) || [37, 99, 235];
+  const r = rgb[0] / 255, g = rgb[1] / 255, b = rgb[2] / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  let h = 0, s = 0;
+  if (d > 0) {
+    s = d / (1 - Math.abs(2 * l - 1));
+    if (max === r) h = (g - b) / d % 6;
+    else if (max === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h = (h * 60 + 360) % 360;
+  }
+  return { h, s, l };
+}
+function hslVersHex(h, s, l) {
+  const S = borne(s, 0, 1), L = borne(l, 0, 100) / 100, c = (1 - Math.abs(2 * L - 1)) * S;
+  const x = c * (1 - Math.abs(h / 60 % 2 - 1)), m = L - c / 2;
+  const hh = (h % 360 + 360) % 360;
+  const [r, g, b] = hh < 60 ? [c, x, 0] : hh < 120 ? [x, c, 0] : hh < 180 ? [0, c, x] : hh < 240 ? [0, x, c] : hh < 300 ? [x, 0, c] : [c, 0, x];
+  const hx = (v) => ("0" + Math.round((v + m) * 255).toString(16)).slice(-2);
+  return "#" + hx(r) + hx(g) + hx(b);
+}
+function luminance(hex) {
+  const rgb = hexVersRgb(hex) || [0, 0, 0];
+  const f = (v) => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]);
+}
+function contrasteBarre(a, b) {
+  const x = luminance(a), y = luminance(b);
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+function clarteTenant(h, s, depart, limite, fonds, min) {
+  const pas = limite >= depart ? 1 : -1;
+  let l = depart;
+  for (; ; ) {
+    const c = hslVersHex(h, s, l);
+    if (fonds.every((f) => contrasteBarre(c, f) >= min) || l === limite) return c;
+    l += pas;
+  }
+}
+function plafondSousBlanc(h, s, min) {
+  let l = 45;
+  while (l > 5 && contrasteBarre(BLANC, hslVersHex(h, s, l)) < min) l--;
+  return l;
+}
+function paletteBarre(couleur, theme, site) {
+  const base = hexVersHsl(couleur);
+  const h = base.h;
+  const eu = site === "eu";
+  if (theme === "jour") {
+    const S2 = borne(base.s, 0.4, 0.85);
+    let lmax = 40;
+    while (lmax > 8 && contrasteBarre(BLANC, hslVersHex(h, S2, lmax)) < MIN) lmax--;
+    const primary2 = hslVersHex(h, S2, eu ? lmax : Math.max(7, Math.round(lmax * 0.6)));
+    const doux2 = clarteTenant(h, S2 * 0.6, 88, 99, [primary2], MIN);
+    const secondary2 = hslVersHex(h, S2 * 0.9, eu ? 95 : 89);
+    const chip2 = hslVersHex(h, S2 * 0.9, eu ? 89 : 83);
+    const chipH2 = hslVersHex(h, S2 * 0.9, eu ? 84 : 78);
+    const fonds2 = [secondary2, chip2, chipH2];
+    const text22 = clarteTenant(h, S2, 22, 3, fonds2, MIN);
+    const muted22 = clarteTenant(h, S2 * 0.8, 32, 3, fonds2, MIN);
+    const border2 = clarteTenant(h, S2, 52, 4, [secondary2, chip2], MIN_UI + 0.8);
+    const siteOn2 = hslVersHex(h, S2 * 0.7, 92);
+    const onSiteOn2 = clarteTenant(h, S2, 20, 3, [siteOn2], MIN);
+    return { primary: primary2, secondary: secondary2, text: BLANC, doux: doux2, text2: text22, muted2: muted22, border: border2, chip: chip2, chipH: chipH2, accent: primary2, onAccent: BLANC, siteOn: siteOn2, onSiteOn: onSiteOn2, focus: BLANC, focus2: text22 };
+  }
+  const S = borne(base.s, 0.4, 0.75);
+  const niveau = (s, cibleEu, cibleFr, min) => {
+    const c = plafondSousBlanc(h, s, min);
+    return eu ? Math.min(cibleEu, c) : Math.min(cibleFr, Math.round(c * 0.7));
+  };
+  const primary = hslVersHex(h, S, Math.max(4, niveau(S, 19, 12, 7.4)));
+  const secondary = hslVersHex(h, S * 0.9, Math.max(5, niveau(S * 0.9, 25, 17, 7.4)));
+  const chipH = hslVersHex(h, S * 0.8, Math.max(7, niveau(S * 0.8, 35, 29, 7.4)));
+  const chip = hslVersHex(h, S * 0.8, Math.max(5, niveau(S * 0.8, 30, 24, 7.4)));
+  const text = clarteTenant(h, S * 0.3, 95, 99, [primary], MIN);
+  const doux = clarteTenant(h, S * 0.5, 84, 99, [primary], MIN);
+  const fonds = [secondary, chip, chipH];
+  const text2 = clarteTenant(h, S * 0.2, 94, 100, fonds, MIN);
+  const muted2 = clarteTenant(h, S * 0.5, 80, 99, fonds, MIN);
+  const border = clarteTenant(h, S, 40, 90, [secondary, chip], MIN_UI + 0.8);
+  const onAccent = hslVersHex(h, S, 6);
+  const accent = clarteTenant(h, S + 0.1, 70, 98, [onAccent], 7.4);
+  const siteOn = accent;
+  const onSiteOn = onAccent;
+  return { primary, secondary, text, doux, text2, muted2, border, chip, chipH, accent, onAccent, siteOn, onSiteOn, focus: BLANC, focus2: BLANC };
+}
+const VARIABLES = [
+  ["--app-bar-primary", "primary"],
+  ["--app-bar-secondary", "secondary"],
+  ["--app-bar-text", "text"],
+  ["--app-bar-doux", "doux"],
+  ["--app-bar-text-2", "text2"],
+  ["--app-bar-muted-2", "muted2"],
+  ["--app-bar-border", "border"],
+  ["--app-bar-chip", "chip"],
+  ["--app-bar-chip-h", "chipH"],
+  ["--app-bar-accent", "accent"],
+  ["--app-bar-on-accent", "onAccent"],
+  ["--app-bar-site-on", "siteOn"],
+  ["--app-bar-on-site-on", "onSiteOn"],
+  ["--app-bar-focus", "focus"],
+  ["--app-bar-focus-2", "focus2"]
+];
+function appliquerCouleursBarre(accent, racine) {
+  if (typeof document === "undefined") return () => {
+  };
+  const r = racine || document.documentElement;
+  const poser = () => {
+    const theme = r.getAttribute("data-ab-theme") === "nuit" ? "nuit" : "jour";
+    const univers = r.getAttribute("data-univers");
+    const site = univers === "labo" || !univers && /(^|\.)alphabette\.eu$/i.test(location.hostname) ? "eu" : "fr";
+    const p = paletteBarre(accent || "#2563eb", theme, site);
+    VARIABLES.forEach((v) => r.style.setProperty(v[0], p[v[1]]));
+    r.setAttribute("data-app-bar", site);
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "theme-color";
+      (document.head || r).appendChild(meta);
+    }
+    if (meta.content !== p.primary) meta.content = p.primary;
+  };
+  poser();
+  if (typeof MutationObserver === "undefined") return () => {
+  };
+  const obs = new MutationObserver(poser);
+  obs.observe(r, { attributes: true, attributeFilter: ["data-ab-theme", "data-univers"] });
+  return () => obs.disconnect();
+}
+/* BARRE-COULEUR:FIN */
+  appliquerCouleursBarre(app.accent);
+
   // ------------------------------------------------------------ Style
   var css = [
     '#ab-barres{--ab-accent:' + app.accent + ';--ab-bar-fond:#fff;--ab-bar-encre:#0f172a;--ab-bar-trait:#e2e8f0;--ab-chip:#f1f5f9;--ab-chip-h:#e2e8f0;--ab-muted:#64748b;--ab-eco:color-mix(in oklab,var(--ab-accent) 32%,#0a1226);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.2;}',
