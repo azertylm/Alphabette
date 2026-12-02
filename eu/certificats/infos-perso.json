@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-11-30T20:48:25.501Z",
-  "empreinte_page_sha256": "a750fd051107a38c87a5d45b06eeec0bb26bbd13637eec33314eec0ab5a3438f",
+  "audite_le": "2026-12-01T07:47:15.770Z",
+  "empreinte_page_sha256": "fdff76116ecd96c59c9a60df3d85646bfc7a70d65352bf3e73c0eabb5a9b7c7e",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -62,8 +62,8 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 797,
-      "bloquees": 797,
+      "requetes": 500,
+      "bloquees": 500,
       "types": [
         "image",
         "fetch"
@@ -72,8 +72,8 @@
     {
       "hote": "i.f1g.fr",
       "classe": "tierce",
-      "requetes": 3,
-      "bloquees": 3,
+      "requetes": 4,
+      "bloquees": 4,
       "types": [
         "image"
       ]
@@ -122,15 +122,6 @@
       "types": [
         "image"
       ]
-    },
-    {
-      "hote": "img.lemde.fr",
-      "classe": "tierce",
-      "requetes": 1,
-      "bloquees": 1,
-      "types": [
-        "image"
-      ]
     }
   ],
   "resultat": {
@@ -145,10 +136,9 @@
       "www.franceinfo.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
-      "www.google.com",
-      "img.lemde.fr"
+      "www.google.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "e57e0fc80bef48749706e033f5a78b5976b9e0748b84fa485b78892d7fd3531e"
+  "empreinte_certificat_sha256": "d1b86599e15dcdcb2d2f50a5b931c769f39221e11c0d10105bc33151464d8a2c"
 }
