@@ -21,6 +21,8 @@
   const ATTR = (n, d) => (SCRIPT && SCRIPT.getAttribute(n)) || d;
 
   const CLE_PREFS = "alphabette_octet_pref";
+  // alphabette.fr : Octet toujours affiché et actif, sans pilule Pause / Masquer (ordre de Valentin, 02/12/2026).
+  const SUR_FR = /(^|\.)alphabette\.fr$/i.test(location.hostname);
   const CLE_CONFORT = "alphabette_reading_comfort";
   const CLE_ENGRENAGES = "alphabette_octet_gears";
   const CLE_CARTES = "alphabette_octet_cartes_vues";
@@ -205,7 +207,7 @@
         spriteDefaultFacing: 1,
         tips: ctx.tips || [
           "Je change d'objet selon l'endroit de la page où je me pose : boussole, clé, carnet, arrosoir, fiole…",
-          "Je vous gêne ? « Pause » en bas à droite m'arrête, « Masquer » me cache. Je m'en souviens à votre prochaine visite.",
+          ...(SUR_FR ? [] : ["Je vous gêne ? « Pause » en bas à droite m'arrête, « Masquer » me cache. Je m'en souviens à votre prochaine visite."]),
           "Surlignez un passage : j'arrive avec ma loupe, et en cliquant sur moi vous pouvez le copier ou nous en parler.",
           "Si vous ne bougez plus pendant un moment, je fais la sieste pour ne pas vous distraire.",
           "Raccourci : la touche Échap ferme ce carnet."
@@ -231,6 +233,7 @@
 
       this.reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
       this.prefs = lireJSON(CLE_PREFS, { paused: false, hidden: false, debug: false, sound: false });
+      if (SUR_FR && (this.prefs.hidden || this.prefs.paused)) { this.prefs.hidden = false; this.prefs.paused = false; ecrireJSON(CLE_PREFS, this.prefs); }
       this.gears = lireJSON(CLE_ENGRENAGES, { ids: [], inventorMode: false });
       this.confort = lireJSON(CLE_CONFORT, { taille: 100, contraste: false });
       this.sound = new OctetSoundEngine(false);
@@ -756,8 +759,8 @@
         <button class="octet-ctrl-btn" id="btn-octet-hide" type="button" aria-pressed="false">Masquer</button>
       `;
 
-      document.body.append(this.debugLayer, this.stageEl, this.controlsEl);
-      const q = (id) => document.getElementById(id);
+      document.body.append(this.debugLayer, this.stageEl, ...(SUR_FR ? [] : [this.controlsEl]));
+      const q = (id) => document.getElementById(id) || this.controlsEl.querySelector("#" + id);
       this.actorEl = q("octet-actor");
       this.rigEl = q("octet-rig");
       this.bubbleEl = q("octet-bubble");
