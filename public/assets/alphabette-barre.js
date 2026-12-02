@@ -386,8 +386,13 @@ function appliquerCouleursBarre(accent, racine) {
     '@media (max-width:480px){:root[data-ab-density="xlarge"] .ab-bar{gap:6px;padding:6px 8px;}:root[data-ab-density="xlarge"] .ab-bar__actions{gap:3px;}:root[data-ab-density="xlarge"] .ab-pico{min-width:32px;height:34px;padding:0 4px;font-size:17px;}}',
     // Six boutons dans la barre 2 (don, partager, BIG, nuit, voix, ⋯) : on resserre sur petit écran, sans jamais en masquer.
     '@media (max-width:340px){#ab-barres .ab-bar{gap:4px;padding-inline:6px;}#ab-barres .ab-bar__actions{gap:3px;}#ab-barres .ab-pico{min-width:40px;padding:0 4px;}}',
-    '@media (max-width:480px){:root[data-ab-density="xlarge"] #ab-barres .ab-bar__actions{gap:2px;}:root[data-ab-density="xlarge"] #ab-barres .ab-pico{min-width:30px;height:36px;padding:0 3px;font-size:16px;}:root[data-ab-density="xlarge"] #ab-barres .ab-pico--big{font-size:12px;}}',
-    '@media (max-width:340px){:root[data-ab-density="xlarge"] #ab-barres .ab-pico{min-width:26px;padding:0 2px;font-size:15px;}:root[data-ab-density="xlarge"] #ab-barres .ab-bar{padding-inline:3px;gap:2px;}}',
+    // Place réelle de la barre (requête de conteneur) : avec le zoom BIG, @media voit 320 px quand la barre n'en a que 256
+    // (Grande) ou 213 (Très grande). Un bouton plus étroit reste assez grand au doigt : le zoom le multiplie (Agent Chaos, 30/11 et 02/12).
+    '#ab-barres{container:ab-barres / inline-size;}',
+    '@container ab-barres (max-width:340px){#ab-barres .ab-bar{gap:4px;padding-inline:6px;}#ab-barres .ab-bar__actions{gap:3px;}#ab-barres .ab-pico{min-width:38px;padding:0 4px;}}',
+    '@container ab-barres (max-width:300px){#ab-barres .ab-bar__actions{gap:2px;}#ab-barres .ab-pico{min-width:34px;padding:0 3px;font-size:17px;}#ab-barres .ab-pico--big{font-size:12px;letter-spacing:0;}}',
+    '@container ab-barres (max-width:250px){#ab-barres .ab-bar{gap:3px;padding-inline:4px;}#ab-barres .ab-pico{min-width:30px;padding:0 2px;font-size:16px;}#ab-barres .ab-pico--big{font-size:11px;gap:2px;}}',
+    '@container ab-barres (max-width:215px){#ab-barres .ab-bar{gap:2px;padding-inline:3px;}#ab-barres .ab-bar__actions{gap:1px;}#ab-barres .ab-pico{min-width:27px;padding:0 1px;font-size:15px;}#ab-barres .ab-pico--big{font-size:11px;gap:2px;}}',
     '@media (max-width:760px){.ab-eco__favoris{display:none;}.ab-menu{grid-template-columns:1fr;}.ab-bar__nom{font-size:18px;}.ab-pico{min-width:36px;height:36px;padding:0 6px;}.ab-bar__actions{gap:4px;}}',
   ].join('\n');
   var style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);

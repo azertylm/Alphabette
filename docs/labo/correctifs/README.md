@@ -1,4 +1,8 @@
-# ⏳ En attente de l'ordre de Valentin (02/12/2026)
+# ⏳ En attente de l'ordre de Valentin
+
+Aucun correctif en attente.
+
+# ✅ Appliqué le 02/12/2026 sur ordre de Valentin — ne pas réappliquer
 
 | Date | Correctif | Ce qu'il fait |
 |---|---|---|

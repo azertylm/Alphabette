@@ -5,7 +5,7 @@ alphabette.fr. Réponse dans n'importe quelle conversation : « oui pour fb_… 
 
 ## 02/12/2026 — Passage quotidien : la barre commune déborde toujours (correctif refait, ton ordre), 6 pages du Labo réparées en grande taille
 
-### ⏳ Attend ton ordre — Barre commune : les 6 boutons sortent de l'écran (17 anomalies de l'Agent Chaos)
+### ✅ Appliqué le 02/12 au soir sur ton ordre — Barre commune : les 6 boutons sortent de l'écran (17 anomalies de l'Agent Chaos)
 - **Résumé** : l'Agent Chaos, relancé ce soir sur le site en ligne, voit le même défaut que le 30/11 sur 17 pages du
   Laboratoire : à 280 px, le dernier bouton de la barre du haut dépasse de 3 px. En grande taille (BIG) c'est pire :
   jusqu'à 75 px en « Grande » à 280 px. Le correctif du 30/11 ne s'applique plus : la barre a changé aujourd'hui (palette chaude).
@@ -15,7 +15,7 @@ alphabette.fr. Réponse dans n'importe quelle conversation : « oui pour fb_… 
 - **Ce que j'ai fait** : correctif préparé et testé (0 débordement de la barre de 280 à 390 px dans les 3 tailles BIG,
   menu ⋯ dans l'écran, masquage au défilement intact), « OK correctif prêt » de qa-verifier :
   [docs/labo/correctifs/](https://github.com/azertylm/alphabette/tree/main/docs/labo/correctifs). L'ancien correctif du 30/11 est marqué périmé.
-  **Pour l'appliquer, dis-moi : « OK pour appliquer le correctif de la barre commune du 02/12 ».**
+  **Appliqué sur ton ordre (« Oui », 02/12 au soir)** : lint, tests et build verts, publié sur alphabette.fr et alphabette.eu, Agent Chaos relancé.
 
 ### ✅ Fait — 6 pages du Laboratoire lisibles en grande taille sur petit téléphone (Niveau 1)
 - **Résumé** : en BIG « Très grande » à 280-320 px, le contenu de Podcasts, Mémo-Méninges, Dico loufoque, Petits jeux,
