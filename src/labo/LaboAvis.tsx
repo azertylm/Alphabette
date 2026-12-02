@@ -60,9 +60,13 @@ interface Props {
   ouvert: boolean;
   onOuvrir: (ouvert: boolean) => void;
   onMaj: () => void;
+  /** Ligne d'actions secondaires (Tester, Soutenir), rendue juste sous le bouton d'avis (et sous le formulaire ouvert). */
+  actions?: React.ReactNode;
+  /** Enveloppe le contenu technique (évolution IA, notes, maturité, bêta, demandes en cours) dans un tiroir replié, rendu en dernier. */
+  tiroir?: (contenu: React.ReactNode) => React.ReactNode;
 }
 
-export const LaboAvis: React.FC<Props> = ({ appId, nom, chemin, resume, donnees, serveurOk, ouvert, onOuvrir, onMaj }) => {
+export const LaboAvis: React.FC<Props> = ({ appId, nom, chemin, resume, donnees, serveurOk, ouvert, onOuvrir, onMaj, actions, tiroir }) => {
   const [note, setNote] = useState<number | null>(null);
   const [survol, setSurvol] = useState<number | null>(null);
   const [categorie, setCategorie] = useState<Categorie>('Idée');
@@ -220,8 +224,8 @@ export const LaboAvis: React.FC<Props> = ({ appId, nom, chemin, resume, donnees,
   // Un fournisseur d'IA vient d'échouer (quota, clé, panne) : ce n'est pas un bug de l'appli.
   const incident = ouvert && categorie === 'Bug' ? incidentRecent() : null;
 
-  return (
-    <div className="labo">
+  const detailsLabo = (
+    <>
       {evolution && (
         <p className="labo__evolution">
           <span aria-hidden="true">✨</span> <strong>Dernière évolution IA</strong> · {ilYa(evolution.date)} : {evolution.message}
@@ -235,17 +239,7 @@ export const LaboAvis: React.FC<Props> = ({ appId, nom, chemin, resume, donnees,
         </details>
       ) : null}
 
-      <p className="labo__ligne">
-        {resume?.moyenne != null && resume.nb_notes > 0 ? (
-          <span className="labo__moyenne" aria-label={`Note moyenne ${resume.moyenne.toLocaleString('fr-FR')} sur 5, ${resume.nb_notes} notes`}>
-            <span aria-hidden="true">★</span> {resume.moyenne.toLocaleString('fr-FR', { maximumFractionDigits: 1 })}
-            <small> /5 · {resume.nb_notes} note{resume.nb_notes > 1 ? 's' : ''}</small>
-          </span>
-        ) : (
-          <span className="labo__moyenne labo__moyenne--vide">Pas encore noté</span>
-        )}
-        {typeof score === 'number' && <span className="labo__maturite">Maturité {score}/100</span>}
-      </p>
+      {typeof score === 'number' && <p className="labo__ligne"><span className="labo__maturite">Maturité {score}/100</span></p>}
 
       {beta && (
         <div className="labo__beta">
@@ -288,11 +282,19 @@ export const LaboAvis: React.FC<Props> = ({ appId, nom, chemin, resume, donnees,
           })}
         </ul>
       )}
+    </>
+  );
 
+  return (
+    <div className="labo carte-labo__avis" data-octet-zone="avis">
       {serveurOk ? (
-        <button type="button" className="labo__bouton" aria-expanded={ouvert} onClick={() => onOuvrir(!ouvert)}>
-          {ouvert ? 'Fermer' : '💬 Donner mon avis en 10 secondes'}
-        </button>
+        <div className="carte-labo__cta">
+          <p className="carte-labo__accroche" id={`accroche-${appId}`}>Votre avis fait évoluer cette appli — dites-nous ce qui manque ou coince :</p>
+          <button type="button" className="labo__bouton labo__bouton--envoyer carte-labo__avis-bouton" aria-expanded={ouvert}
+            aria-describedby={`accroche-${appId}`} onClick={() => onOuvrir(!ouvert)}>
+            {ouvert ? '✕ Fermer' : <><span aria-hidden="true">💬</span> <span className="carte-labo__avis-texte">Donner mon avis</span> <small>(10 sec)</small></>}
+          </button>
+        </div>
       ) : (
         <p className="labo__petit">Les avis s'ouvrent bientôt pour cette application.</p>
       )}
@@ -423,6 +425,9 @@ export const LaboAvis: React.FC<Props> = ({ appId, nom, chemin, resume, donnees,
           {message}
         </p>
       )}
+
+      {actions}
+      {tiroir ? tiroir(detailsLabo) : detailsLabo}
     </div>
   );
 };

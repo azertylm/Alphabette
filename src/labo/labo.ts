@@ -227,6 +227,17 @@ export function ilYa(date: string): string {
   return j < 31 ? `il y a ${j} jour${j > 1 ? 's' : ''}` : `le ${new Date(t).toLocaleDateString('fr-FR')}`;
 }
 
+/** Version courte de ilYa pour les lignes compactes : « 5 j », « 3 h », « 12 min » (sinon la date). */
+export function ilYaCourt(date: string): string {
+  const t = new Date(date).getTime();
+  if (!Number.isFinite(t)) return '';
+  const s = Math.max(0, (Date.now() - t) / 1000);
+  if (s < 3600) return `${Math.max(1, Math.round(s / 60))} min`;
+  if (s < 86400) return `${Math.round(s / 3600)} h`;
+  const j = Math.round(s / 86400);
+  return j < 31 ? `${j} j` : new Date(t).toLocaleDateString('fr-FR');
+}
+
 /** Notes de version « citoyennes » pour la vitrine .fr (vides tant qu'aucune mise à jour n'est passée). */
 export async function chargerNotesCitoyennes(): Promise<Record<string, NoteVersion[]>> {
   try {

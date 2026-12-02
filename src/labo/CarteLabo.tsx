@@ -1,0 +1,184 @@
+import React from 'react';
+import type { RegistryApp } from '../types';
+import { RegistryIcon } from '../components/RegistryIcon';
+import { BadgeMetal, FioleLabo, NutriBadge, NutriFiche } from '@alphabette/shell';
+import type { ResultatNutri } from '@alphabette/shell';
+import { GouvernanceFiche, PastilleStatut } from './GouvernanceFiche';
+import { LaboAvis } from './LaboAvis';
+import { ilYaCourt } from './labo';
+import type { DonneesAtelier, DonneesGouvernance, DonneesLabo, PassageApp, ResumeApp } from './labo';
+
+/**
+ * @file CarteLabo.tsx
+ * Carte d'application d'alphabette.eu (Laboratoire) : UNE seule carte, compacte, pour TOUTES les applis
+ * (elle est rendue par la boucle du registre dans Accueil.tsx, aucune carte codée en dur).
+ *
+ * Hiérarchie (fermée par défaut, moins d'un écran de téléphone) :
+ *  1. en-tête : vignette + titre + « par … » (une seule fois) + UNE ligne statut · note ;
+ *  2. description (2 lignes au plus) ;
+ *  3. accroche + gros bouton « 💬 Donner mon avis (10 sec) » (CTA n°1) ;
+ *  4. « ▶ Tester l'appli » + « ♥ » (pilule compacte) ;
+ *  5. tiroir « ✨ Détails Labo · … ▾ » (évolution IA, Avant / Après, Atelier, gouvernance, Signaler…).
+ */
+
+export interface CarteLaboProps {
+  app: RegistryApp;
+  nom: string;
+  /** Nom du créateur affiché sous le titre (déjà résolu : « Alphabette » pour les applis maison). */
+  createur: string;
+  /** Adresse de la Carte Collector du créateur, si elle existe. */
+  createurHref?: string;
+  cheminApp: string;
+  resultatNutri: ResultatNutri | null;
+  resume?: ResumeApp;
+  seuilFr: number;
+  gouv: DonneesGouvernance | null;
+  atelier: DonneesAtelier;
+  passage?: PassageApp;
+  soutiens: number;
+  dejaSoutenu: boolean;
+  messageSoutien?: string;
+  donnees: DonneesLabo;
+  serveurAvis: boolean;
+  ouverte: boolean;
+  onOuvrir: (ouvert: boolean) => void;
+  onMajAvis: () => void;
+  onSoutenir: () => void;
+  onAvantApres: () => void;
+  onSignaler: () => void;
+}
+
+export const CarteLabo: React.FC<CarteLaboProps> = ({
+  app, nom, createur, createurHref, cheminApp, resultatNutri, resume, seuilFr, gouv, atelier, passage, soutiens, dejaSoutenu, messageSoutien,
+  donnees, serveurAvis, ouverte, onOuvrir, onMajAvis, onSoutenir, onAvantApres, onSignaler,
+}) => {
+  const fiche = gouv?.apps[app.id];
+  const evolution = donnees.evolutions[app.id]?.[0];
+  const noteAtelier = atelier.apps[app.id]?.note;
+  const lien = app.url || '#';
+  const externe = app.communaute && !app.heberge ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+  const aNote = resume?.moyenne != null && resume.nb_notes > 0;
+
+  // Libellé du tiroir : uniquement ce qui existe vraiment (aucun chiffre inventé).
+  const resumeTiroir = ['✨ Détails Labo'];
+  if (typeof noteAtelier === 'number') resumeTiroir.push(`Atelier ${noteAtelier}/100`);
+  if (evolution) resumeTiroir.push(`Évolution IA (${ilYaCourt(evolution.date)})`);
+
+  return (
+    <article
+      className={`labo-carte carte-labo${ouverte ? ' labo-carte--ouverte' : ''}`}
+      data-octet-card="" data-octet-perch="card" data-octet-summary={app.description || undefined} data-octet-url={app.url || undefined}
+      data-app-id={app.id}
+    >
+      <header className="carte-labo__tete">
+        <span className={app.cover ? 'carte-labo__vignette carte-labo__vignette--cover' : 'carte-labo__vignette'} aria-hidden="true">
+          {app.cover ? (
+            <img src={app.cover} width={84} height={84} loading="lazy" decoding="async" alt="" />
+          ) : (
+            <RegistryIcon name={app.icon} />
+          )}
+        </span>
+        <div className="carte-labo__id">
+          <h3 className="carte-labo__titre" data-octet-title="">{nom}</h3>
+          <p className="carte-labo__createur">
+            par {createurHref ? <a href={createurHref} title={`Carte Collector de ${createur}`}>{createur}</a> : <strong>{createur}</strong>}
+          </p>
+          <p className="carte-labo__etat">
+            {fiche && gouv ? (
+              <PastilleStatut fiche={fiche} donnees={gouv} />
+            ) : (
+              <span className={app.vitrine ? 'collectif-statut collectif-statut--validee' : 'collectif-statut'}>
+                {app.vitrine ? '✓ Validée' : app.badge === 'Nouveau' ? 'Nouveau' : '🧪 En test'}
+              </span>
+            )}
+            {aNote && resume ? (
+              <span className="carte-labo__note" aria-label={`Note moyenne ${resume.moyenne!.toLocaleString('fr-FR')} sur 5, ${resume.nb_notes} notes`}>
+                <span aria-hidden="true">★</span> {resume.moyenne!.toLocaleString('fr-FR', { maximumFractionDigits: 1 })}/5
+              </span>
+            ) : (
+              <span className="carte-labo__note carte-labo__note--vide">Pas encore noté</span>
+            )}
+          </p>
+        </div>
+      </header>
+
+      {app.description && <p className="carte-labo__desc">{app.description}</p>}
+
+      <LaboAvis
+        appId={app.id}
+        nom={nom}
+        chemin={cheminApp}
+        resume={resume}
+        donnees={donnees}
+        serveurOk={serveurAvis}
+        ouvert={ouverte}
+        onOuvrir={onOuvrir}
+        onMaj={onMajAvis}
+        actions={
+          <div className="carte-labo__actions">
+            <a className="labo__bouton carte-labo__tester" href={lien} data-ab-prefetch="" {...externe}>
+              <span aria-hidden="true">▶</span> Tester l'appli
+            </a>
+            <button type="button" className="labo__bouton carte-labo__coeur" disabled={dejaSoutenu} onClick={onSoutenir}
+              aria-label={`Soutenir ${nom} (${soutiens} soutiens)`}>
+              <span aria-hidden="true">♥</span> <span className="collectif-compteur">{soutiens}</span>
+            </button>
+          </div>
+        }
+        tiroir={(contenu) => (
+          <>
+            {messageSoutien && <p className="labo__petit" role="status">{messageSoutien}</p>}
+            <details className="carte-labo__tiroir">
+              <summary>
+                <span className="carte-labo__tiroir-titre">{resumeTiroir.join(' · ')}</span>
+                <span className="carte-labo__tiroir-fleche" aria-hidden="true">▾</span>
+              </summary>
+              <div className="carte-labo__tiroir-corps">
+                {contenu}
+                <p className="carte-labo__badges">
+                  {app.badges?.map((b) => <BadgeMetal key={b} type={b} />)}
+                  <NutriBadge resultat={resultatNutri} />
+                  {app.communaute && !fiche?.badge && <span className="collectif-statut collectif-statut--communaute">Communauté</span>}
+                  {fiche?.badge && gouv && (
+                    <span className="collectif-statut collectif-statut--communaute" title={`${gouv.regle.titre} ${gouv.regle.texte}`}>
+                      {fiche.badge.emoji} {fiche.badge.libelle}
+                    </span>
+                  )}
+                  {app.heberge && <span className="collectif-statut" title="Hébergée par Alphabette dans un cadre isolé">🔒 Isolée</span>}
+                  {atelier.jury[app.id]?.teste_au_labo && (
+                    <span className="collectif-statut collectif-statut--validee"
+                      title={`Contrôles automatiques de l'Atelier qualité réussis (contrôle technique ${atelier.jury[app.id].controle_technique}/100) — ce n'est pas une certification`}>
+                      ✓ Testé au Labo
+                    </span>
+                  )}
+                </p>
+                <FioleLabo valeur={resume?.positifs ?? 0} max={seuilFr} libelle="avis positifs avant alphabette.fr" />
+                <NutriFiche resultat={resultatNutri} />
+                {fiche && gouv && <GouvernanceFiche fiche={fiche} donnees={gouv} dansTiroir />}
+                <div className="carte-labo__outils">
+                  {passage && (
+                    <button type="button" className="labo__bouton carte-labo__compact" aria-haspopup="dialog" onClick={onAvantApres}
+                      aria-label={`Avant / Après : ce qui a changé sur ${nom} au dernier passage des agents`}>
+                      ↔ Avant / Après
+                    </button>
+                  )}
+                  {typeof noteAtelier === 'number' && (
+                    <a href={`/atelier/${app.id}/`} title="Rapport de l'Atelier qualité : sécurité, téléphone, lisibilité, vitesse">
+                      🔧 Atelier : {noteAtelier}/100
+                    </a>
+                  )}
+                  {app.communaute && (
+                    <a href={`/badge/?app=${encodeURIComponent(app.id)}`} title="Badge « Passé au Crash-Test » à intégrer sur son site ou GitHub">
+                      🏅 Badge Crash-Test
+                    </a>
+                  )}
+                  <button type="button" className="carte-labo__signaler" onClick={onSignaler}>⚑ Signaler</button>
+                </div>
+              </div>
+            </details>
+          </>
+        )}
+      />
+    </article>
+  );
+};

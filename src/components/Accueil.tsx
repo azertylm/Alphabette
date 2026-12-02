@@ -7,11 +7,10 @@ import { MODE_LABO, cheminApp, chargerAtelier, chargerChangelogLabo, chargerDonn
 import { AvantApres } from '../labo/AvantApres';
 import { TableauHonneur } from '../labo/TableauHonneur';
 import { BoiteIdees } from '../labo/BoiteIdees';
-import { LaboAvis } from '../labo/LaboAvis';
-import { GouvernanceFiche, PastillesGouvernance } from '../labo/GouvernanceFiche';
+import { CarteLabo } from '../labo/CarteLabo';
 import { Signaler } from '../labo/Signaler';
 import { chargerSoutiens, dejaSoutenu, soutenir } from '../labo/collectif';
-import { BadgeMetal, CarteSquelette, EcranVide, FioleLabo, NutriBadge, NutriFiche, celebrerSiNouveau, cleCategorie, resultatPour, useNutri } from '@alphabette/shell';
+import { BadgeMetal, CarteSquelette, EcranVide, FioleLabo, NutriBadge, celebrerSiNouveau, cleCategorie, resultatPour, useNutri } from '@alphabette/shell';
 import { SurprendsMoi } from './SurprendsMoi';
 import { CommentCaMarche } from './CommentCaMarche';
 
@@ -186,6 +185,9 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
               <img src="/assets/alphabette-banniere.webp" width={1800} height={692} fetchPriority="high" decoding="async"
                 alt="Alphabette — L'atelier collectif des applications utiles et indépendantes." />
             </h1>
+            <p className="accueil__promesse-labo">
+              Testez les applis du Laboratoire et donnez votre avis en 10 secondes : vos retours guident directement leurs prochaines améliorations.
+            </p>
             <div className="collectif-actions">
               <a className="labo__bouton labo__bouton--envoyer" href="/embarquement/">
                 ＋ Proposer une application
@@ -321,75 +323,33 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
               </a>
             );
             if (!MODE_LABO) return tuile;
+            // alphabette.eu : UNE carte compacte par application (src/labo/CarteLabo.tsx), la même pour toutes.
             return (
-              <div key={app.id} className={carteOuverte === app.id ? 'labo-carte labo-carte--ouverte' : 'labo-carte'}>
-                {tuile}
-                <div className="collectif-fiche">
-                  <p className="collectif-fiche__meta">
-                    <span>par <strong>{app.communaute && app.createur && handleCreateur(app.createur)
-                      ? <a href={`/createur/${handleCreateur(app.createur)}/`} title={`Carte Collector de ${app.createur}`}>{app.createur}</a>
-                      : app.communaute ? app.createur || 'un créateur du collectif' : 'Alphabette'}</strong></span>
-                    {gouv?.apps[app.id]
-                      ? <PastillesGouvernance fiche={gouv.apps[app.id]} donnees={gouv} />
-                      : (
-                        <span className={app.vitrine ? 'collectif-statut collectif-statut--validee' : 'collectif-statut'}>
-                          {app.vitrine ? '✓ Validée' : '🧪 En test'}
-                        </span>
-                      )}
-                    {app.communaute && !gouv?.apps[app.id]?.badge && <span className="collectif-statut collectif-statut--communaute">Communauté</span>}
-                    {app.heberge && <span className="collectif-statut" title="Hébergée par Alphabette dans un cadre isolé">🔒 Isolée</span>}
-                    {atelier.jury[app.id]?.teste_au_labo && (
-                      <span className="collectif-statut collectif-statut--validee"
-                        title={`Contrôles automatiques de l'Atelier qualité réussis (contrôle technique ${atelier.jury[app.id].controle_technique}/100) — ce n'est pas une certification`}>
-                        ✓ Testé au Labo
-                      </span>
-                    )}
-                  </p>
-                  <NutriFiche resultat={resultatPour(nutri, cleNutri(app))} />
-                  {gouv?.apps[app.id] && <GouvernanceFiche fiche={gouv.apps[app.id]} donnees={gouv} />}
-                  <div className="collectif-fiche__actions">
-                    <a className="labo__bouton labo__bouton--envoyer" href={app.url || '#'} {...(app.communaute && !app.heberge ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                      ▶ Tester en 1 clic
-                    </a>
-                    <button type="button" className="labo__bouton" disabled={dejaSoutenu(app.id)} onClick={() => soutenirApp(app.id)}
-                      aria-label={`Soutenir ${nomLisible(app.name)} (${soutiens[app.id] ?? 0} soutiens)`}>
-                      ♥ Soutenir <span className="collectif-compteur">{soutiens[app.id] ?? 0}</span>
-                    </button>
-                    {changelog[app.id] && (
-                      <button type="button" className="labo__bouton collectif-fiche__avant-apres" aria-haspopup="dialog"
-                        onClick={() => setAvantApres({ id: app.id, nom: nomLisible(app.name) })}
-                        aria-label={`Avant / Après : ce qui a changé sur ${nomLisible(app.name)} au dernier passage des agents`}>
-                        ↔ Avant / Après
-                      </button>
-                    )}
-                  </div>
-                  {messageSoutien?.id === app.id && messageSoutien.texte && <p className="labo__petit" role="status">{messageSoutien.texte}</p>}
-                  <p className="collectif-fiche__liens">
-                    {atelier.apps[app.id] && (
-                      <a href={`/atelier/${app.id}/`} title="Rapport de l'Atelier qualité : sécurité, téléphone, lisibilité, vitesse">
-                        🔧 Atelier : {atelier.apps[app.id].note}/100
-                      </a>
-                    )}
-                    {app.communaute && (
-                      <a href={`/badge/?app=${encodeURIComponent(app.id)}`} title="Badge « Passé au Crash-Test » à intégrer sur son site ou GitHub">
-                        🏅 Badge Crash-Test
-                      </a>
-                    )}
-                    <button type="button" onClick={() => setASignaler({ id: app.id, nom: nomLisible(app.name) })}>⚑ Signaler</button>
-                  </p>
-                </div>
-                <LaboAvis
-                  appId={app.id}
-                  nom={nomLisible(app.name)}
-                  chemin={cheminApp(app.url)}
-                  resume={resumes?.apps[app.id]}
-                  donnees={donnees}
-                  serveurOk={serveurAvis !== false}
-                  ouvert={carteOuverte === app.id}
-                  onOuvrir={(ouvert) => setCarteOuverte(ouvert ? app.id : null)}
-                  onMaj={chargerAvis}
-                />
-              </div>
+              <CarteLabo
+                key={app.id}
+                app={app}
+                nom={nomLisible(app.name)}
+                createur={app.communaute ? app.createur || 'un créateur du collectif' : 'Alphabette'}
+                createurHref={app.communaute && app.createur && handleCreateur(app.createur) ? `/createur/${handleCreateur(app.createur)}/` : undefined}
+                cheminApp={cheminApp(app.url)}
+                resultatNutri={resultatPour(nutri, cleNutri(app)) ?? null}
+                resume={resume}
+                seuilFr={SEUIL_FR}
+                gouv={gouv}
+                atelier={atelier}
+                passage={changelog[app.id]}
+                soutiens={soutiens[app.id] ?? 0}
+                dejaSoutenu={dejaSoutenu(app.id)}
+                messageSoutien={messageSoutien?.id === app.id ? messageSoutien.texte : undefined}
+                donnees={donnees}
+                serveurAvis={serveurAvis !== false}
+                ouverte={carteOuverte === app.id}
+                onOuvrir={(ouvert) => setCarteOuverte(ouvert ? app.id : null)}
+                onMajAvis={chargerAvis}
+                onSoutenir={() => soutenirApp(app.id)}
+                onAvantApres={() => setAvantApres({ id: app.id, nom: nomLisible(app.name) })}
+                onSignaler={() => setASignaler({ id: app.id, nom: nomLisible(app.name) })}
+              />
             );
           })}
         </div>
