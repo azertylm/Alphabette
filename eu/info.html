@@ -259,6 +259,13 @@ input,select,textarea{font-family:inherit; color:inherit;}
 .toast.show{opacity:1;}
 
 .hidden{display:none !important;}
+/* AAA tactile */
+.masthead .icon-btn, #sourcesBtn, #themeBtn{min-width:48px;min-height:48px;}
+.cat-btn{min-height:48px;}
+.demo-notice .btn, .btn{min-height:48px;}
+.reader-topbar .icon-btn{min-width:44px;min-height:44px;}
+.reader-topbar .right{flex-wrap:wrap;justify-content:flex-end;}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px;}
 .demo-notice{border:1px solid var(--signal); border-radius:6px; padding:12px 14px; margin:0 0 18px; font-size:.86rem; line-height:1.5; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;}
 .live-status{margin:0 0 14px; font-size:.78rem; line-height:1.5; color:var(--text-dim);}
 .notice-actions{display:flex; flex-wrap:wrap; gap:8px;}
@@ -557,26 +564,54 @@ function versArticle(x, i){
     body:[resume || "Ce média ne publie pas de résumé pour cet article : ouvrez-le sur son site pour le lire en entier."]
   };
 }
+const DEMO_REVUE = { genere_le: "", sources: [], articles: [
+  { id:"demo-1", categorie:"Actualité", source:"Exemple Alphabette", date:new Date().toISOString(), titre:"Comment fonctionne votre revue du jour", resume:"Chaque matin, Alphabette Info rassemble les titres et résumés publiés par plusieurs médias. Vous pouvez les écouter à la suite, sans compte et sans publicité.", lien:"" },
+  { id:"demo-2", categorie:"Science", source:"Exemple Alphabette", date:new Date().toISOString(), titre:"Choisir la vitesse qui vous convient", resume:"La vitesse de lecture se règle en un geste : confort, normale ou plus rapide. Votre choix est gardé sur cet appareil pour la prochaine fois.", lien:"" },
+  { id:"demo-3", categorie:"Technologie", source:"Exemple Alphabette", date:new Date().toISOString(), titre:"Vos données restent chez vous", resume:"Vos thèmes, vos sources et votre dernière revue sont conservés uniquement dans le navigateur de cet appareil. Rien n'est envoyé à Alphabette.", lien:"" },
+  { id:"demo-4", categorie:"Culture", source:"Exemple Alphabette", date:new Date().toISOString(), titre:"Ajouter vos propres sources", resume:"Si vous suivez un site ou un blog, vous pouvez ajouter son flux RSS. Il rejoindra votre revue à côté des actualités du jour.", lien:"" }
+] };
+function appliquerLive(data){
+  const liste = Array.isArray(data && data.articles) ? data.articles : [];
+  state.live = liste.filter(x=>x && x.id && x.titre && x.date).map(versArticle);
+  state.liveInfo = { genere: (data && data.genere_le) || "", medias: new Set(((data && data.sources)||[]).filter(x=>x.ok).map(x=>x.nom)).size };
+}
 async function loadLive(){
-  state.liveLoading = true; state.liveError = false; renderFeed();
+  state.liveLoading = true; state.liveError = false; state.liveNote = ""; renderFeed();
+  let ok = false;
   try{
     const res = await fetch(ACTUALITES_URL, {cache:"no-cache"});
     if(!res.ok) throw new Error("HTTP "+res.status);
     const data = await res.json();
-    const liste = Array.isArray(data.articles) ? data.articles : [];
-    state.live = liste.filter(x=>x && x.id && x.titre && x.date).map(versArticle);
-    state.liveInfo = { genere: data.genere_le || "", medias: new Set((data.sources||[]).filter(x=>x.ok).map(x=>x.nom)).size };
-    if(!state.live.length) state.liveError = true;
+    appliquerLive(data);
+    if(!state.live.length) throw new Error("vide");
+    ok = true;
+    try{ localStorage.setItem("alphabette_info_cache_v1", JSON.stringify({t:Date.now(), data:data})); }catch(_){}
   }catch(e){
-    state.live = []; state.liveError = true;
+    try{
+      const c = JSON.parse(localStorage.getItem("alphabette_info_cache_v1")||"null");
+      if(c && c.data){
+        appliquerLive(c.data);
+        if(state.live.length){
+          ok = true;
+          state.liveNote = "Connexion impossible pour le moment : voici la dernière revue enregistrée sur cet appareil (" + new Date(c.t).toLocaleDateString("fr-FR",{day:"numeric",month:"long"}) + ").";
+        }
+      }
+    }catch(_){}
+    if(!ok){
+      appliquerLive(DEMO_REVUE);
+      state.liveInfo = { genere:"", medias:0 };
+      state.liveNote = "Revue d'exemple : les actualités du jour n'ont pas pu être chargées. Elles reviendront dès que la connexion le permettra.";
+    }
   }
   state.liveLoading = false;
   renderCategories(); renderFeed();
+  try{ window.dispatchEvent(new Event("alphabette:info-live")); }catch(_){}
 }
 function renderLiveStatus(){
   const el = document.getElementById("liveStatus");
   const err = document.getElementById("liveError");
   if(!el || !err) return;
+  if(state.liveNote && !state.liveLoading){ err.classList.add("hidden"); el.textContent = state.liveNote; return; }
   err.classList.toggle("hidden", !(state.liveError && !state.liveLoading));
   if(state.liveLoading){ el.textContent = "Chargement des actualités du jour…"; return; }
   if(state.liveError){ el.textContent = ""; return; }
@@ -1341,9 +1376,11 @@ async function init(){
   loadLive();
 }
 document.getElementById("retryBtn").onclick = ()=> loadLive();
+window.__infoPont = { get state(){ return state; }, allArticles: allArticles, loadLive: loadLive };
 init();
 
 })();
 </script>
+<script src="/shared/info-revue.js" defer></script>
 </body>
 </html>
