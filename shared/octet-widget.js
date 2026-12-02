@@ -1023,7 +1023,7 @@
           const v = node.nodeValue;
           if (!v || v.trim().length < 3) return NodeFilter.FILTER_REJECT;
           const p = node.parentElement;
-          if (!p || p.closest("script, style, noscript, textarea, input, select, svg, #octet-stage, #octet-controls")) return NodeFilter.FILTER_REJECT;
+          if (!p || p.closest("script, style, noscript, textarea, input, select, svg, #octet-stage, #octet-controls, [data-octet-zone='avis']")) return NodeFilter.FILTER_REJECT;
           return NodeFilter.FILTER_ACCEPT;
         }
       });
