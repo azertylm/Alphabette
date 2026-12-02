@@ -334,7 +334,7 @@ ${liens.map((l) => `        <li><a href="${echapperHtml(l.chemin)}">${echapperHt
 
   await writeFile(path.join(eu, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nDisallow: /merci/\nDisallow: /kit-terrain/\nDisallow: /en-direct/\nDisallow: /transfert/\n\nSitemap: ${ORIGINE_EU}/sitemap.xml\n`);
   const jour = new Date().toISOString().slice(0, 10);
-  const urls = ['/', ...liens.map((l) => l.chemin), '/embarquement/', '/badge/', '/pass/', '/soumettre/', '/decouvrir/', '/rejoindre-createurs/', '/contribuer/', '/bounties/', '/credits/', '/roadmap/', '/aidant/', '/idees/', '/kits/', '/presse/', '/honneur/', '/reseau/', '/prochaine-appli/', '/confiance/'];
+  const urls = ['/', ...liens.map((l) => l.chemin), '/embarquement/', '/proposer/', '/badge/', '/pass/', '/soumettre/', '/decouvrir/', '/rejoindre-createurs/', '/contribuer/', '/bounties/', '/credits/', '/roadmap/', '/aidant/', '/idees/', '/kits/', '/presse/', '/honneur/', '/reseau/', '/prochaine-appli/', '/confiance/'];
   await writeFile(
     path.join(eu, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -556,10 +556,14 @@ async function preparerLaboratoire() {
   await mkdir(path.join(eu, 'labo'), { recursive: true });
   for (const nom of ['pages.css', 'pass.js']) await cp(path.join(racine, 'labo', 'pages', nom), path.join(eu, 'labo', nom));
   // + kit terrain (cartes et flyers à QR codes, interne, noindex) et vue verticale « 21 h 13 en direct ».
-  for (const page of ['embarquement', 'badge', 'pass', 'merci', 'kit-terrain', 'en-direct', 'mes-revenus', 'createur']) {
+  for (const page of ['embarquement', 'badge', 'pass', 'merci', 'kit-terrain', 'en-direct', 'mes-revenus', 'createur', 'proposer']) {
     await mkdir(path.join(eu, page), { recursive: true });
     await cp(path.join(racine, 'labo', 'pages', `${page}.html`), path.join(eu, page, 'index.html'));
   }
+  // Programme Créateurs : le portail /proposer/ existe sur .eu ET sur .fr (même page, charte adaptée au domaine) ; sur .fr il parle à l'API du Laboratoire.
+  await mkdir(path.join(sortie, 'proposer'), { recursive: true });
+  await cp(path.join(racine, 'labo', 'pages', 'proposer.html'), path.join(sortie, 'proposer', 'index.html'));
+  await cp(path.join(racine, 'data', 'programme-createurs.json'), path.join(eu, 'api', 'programme-createurs.json'));
   // Lot 4 : /soumettre/ = la Salle d'embarquement (avec son Scanner Magique), même page, même formulaire.
   await mkdir(path.join(eu, 'soumettre'), { recursive: true });
   await cp(path.join(racine, 'labo', 'pages', 'embarquement.html'), path.join(eu, 'soumettre', 'index.html'));

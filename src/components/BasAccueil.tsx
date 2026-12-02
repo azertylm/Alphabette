@@ -139,7 +139,7 @@ export const BasAccueil: React.FC<BasAccueilProps> = ({ gratuites }) => {
         {MODE_LABO && (
           <p>
             ♥ <a href="#soutenir">Soutenir le laboratoire (hébergement OVH &amp; crédits IA)</a> : 5 €, 10 € ou le montant de votre choix,
-            sans abonnement · <a href="#tableau-honneur">Tableau d'Honneur</a> · <a href="/embarquement/">Proposer une application</a> ·{' '}
+            sans abonnement · <a href="#tableau-honneur">Tableau d'Honneur</a> · <a href="/proposer/">Proposer une application</a> ·{' '}
             <a href="/en-direct/">📱 21 h 13 en direct</a>
           </p>
         )}

@@ -16,8 +16,10 @@ $origine = origine_publique();
 header_remove('X-Robots-Tag'); header_remove('Cache-Control');
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-cache');
-header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'");
-$src = '/api/createurs/fichier.php/' . $id . '/public/index.html';
+$externe = $a['sourceType'] === 'externe' && preg_match('#^https://[^\s"\'<>]+$#', (string) $a['sourceRef']);
+$src = $externe ? (string) $a['sourceRef'] : '/api/createurs/fichier.php/' . $id . '/public/index.html';
+header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src 'self'" . ($externe ? ' ' . parse_url($src, PHP_URL_SCHEME) . '://' . parse_url($src, PHP_URL_HOST) : '') . "; base-uri 'none'; object-src 'none'; form-action 'self'");
+
 ?><!doctype html>
 <html lang="fr">
 <head>
