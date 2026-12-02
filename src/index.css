@@ -517,6 +517,89 @@ html[data-ab-theme='nuit'] .octet__etoiles label { color: #fbbf24; }
 }
 @media (prefers-reduced-motion: reduce) { .octet * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
+/* ===================== Carte Labo compacte (alphabette.eu, src/labo/CarteLabo.tsx) =====================
+   UNE carte par appli (plus de carte dans la carte) : moins d'un écran de téléphone, « Donner mon avis »
+   en bouton vedette (CTA n°1), tout le technique replié dans le tiroir « Détails Labo ».
+   Marges en px (14 mobile / 18 bureau) ; textes en rem pour que le bouton BIG agrandisse la lecture.
+   Contrastes : bouton d'avis = var(--acc) / var(--pop-sur-acc) (violet #4c1d95 + blanc en Clair, cyan + encre en Onyx, ≥ 11:1). */
+.carte-labo { padding: 14px; gap: 10px; align-self: start; }
+.carte-labo.labo-carte { overflow: hidden; }
+.carte-labo__tete { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.carte-labo__vignette {
+  flex: none; width: 72px; height: 72px; border-radius: 12px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--acc) 14%, var(--acc-carte)); color: var(--acc);
+}
+.carte-labo__vignette img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.carte-labo__vignette svg { width: 34px; height: 34px; }
+.carte-labo__id { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.carte-labo__titre { margin: 0; font-size: 1.15rem; line-height: 1.2; font-weight: 800; color: var(--acc-encre); overflow-wrap: anywhere; }
+.carte-labo__createur { margin: 0; font-size: 0.8rem; line-height: 1.25; color: var(--acc-doux); overflow-wrap: anywhere; }
+.carte-labo__createur strong, .carte-labo__createur a { color: inherit; font-weight: 700; }
+.carte-labo__etat { margin: 2px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 0.85rem; }
+.carte-labo__note { font-weight: 800; color: #92400e; }
+html[data-ab-theme='nuit'] .carte-labo__note { color: #fbbf24; }
+.carte-labo__note--vide { font-weight: 600; color: var(--acc-doux); }
+.carte-labo__desc {
+  margin: 0; font-size: 0.95rem; line-height: 1.35; color: var(--acc-doux); overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+/* La zone d'avis garde le conteneur .labo (formulaire, messages) mais sans second cadre ni double marge. */
+.carte-labo .labo { padding: 0; border-top: 0; gap: 10px; }
+.carte-labo__cta { display: flex; flex-direction: column; gap: 6px; }
+.carte-labo__accroche { margin: 0; font-size: 0.85rem; line-height: 1.3; font-weight: 600; color: var(--acc-encre); }
+.carte-labo .carte-labo__avis-bouton {
+  width: 100%; min-height: 52px; font-size: 1.1rem; font-weight: 900; border-radius: 14px; border: 2px solid var(--acc);
+  background: var(--acc); color: var(--pop-sur-acc, #fff); box-shadow: 0 3px 0 color-mix(in srgb, var(--acc) 55%, #000);
+}
+html[data-ab-theme='nuit'] .carte-labo .carte-labo__avis-bouton { color: var(--pop-sur-acc, #0b1220); }
+.carte-labo .carte-labo__avis-bouton:hover { background: color-mix(in srgb, var(--acc) 88%, #000); }
+.carte-labo .carte-labo__avis-bouton { flex-wrap: wrap; row-gap: 0; column-gap: 0.4rem; line-height: 1.15; }
+.carte-labo .carte-labo__avis-bouton small { font-size: 0.85em; font-weight: 700; white-space: nowrap; }
+.carte-labo__avis-texte { white-space: nowrap; }
+.carte-labo__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.carte-labo .carte-labo__tester { flex: 1 1 9rem; width: auto; min-height: 48px; text-decoration: none; }
+.carte-labo .carte-labo__coeur { flex: 0 0 auto; width: auto; min-width: 72px; min-height: 48px; border-radius: 999px; padding: 0.3rem 1rem; }
+.carte-labo .carte-labo__coeur:disabled { opacity: 0.6; cursor: default; }
+/* Tiroir « ✨ Détails Labo · … ▾ » : une seule ligne fermée, cible tactile ≥ 44 px, contraste ≥ 7:1 (encre sur carte). */
+.carte-labo__tiroir { border-top: 1px dashed var(--acc-trait); }
+.carte-labo__tiroir > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; cursor: pointer; list-style: none;
+  font-size: 0.85rem; font-weight: 700; color: var(--acc-encre);
+}
+.carte-labo__tiroir > summary::-webkit-details-marker { display: none; }
+.carte-labo__tiroir > summary:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; border-radius: 8px; }
+.carte-labo__tiroir-titre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.carte-labo__tiroir-fleche { flex: none; transition: transform 0.15s ease; }
+.carte-labo__tiroir[open] .carte-labo__tiroir-titre { white-space: normal; }
+.carte-labo__tiroir[open] .carte-labo__tiroir-fleche { transform: rotate(180deg); }
+.carte-labo__tiroir-corps { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 2px; }
+.carte-labo__badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.carte-labo__badges:empty { display: none; }
+.carte-labo__outils { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 0.9rem; }
+.carte-labo__outils a, .carte-labo__signaler {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--acc-encre);
+  background: none; border: 0; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+.carte-labo__signaler { margin-left: auto; }
+.carte-labo .carte-labo__compact { width: auto; min-height: 44px; font-size: 0.9rem; border-style: dashed; }
+/* Carte ouverte (formulaire) : pleine largeur, même hiérarchie. */
+.labo-carte--ouverte.carte-labo { padding: 18px; }
+@media (min-width: 48rem) {
+  .carte-labo { padding: 18px; gap: 12px; }
+  .carte-labo__vignette { width: 84px; height: 84px; }
+  .carte-labo__titre { font-size: 1.3rem; }
+  .carte-labo__actions { flex-wrap: nowrap; }
+}
+/* Mode BIG / très petit écran : rien ne se coupe, les boutons passent à la ligne proprement. */
+@media (max-width: 22rem) { .carte-labo__vignette { width: 60px; height: 60px; } }
+html[data-ab-density='large'] .carte-labo__actions, html[data-ab-density='xlarge'] .carte-labo__actions { flex-wrap: wrap; }
+html[data-ab-density='large'] .carte-labo__tiroir-titre, html[data-ab-density='xlarge'] .carte-labo__tiroir-titre { white-space: normal; }
+/* La barre flottante (⚙, Pause / Masquer) ne recouvre jamais la dernière carte ni son bouton d'avis. */
+:root[data-univers='labo'] .accueil, html[data-ab-theme] .accueil:has(.accueil__tuiles--labo) { padding-bottom: 110px; }
+
+/* Promesse du Labo, une phrase, sous la bannière (alphabette.eu). */
+.accueil__promesse-labo { margin: 0.75rem 0 0; font-size: 1.05rem; line-height: 1.4; font-weight: 700; color: var(--acc-encre); max-width: 46rem; }
+
 /* ───── Octet : message contextuel et aide (docs/octet-voice.md) ───── */
 .octet-msg { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; padding: 0.7rem 0.9rem; border: 1px solid var(--acc-trait); border-radius: 1rem; background: var(--acc-carte); max-width: 46rem; }
 .octet-msg__img { display: block; flex: 0 0 auto; width: 88px; max-width: 28%; height: auto; border-radius: 0.9rem; background: #fffaf0; }
