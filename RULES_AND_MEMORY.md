@@ -72,6 +72,11 @@ une évolution, un score ; transférer une appli vers .fr.
    `scripts/labo/tableau-honneur.mjs` et `scripts/labo/meteo.mjs passage`, alerte Valentin à 85/100.
 5. `meta-improver` tire les leçons (vetos, refus de Valentin, bugs récurrents) et complète la section 8.
 
+## 3 bis. Pipeline automatisé (tri, garde-fous, journal)
+Le tri (`scripts/labo/retours.mjs`), les garde-fous des Pull Requests (`labo-garde-fous.yml`) et le journal public « Évolutions »
+(`scripts/labo/evolutions.mjs`) complètent ce relais : voir `docs/labo/PIPELINE-RETOURS.md`. Un Niveau 2 ne passe jamais le portail sans accord écrit de Valentin.
+Gouvernance : `docs/labo/GOUVERNANCE-EU-FR.md` (toute appli validée, du propriétaire ou d'un créateur indépendant, peut aller sur alphabette.fr).
+
 ## 4. Niveau 1 ou Niveau 2 ?
 - Niveau 1 : on peut décrire la correction en une phrase, elle tient dans un petit diff, elle ne change
   ni ce que fait l'appli ni ce qu'elle affirme. En cas de doute : Niveau 2.
@@ -107,7 +112,7 @@ Ces fichiers sont publiés sur alphabette.eu à chaque publication du hub (push 
 - Téléphone d'abord : vérifier à 390 px (et < 400 px), BIG, jour / nuit, aucune erreur console.
 - Ne jamais modifier `src/shell/` d'une appli à la main (base commune : `bun run sync:shell` depuis le hub).
 - Clés et jetons : jamais dans le code publié, jamais dans un avis ou un export.
-- Applis en pause (ne pas toucher) : Lidarsol, Osolar, serveur ProxiLien, domaines Orbit et Info Perso.
+- Applis en pause (ne pas toucher) : Lidarsol, Osolar, serveur ProxiLien, domaine Info Perso. Orbit (alphabette.eu/orbit/) n'est plus en pause depuis le 27/11/2026 : il se corrige comme les autres applis du Labo (décision de Valentin).
 - Valentin n'est pas développeur : rapports courts, en français simple, une seule question à la fois.
 
 ## 7. Règles d'or du design Alphabette (décidées par Valentin)
@@ -150,3 +155,8 @@ nouvelle remplace une ancienne contradictoire (barrer l'ancienne). Garder cette 
 - 2026-11-25 — Sentinelle : le message navigateur « ResizeObserver loop completed with undelivered notifications » est bénin, jamais une erreur fatale ; avant de croire à un retrait, relire le texte des erreurs comptées. Correctif prêt (`docs/labo/correctifs/sentinelle-faux-positif-resizeobserver.patch`), à publier sur ordre de Valentin (alphabette.fr) (origine : faux retrait d'Info Perso, 25/11).
 - 2026-11-25 — Le workflow `labo-avis` ne fait aucun commit quand rien ne change : juger sa santé sur son dernier passage (journal du workflow), jamais sur la date du dernier commit (origine : faux positif « sauvegarde arrêtée depuis 26 h » du Concierge).
 - 2026-11-25 — Si les API publiques de alphabette.eu (`collectif.php?signalements|propositions|idees`) sont illisibles depuis la tâche planifiée (proxy, robots.txt), écrire « non relu ce passage », jamais « 0 signalement » ni « rien de nouveau » (origine : passage du 25/11).
+- 2026-11-26 — Un contenu d'exemple (sans flux ni données réelles) ne porte jamais de date, d'heure ni de source inventées : pas de date fixe, rien qui ressemble à une vraie actualité ; un bandeau « exemples » ne suffit pas à corriger une date fausse sous un en-tête à la date du jour (origine : avis fb_1795683657_7422, ALPHABETTE INFO, articles de « septembre »).
+- 2026-11-26 — Une appli construite pour la racine d'un site, copiée dans `public/<page>/` ou `apps/<clé>/`, se vérifie entière en chemins relatifs avant publication : `register('./sw.js')`, `id`/`start_url`/`scope`/icônes/`share_target` du manifeste en `./`, sinon l'appli installée ouvre le hub. Son service worker et sa page ne vident que leurs propres caches (nom à préfixe de l'appli, ex. `orbit`), jamais `caches.keys()` en entier : l'origine .eu est partagée et on viderait le hors-ligne des autres applis. Une appli en pause se prépare en correctif dans `docs/labo/correctifs/` et ne s'applique que sur ordre explicite de Valentin (origine : Agent Chaos ; veto QA sur Orbit v4, `activate` qui purgeait tous les caches, Podcasts perdait son hors-ligne).
+- 2026-11-27 — Une anomalie de l'Agent Chaos qui persiste après un correctif poussé ne se corrige pas une 2e fois d'abord : chercher dans le journal de `deploy-ovh.yml` la ligne « En ligne : <sha> » d'une publication postérieure au correctif (un run « success » ne suffit pas : l'étape « Vérifier la mise en ligne » ne fait qu'un `::warning::`). Ligne absente = publication OVH bloquée, le dire à Valentin ; ligne présente = relancer `labo-chaos.yml` avant de conclure (origine : Orbit, correctif ba355e3 du 26/11 invisible jusqu'au déblocage OVH du 27/11, ticket CS17244990).
+- 2026-11-30 — Barre commune : tout bouton ajouté se contrôle à 280, 320 et 360 px dans les 3 tailles BIG (Normale, Grande, Très grande), pas seulement en Normale ; le resserrement se règle par requête de conteneur sur `#ab-barres`, jamais par `@media` (le zoom BIG lui est invisible) (origine : Agent Chaos, 6e bouton « Partager » du 29/11 → 16 débordements, jusqu'à 71 px en Grande).
+- 2026-11-30 — Une barre ou un panneau fixe caché hors de l'écran (`bottom: -80px`…) se cache aussi par `visibility: hidden` : s'il passe sur deux lignes, il dépasse de nouveau dans l'écran (origine : veto QA, Wikicom, barre du Créateur de Packs).

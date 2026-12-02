@@ -26,7 +26,7 @@ Lire d'abord `CLAUDE.md`, `AGENTS.md` et `RULES_AND_MEMORY.md`.
    `fusion-auto` (liste fermée : `scripts/labo/fusion-auto.mjs`). Tout le reste attend la fusion de Valentin.
 
 ## Règles à ne jamais enfreindre
-- **Pas de bouquet, pas de Pass à 40 €, pas de prorata.** Prix unique : **15 €/an par appli** (10 € créateur + 5 € Alphabette).
+- **Un seul prix, pas de prorata.** Prix unique : **15 €/an par appli** (10 € créateur + 5 € Alphabette).
   Calculs en **centimes entiers**. Seuil de virement créateur : 20 €.
 - **Applis et domaines en pause** : Lidarsol, Osolar, ProxiLien (serveur), Orbit, Info Perso. On ne les modifie pas.
 - **Voix unique** : jamais `speechSynthesis` en direct ; passer par `alphabetteAudio`.

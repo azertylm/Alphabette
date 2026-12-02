@@ -1,3 +1,15 @@
+# ⏳ En attente de l'ordre de Valentin (30/11/2026)
+
+| Date | Correctif | Ce qu'il fait |
+|---|---|---|
+| 30/11/2026 | `barre-commune-6-boutons-big-et-octet.patch` (hub : `public/assets/alphabette-barre.js`, `public/assets/alphabette-octet.js`, `packages/shell/src/octet/style.ts`) | Barre commune : les 6 boutons (don, partager, BIG, nuit, voix, ⋯) tiennent dans l'écran à toutes les largeurs et dans les 3 tailles BIG (requête de conteneur au lieu de `@media`, qui ne voit pas le zoom). Fin des 16 débordements de l'Agent Chaos du 30/11 (+3 px à 280 px) et des gros débordements en BIG (jusqu'à 71 px). Bulle d'Octet dans l'écran en BIG. Touche aussi alphabette.fr (barre de Wikicom, de l'accueil et des applis qui chargent `alphabette.fr/assets/alphabette-barre.js`). Appliquer : `git apply docs/labo/correctifs/barre-commune-6-boutons-big-et-octet.patch`, `bun run lint`, commit, push sur `main`, puis relancer `labo-chaos.yml`. « OK correctif prêt » de qa-verifier. |
+
+# ✅ Appliqué le 26/11/2026 sur ordre de Valentin — ne pas réappliquer
+
+| Date | Correctif | Ce qu'il fait |
+|---|---|---|
+| 26/11/2026 | `orbit-service-worker-et-barre-etroite.patch` (hub : `public/orbit/index.html`) | Orbit : service worker en `./sw.js` (fin de l'erreur « unsupported MIME type ») et rangée du haut qui passe à la ligne (fin du débordement à 320 et 280 px). Appliqué avec deux compléments (voir `docs/labo/DEMANDES.md`, 26/11) : manifeste en `./` (l'appli installée ouvre Orbit, icônes trouvées) et purge des caches limitée à ceux d'Orbit (veto de qa-verifier). |
+
 # ✅ Appliqué le 25/11/2026 sur ordre de Valentin — ne pas réappliquer
 
 | Date | Correctif | Ce qu'il fait |

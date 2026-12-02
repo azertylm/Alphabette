@@ -1,0 +1,324 @@
+/*
+ * Double barre d'Alphabette — habillage propre à chaque site (28/11/2026).
+ *
+ * Posé sur <html data-univers> (voir alphabette-barre.js et AppShell) :
+ *   - « labo »    = alphabette.eu : ivoire lumineux, pétrole (exposition relevée), or patiné, empattements ;
+ *   - « vitrine » = alphabette.fr : crème soutenue, pétrole profond (exposition basse), laiton clair, Plus Jakarta Sans.
+ * Une seule famille pétrole sur les deux sites (plus de brun, de rose saumon ni de turquoise criard).
+ * Chaque paire texte/fond fait au moins 7:1 (WCAG AAA), jour comme nuit.
+ * Fonctionne pour la barre autonome (#ab-barres) et pour celle du shell React (.ab-shell).
+ */
+
+/* ------------------------------------------------------------------ Variables
+ * Une seule famille pétrole pour les deux sites ; seule l'exposition change (.eu = plus clair que .fr, jour comme Onyx).
+ * Les deux barres restent dans la même teinte, avec un écart subtil (--abu-eco-fond puis --abu-bar2). */
+html[data-univers='labo'] {
+  --abu-eco-fond: #0a524a;   /* pétrole, exposition relevée */
+  --abu-eco-encre: #ffffff;
+  --abu-eco-doux: #e8f7f4;
+  --abu-eco-puce: rgba(255, 255, 255, .14);
+  --abu-eco-puce-h: rgba(255, 255, 255, .26);
+  --abu-bar2: #0e5c53;
+  --abu-bar2-encre: #ffffff;
+  --abu-bar2-doux: #e8f7f4;
+  --abu-bar2-trait: #8fd3c9;
+  --abu-bar2-puce: #0a4a43;
+  --abu-bar2-puce-h: #07403a;
+  --abu-bar2-accent: #e1f6f2;
+  --abu-bar2-sur-accent: #06302b;
+  --abu-fond: #fbf8ec;       /* ivoire lumineux */
+  --abu-encre: #14282a;
+  --abu-doux: #264543;
+  --abu-trait: #58766f;
+  --abu-puce: #ece7d3;
+  --abu-puce-h: #e1dbc2;
+  --abu-accent: #0c5a51;
+  --abu-sur-accent: #ffffff;
+  --abu-don: #a8174f;
+  --abu-big: #0c5a51;
+  --abu-or: #e6c06a;         /* or patiné */
+  --abu-or-encre: #2b1a08;
+  --abu-or-clair: #f0cf85;
+  --abu-police: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif;
+}
+html[data-univers='labo'][data-ab-theme='nuit'] {
+  --abu-eco-fond: #16413b;
+  --abu-eco-encre: #f0f8f6;
+  --abu-eco-doux: #c8dcd8;
+  --abu-bar2: #1a4640;
+  --abu-bar2-encre: #f0f8f6;
+  --abu-bar2-doux: #d9ebe7;
+  --abu-bar2-trait: #7fb5ac;
+  --abu-bar2-puce: #153b36;
+  --abu-bar2-puce-h: #102f2b;
+  --abu-bar2-accent: #9fe0d6;
+  --abu-bar2-sur-accent: #0b1f1c;
+  --abu-fond: #1a2625;
+  --abu-encre: #f0f8f6;
+  --abu-doux: #c8dcd8;
+  --abu-trait: #6a8a83;
+  --abu-puce: #243331;
+  --abu-puce-h: #2e403d;
+  --abu-accent: #9fe0d6;
+  --abu-sur-accent: #12201e;
+  --abu-don: #b0285a;
+  --abu-big: #9fe0d6;
+  --abu-or: #ecc979;
+  --abu-or-encre: #1a1408;
+  --abu-or-clair: #f0cf85;
+}
+
+html[data-univers='vitrine'] {
+  --abu-eco-fond: #073b36;   /* pétrole profond et riche, exposition basse */
+  --abu-eco-encre: #ffffff;
+  --abu-eco-doux: #d0e8e4;
+  --abu-eco-puce: rgba(255, 255, 255, .14);
+  --abu-eco-puce-h: rgba(255, 255, 255, .26);
+  --abu-bar2: #0b4a43;
+  --abu-bar2-encre: #ffffff;
+  --abu-bar2-doux: #d0e8e4;
+  --abu-bar2-trait: #86c7bd;
+  --abu-bar2-puce: #073c36;
+  --abu-bar2-puce-h: #053029;
+  --abu-bar2-accent: #d6f0ec;
+  --abu-bar2-sur-accent: #06302b;
+  --abu-fond: #e4dcc0;       /* crème soutenue */
+  --abu-encre: #12201e;
+  --abu-doux: #1f3a36;
+  --abu-trait: #4e6a64;
+  --abu-puce: #d6ccaa;
+  --abu-puce-h: #c9bd97;
+  --abu-accent: #0a4a44;
+  --abu-sur-accent: #ffffff;
+  --abu-don: #a8174f;
+  --abu-big: #0a4a44;
+  --abu-or: #d9b45e;         /* laiton clair */
+  --abu-or-encre: #12201e;
+  --abu-or-clair: #ecca7e;
+  --abu-police: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+html[data-univers='vitrine'][data-ab-theme='nuit'] {
+  --abu-eco-fond: #0b1f1c;
+  --abu-eco-encre: #e9f4f1;
+  --abu-eco-doux: #bcd3ce;
+  --abu-bar2: #102925;
+  --abu-bar2-encre: #e9f4f1;
+  --abu-bar2-doux: #bcd3ce;
+  --abu-bar2-trait: #5f8a82;
+  --abu-bar2-puce: #0b1f1c;
+  --abu-bar2-puce-h: #08171a;
+  --abu-bar2-accent: #7fd1c6;
+  --abu-bar2-sur-accent: #07100f;
+  --abu-fond: #0b1211;
+  --abu-encre: #e9f4f1;
+  --abu-doux: #bcd3ce;
+  --abu-trait: #6f8f88;
+  --abu-puce: #121c1b;
+  --abu-puce-h: #1b2928;
+  --abu-accent: #7fd1c6;
+  --abu-sur-accent: #0b1211;
+  --abu-don: #b0285a;
+  --abu-big: #7fd1c6;
+  --abu-or: #d9b45e;
+  --abu-or-encre: #0b1211;
+  --abu-or-clair: #ecca7e;
+}
+
+/* ------------------------------------------------------------------ Barre supérieure (écosystème) */
+html[data-univers] .ab-eco {
+  background: var(--abu-eco-fond);
+  color: var(--abu-eco-encre);
+  font-family: var(--abu-police);
+  border-bottom: 1px solid color-mix(in srgb, var(--abu-or) 55%, transparent);
+}
+html[data-univers] .ab-eco__logo,
+html[data-univers] .ab-eco__brand { color: var(--abu-eco-encre); opacity: 1; font-family: var(--abu-police); }
+html[data-univers='labo'] .ab-eco__logo span:last-child,
+html[data-univers='labo'] .ab-eco__brand span:last-child { font-style: italic; letter-spacing: .01em; }
+html[data-univers] .ab-eco__marque,
+html[data-univers] .ab-eco__brand-mark { background: transparent; color: inherit; }
+html[data-univers] .ab-eco__icone { background: var(--abu-eco-puce); color: var(--abu-eco-encre); }
+html[data-univers] .ab-eco__icone:hover { background: var(--abu-eco-puce-h); }
+html[data-univers] .ab-site { color: var(--abu-eco-doux); }
+html[data-univers] .ab-site:hover { background: var(--abu-eco-puce-h); color: var(--abu-eco-encre); }
+html[data-univers] .ab-site--actif,
+html[data-univers] .ab-site--active { background: var(--abu-or); color: var(--abu-or-encre); }
+html[data-univers] .ab-eco__point { background: var(--abu-or-clair); border-color: var(--abu-eco-fond); }
+/* Laboratoire d'Octet : plus de turquoise, un liseré or */
+html[data-univers] .ab-eco__labo { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--abu-or) 60%, transparent); }
+
+/* Abonnement / compte : or patiné (labo) ou ambre (vitrine), jamais de jaune brut */
+html[data-univers] .ab-abonner {
+  background: var(--abu-or); color: var(--abu-or-encre); font-family: var(--abu-police);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--abu-or-encre) 28%, transparent);
+}
+html[data-univers] .ab-abonner:hover { background: var(--abu-or-clair); }
+html[data-univers] .ab-abonner--membre {
+  background: transparent; color: var(--abu-eco-encre);
+  box-shadow: none; border: 1.5px solid var(--abu-or); max-width: 170px;
+}
+html[data-univers] .ab-abonner--membre:hover { background: color-mix(in srgb, var(--abu-or) 24%, transparent); }
+
+/* ------------------------------------------------------------------ Barre de l'application */
+html[data-univers] #ab-barres,
+html[data-univers] .ab-shell {
+  --ab-accent: var(--abu-accent);
+  --ab-don: var(--abu-don);
+  --ab-eco: var(--abu-eco-fond);
+  --ab-eco-bg: var(--abu-eco-fond);
+  --ab-bar-fond: var(--abu-fond);
+  --ab-bar-encre: var(--abu-encre);
+  --ab-bar-trait: var(--abu-trait);
+  --ab-chip: var(--abu-puce);
+  --ab-chip-h: var(--abu-puce-h);
+  --ab-muted: var(--abu-doux);
+}
+html[data-univers] .ab-bar {
+  background: var(--abu-bar2); color: var(--abu-bar2-encre); border-bottom-color: var(--abu-bar2-trait);
+  font-family: var(--abu-police);
+}
+html[data-univers] .ab-bar__nom,
+html[data-univers] .ab-bar__name { color: var(--abu-bar2-encre); font-family: var(--abu-police); }
+html[data-univers='labo'] .ab-bar__nom,
+html[data-univers='labo'] .ab-bar__name { font-weight: 700; letter-spacing: .005em; }
+html[data-univers] .ab-bar__sous,
+html[data-univers] .ab-bar__tagline { color: var(--abu-bar2-doux); }
+html[data-univers] .ab-bar .ab-pico {
+  background: var(--abu-bar2-puce); color: var(--abu-bar2-encre); border-color: var(--abu-bar2-trait);
+}
+html[data-univers] .ab-bar .ab-pico:hover { background: var(--abu-bar2-puce-h); }
+html[data-univers] .ab-pico {
+  background: var(--abu-puce); color: var(--abu-encre); border-color: var(--abu-trait);
+}
+html[data-univers] .ab-pico:hover { background: var(--abu-puce-h); }
+html[data-univers] .ab-pico--don { background: var(--abu-don); color: #fff; border-color: transparent; }
+html[data-univers] .ab-pico--don:hover { background: color-mix(in srgb, var(--abu-don) 86%, #000); }
+html[data-univers] .ab-bar .ab-pico--big,
+html[data-univers] .ab-bar .ab-pico--actif { background: var(--abu-bar2-accent); color: var(--abu-bar2-sur-accent); border-color: transparent; }
+html[data-univers] .ab-bar .ab-pico--big:hover,
+html[data-univers] .ab-bar .ab-pico--actif:hover { background: var(--abu-bar2-accent); box-shadow: inset 0 0 0 2px var(--abu-bar2-sur-accent); }
+html[data-univers] .ab-pico--big { background: var(--abu-big); color: var(--abu-sur-accent); border-color: transparent; }
+html[data-univers] .ab-pico--big:hover { background: color-mix(in srgb, var(--abu-big) 88%, #000); }
+html[data-univers] .ab-pico--actif { background: var(--abu-accent); color: var(--abu-sur-accent); border-color: transparent; }
+html[data-univers] .ab-menu { background: var(--abu-fond); border-color: var(--abu-trait); }
+html[data-univers] .ab-menu__item { background: var(--abu-puce); color: var(--abu-encre); border-color: var(--abu-trait); }
+html[data-univers] .ab-menu__item:hover { background: var(--abu-puce-h); }
+html[data-univers] .ab-menu__item[aria-pressed='true'] { border-color: var(--abu-accent); }
+
+/* Modales de la barre */
+html[data-univers] .ab-modale { background: var(--abu-fond); color: var(--abu-encre); font-family: var(--abu-police); }
+html[data-univers] .ab-btn { background: var(--abu-puce); color: var(--abu-encre); border-color: var(--abu-trait); }
+html[data-univers] .ab-btn--don { background: var(--abu-don) !important; color: #fff !important; }
+html[data-univers] .ab-btn--accent,
+html[data-univers] .ab-btn--big { background: var(--abu-accent) !important; color: var(--abu-sur-accent) !important; }
+html[data-univers] .ab-liste__lien { border-color: var(--abu-trait); }
+
+/* Focus clavier bien visible (anneau doublé, lisible sur chaque fond) */
+html[data-univers] #ab-barres button:focus-visible,
+html[data-univers] #ab-barres a:focus-visible,
+html[data-univers] .ab-modale button:focus-visible,
+html[data-univers] .ab-modale a:focus-visible {
+  outline: 3px solid var(--abu-or-clair);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--abu-eco-fond);
+}
+
+/* Zones tactiles généreuses (WCAG 2.5.5 AAA : 44 × 44 px) */
+html[data-univers] .ab-pico { min-width: 44px; height: 44px; }
+@media (max-width: 760px) {
+  html[data-univers] .ab-pico { min-width: 44px; height: 44px; }
+}
+
+/* Badge « NEW » (remplace l'émoji 🆕, dont la couleur dépendait du téléphone) */
+html[data-univers] .ab-new,
+.ab-new {
+  display: inline-block; padding: 3px 6px; border-radius: 4px;
+  background: var(--abu-or, #d9b45e); color: var(--abu-or-encre, #2c1a0e);
+  font: 800 11px/1 var(--abu-police, system-ui, sans-serif); letter-spacing: .06em;
+}
+
+/* Liseré sous la barre : or patiné (plus de cyan électrique) */
+html[data-univers] .ab-shell .ab-bar::after,
+html[data-univers] #ab-barres .ab-bar::after {
+  background: linear-gradient(90deg, transparent, var(--abu-or) 18%, var(--abu-or) 82%, transparent);
+  box-shadow: none;
+}
+
+/* Petits téléphones (≤ 400 px) : toute la barre supérieure tient sur une ligne, sans rien masquer */
+@media (max-width: 400px) {
+  html[data-univers] .ab-eco { gap: 4px; padding: 0 6px; }
+  html[data-univers] .ab-eco__logo,
+  html[data-univers] .ab-eco__brand { font-size: 13px; gap: 4px; letter-spacing: 0; }
+  html[data-univers] .ab-eco__marque,
+  html[data-univers] .ab-eco__brand-mark { width: 18px; height: 18px; font-size: 11px; }
+  html[data-univers] .ab-abonner { padding: 0 9px; font-size: 12.5px; gap: 3px; }
+  html[data-univers] .ab-abonner--membre { max-width: 104px; }
+}
+
+/* ------------------------------------------------------------------ Couleur d'identité de chaque application (--app-bar-*)
+ * Variables posées sur <html> par appliquerCouleursBarre (ui/barreCouleur.ts, copiée dans alphabette-barre.js) à partir de la
+ * couleur d'accent de l'application, pour le thème (jour / Onyx) et le site (.fr / .eu) courants : toutes les paires texte/fond
+ * font au moins 7:1, bordures et focus au moins 3:1, et .eu est toujours plus clair que .fr. Sans ces variables (ancienne base,
+ * script absent), les règles ci-dessus restent en place : `data-app-bar` n'est posé qu'avec elles. */
+html[data-app-bar]:root #ab-barres,
+html[data-app-bar]:root .ab-barres {
+  --ab-accent: var(--app-bar-accent);
+  --ab-eco: var(--app-bar-primary);
+  --ab-eco-bg: var(--app-bar-primary);
+  --ab-bar-fond: var(--app-bar-secondary);
+  --ab-bar-encre: var(--app-bar-text-2);
+  --ab-bar-trait: var(--app-bar-border);
+  --ab-chip: var(--app-bar-chip);
+  --ab-chip-h: var(--app-bar-chip-h);
+  --ab-muted: var(--app-bar-muted-2);
+}
+/* Barre supérieure : fond plein de la couleur de l'application */
+html[data-app-bar]:root .ab-eco { background: var(--app-bar-primary); color: var(--app-bar-text); border-bottom: 2px solid var(--app-bar-border); }
+html[data-app-bar]:root .ab-eco__logo,
+html[data-app-bar]:root .ab-eco__brand { color: var(--app-bar-text); }
+html[data-app-bar]:root .ab-eco__icone { background: color-mix(in srgb, var(--app-bar-text) 15%, transparent); color: var(--app-bar-text); }
+html[data-app-bar]:root .ab-eco__icone:hover { background: color-mix(in srgb, var(--app-bar-text) 28%, transparent); }
+html[data-app-bar]:root .ab-site { color: var(--app-bar-doux); }
+html[data-app-bar]:root .ab-site:hover { background: color-mix(in srgb, var(--app-bar-text) 22%, transparent); color: var(--app-bar-text); }
+html[data-app-bar]:root .ab-site--actif,
+html[data-app-bar]:root .ab-site--active { background: var(--app-bar-site-on); color: var(--app-bar-on-site-on); }
+html[data-app-bar]:root .ab-eco__point { border-color: var(--app-bar-primary); }
+html[data-app-bar]:root .ab-abonner--membre { color: var(--app-bar-text); }
+/* Barre de l'application : nuance voisine, même famille, séparée par un trait net */
+html[data-app-bar]:root #ab-barres .ab-bar,
+html[data-app-bar]:root .ab-shell .ab-bar {
+  background: var(--app-bar-secondary); color: var(--app-bar-text-2); border-bottom: 1px solid var(--app-bar-border);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html[data-app-bar]:root .ab-bar__nom,
+html[data-app-bar]:root .ab-bar__name { color: var(--app-bar-text-2); }
+html[data-app-bar]:root .ab-bar__sous,
+html[data-app-bar]:root .ab-bar__tagline { color: var(--app-bar-muted-2); }
+html[data-app-bar]:root .ab-pico { background: var(--app-bar-chip); color: var(--app-bar-text-2); border-color: var(--app-bar-border); }
+html[data-app-bar]:root .ab-pico:hover { background: var(--app-bar-chip-h); }
+html[data-app-bar]:root .ab-pico--don { background: var(--abu-don, #be184d); color: #fff; border-color: transparent; }
+html[data-app-bar]:root .ab-pico--big,
+html[data-app-bar]:root .ab-pico--actif { background: var(--app-bar-accent); color: var(--app-bar-on-accent); border-color: transparent; }
+html[data-app-bar]:root .ab-pico--big:hover,
+html[data-app-bar]:root .ab-pico--actif:hover { background: var(--app-bar-accent); box-shadow: inset 0 0 0 2px var(--app-bar-on-accent); }
+html[data-app-bar]:root .ab-menu { background: var(--app-bar-secondary); border-color: var(--app-bar-border); }
+html[data-app-bar]:root .ab-menu__item { background: var(--app-bar-chip); color: var(--app-bar-text-2); border-color: var(--app-bar-border); }
+html[data-app-bar]:root .ab-menu__item:hover { background: var(--app-bar-chip-h); }
+html[data-app-bar]:root .ab-menu__item[aria-pressed='true'] { border-color: var(--app-bar-text-2); box-shadow: inset 0 0 0 1px var(--app-bar-text-2); }
+html[data-app-bar]:root #ab-barres .ab-bar::after,
+html[data-app-bar]:root .ab-shell .ab-bar::after { background: linear-gradient(90deg, transparent, var(--app-bar-border) 18%, var(--app-bar-border) 82%, transparent); box-shadow: none; }
+/* Focus clavier : anneau de la couleur de texte de chaque barre, doublé du fond (lisible sur toute teinte) */
+html[data-app-bar]:root .ab-eco :is(button, a):focus-visible { outline: 3px solid var(--app-bar-focus); outline-offset: 2px; box-shadow: 0 0 0 5px var(--app-bar-primary); }
+html[data-app-bar]:root .ab-bar :is(button, a):focus-visible { outline: 3px solid var(--app-bar-focus-2); outline-offset: 2px; box-shadow: 0 0 0 5px var(--app-bar-secondary); }
+/* Changement d'application ou de thème : fondu des couleurs, sans éclair neutre */
+html[data-app-bar]:root .ab-eco,
+html[data-app-bar]:root .ab-bar,
+html[data-app-bar]:root .ab-eco__icone,
+html[data-app-bar]:root .ab-site,
+html[data-app-bar]:root .ab-pico,
+html[data-app-bar]:root .ab-menu,
+html[data-app-bar]:root .ab-menu__item { transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-app-bar]:root .ab-eco, html[data-app-bar]:root .ab-bar, html[data-app-bar]:root .ab-eco__icone, html[data-app-bar]:root .ab-site,
+  html[data-app-bar]:root .ab-pico, html[data-app-bar]:root .ab-menu, html[data-app-bar]:root .ab-menu__item { transition: none; }
+}

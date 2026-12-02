@@ -30,6 +30,8 @@ html[data-ab-theme='nuit'] .accueil {
 .accueil__titre { font-size: 2.125rem; line-height: 1.12; font-weight: 900; letter-spacing: -0.02em; }
 .accueil__titre em { font-style: normal; color: var(--acc); }
 .accueil__phrase { font-size: 1.25rem; line-height: 1.45; margin-top: 0.75rem; color: var(--acc-doux); max-width: 46rem; }
+.accueil__banniere { margin: 0; line-height: 0; }
+.accueil__banniere img { display: block; width: 100%; max-width: 56rem; height: auto; border-radius: 14px; box-shadow: 0 2px 14px rgba(80, 50, 10, 0.18); }
 .accueil__recherche {
   margin-top: 1.25rem; display: flex; align-items: center; gap: 0.625rem; max-width: 42rem;
   background: var(--acc-carte); border: 2px solid var(--acc-encre); border-radius: 1rem; padding: 0 1rem;
@@ -205,6 +207,10 @@ html[data-ab-theme='nuit'] .collectif-statut { color: #fbbf24; }
 html[data-ab-theme='nuit'] .collectif-statut--validee { color: #86efac; }
 .collectif-statut--communaute { background: color-mix(in srgb, #8b5cf6 16%, transparent); color: #6d28d9; }
 html[data-ab-theme='nuit'] .collectif-statut--communaute { color: #c4b5fd; }
+/* Gouvernance .eu / .fr : « Où en est cette application ? » (3 critères mesurés). */
+.collectif-gouvernance { margin: .4rem 0; font-size: .95rem; }
+.collectif-gouvernance > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }
+.collectif-gouvernance__criteres { list-style: none; margin: .3rem 0; padding: 0; display: grid; gap: .35rem; }
 .collectif-fiche__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
 .collectif-fiche__actions .labo__bouton:disabled { opacity: 0.6; cursor: default; }
 /* Atelier qualité et signalement (Le Parapluie) : deux liens discrets sous les boutons, zones de 44 px. */
@@ -437,3 +443,220 @@ html[data-ab-theme='nuit'] .sections-claires { filter: invert(1) hue-rotate(180d
 @keyframes surprise-fondu { from { opacity: 0.2; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 :is(:root[data-calme], :root[data-ab-calme='oui'], body.calm-mode) .accueil__surprise-defile { animation: none; }
 @media (prefers-reduced-motion: reduce) { .accueil__surprise-defile { animation: none; } }
+
+/* Encadrés « Comment ça marche » : compacts, 3 colonnes dès que la place le permet. */
+.comment { display: grid; grid-template-columns: 1fr; gap: 0.5rem; padding-top: 0.75rem; }
+.comment__carte { padding: 0.75rem 0.9rem; border-radius: 1rem; gap: 0.2rem; }
+.comment__carte strong { font-size: 1.05rem; line-height: 1.2; }
+.comment__carte span { font-size: 0.95rem; line-height: 1.35; }
+/* Tableau d'Honneur et « Quelle prochaine appli ? » côte à côte. */
+.communaute__duo { display: grid; grid-template-columns: 1fr; gap: 1.25rem; align-items: start; }
+.communaute__zone { margin-top: 1rem; }
+@media (min-width: 900px) {
+  .comment { grid-template-columns: repeat(3, 1fr); }
+  .communaute__duo { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+}
+
+/* ---------- Le Laboratoire d'Octet (alphabette.eu) : couleurs et contrastes viennent des variables du thème ---------- */
+.octet { gap: 1rem; }
+.octet__tete { display: grid; grid-template-columns: 1fr; gap: 0.75rem; align-items: center; }
+.octet__vignette { width: 132px; max-width: 40%; border-radius: 1.2rem; overflow: hidden; background: #fffaf0; border: 1px solid var(--acc-trait); }
+.octet__img { display: block; width: 100%; height: auto; }
+.octet__accroche { font-size: 1.2rem; font-weight: 800; margin: 0.1rem 0 0.4rem; color: var(--acc-encre); }
+.octet__cta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0; }
+.octet__cta .labo__bouton { width: auto; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.octet__guide { max-width: 46rem; padding: 0.7rem 0.9rem; border: 1px solid var(--acc-trait); border-radius: 1rem; background: var(--acc-carte); }
+.octet__guide summary { cursor: pointer; font-weight: 800; min-height: 44px; display: flex; align-items: center; }
+.octet__guide ul { margin: 0.4rem 0 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 1rem; line-height: 1.45; color: var(--acc-doux); }
+.octet__guide strong { color: var(--acc-encre); }
+.octet__outils { display: grid; grid-template-columns: 1fr; gap: 0.6rem; max-width: 46rem; }
+.octet__outils input, .octet__outils select, .octet__form-com input, .octet__signaler select, #octet-form input, #octet-form select {
+  min-height: 44px; padding: 0.4rem 0.7rem; border-radius: 0.7rem; border: 1px solid var(--acc-trait); background: var(--acc-fond, transparent); color: var(--acc-encre); font: inherit;
+}
+.octet__etat { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+.octet__etat .octet__img { width: 84px; height: auto; background: #fffaf0; border-radius: 0.9rem; }
+.octet__liste { gap: 0.9rem; }
+.octet__carte { display: grid; grid-template-columns: 1fr; gap: 0.7rem; }
+.octet__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.octet__actions .labo__bouton { width: auto; flex: 1 1 11rem; }
+.octet__votes { margin: 0; flex: 1 1 100%; font-size: 1rem; color: var(--acc-doux); }
+.octet__votes strong { font-size: 1.3rem; color: var(--acc-encre); }
+.octet__soutenu { background: color-mix(in srgb, #16a34a 16%, transparent); }
+.octet__note { font-size: 0.95rem; font-weight: 700; color: var(--acc-encre); }
+.octet__panneau { grid-column: 1 / -1; border-top: 1px dashed var(--acc-trait); padding-top: 0.7rem; }
+.octet__detail { display: flex; flex-direction: column; gap: 0.6rem; font-size: 1rem; line-height: 1.5; }
+.octet__detail h4 { font-size: 1.05rem; margin: 0.4rem 0 0.2rem; }
+.octet__texte { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.octet__decision { padding: 0.5rem 0.7rem; border-radius: 0.8rem; background: color-mix(in srgb, #f59e0b 12%, var(--acc-carte)); }
+.octet__proto { padding: 0.7rem 0.9rem; border: 1px solid var(--acc-trait); border-radius: 1rem; background: var(--acc-carte); display: flex; flex-direction: column; gap: 0.5rem; }
+.octet__proto .labo__bouton { text-decoration: none; display: inline-flex; width: auto; }
+.octet__etoiles { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+.octet__etoiles legend { font-weight: 800; margin-bottom: 0.3rem; }
+.octet__etoiles label { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-size: 1.7rem; cursor: pointer; color: #b45309; }
+html[data-ab-theme='nuit'] .octet__etoiles label { color: #fbbf24; }
+.octet__etoiles input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.octet__etoiles label:focus-within { outline: 3px solid var(--acc); outline-offset: 2px; border-radius: 0.6rem; }
+.octet__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.octet__fil, .octet__fil ul, .octet__liste-avis { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.octet__com { padding: 0.55rem 0.75rem; border-radius: 0.9rem; border: 1px solid var(--acc-trait); background: var(--acc-carte); }
+.octet__com--reponse { margin-left: 1rem; }
+.octet__reponses { list-style: none; }
+.octet__com-tete { margin: 0 0 0.2rem; font-size: 0.9rem; color: var(--acc-doux); }
+.octet__com-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin: 0.3rem 0 0; }
+.octet__lien { background: none; border: 0; padding: 0 0.2rem; min-height: 44px; font: inherit; font-weight: 800; color: var(--acc); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.octet__lien:focus-visible, .octet__guide summary:focus-visible, .octet__histoire summary:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.octet__signaler { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; color: var(--acc-doux); }
+.octet__signaler select { min-height: 44px; }
+.octet__histoire summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }
+@media (min-width: 640px) {
+  .octet__tete { grid-template-columns: 150px 1fr; }
+  .octet__vignette { width: 150px; max-width: none; }
+  .octet__outils { grid-template-columns: 2fr 1fr 1fr; }
+  .octet__carte { grid-template-columns: 1fr auto; }
+  .octet__actions { flex-direction: column; align-items: stretch; width: 15rem; }
+}
+@media (prefers-reduced-motion: reduce) { .octet * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* ===================== Carte Labo compacte (alphabette.eu, src/labo/CarteLabo.tsx) =====================
+   UNE carte par appli (plus de carte dans la carte) : moins d'un écran de téléphone, « Donner mon avis »
+   en bouton vedette (CTA n°1), tout le technique replié dans le tiroir « Détails Labo ».
+   Marges en px (14 mobile / 18 bureau) ; textes en rem pour que le bouton BIG agrandisse la lecture.
+   Contrastes : bouton d'avis = var(--acc) / var(--pop-sur-acc) (violet #4c1d95 + blanc en Clair, cyan + encre en Onyx, ≥ 11:1). */
+.carte-labo { padding: 14px; gap: 10px; align-self: start; }
+.carte-labo.labo-carte { overflow: hidden; }
+.carte-labo__tete { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.carte-labo__vignette {
+  flex: none; width: 72px; height: 72px; border-radius: 12px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--acc) 14%, var(--acc-carte)); color: var(--acc);
+}
+.carte-labo__vignette img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.carte-labo__vignette svg { width: 34px; height: 34px; }
+.carte-labo__id { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.carte-labo__titre { margin: 0; font-size: 1.15rem; line-height: 1.2; font-weight: 800; color: var(--acc-encre); overflow-wrap: anywhere; }
+.carte-labo__createur { margin: 0; font-size: 0.8rem; line-height: 1.25; color: var(--acc-doux); overflow-wrap: anywhere; }
+.carte-labo__createur strong, .carte-labo__createur a { color: inherit; font-weight: 700; }
+.carte-labo__etat { margin: 2px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 0.85rem; }
+.carte-labo__note { font-weight: 800; color: #92400e; }
+html[data-ab-theme='nuit'] .carte-labo__note { color: #fbbf24; }
+.carte-labo__note--vide { font-weight: 600; color: var(--acc-doux); }
+.carte-labo__desc {
+  margin: 0; font-size: 0.95rem; line-height: 1.35; color: var(--acc-doux); overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+/* La zone d'avis garde le conteneur .labo (formulaire, messages) mais sans second cadre ni double marge. */
+.carte-labo .labo { padding: 0; border-top: 0; gap: 10px; }
+.carte-labo__cta { display: flex; flex-direction: column; gap: 6px; }
+.carte-labo__accroche { margin: 0; font-size: 0.85rem; line-height: 1.3; font-weight: 600; color: var(--acc-encre); }
+.carte-labo .carte-labo__avis-bouton {
+  width: 100%; min-height: 52px; font-size: 1.1rem; font-weight: 900; border-radius: 14px; border: 2px solid var(--acc);
+  background: var(--acc); color: var(--pop-sur-acc, #fff); box-shadow: 0 3px 0 color-mix(in srgb, var(--acc) 55%, #000);
+}
+html[data-ab-theme='nuit'] .carte-labo .carte-labo__avis-bouton { color: var(--pop-sur-acc, #0b1220); }
+.carte-labo .carte-labo__avis-bouton:hover { background: color-mix(in srgb, var(--acc) 88%, #000); }
+.carte-labo .carte-labo__avis-bouton { flex-wrap: wrap; row-gap: 0; column-gap: 0.4rem; line-height: 1.15; }
+.carte-labo .carte-labo__avis-bouton small { font-size: 0.85em; font-weight: 700; white-space: nowrap; }
+.carte-labo__avis-texte { white-space: nowrap; }
+.carte-labo__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.carte-labo .carte-labo__tester { flex: 1 1 9rem; width: auto; min-height: 48px; text-decoration: none; }
+.carte-labo .carte-labo__coeur { flex: 0 0 auto; width: auto; min-width: 72px; min-height: 48px; border-radius: 999px; padding: 0.3rem 1rem; }
+.carte-labo .carte-labo__coeur:disabled { opacity: 0.6; cursor: default; }
+/* Tiroir « ✨ Détails Labo · … ▾ » : une seule ligne fermée, cible tactile ≥ 44 px, contraste ≥ 7:1 (encre sur carte). */
+.carte-labo__tiroir { border-top: 1px dashed var(--acc-trait); }
+.carte-labo__tiroir > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; cursor: pointer; list-style: none;
+  font-size: 0.85rem; font-weight: 700; color: var(--acc-encre);
+}
+.carte-labo__tiroir > summary::-webkit-details-marker { display: none; }
+.carte-labo__tiroir > summary:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; border-radius: 8px; }
+.carte-labo__tiroir-titre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.carte-labo__tiroir-fleche { flex: none; transition: transform 0.15s ease; }
+.carte-labo__tiroir[open] .carte-labo__tiroir-titre { white-space: normal; }
+.carte-labo__tiroir[open] .carte-labo__tiroir-fleche { transform: rotate(180deg); }
+.carte-labo__tiroir-corps { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 2px; }
+.carte-labo__badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.carte-labo__badges:empty { display: none; }
+.carte-labo__outils { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 0.9rem; }
+.carte-labo__outils a, .carte-labo__signaler {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--acc-encre);
+  background: none; border: 0; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+.carte-labo__signaler { margin-left: auto; }
+.carte-labo .carte-labo__compact { width: auto; min-height: 44px; font-size: 0.9rem; border-style: dashed; }
+/* Carte ouverte (formulaire) : pleine largeur, même hiérarchie. */
+.labo-carte--ouverte.carte-labo { padding: 18px; }
+@media (min-width: 48rem) {
+  .carte-labo { padding: 18px; gap: 12px; }
+  .carte-labo__vignette { width: 84px; height: 84px; }
+  .carte-labo__titre { font-size: 1.3rem; }
+  .carte-labo__actions { flex-wrap: nowrap; }
+}
+/* Mode BIG / très petit écran : rien ne se coupe, les boutons passent à la ligne proprement. */
+@media (max-width: 22rem) { .carte-labo__vignette { width: 60px; height: 60px; } }
+html[data-ab-density='large'] .carte-labo__actions, html[data-ab-density='xlarge'] .carte-labo__actions { flex-wrap: wrap; }
+html[data-ab-density='large'] .carte-labo__tiroir-titre, html[data-ab-density='xlarge'] .carte-labo__tiroir-titre { white-space: normal; }
+/* alphabette.eu : plus aucun bouton flottant en bas (⚙ et Pause / Masquer sont dans le menu « … »), la dernière carte reste libre. */
+:root[data-univers='labo'] .accueil, html[data-ab-theme] .accueil:has(.accueil__tuiles--labo) { padding-bottom: 2rem; }
+
+/* Jauge de passage vers alphabette.eu → .fr : une ligne de texte + une barre fine, chiffres réels. */
+.carte-labo__jauge { display: flex; flex-direction: column; gap: 0.3rem; }
+.carte-labo__jauge-texte { margin: 0; font-size: 0.9rem; font-weight: 700; line-height: 1.3; color: var(--acc-encre); }
+.carte-labo__jauge-piste { position: relative; width: 100%; min-height: 0.6rem; border-radius: 999px; border: 2px solid var(--acc); background: var(--acc-carte); overflow: hidden; }
+.carte-labo__jauge-barre { min-height: 0.6rem; background: var(--acc); border-radius: 999px; transition: width 0.4s ease; }
+@media (prefers-reduced-motion: reduce) { .carte-labo__jauge-barre { transition: none; } }
+/* Preuve d'impact : ce que les retours ont déjà changé (2 lignes au plus, fermée par le tiroir « Détails Labo » si besoin). */
+.carte-labo__impact { margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 0.92rem; line-height: 1.35; }
+.carte-labo__impact-date { opacity: 1; font-weight: 400; }
+
+/* Promesse du Labo, une phrase, sous la bannière (alphabette.eu). */
+.accueil__promesse-labo { margin: 0.75rem 0 0; font-size: 1.05rem; line-height: 1.4; font-weight: 700; color: var(--acc-encre); max-width: 46rem; }
+
+/* ───── Octet : message contextuel et aide (docs/octet-voice.md) ───── */
+.octet-msg { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; padding: 0.7rem 0.9rem; border: 1px solid var(--acc-trait); border-radius: 1rem; background: var(--acc-carte); max-width: 46rem; }
+.octet-msg__img { display: block; flex: 0 0 auto; width: 88px; max-width: 28%; height: auto; border-radius: 0.9rem; background: #fffaf0; }
+.octet-msg__corps { flex: 1 1 14rem; min-width: 0; display: flex; flex-direction: column; gap: 0.4rem; align-items: flex-start; }
+.octet-msg__titre { margin: 0; font-weight: 800; color: var(--acc-encre); }
+.octet-msg__texte { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--acc-doux); overflow-wrap: anywhere; }
+.octet-msg__fermer { background: none; border: 0; padding: 0 0.3rem; min-height: 44px; font: inherit; color: var(--acc-doux); text-decoration: underline; cursor: pointer; }
+.octet-msg__fermer:focus-visible, .octet-aide__q summary:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.octet-msg--tip, .octet-msg--help { background: transparent; border-style: dashed; }
+.octet-msg--success { border-color: #16a34a; }
+.octet-aide__bouton { width: auto; }
+.octet-aide__fond { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: flex-end; justify-content: center; background: rgb(15 23 42 / 0.55); padding: 0.5rem; }
+.octet-aide { box-sizing: border-box; width: min(40rem, 100%); max-height: min(85dvh, 100%); overflow-y: auto; padding: 1rem; border-radius: 1.2rem; background: var(--acc-carte, #fff); color: var(--acc-encre, #0f172a); border: 1px solid var(--acc-trait); }
+.octet-aide__titre { margin: 0 0 0.6rem; font-size: 1.25rem; }
+.octet-aide__titre:focus { outline: none; }
+.octet-aide__q { border-top: 1px solid var(--acc-trait); padding: 0.2rem 0; }
+.octet-aide__q summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.octet-aide__q p { margin: 0.2rem 0 0.6rem; line-height: 1.5; color: var(--acc-doux); }
+.octet-aide__fermer { margin-top: 0.8rem; width: auto; }
+@media (min-width: 640px) { .octet-aide__fond { align-items: center; } }
+/* Pas d'animation du tout pour Octet : images fixes, transitions nulles. */
+.octet-msg, .octet-msg *, .octet-aide, .octet-aide * { animation: none !important; transition: none !important; }
+@media print { .octet-aide__fond, .octet-aide__bouton { display: none; } }
+
+/* Boîte à avis en 10 secondes : trois boutons rapides, grandes zones tactiles (WCAG AAA, seniors). */
+.labo__rapide { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 0.75rem; }
+.labo__puce--rapide { min-height: 44px; min-width: 44px; padding: 0.6rem 1rem; font-size: 1rem; font-weight: 600; cursor: pointer; }
+
+
+/* ===== Vitrine .fr : hero lisible, encart Labo, repos d'Octet (parchemin doux, encre sépia, contrastes >= 7:1) ===== */
+.accueil__hero { text-align: center; padding: 24px 16px 8px; background: #fbf3e0; color: #2c1a0e; }
+.accueil__logo { display: block; margin: 0 auto 8px; width: min(420px, 80%); height: auto; }
+.accueil__titre { margin: 8px auto 12px; max-width: 22ch; font-size: clamp(26px, 5vw, 44px); line-height: 1.15; font-weight: 800; color: #2c1a0e; }
+.accueil__promesse { margin: 0 auto 20px; max-width: 46ch; font-size: clamp(17px, 2.4vw, 20px); line-height: 1.5; color: #2c1a0e; }
+.accueil__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-bottom: 16px; }
+.accueil__cta-principal, .accueil__cta-secondaire { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 12px; font-size: 17px; font-weight: 700; text-decoration: none; }
+.accueil__cta-principal { background: #2c1a0e; color: #fff; border: 2px solid #2c1a0e; }
+.accueil__cta-secondaire { background: #fff; color: #2c1a0e; border: 2px solid #2c1a0e; }
+.accueil__cta-principal:focus-visible, .accueil__cta-secondaire:focus-visible, .octet-repos-lien:focus-visible { outline: 3px solid #1e3a8a; outline-offset: 2px; }
+.accueil__passerelle { margin: 24px auto; max-width: 720px; padding: 20px; border: 2px solid #2c1a0e; border-radius: 16px; background: #fbf3e0; color: #2c1a0e; text-align: center; }
+.accueil__passerelle h2 { margin: 0 0 8px; font-size: 22px; }
+.accueil__passerelle p { margin: 0 0 14px; font-size: 17px; line-height: 1.5; }
+.octet-repos-lien { min-height: 48px; padding: 0 14px; border: 2px solid currentColor; border-radius: 10px; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.accueil__tuiles .pop-carte__bouton { min-height: 48px; display: inline-flex; align-items: center; }
+.accueil__tuiles .pop-carte__pied { flex-wrap: wrap; gap: 8px; min-width: 0; }
+.accueil__tuiles .pop-prix { min-width: 0; overflow-wrap: anywhere; }
+
+.accueil__tuiles .accueil__tuile { min-width: 0; max-width: 100%; overflow: hidden; }
+.accueil__tuiles .pop-carte__pied, .accueil__tuiles .pop-prix { white-space: normal; max-width: 100%; display: flex; flex-wrap: wrap; }
+.accueil__tuiles .pop-carte__bouton { white-space: normal; max-width: 100%; text-align: center; }

@@ -8,10 +8,14 @@ export type Langue = 'fr' | 'en';
 const EN: Record<string, string> = {
   'Aller sur alphabette.fr': 'Go to alphabette.fr',
   'Toutes les applis': 'All apps',
+  'Laboratoire': 'Lab',
+  'Laboratoire d’Octet : tester et proposer des idées': 'Octet’s Lab: test apps and suggest ideas',
   'Nouveautés': 'What’s new',
   'S’abonner': 'Subscribe',
   'Mon inscription': 'My membership',
   'Faire un don': 'Donate',
+  'Afficher Octet': 'Show Octet',
+  'Masquer Octet': 'Hide Octet',
   'Passer en mode nuit': 'Switch to night mode',
   'Passer en mode jour': 'Switch to day mode',
   'Lire à voix haute': 'Read aloud',
@@ -39,6 +43,7 @@ const EN: Record<string, string> = {
   'Signaler un problème / abus': 'Report a problem / abuse',
   'Publier une appli': 'Publish an app',
   'Inviter un ami': 'Invite a friend',
+  'Partager cette appli': 'Share this app',
   'Mode Calme': 'Calm mode',
 };
 

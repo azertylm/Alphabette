@@ -3,15 +3,16 @@ import { Search } from 'lucide-react';
 import { RegistryApp } from '../types';
 import { fetchPublicApps } from '../services/registryService';
 import { RegistryIcon } from './RegistryIcon';
-import { MODE_LABO, cheminApp, chargerAtelier, chargerChangelogLabo, chargerDonneesLabo, chargerNotesCitoyennes, chargerCertificats, chargerEcoScores, chargerResumes, type CertificatReseau, type DonneesAtelier, type EcoScore, type DonneesLabo, type NoteVersion, type PassageApp, type Resumes } from '../labo/labo';
+import { MODE_LABO, cheminApp, chargerAtelier, chargerChangelogLabo, chargerDonneesLabo, chargerNotesCitoyennes, chargerCertificats, chargerEcoScores, chargerGouvernance, chargerResumes, type CertificatReseau, type DonneesGouvernance, type DonneesAtelier, type EcoScore, type DonneesLabo, type NoteVersion, type PassageApp, type Resumes } from '../labo/labo';
 import { AvantApres } from '../labo/AvantApres';
 import { TableauHonneur } from '../labo/TableauHonneur';
 import { BoiteIdees } from '../labo/BoiteIdees';
-import { LaboAvis } from '../labo/LaboAvis';
+import { CarteLabo } from '../labo/CarteLabo';
 import { Signaler } from '../labo/Signaler';
 import { chargerSoutiens, dejaSoutenu, soutenir } from '../labo/collectif';
-import { BadgeMetal, CarteSquelette, EcranVide, FioleLabo, NutriBadge, NutriFiche, celebrerSiNouveau, cleCategorie, resultatPour, useNutri } from '@alphabette/shell';
+import { installerRetourTest, BadgeMetal, CarteSquelette, EcranVide, FioleLabo, NutriBadge, celebrerSiNouveau, cleCategorie, resultatPour, useNutri } from '@alphabette/shell';
 import { SurprendsMoi } from './SurprendsMoi';
+import { CommentCaMarche } from './CommentCaMarche';
 
 /** Seuil du passage .eu → .fr : 10 avis positifs, ratio ≥ 75 % (CLAUDE.md). */
 const SEUIL_FR = 10;
@@ -95,7 +96,6 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
   const [notesFr, setNotesFr] = useState<Record<string, NoteVersion[]>>({});
   const [eco, setEco] = useState<Record<string, EcoScore>>({});
   const [certs, setCerts] = useState<Record<string, CertificatReseau>>({});
-  const [carteOuverte, setCarteOuverte] = useState<string | null>(null);
   const chargerAvis = () =>
     chargerResumes()
       .then((r) => {
@@ -103,6 +103,14 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
         setServeurAvis(true);
       })
       .catch(() => setServeurAvis(false));
+  // Un avis vient d'être envoyé (tiroir express, bouton « 💬 Avis » de la barre) : note et compteur de la carte se mettent à jour sans recharger.
+  useEffect(() => {
+    if (!MODE_LABO) return undefined;
+    const maj = () => { chargerAvis(); };
+    window.addEventListener('alphabette:avis-envoye', maj);
+    const retour = installerRetourTest(); // bulle d'Octet, une seule fois, au retour d'un test
+    return () => { window.removeEventListener('alphabette:avis-envoye', maj); retour(); };
+  }, []);
   // Collectif (alphabette.eu) : filtres, soutiens, proposition d'application.
   const [filtre, setFiltre] = useState<FiltreCollectif>('toutes');
   const [soutiens, setSoutiens] = useState<Record<string, number>>({});
@@ -110,6 +118,8 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
   // Atelier qualité (notes de la nuit, badge « Testé au Labo ») et signalements (Le Parapluie).
   const [atelier, setAtelier] = useState<DonneesAtelier>({ apps: {}, jury: {} });
   const [aSignaler, setASignaler] = useState<{ id: string; nom: string } | null>(null);
+  // Gouvernance .eu / .fr : statut (incubation, test communautaire, validée) et critères mesurés de chaque appli.
+  const [gouv, setGouv] = useState<DonneesGouvernance | null>(null);
   // Bouton « Avant / Après » : dernier passage des agents par appli (api/labo/changelog-labo.json).
   const [changelog, setChangelog] = useState<Record<string, PassageApp>>({});
   const [avantApres, setAvantApres] = useState<{ id: string; nom: string } | null>(null);
@@ -118,9 +128,10 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
     if (!MODE_LABO) return;
     chargerSoutiens().then(setSoutiens);
     chargerAtelier().then(setAtelier);
+    chargerGouvernance().then(setGouv);
     chargerChangelogLabo().then(setChangelog);
     // Ancienne adresse du formulaire : la Salle d'embarquement la remplace.
-    if (window.location.hash === '#proposer') window.location.replace('/embarquement/');
+    if (window.location.hash === '#proposer') window.location.replace('/proposer/');
   }, []);
   const soutenirApp = async (id: string) => {
     const r = await soutenir(id);
@@ -138,8 +149,6 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
     chargerAvis();
     chargerDonneesLabo().then(setDonnees);
   }, []);
-
-  const gratuites = apps.filter((app) => app.gratuit).length;
 
   // Confettis sur de vrais événements seulement : une appli devient éligible au .fr (10e avis positif,
   // ratio ≥ 75 %) ou y est transférée. Le premier passage d'un visiteur note l'état sans fêter.
@@ -179,17 +188,15 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
         {/* La Météo du Labo vit désormais dans la double barre (pastille, @alphabette/shell) : plus de bandeau séparé ici. */}
         {MODE_LABO ? (
           <>
-            <p className="labo-bandeau">🤝 Le Collectif Alphabette</p>
-            <h1 className="accueil__titre">
-              Alphabette — <em>l'atelier collectif des applications utiles et indépendantes.</em>
+            <h1 className="accueil__banniere">
+              <img src="/assets/alphabette-banniere.webp" width={1800} height={692} fetchPriority="high" decoding="async"
+                alt="Alphabette — L'atelier collectif des applications utiles et indépendantes." />
             </h1>
-            <p className="accueil__phrase">
-              Publiez votre application, améliorez-la grâce aux retours de la communauté et profitez d'une visibilité
-              partagée. Les applications des créateurs vivent ici, sur alphabette.eu ; la vitrine{' '}
-              <a className="accueil__lien" href="https://alphabette.fr">alphabette.fr</a> est réservée à celles d'Alphabette.
+            <p className="accueil__promesse-labo">
+              Testez les applis du Laboratoire et donnez votre avis en 10 secondes : vos retours guident directement leurs prochaines améliorations.
             </p>
             <div className="collectif-actions">
-              <a className="labo__bouton labo__bouton--envoyer" href="/embarquement/">
+              <a className="labo__bouton labo__bouton--envoyer" href="/proposer/">
                 ＋ Proposer une application
               </a>
               <a className="labo__bouton" href="/rejoindre/">Rejoindre le réseau (badge)</a>
@@ -200,14 +207,16 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
             </p>
           </>
         ) : (
-        <h1 className="accueil__titre">
-          Des applications simples, <em>pour mieux vivre au quotidien.</em>
-        </h1>
+        <div className="accueil__hero">
+          <img className="accueil__logo" src="/assets/alphabette-banniere.webp" width={1800} height={692} fetchPriority="high" decoding="async" alt="Alphabette" />
+          <h1 className="accueil__titre" data-octet-perch="hero">Des applications françaises utiles, sans pub et sans pistage</h1>
+          <p className="accueil__promesse">Alphabette rassemble des applications simples, utilisables tout de suite par tous les âges. Vos données restent sur votre appareil.</p>
+          <div className="accueil__cta">
+            <a className="accueil__cta-principal" href="#nos-applications">Explorer les applications</a>
+            <a className="accueil__cta-secondaire" href="https://alphabette.eu">Découvrir le Labo (alphabette.eu)</a>
+          </div>
+        </div>
         )}
-        <p className="accueil__phrase">
-          {apps.length ? apps.filter((app) => app.slug !== 'petits-jeux').length : appsCount} applications utiles. Sans publicité.
-          {gratuites > 0 && ` ${gratuites} sont gratuites, définitivement.`}
-        </p>
 
         <label className="accueil__recherche">
           <Search aria-hidden="true" />
@@ -222,6 +231,8 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
         </label>
         <SurprendsMoi apps={visibles} />
       </section>
+
+      <CommentCaMarche />
 
       <section id="nos-applications" className="accueil__applis" aria-label="Nos applications">
         <h2 className="accueil__rubrique">
@@ -261,6 +272,7 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
               <a key={app.id} className="accueil__tuile pop-carte" href={app.url || '#'}
                 {...(!MODE_LABO ? { 'data-ab-3d': '' } : {})}
                 data-ab-categorie={cleCategorie(app.categorie) ?? undefined} data-ab-vt={app.slug || app.id} data-ab-prefetch=""
+                data-octet-card="" data-octet-perch="card" data-octet-summary={app.description || undefined} data-octet-url={app.url || undefined}
                 {...(app.communaute && !app.heberge ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                 <span className={app.cover ? 'pop-carte__vignette pop-carte__vignette--cover' : 'pop-carte__vignette'} data-ab-vt-cible="" {...(app.cover ? {} : { 'aria-hidden': true })}>
                   {app.cover ? (
@@ -273,7 +285,7 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
                   )}
                 </span>
                 <span className="pop-carte__tete">
-                  <strong>{nomLisible(app.name)}</strong>
+                  <strong data-octet-title="">{nomLisible(app.name)}</strong>
                   {app.badges?.map((b) => <BadgeMetal key={b} type={b} />)}
                   <NutriBadge resultat={resultatPour(nutri, cleNutri(app))} />
                 </span>
@@ -311,77 +323,37 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
                   {MODE_LABO ? (
                     <FioleLabo valeur={resume?.positifs ?? 0} max={SEUIL_FR} libelle="avis positifs avant alphabette.fr" />
                   ) : (
-                    <span className="pop-prix">{app.gratuit ? 'Gratuit' : '15 €/an'}</span>
+                    <span className="pop-prix">Gratuit · Sans compte obligatoire</span>
                   )}
-                  <span className="pop-carte__bouton" aria-hidden="true">Ouvrir →</span>
+                  <span className="pop-carte__bouton" aria-hidden="true">Ouvrir l'application</span>
                 </span>
               </a>
             );
             if (!MODE_LABO) return tuile;
+            // alphabette.eu : UNE carte compacte par application (src/labo/CarteLabo.tsx), la même pour toutes.
             return (
-              <div key={app.id} className={carteOuverte === app.id ? 'labo-carte labo-carte--ouverte' : 'labo-carte'}>
-                {tuile}
-                <div className="collectif-fiche">
-                  <p className="collectif-fiche__meta">
-                    <span>par <strong>{app.communaute && app.createur && handleCreateur(app.createur)
-                      ? <a href={`/createur/${handleCreateur(app.createur)}/`} title={`Carte Collector de ${app.createur}`}>{app.createur}</a>
-                      : app.communaute ? app.createur || 'un créateur du collectif' : 'Alphabette'}</strong></span>
-                    <span className={app.vitrine ? 'collectif-statut collectif-statut--validee' : 'collectif-statut'}>
-                      {app.vitrine ? '✓ Validée' : '🧪 En test'}
-                    </span>
-                    {app.communaute && <span className="collectif-statut collectif-statut--communaute">Communauté</span>}
-                    {app.heberge && <span className="collectif-statut" title="Hébergée par Alphabette dans un cadre isolé">🔒 Isolée</span>}
-                    {atelier.jury[app.id]?.teste_au_labo && (
-                      <span className="collectif-statut collectif-statut--validee"
-                        title={`Contrôles automatiques de l'Atelier qualité réussis (contrôle technique ${atelier.jury[app.id].controle_technique}/100) — ce n'est pas une certification`}>
-                        ✓ Testé au Labo
-                      </span>
-                    )}
-                  </p>
-                  <NutriFiche resultat={resultatPour(nutri, cleNutri(app))} />
-                  <div className="collectif-fiche__actions">
-                    <a className="labo__bouton labo__bouton--envoyer" href={app.url || '#'} {...(app.communaute && !app.heberge ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                      ▶ Tester en 1 clic
-                    </a>
-                    <button type="button" className="labo__bouton" disabled={dejaSoutenu(app.id)} onClick={() => soutenirApp(app.id)}
-                      aria-label={`Soutenir ${nomLisible(app.name)} (${soutiens[app.id] ?? 0} soutiens)`}>
-                      ♥ Soutenir <span className="collectif-compteur">{soutiens[app.id] ?? 0}</span>
-                    </button>
-                    {changelog[app.id] && (
-                      <button type="button" className="labo__bouton collectif-fiche__avant-apres" aria-haspopup="dialog"
-                        onClick={() => setAvantApres({ id: app.id, nom: nomLisible(app.name) })}
-                        aria-label={`Avant / Après : ce qui a changé sur ${nomLisible(app.name)} au dernier passage des agents`}>
-                        ↔ Avant / Après
-                      </button>
-                    )}
-                  </div>
-                  {messageSoutien?.id === app.id && messageSoutien.texte && <p className="labo__petit" role="status">{messageSoutien.texte}</p>}
-                  <p className="collectif-fiche__liens">
-                    {atelier.apps[app.id] && (
-                      <a href={`/atelier/${app.id}/`} title="Rapport de l'Atelier qualité : sécurité, téléphone, lisibilité, vitesse">
-                        🔧 Atelier : {atelier.apps[app.id].note}/100
-                      </a>
-                    )}
-                    {app.communaute && (
-                      <a href={`/badge/?app=${encodeURIComponent(app.id)}`} title="Badge « Passé au Crash-Test » à intégrer sur son site ou GitHub">
-                        🏅 Badge Crash-Test
-                      </a>
-                    )}
-                    <button type="button" onClick={() => setASignaler({ id: app.id, nom: nomLisible(app.name) })}>⚑ Signaler</button>
-                  </p>
-                </div>
-                <LaboAvis
-                  appId={app.id}
-                  nom={nomLisible(app.name)}
-                  chemin={cheminApp(app.url)}
-                  resume={resumes?.apps[app.id]}
-                  donnees={donnees}
-                  serveurOk={serveurAvis !== false}
-                  ouvert={carteOuverte === app.id}
-                  onOuvrir={(ouvert) => setCarteOuverte(ouvert ? app.id : null)}
-                  onMaj={chargerAvis}
-                />
-              </div>
+              <CarteLabo
+                key={app.id}
+                app={app}
+                nom={nomLisible(app.name)}
+                createur={app.communaute ? app.createur || 'un créateur du collectif' : 'Alphabette'}
+                createurHref={app.communaute && app.createur && handleCreateur(app.createur) ? `/createur/${handleCreateur(app.createur)}/` : undefined}
+                cheminApp={cheminApp(app.url)}
+                resultatNutri={resultatPour(nutri, cleNutri(app)) ?? null}
+                resume={resume}
+                seuilFr={SEUIL_FR}
+                gouv={gouv}
+                atelier={atelier}
+                passage={changelog[app.id]}
+                soutiens={soutiens[app.id] ?? 0}
+                dejaSoutenu={dejaSoutenu(app.id)}
+                messageSoutien={messageSoutien?.id === app.id ? messageSoutien.texte : undefined}
+                donnees={donnees}
+                serveurAvis={serveurAvis !== false}
+                onSoutenir={() => soutenirApp(app.id)}
+                onAvantApres={() => setAvantApres({ id: app.id, nom: nomLisible(app.name) })}
+                onSignaler={() => setASignaler({ id: app.id, nom: nomLisible(app.name) })}
+              />
             );
           })}
         </div>
@@ -389,11 +361,12 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
         {MODE_LABO && <Signaler appId={aSignaler?.id ?? null} nom={aSignaler?.nom ?? ''} onFermer={() => setASignaler(null)} />}
         {MODE_LABO && <AvantApres app={avantApres} passage={avantApres ? changelog[avantApres.id] : undefined} onFermer={() => setAvantApres(null)} />}
 
-        {!MODE_LABO && etat === 'ok' && (
-          <p className="accueil__message accueil__labo-lien">
-            🧪 D'autres applications sont en test sur le Laboratoire :{' '}
-            <a className="accueil__lien" href="https://alphabette.eu">alphabette.eu</a> — essayez-les et donnez votre avis.
-          </p>
+        {!MODE_LABO && (
+          <aside className="accueil__passerelle" aria-labelledby="passerelle-eu">
+            <h2 id="passerelle-eu">Le Labo : là où naissent les nouvelles idées</h2>
+            <p>Sur alphabette.eu, de nouvelles applications sont testées en avant-première. Chaque jeudi, une création est mise à l'essai, et vos avis améliorent les applications chaque semaine.</p>
+            <a className="accueil__cta-secondaire" href="https://alphabette.eu">Visiter le Labo</a>
+          </aside>
         )}
       </section>
 

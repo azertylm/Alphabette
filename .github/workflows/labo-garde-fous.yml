@@ -1,0 +1,65 @@
+# Pipeline « Retour utilisateur → Agent IA → Mise à jour » (docs/labo/PIPELINE-RETOURS.md), étape 3 : garde-fous.
+# Une correction préparée par un agent arrive par une branche « labo/<id-de-l-avis>-… » (aperçu isolé = cette Pull Request).
+# Rien ne peut être fusionné sans : non-régression (lint + tests), sécurité (lignes ajoutées), WCAG AAA, et — pour un changement
+# majeur (Niveau 2) — l'accord écrit de Valentin dans data/labo/autorisations.json. La fusion sur main reste un acte humain.
+name: Laboratoire — Garde-fous des corrections
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: garde-fous-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  garde-fous:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: bun install --frozen-lockfile
+      - name: Installer Playwright (comme la CI du site : les tests de l'Atelier en ont besoin)
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1
+          cd /tmp/pw && npx playwright install --with-deps chromium
+      - name: Retrouver l'avis concerné (branche labo/fb_…)
+        id: ticket
+        env:
+          BRANCHE: ${{ github.head_ref }}
+        run: |
+          t=$(printf '%s' "$BRANCHE" | grep -oE 'fb_[A-Za-z0-9_]+' | head -n1 || true)
+          echo "ticket=$t" >> "$GITHUB_OUTPUT"
+      - name: Garde-fous (non-régression, sécurité, WCAG AAA)
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+        run: node scripts/labo/garde-fous.mjs verifier --base "origin/${{ github.base_ref }}" --ticket "${{ steps.ticket.outputs.ticket }}" --sortie garde-fous.json
+      - name: Portail de publication (validation humaine des changements majeurs)
+        if: always()
+        run: |
+          {
+            echo "## Garde-fous de la correction"
+            jq -r '.garde_fous | to_entries[] | "- \(if .value.ok then "✅" else "⛔" end) \(.key)"' garde-fous.json 2>/dev/null || echo "- ⛔ garde-fous non exécutés"
+          } >> "$GITHUB_STEP_SUMMARY"
+          ticket="${{ steps.ticket.outputs.ticket }}"
+          if [ -n "$ticket" ]; then
+            node scripts/labo/garde-fous.mjs portail "$ticket" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            node scripts/labo/garde-fous.mjs portail - 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: garde-fous
+          path: garde-fous.json
+          if-no-files-found: ignore

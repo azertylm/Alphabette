@@ -24,6 +24,9 @@ import { preRendre } from './labo/seo.mjs';
 import { ficheValide, publierHebergees } from './labo/bac-a-sable.mjs';
 import { publierAtelier } from './labo/parrain.mjs';
 import { avecSentinelle } from './labo/meteo.mjs';
+import { referencerVitrine } from './labo/referencement-fr.mjs';
+import { genererLocomotives } from './labo/locomotives.mjs';
+import { publierActualites } from './info-actualites.mjs';
 
 const racine = process.cwd();
 const dist = path.join(racine, 'dist');
@@ -72,6 +75,13 @@ Options -Indexes -MultiViews
 DirectoryIndex index.html
 # Page 404 illustrée (Lot 4) : adresses de fichiers introuvables (apps/, labo/, api/…).
 ErrorDocument 404 /404.html
+# PWA : le manifeste a son type MIME, et le service worker / le manifeste ne restent jamais longtemps en cache.
+AddType application/manifest+json .webmanifest
+<IfModule mod_headers.c>
+  <FilesMatch "^(sw\\.js|manifest\\.webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
 
 <IfModule mod_headers.c>
   <FilesMatch "\\.json$">
@@ -152,7 +162,7 @@ ${REGLES_DOMAINES || '  # (aucun)'}
 `;
 
 /** Pages propres à la vitrine alphabette.fr (dossier pages-fr/) : jamais publiées sur .eu. */
-const PAGES_FR = ['kit-seniors', 'site-vitrine', 'manifeste'];
+const PAGES_FR = ['kit-seniors', 'site-vitrine', 'manifeste', 'ia-debat', 'service-france', 'info-perso', 'devenir-createur', 'dossier-de-presse', 'bon-plan-senior', 'frigo-placard', 'prompt-magic'];
 
 /** .htaccess du Laboratoire (dossier eu/, servi pour alphabette.eu). */
 const HTACCESS_EU = `# Généré par scripts/build-static.mjs — ne pas modifier à la main.
@@ -160,6 +170,13 @@ Options -Indexes -MultiViews
 DirectoryIndex index.html
 # Page 404 illustrée (Lot 4) : adresses de fichiers introuvables (apps/, labo/, api/…).
 ErrorDocument 404 /404.html
+# PWA : le manifeste a son type MIME, et le service worker / le manifeste ne restent jamais longtemps en cache.
+AddType application/manifest+json .webmanifest
+<IfModule mod_headers.c>
+  <FilesMatch "^(sw\\.js|manifest\\.webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
 
 <IfModule mod_headers.c>
   <FilesMatch "\\.(json|php)$">
@@ -209,6 +226,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^essai/[a-z0-9][a-z0-9-]{0,62}/?$ essai/index.html [L]
   RewriteRule ^invite/r[a-z0-9]{10}/?$ invite/index.html [L]
   RewriteRule ^admin/newsletter/?$ admin-newsletter.html [L]
+  RewriteRule ^admin/pilotage/?$ admin-pilotage.html [L]
 
   # Application monopage : toute autre adresse renvoie index.html
   RewriteCond %{REQUEST_FILENAME} !-f
@@ -364,7 +382,7 @@ ${liens.map((l) => `        <li><a href="${echapperHtml(l.chemin)}">${echapperHt
 
   await writeFile(path.join(eu, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nDisallow: /merci/\nDisallow: /kit-terrain/\nDisallow: /en-direct/\nDisallow: /transfert/\n\nSitemap: ${ORIGINE_EU}/sitemap.xml\n`);
   const jour = new Date().toISOString().slice(0, 10);
-  const urls = ['/', ...liens.map((l) => l.chemin), '/embarquement/', '/badge/', '/pass/', '/soumettre/', '/decouvrir/', '/rejoindre-createurs/', '/contribuer/', '/bounties/', '/credits/', '/roadmap/', '/aidant/', '/idees/', '/kits/', '/presse/'];
+  const urls = ['/', ...liens.map((l) => l.chemin), '/embarquement/', '/proposer/', '/badge/', '/pass/', '/soumettre/', '/decouvrir/', '/rejoindre-createurs/', '/contribuer/', '/bounties/', '/credits/', '/roadmap/', '/aidant/', '/idees/', '/kits/', '/presse/', '/honneur/', '/reseau/', '/prochaine-appli/', '/confiance/'];
   await writeFile(
     path.join(eu, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -420,6 +438,24 @@ async function preparerLaboratoire() {
     if (nom === 'eu' || nom === '.htaccess' || nom === 'version.json') continue;
     await cp(path.join(sortie, nom), path.join(eu, nom), { recursive: true });
   }
+
+  // 1 bis. PWA : manifeste indépendant pour alphabette.eu (identité du Laboratoire : sépia, parchemin).
+  const manifesteFr = JSON.parse(await readFile(path.join(sortie, 'manifest.webmanifest'), 'utf8'));
+  await writeFile(path.join(eu, 'manifest.webmanifest'), JSON.stringify({
+    ...manifesteFr,
+    id: 'https://alphabette.eu/',
+    name: 'Alphabette Laboratoire',
+    short_name: 'Alphabette Labo',
+    description: "Le Laboratoire d'Alphabette : testez les nouvelles applications et proposez vos idées.",
+    background_color: '#fdf8ea',
+    theme_color: '#5a3b27',
+  }, null, 2) + '\n');
+  // 1 ter. Icônes propres à alphabette.eu (fond clair + repère LAB) : public/icons-eu/ remplace eu/icons/ ; le dossier
+  // source n'est publié nulle part tel quel (ni sur .eu ni sur .fr).
+  await rm(path.join(eu, 'icons'), { recursive: true, force: true });
+  await cp(path.join(sortie, 'icons-eu'), path.join(eu, 'icons'), { recursive: true });
+  await rm(path.join(eu, 'icons-eu'), { recursive: true, force: true });
+  await rm(path.join(sortie, 'icons-eu'), { recursive: true, force: true });
 
   // 2. Registre du laboratoire : toutes les applications actives, adresses en .eu.
   const appsEu = actives.map((app) => {
@@ -481,6 +517,15 @@ async function preparerLaboratoire() {
   await cp(path.join(racine, 'labo', 'serveur', 'feedback.php'), path.join(eu, 'api', 'feedback.php'));
   // Collectif : soutiens et propositions (collectif.php), badge d'entraide et ses deux pages (.eu seulement).
   await cp(path.join(racine, 'labo', 'serveur', 'collectif.php'), path.join(eu, 'api', 'collectif.php'));
+  // Mécanique communautaire (Tableau d'Honneur, Réseau, Quelle prochaine appli ?) : api/communaute.php + pages + badges sépia.
+  await cp(path.join(racine, 'labo', 'serveur', 'communaute.php'), path.join(eu, 'api', 'communaute.php'));
+  await mkdir(path.join(eu, 'labo'), { recursive: true });
+  await cp(path.join(racine, 'labo', 'pages', 'communaute.js'), path.join(eu, 'labo', 'communaute.js'));
+  await cp(path.join(racine, 'labo', 'pages', 'badges-reseau'), path.join(eu, 'labo', 'badges-reseau'), { recursive: true });
+  for (const page of ['honneur', 'reseau', 'prochaine-appli']) {
+    await mkdir(path.join(eu, page), { recursive: true });
+    await cp(path.join(racine, 'labo', 'pages', `${page}.html`), path.join(eu, page, 'index.html'));
+  }
   await cp(path.join(racine, 'labo', 'collectif', 'badge.js'), path.join(eu, 'badge.js'));
   // Créateurs (.eu seulement) : dépôt en 60 s (/soumettre), validation et avis suspects (/admin/…), avis X/10, découverte (/decouvrir),
   // pages /createur/<pseudo> et cadre isolé /c/<id>. PHP + SQLite (OVH Perso), données hors du site ; aucun fichier envoyé par un
@@ -515,10 +560,27 @@ async function preparerLaboratoire() {
     await cp(path.join(racine, 'data', 'private', '.htaccess'), path.join(eu, 'data', 'private', '.htaccess'));
     await cp(path.join(racine, 'data', 'private', 'cartes-hashes.txt'), path.join(eu, 'data', 'private', 'cartes-hashes.txt')).catch(() => {});
     await cp(path.join(racine, 'labo', 'pages', 'admin-cartes.html'), path.join(eu, 'admin-cartes.html'));
+    // Laboratoire d'Octet : modération des idées (jeton serveur ALPHABETTE_LABO_ADMIN_TOKEN, noindex).
+    await cp(path.join(racine, 'labo', 'pages', 'admin-idees.html'), path.join(eu, 'admin-idees.html'));
   }
   // Lot 6 — Passeport (relais chiffré 120 s), Aidant, Ruche à Idées, Kits, Presse, santé du serveur (.eu seulement).
   {
-    for (const nom of ['lot6-commun.php', 'relay.php', 'ideas.php', 'health.php']) await cp(path.join(racine, 'serveur', 'php', nom), path.join(eu, 'api', nom));
+    for (const nom of ['lot6-commun.php', 'relay.php', 'coffre.php', 'ideas.php', 'health.php']) await cp(path.join(racine, 'serveur', 'php', nom), path.join(eu, 'api', nom));
+    // Poste de pilotage (admin, secret serveur) : api/pilotage.php + page /admin/pilotage/ + manifeste du parc (PHP sans sortie).
+    await cp(path.join(racine, 'serveur', 'php', 'pilotage.php'), path.join(eu, 'api', 'pilotage.php'));
+    await cp(path.join(racine, 'labo', 'pages', 'admin-pilotage.html'), path.join(eu, 'admin-pilotage.html'));
+    {
+      const reg = JSON.parse(await readFile(path.join(racine, 'data', 'apps-registry.json'), 'utf8'));
+      const com = JSON.parse(await readFile(path.join(racine, 'data', 'apps-communaute.json'), 'utf8').catch(() => '{}'));
+      const dep = (cle) => (sources[cle]?.repo ? `https://github.com/${sources[cle].repo}` : null);
+      const parc = (reg.apps ?? []).filter((a) => /^https:\/\//.test(a.url || '')).map((a) => ({
+        slug: a.slug, name: a.name, url: a.url, statut: a.status, proprietaire: 'alphabette', depot: dep(a.slug) ?? dep(String(a.id || '').replace(/-/g, '')) }));
+      for (const c of (Array.isArray(com) ? com : com.apps ?? [])) if (/^https:\/\//.test(c.url || '')) parc.push({ slug: c.id, name: c.name, url: c.url, statut: 'test', proprietaire: 'tiers', depot: null });
+      await writeFile(path.join(eu, 'api', 'pilotage-manifeste.php'), `<?php\nreturn json_decode(base64_decode('${Buffer.from(JSON.stringify(parc)).toString('base64')}'), true);\n`);
+    }
+    // Combinaisons secrètes d'Octet : validation serveur (api/secrets.php) + page d'administration (LISEZMOI-SECRETS.md).
+    await cp(path.join(racine, 'serveur', 'php', 'secrets.php'), path.join(eu, 'api', 'secrets.php'));
+    await cp(path.join(racine, 'labo', 'pages', 'admin-secrets.html'), path.join(eu, 'admin-secrets.html'));
     await cp(path.join(racine, 'data', 'kits.json'), path.join(eu, 'api', 'kits.json'));
     await mkdir(path.join(eu, 'api', 'labo'), { recursive: true });
     await cp(path.join(racine, 'data', 'labo', 'idees-statuts.json'), path.join(eu, 'api', 'labo', 'idees-statuts.json')).catch(() => {});
@@ -527,7 +589,7 @@ async function preparerLaboratoire() {
     await writeFile(path.join(eu, 'api', 'registre.json'), JSON.stringify({ version: registreJson.version, updatedAt: registreJson.updatedAt, nb_applis: registreJson.apps.length }) + '\n');
     await cp(path.join(racine, 'labo', 'pages', 'codex.js'), path.join(eu, 'labo', 'codex.js'));
     await cp(path.join(racine, 'labo', 'pages', 'lot6.js'), path.join(eu, 'labo', 'lot6.js'));
-    for (const [page, dossier] of [['transfert', 'transfert'], ['aidant', 'aidant'], ['idees', 'idees'], ['kits', 'kits'], ['presse', 'presse']]) {
+    for (const [page, dossier] of [['transfert', 'transfert'], ['passeport', 'passeport'], ['evolutions', 'evolutions'], ['aidant', 'aidant'], ['idees', 'idees'], ['kits', 'kits'], ['presse', 'presse']]) {
       await mkdir(path.join(eu, dossier), { recursive: true });
       await cp(path.join(racine, 'labo', 'pages', `${page}.html`), path.join(eu, dossier, 'index.html'));
     }
@@ -542,10 +604,14 @@ async function preparerLaboratoire() {
   await mkdir(path.join(eu, 'labo'), { recursive: true });
   for (const nom of ['pages.css', 'pass.js']) await cp(path.join(racine, 'labo', 'pages', nom), path.join(eu, 'labo', nom));
   // + kit terrain (cartes et flyers à QR codes, interne, noindex) et vue verticale « 21 h 13 en direct ».
-  for (const page of ['embarquement', 'badge', 'pass', 'merci', 'kit-terrain', 'en-direct', 'mes-revenus', 'createur']) {
+  for (const page of ['embarquement', 'badge', 'pass', 'merci', 'kit-terrain', 'en-direct', 'mes-revenus', 'createur', 'proposer']) {
     await mkdir(path.join(eu, page), { recursive: true });
     await cp(path.join(racine, 'labo', 'pages', `${page}.html`), path.join(eu, page, 'index.html'));
   }
+  // Programme Créateurs : le portail /proposer/ existe sur .eu ET sur .fr (même page, charte adaptée au domaine) ; sur .fr il parle à l'API du Laboratoire.
+  await mkdir(path.join(sortie, 'proposer'), { recursive: true });
+  await cp(path.join(racine, 'labo', 'pages', 'proposer.html'), path.join(sortie, 'proposer', 'index.html'));
+  await cp(path.join(racine, 'data', 'programme-createurs.json'), path.join(eu, 'api', 'programme-createurs.json'));
   // Lot 4 : /soumettre/ = la Salle d'embarquement (avec son Scanner Magique), même page, même formulaire.
   await mkdir(path.join(eu, 'soumettre'), { recursive: true });
   await cp(path.join(racine, 'labo', 'pages', 'embarquement.html'), path.join(eu, 'soumettre', 'index.html'));
@@ -575,7 +641,11 @@ async function preparerLaboratoire() {
   await mkdir(path.join(eu, 'api', 'labo'), { recursive: true });
   for (const nom of ['decisions', 'changelog_summary', 'maturity_index', 'beta', 'notes_version', 'tutos', 'eco_scores',
     // Météo du Labo (bouton Avant / Après, Tableau d'Honneur, modération de la boîte à idées) : docs/labo/METEO-HONNEUR-IDEES.md
-    'changelog-labo', 'tableau-honneur', 'idees-statuts']) {
+    'changelog-labo', 'tableau-honneur', 'idees-statuts',
+    // Gouvernance .eu / .fr (statuts + critères) et journal « Évolutions » : calculés chaque nuit.
+    'statuts', 'evolutions',
+    // Laboratoire d'Octet : tant que « validees » est false, aucune idée ne peut devenir « Disponible sur alphabette.fr » (collectif.php).
+    'conditions-location']) {
     const src = path.join(racine, 'data', 'labo', `${nom}.json`);
     const contenu = await readFile(src, 'utf8').catch(() => '{"apps":{}}\n');
     await writeFile(path.join(eu, 'api', 'labo', `${nom}.json`), contenu);
@@ -586,6 +656,9 @@ async function preparerLaboratoire() {
     const statut = avecSentinelle(await lireLabo('status-labo', {}), (await lireLabo('incidents', { incidents: [] })).incidents);
     await writeFile(path.join(eu, 'api', 'labo', 'status-labo.json'), JSON.stringify(statut, null, 2) + '\n');
   }
+  // ALPHABETTE INFO (info.html) : vraies actualités lues à chaque publication (toutes les 3 h), comme le flux d'Info Perso.
+  // Une panne des flux ne bloque jamais la publication (la page affiche alors un message clair).
+  try { await publierActualites(eu); } catch (e) { console.warn(`! ALPHABETTE INFO : actualités non publiées (${e.message})`); }
   await writeFile(path.join(eu, '.htaccess'), HTACCESS_EU);
   // Notes de version « citoyennes » : aussi pour la vitrine .fr.
   await mkdir(path.join(sortie, 'api', 'labo'), { recursive: true });
@@ -650,6 +723,21 @@ async function preparerLaboratoire() {
   for (const page of PAGES_FR) {
     await mkdir(path.join(sortie, page), { recursive: true });
     await cp(path.join(racine, 'pages-fr', `${page}.html`), path.join(sortie, page, 'index.html'));
+  }
+
+  // 6 quinquies. Référencement de la vitrine alphabette.fr : robots.txt, sitemap, données structurées, contenu sans JavaScript.
+  await referencerVitrine({ sortie, vitrine, pagesFr: PAGES_FR });
+
+  // Page publique « Preuve de confiance » (.fr et .eu) : inspecteur du stockage local, export JSON, effacement.
+  for (const racineSite of [sortie, path.join(sortie, 'eu')]) {
+    await mkdir(path.join(racineSite, 'confiance'), { recursive: true });
+    await cp(path.join(racine, 'labo', 'pages', 'confiance.html'), path.join(racineSite, 'confiance', 'index.html'));
+  }
+
+  // 6 sexies. Applis locomotives : /outils/<slug>/ (SEO), /partager/<slug>/ (fiche imprimable QR), /go/<slug>/ (mesure anonyme). Config : config/locomotives.config.json.
+  {
+    const registre = JSON.parse(await readFile(path.join(racine, 'data', 'apps-registry.json'), 'utf8').catch(() => '[]'));
+    await genererLocomotives({ racine, hotes: [{ dossier: sortie, origine: 'https://alphabette.fr' }, { dossier: path.join(sortie, 'eu'), origine: 'https://alphabette.eu' }], registre: Array.isArray(registre) ? registre : (registre.apps || []) });
   }
 
   // 7. Règles .htaccess de la vitrine : adresses .fr des applications du laboratoire → .eu.

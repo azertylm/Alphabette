@@ -3,7 +3,7 @@
 **Alphabette** réunit un écosystème d'applications pratiques, ludiques et accessibles réparties sur deux espaces complémentaires :
 
 - **`alphabette.eu` (Le Laboratoire)** : espace communautaire **100 % gratuit** pour tester les nouveautés, voter, signaler des bugs et co-construire les évolutions.
-- **`alphabette.fr` (La Vitrine)** : applications stabilisées validées par la communauté (≥ 10 avis positifs avec ratio ≥ 75 %), proposées en abonnement unitaire transparent à **15,00 €/an** (**10 €** pour le créateur, **5 €** pour Alphabette — aucun bouquet imposé).
+- **`alphabette.fr` (La Vitrine)** : applications stabilisées validées par la communauté (≥ 10 avis positifs avec ratio ≥ 75 %), proposées en abonnement unitaire transparent à **15,00 €/an** (**10 €** pour le créateur, **5 €** pour Alphabette — sans formule groupée).
 
 ## Principes fondamentaux
 - **Zero-Knowledge côté applications** : les données personnelles créées dans les apps restent stockées localement sur l'appareil de l'utilisateur (`localStorage` / `IndexedDB`) avec export/import `.json` chiffré.

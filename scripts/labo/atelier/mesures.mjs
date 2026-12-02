@@ -97,7 +97,7 @@ export function mesurerPage() {
     return res;
   };
   const avecTexte = tous.filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length >= 2) && visible(e)).slice(0, 400);
-  let cMesures = 0, cOk = 0; const faibles = []; let petitesPolices = 0; const exemplesPolices = [];
+  let cMesures = 0, cOk = 0, cAaa = 0; const faibles = []; let petitesPolices = 0; const exemplesPolices = [];
   for (const e of avecTexte) {
     const s = style(e);
     const taille = parseFloat(s.fontSize);
@@ -110,6 +110,7 @@ export function mesurerPage() {
     const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
     const grand = taille >= 24 || (taille >= 18.66 && Number(s.fontWeight) >= 700);
     cMesures++;
+    if (ratio >= (grand ? 4.5 : 7)) cAaa++; // WCAG AAA (critère 1.4.6) : 7:1 pour le texte courant, 4,5:1 pour les grands textes
     if (ratio >= (grand ? 3 : 4.5)) cOk++;
     else if (faibles.length < 5) faibles.push(`${decrire(e)} (${ratio.toFixed(1)}:1)`);
   }
@@ -122,7 +123,7 @@ export function mesurerPage() {
   const sansEtiquette = champs.filter((e) => !(e.labels && e.labels.length) && !e.getAttribute('aria-label') && !e.getAttribute('aria-labelledby') && !e.getAttribute('title'));
   const interrupteurTheme = interactifs.some((e) => /(nuit|sombre|jour|clair|thème|theme|dark|light|☀|🌙|☾)/i.test(`${e.textContent} ${e.getAttribute('aria-label') ?? ''} ${e.getAttribute('title') ?? ''}`));
   const opticien = {
-    cMesures, cOk, faibles, petitesPolices, exemplesPolices,
+    cMesures, cOk, cAaa, faibles, petitesPolices, exemplesPolices,
     imagesSansAlt: imagesSansAlt.slice(0, 5), nbImagesSansAlt: imagesSansAlt.length,
     sansNom: sansNom.slice(0, 5).map(decrire), nbSansNom: sansNom.length,
     sansEtiquette: sansEtiquette.slice(0, 5).map(decrire), nbSansEtiquette: sansEtiquette.length,

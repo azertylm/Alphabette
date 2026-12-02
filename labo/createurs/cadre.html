@@ -49,6 +49,7 @@
   <header class="barre">
     <a href="/" aria-label="Retour au Laboratoire Alphabette">←</a>
     <div class="titre"><strong>{{NOM}}</strong><span>par {{CREATEUR}} · Collectif Alphabette</span></div>
+    <a href="/#idees" aria-label="Laboratoire d’Octet : tester et proposer des idées"><img src="/assets/octet/octet-icone.webp" alt="" width="28" height="28" style="border-radius:999px;background:#fffaf0"></a>
     <button type="button" id="b-infos" aria-expanded="false" aria-controls="infos" aria-label="Informations sur cette application">ⓘ</button>
     <button type="button" id="b-signaler">⚑ Signaler</button>
   </header>
@@ -103,7 +104,26 @@
     cadre.setAttribute('allow', 'clipboard-write; fullscreen');
     cadre.name = MARQUE + (garde || '{}');
     cadre.src = 'app/index.html';
-    document.body.appendChild(cadre);
+    // Poste de pilotage : une appli suspendue n'est pas chargée ; une bannière de maintenance s'affiche au-dessus.
+    var lance = false;
+    function lancer(etat) {
+      if (lance) return; lance = true;
+      var x = etat && etat[APP.id];
+      if (x && x.suspendue) {
+        var m = document.createElement('p');
+        m.setAttribute('role', 'alert'); m.style.cssText = 'font:20px/1.5 system-ui,sans-serif;padding:24px;max-width:36rem;margin:2rem auto';
+        m.textContent = 'Cette application est temporairement suspendue par l\u2019équipe d\u2019Alphabette.';
+        document.body.appendChild(m); return;
+      }
+      if (x && x.bandeau) {
+        var b = document.createElement('p'); b.setAttribute('role', 'status');
+        b.style.cssText = 'margin:0;padding:10px 14px;background:#fef3c7;color:#451a03;font:700 16px/1.4 system-ui,sans-serif';
+        b.textContent = x.bandeau; document.body.insertBefore(b, document.body.firstChild);
+      }
+      document.body.appendChild(cadre);
+    }
+    try { fetch('/api/pilotage.php?etat=1', { credentials: 'omit' }).then(function (r) { return r.json(); }).then(lancer).catch(function () { lancer(null); }); } catch (e) { lancer(null); }
+    setTimeout(function () { lancer(null); }, 2000);
     window.addEventListener('message', function (e) {
       if (e.source !== cadre.contentWindow || !e.data || e.data.type !== 'ab-coffre') return;
       try {

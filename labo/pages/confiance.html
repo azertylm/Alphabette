@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preuve de confiance · Alphabette</title>
+<meta name="description" content="Hébergement européen, modèle économique sans publicité, et un inspecteur en direct de ce qui est stocké sur votre appareil. Vérifiez par vous-même.">
+<meta property="og:title" content="Preuve de confiance · Alphabette"><meta property="og:locale" content="fr_FR"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/pages.css">
+<style>
+ body{background:#fffaf0;color:#1c1917}
+ main{max-width:46rem;margin:0 auto;padding:1rem}
+ h1{font-size:1.9rem}h2{margin-top:2rem}
+ button{min-height:48px;min-width:48px;font:inherit;font-weight:800;padding:.4rem 1rem;border-radius:.8rem;border:2px solid #0f766e;background:#0f766e;color:#fff;cursor:pointer}
+ button.secondaire{background:#fff;color:#0f5f58}
+ :focus-visible{outline:3px solid #6d28d9;outline-offset:2px}
+ table{width:100%;border-collapse:collapse}td,th{border:1px solid #cbbf9f;padding:.5rem;text-align:left;vertical-align:top;word-break:break-word}
+ code{background:#f3e6c8;padding:0 .3rem;border-radius:.3rem}
+ .ligne{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+ #etat{font-weight:700;min-height:1.5em}
+</style>
+</head>
+<body>
+<script src="/assets/alphabette-barre.js" data-cle="confiance" data-nom="Preuve de confiance" data-sous-titre="Vérifiez par vous-même" data-accent="#0f766e" data-masquer="defilement"></script>
+<main id="contenu">
+  <p><a href="/">← Alphabette</a></p>
+  <h1>🛡️ Preuve de confiance</h1>
+  <div class="ligne"><button id="lire" type="button" aria-pressed="false">🔊 Écouter cette page</button></div>
+  <p>Quatre preuves que vous pouvez vérifier vous-même, sans nous croire sur parole.</p>
+
+  <h2>1. Hébergement européen</h2>
+  <p>Les sites sont hébergés chez <strong>OVHcloud</strong>, en France. Quand une intelligence artificielle est utile, nous privilégions les modèles européens comme <strong>Mistral AI</strong>.</p>
+
+  <h2>2. Un modèle économique limpide</h2>
+  <p>Zéro publicité. Zéro revente de données. Aucune formule groupée imposée : l'accès libre reste possible avec votre propre clé d'IA ; l'option « Confort » coûte 15 € par an et par application ; le soutien est volontaire. Ce sont les abonnements et les dons qui financent l'atelier, jamais vos données.</p>
+
+  <h2>3. Ce qui est stocké sur VOTRE appareil</h2>
+  <p>Voici, en direct, ce que ce site a rangé dans votre navigateur. Rien de tout cela n'est envoyé à qui que ce soit par cette page.</p>
+  <div id="etat" role="status" aria-live="polite"></div>
+  <div id="inspecteur" class="carte" aria-live="polite"></div>
+  <div class="ligne">
+    <button id="export" type="button" class="secondaire">Télécharger mes données locales (JSON)</button>
+    <button id="effacer" type="button">Tout effacer de cet appareil</button>
+  </div>
+
+  <h2>4. Vérifier par vous-même en 30 secondes</h2>
+  <ol>
+    <li>Sur ordinateur, appuyez sur <code>F12</code> (ou clic droit → « Inspecter »). Sur téléphone, utilisez un ordinateur pour cet essai.</li>
+    <li>Ouvrez l'onglet <strong>« Réseau »</strong>, puis rechargez la page.</li>
+    <li>Regardez la colonne « Domaine » : vous ne verrez que alphabette, jamais une régie publicitaire ni un courtier de données.</li>
+  </ol>
+  <p><a href="/confidentialite">Politique de confidentialité</a> · <a href="/mentions-legales">Mentions légales</a></p>
+</main>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i);};
+ var SENSIBLE=/(key|cle|clé|token|jeton|secret|password|mot.?de.?passe|apikey|api_key)/i;
+ var DICO=[
+  [/^ab_membre$|^alphabette\.membre$/,'Votre identifiant anonyme de membre (pour la communauté)'],
+  [/^ab_prefs|^alphabette\.prefs/,'Vos préférences d\'affichage (thème, grand texte, langue)'],
+  [/theme|density/i,'Thème jour/nuit et taille d\'affichage'],
+  [/openrouter_key/,'Votre clé OpenRouter (IA Débat)'],
+  [/cle-claude/,'Votre clé Claude'],
+  [/mode_acces/,'Le mode d\'accès choisi dans IA Débat'],
+  [/votee|vote/i,'Les idées pour lesquelles vous avez voté'],
+  [/pseudo/,'Votre pseudo'],
+  [/decouverte/,'Votre choix « Ne plus afficher » sur les encarts de découverte'],
+  [/^firebase|firebase/i,'Votre session de connexion (Info Perso, IA Débat, Révolution)']
+ ];
+ function decrire(k){for(var i=0;i<DICO.length;i++)if(DICO[i][0].test(k))return DICO[i][1];return 'Donnée d\'une application (préférence, favoris ou score)';}
+ function cases(){var l=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);l.push([k,localStorage.getItem(k)]);}}catch(e){}return l;}
+ function dessiner(){
+  var l=cases(),h='';
+  if(!l.length)h='<p>Aucune donnée locale pour le moment.</p>';
+  else{h='<table><thead><tr><th>Ce que c\'est</th><th>Clé</th><th>Valeur</th></tr></thead><tbody>';
+   l.forEach(function(x,i){var sens=SENSIBLE.test(x[0]);var v=String(x[1]).slice(0,120);
+    h+='<tr><td>'+esc(decrire(x[0]))+'</td><td><code>'+esc(x[0])+'</code></td><td>'+(sens?'<span id="v'+i+'" data-m="1">•••••• (masqué)</span> <button type="button" class="secondaire" data-i="'+i+'" aria-label="Afficher ou masquer la valeur de '+esc(x[0])+'">Afficher / Masquer</button>':esc(v))+'</td></tr>';});
+   h+='</tbody></table>';}
+  $('inspecteur').innerHTML=h;
+  document.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var s=$('v'+b.dataset.i),i=+b.dataset.i;if(s.dataset.m==='1'){s.textContent=String(l[i][1]).slice(0,120);s.dataset.m='0';}else{s.textContent='•••••• (masqué)';s.dataset.m='1';}};});
+  if(indexedDB&&indexedDB.databases)indexedDB.databases().then(function(d){if(d&&d.length)$('etat').textContent='Bases du navigateur (IndexedDB) présentes : '+d.map(function(x){return x.name;}).join(', ')+'.';else $('etat').textContent='';}).catch(function(){});
+ }
+ function esc(t){var d=document.createElement('div');d.textContent=String(t);return d.innerHTML;}
+ $('export').onclick=function(){var o={};cases().forEach(function(x){o[x[0]]=x[1];});var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({genere_le:new Date().toISOString(),site:location.origin,localStorage:o},null,2)],{type:'application/json'}));a.download='mes-donnees-locales-alphabette.json';a.click();$('etat').textContent='Fichier téléchargé. Attention : il peut contenir vos clés personnelles, gardez-le pour vous.';};
+ $('effacer').onclick=function(){
+  if(!window.confirm('Effacer toutes les données de ce site sur cet appareil (préférences, clés, favoris, connexion) ? Cette action est définitive.'))return;
+  try{localStorage.clear();sessionStorage.clear();}catch(e){}
+  var fin=function(){dessiner();$('etat').textContent='Tout a été effacé de cet appareil.';};
+  if(indexedDB&&indexedDB.databases)indexedDB.databases().then(function(d){return Promise.all((d||[]).map(function(x){return new Promise(function(r){var q=indexedDB.deleteDatabase(x.name);q.onsuccess=q.onerror=q.onblocked=function(){r();};});}));}).then(fin).catch(fin);else fin();};
+ $('lire').onclick=function(){var A=window.alphabetteAudio;if(!A){$('etat').textContent='La lecture à voix haute est en cours de chargement, réessayez.';return;}A.basculer($('contenu').innerText,'confiance');};
+ dessiner();
+})();
+</script>
+</body>
+</html>

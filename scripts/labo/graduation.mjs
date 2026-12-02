@@ -10,70 +10,65 @@
  *         qu'après la fusion, sur ordre explicite de Valentin.
  *         Avant tout, l'Agent Gardien (gardien.mjs) audite l'appli : une régression bloque le transfert.
  *
- * Conditions (cahier des charges de Valentin) :
- *   1. note moyenne ≥ 4,5/5 ;
- *   2. au moins 20 avis vérifiés (notes humaines, ni robot, ni rejetées) ;
- *   3. 0 bug critique ouvert, et aucun ouvert ces 7 derniers jours (erreur JavaScript jointe, plus de 5 « +1 »,
- *      ou anomalie critique de l'Agent Chaos de la dernière nuit).
+ * Conditions (gouvernance : data/labo/gouvernance.json, calculées par scripts/labo/gouvernance.mjs) :
+ *   1. statut « validée » = stabilité (0 bug critique ouvert ni récent, 0 erreur JavaScript, contrôles de l'Atelier réussis)
+ *      + accessibilité WCAG AAA mesurée + 10 avis positifs vérifiés avec 75 % d'avis positifs ;
+ *   2. plus strict, conservé de l'Agent de Graduation : note moyenne ≥ 4,5/5 et au moins 20 avis vérifiés (« transfert_fr »).
  * Au pré-rendu (scripts/labo/seo.mjs), la note et le nombre d'avis enregistrés ici alimentent le JSON-LD.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { applicationsDuLabo, chargerConfig, chargerContexte, conditionsTransfert, evaluer, peutAllerSurFr } from './gouvernance.mjs';
 
 const lireJson = (p, d) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return d; } };
 const ecrireJson = (p, d) => writeFileSync(p, JSON.stringify(d, null, 2) + '\n');
 const [commande, ...args] = process.argv.slice(2);
 
-const NOTE_MIN = 4.5, AVIS_MIN = 20, JOURS_CALME = 7;
-const OUVERTS = ['pending', 'approved_auto', 'needs_human_review'];
-const CHAOS_CRITIQUE = ['exception', 'promesse_rejetee', 'ecran_blanc', 'pwa_hors_ligne'];
+const CONFIG = chargerConfig();
+if (!CONFIG) { console.error('Configuration de gouvernance introuvable : data/labo/gouvernance.json'); process.exit(2); }
+const JOURS_CALME = CONFIG.criteres.stabilite.jours_sans_bug_critique;
 
-function bilan(appId, feedbacks, decisions, chaos) {
-  const statut = (a) => decisions[a.id]?.status ?? a.status ?? 'pending';
-  const humains = feedbacks.filter((a) => a.app_id === appId && a.source !== 'agent_chaos' && statut(a) !== 'rejected');
-  const notes = humains.map((a) => a.rating).filter(Number.isInteger);
-  const moyenne = notes.length ? Math.round((notes.reduce((s, n) => s + n, 0) / notes.length) * 100) / 100 : null;
-  const il7j = Date.now() - JOURS_CALME * 86400 * 1000;
-  const critique = (a) => a.category === 'Bug' && a.classement !== 'incident_api_tiers' && ((a.telemetry?.console_errors?.length ?? 0) > 0 || a.upvotes > 5 || a.source === 'agent_chaos');
-  const bugsOuverts = feedbacks.filter((a) => a.app_id === appId && critique(a) && OUVERTS.includes(statut(a)));
-  const bugsRecents = feedbacks.filter((a) => a.app_id === appId && critique(a) && statut(a) !== 'rejected' && Date.parse(a.timestamp) > il7j);
-  const chaosCritiques = (chaos.apps ?? []).find((x) => x.app_id === appId)?.anomalies?.filter((a) => CHAOS_CRITIQUE.includes(a.type)) ?? [];
+/** Bilan d'une appli : les conditions de transfert, toutes issues de la gouvernance (aucun seuil écrit en dur ici). */
+function bilan(app, ctx) {
+  const ev = evaluer(app, ctx, CONFIG);
+  const t = conditionsTransfert(ev, CONFIG);
+  const m = ev.criteres.communaute.mesure;
   const conditions = {
-    note: { ok: moyenne !== null && moyenne >= NOTE_MIN, valeur: moyenne, seuil: NOTE_MIN },
-    avis: { ok: notes.length >= AVIS_MIN, valeur: notes.length, seuil: AVIS_MIN },
-    stabilite: { ok: !bugsOuverts.length && !bugsRecents.length && !chaosCritiques.length, bugs_ouverts: bugsOuverts.map((a) => a.id), bugs_7_jours: bugsRecents.map((a) => a.id), chaos: chaosCritiques.map((a) => a.ticket) },
+    proprietaire: { ok: ev.proprietaire, auteur: ev.auteur },
+    statut: t.statut,
+    note: t.note,
+    avis: t.avis,
+    stabilite: ev.criteres.stabilite,
+    accessibilite: ev.criteres.accessibilite,
+    communaute: ev.criteres.communaute,
   };
-  return { moyenne, avis: notes.length, conditions, eligible: Object.values(conditions).every((c) => c.ok) };
+  const verrou = peutAllerSurFr(ev, CONFIG);
+  return { moyenne: m.moyenne, avis: m.avis, positifs: m.positifs, conditions, raisons: verrou.raisons, evaluation: ev, eligible: verrou.ok && t.note.ok && t.avis.ok };
 }
 
 if (commande === 'eligibles') {
-  const { feedbacks = [] } = lireJson(args[0] ?? '/tmp/feedbacks.json', {});
-  const chaos = lireJson(args[1] ?? '/tmp/chaos.json', { apps: [] });
-  const { decisions = {} } = lireJson('data/labo/decisions.json', {});
-  const { apps = [] } = lireJson('data/apps-registry.json', {});
-  const resultats = apps
+  const ctx = chargerContexte({ feedbacks: args[0] ?? '/tmp/feedbacks.json', chaos: args[1] ?? '/tmp/chaos.json' });
+  const resultats = applicationsDuLabo()
     .filter((a) => a.status === 'actif' && !a.vitrine)
-    .map((a) => ({ app_id: a.id, nom: a.name, ...bilan(a.id, feedbacks, decisions, chaos) }));
+    .map((a) => { const b = bilan(a, ctx); return { app_id: a.id, nom: a.name, statut: b.evaluation.statut, proprietaire: b.evaluation.proprietaire, ...b }; });
   const prets = resultats.filter((r) => r.eligible);
   console.log(JSON.stringify({
     genere_le: new Date().toISOString(),
-    criteres: { note_min: NOTE_MIN, avis_min: AVIS_MIN, jours_sans_bug_critique: JOURS_CALME },
+    criteres: { note_min: CONFIG.transfert_fr.note_moyenne_min, avis_min: CONFIG.transfert_fr.avis_verifies_min, avis_positifs_min: CONFIG.criteres.communaute.avis_positifs_min, jours_sans_bug_critique: JOURS_CALME, wcag: 'AAA' },
     eligibles: prets.map((r) => r.app_id),
-    messages: prets.map((r) => `🚀 ${r.nom} a atteint ${String(r.moyenne).replace('.', ',')}/5 sur ${r.avis} avis vérifiés, 0 bug critique depuis ${JOURS_CALME} jours sur alphabette.eu. Elle semble prête pour la production. Veux-tu que je la transfère sur alphabette.fr ?`),
-    apps: resultats,
+    messages: prets.map((r) => `🚀 ${r.nom} est « validée » : stable, accessible (WCAG AAA) et approuvée par la communauté — ${String(r.moyenne).replace('.', ',')}/5 sur ${r.avis} avis vérifiés, 0 bug critique depuis ${JOURS_CALME} jours sur alphabette.eu. Veux-tu que je la transfère sur alphabette.fr ?`),
+    apps: resultats.map(({ evaluation, ...r }) => r),
   }, null, 2));
 } else if (commande === 'preparer') {
   const [appId, fichier = '/tmp/feedbacks.json'] = args;
-  const { feedbacks = [] } = lireJson(fichier, {});
-  const { decisions = {} } = lireJson('data/labo/decisions.json', {});
-  const chaos = lireJson('/tmp/chaos.json', { apps: [] });
+  const ctx = chargerContexte({ feedbacks: fichier, chaos: '/tmp/chaos.json' });
   const registre = lireJson('data/apps-registry.json', { apps: [] });
   const sources = lireJson('data/apps-sources.json', { apps: {} });
   const app = registre.apps.find((a) => a.id === appId);
   if (!app) throw new Error(`Appli inconnue : ${appId}`);
-  const b = bilan(appId, feedbacks, decisions, chaos);
+  const b = bilan(app, ctx);
   if (!b.eligible && !process.argv.includes('--forcer-sur-ordre-de-valentin')) {
-    console.error(`${app.name} ne remplit pas les conditions :`, JSON.stringify(b.conditions));
+    console.error(`${app.name} ne remplit pas les conditions :`, JSON.stringify(Object.fromEntries(Object.entries(b.conditions).filter(([, c]) => !c.ok))));
     process.exit(2);
   }
   // Agent Gardien Ergonomie & Sobriété : passe obligatoire, sans contournement possible.
@@ -131,7 +126,7 @@ if (commande === 'eligibles') {
   app.certifie = { date: date.slice(0, 10), moyenne: b.moyenne, avis: b.avis };
   ecrireJson('data/apps-registry.json', registre);
   const grad = lireJson('data/labo/graduation.json', { apps: {} });
-  grad.apps[appId] = { date, moyenne: b.moyenne, avis: b.avis, version, conditions: b.conditions };
+  grad.apps[appId] = { date, moyenne: b.moyenne, avis: b.avis, positifs: b.positifs, version, statut: b.evaluation.statut, conditions: b.conditions };
   ecrireJson('data/labo/graduation.json', grad);
   console.log(JSON.stringify({ app_id: appId, nom: app.name, version, moyenne: b.moyenne, avis: b.avis, prochaine_etape: 'Pull Request du hub « Graduation : <appli> » — fusion seulement sur ordre explicite de Valentin.' }, null, 2));
 } else {

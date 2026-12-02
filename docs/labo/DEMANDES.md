@@ -3,6 +3,154 @@
 Écrites par le cycle du laboratoire (`/cycle-labo`) : demandes de Niveau 2 et propositions de transfert vers
 alphabette.fr. Réponse dans n'importe quelle conversation : « oui pour fb_… » ou « non pour fb_… (raison) ».
 
+## 30/11/2026 — Passage quotidien : la barre commune déborde depuis le bouton « Partager » (correctif prêt, ton ordre), 5 corrections faites
+
+### ⏳ Attend ton ordre — Barre commune : les 6 boutons sortent de l'écran (16 anomalies de l'Agent Chaos)
+- **Résumé** : depuis l'ajout du bouton « Partager » (29/11), la barre du haut dépasse de 3 px à 280 px sur 16 pages
+  du Laboratoire. En mode BIG c'est bien pire : jusqu'à 71 px en « Grande » à 280 px, 31 px à 320 px, 41 px à 360 px.
+  La bulle d'Octet sort aussi de l'écran en BIG (c'est l'anomalie d'Info Perso, appli en pause, non touchée).
+- **Mon avis critique** : vrai défaut, et il touche d'abord les personnes qui agrandissent le texte (BIG), notre
+  public prioritaire. La cause : les règles de « petit écran » ne voient pas le zoom BIG. Le correctif mesure la place
+  réelle de la barre ; les boutons restent assez grands au doigt (le zoom les agrandit). Cette barre sert aussi
+  alphabette.fr : je ne publie pas sans toi.
+- **Ce que j'ai fait** : correctif préparé et testé (0 débordement de 280 à 600 px dans les 3 tailles BIG, menu ⋯,
+  fenêtre Partager et masquage au défilement vérifiés), validé par qa-verifier :
+  [docs/labo/correctifs/](https://github.com/azertylm/alphabette/tree/main/docs/labo/correctifs).
+  **Pour l'appliquer, dis-moi : « OK pour appliquer le correctif de la barre commune du 30/11 ».**
+
+### ✅ Fait — Bon Plan : la fenêtre « Réglages » tient dans l'écran (Agent Chaos, Niveau 1)
+- **Résumé** : à 280 et 320 px, le bouton « Enregistrer » de la clé IA sortait de l'écran, sans moyen de l'atteindre.
+- **Mon avis critique** : bloquant pour régler la clé sur un petit téléphone. Au passage, le service worker de Bon Plan
+  effaçait à chaque mise à jour le hors-ligne des autres applis d'alphabette.eu : corrigé aussi.
+- **Ce que j'ai fait** : bouton qui passe sous le champ ; [commit c3b7173](https://github.com/azertylm/bonplan-alphabette.fr/commit/c3b717378150c3227a67781508e51107de3b00fc),
+  [Bon Plan](https://alphabette.eu/apps/bonplan/). « OK pour publier » de qa-verifier.
+
+### ✅ Fait — Wikicom (copie du Laboratoire) : barre « Créateur de Pack » et fenêtres dans l'écran (Agent Chaos, Niveau 1)
+- **Résumé** : la barre du Créateur de Pack (340 px de large) était coupée des deux côtés sur téléphone ; les fenêtres
+  « Ajouter » et « Note » sortaient de l'écran en BIG.
+- **Mon avis critique** : 1re version refusée par qa-verifier (la barre cachée dépassait en bas de l'écran) ; la 2e est
+  bonne. Seule la copie d'alphabette.eu est changée ; Wikicom sur alphabette.fr reste figé.
+- **Ce que j'ai fait** : [Wikicom](https://alphabette.eu/wikicom/), dans le commit « Labo : cycle du 2026-11-30 » du hub.
+
+### ✅ Fait — Pollinisation : 3 applis installables ouvraient l'accueil du Labo au lieu de l'appli
+- **Résumé** : Goat, Révolution et Frigo-Placard avaient un manifeste en « / » : une fois installées depuis
+  alphabette.eu, elles s'ouvraient sur l'accueil du hub.
+- **Mon avis critique** : même famille de défaut que celui de Bon Plan (applis installables) ; correction sans risque,
+  identique à la racine d'un domaine propre.
+- **Ce que j'ai fait** : chemins en « ./ » ; [Goat 3ee079a](https://github.com/azertylm/goatchevretheking.alphabette.fr/commit/3ee079a1c0c880788463b07dd2c84a8d5ae09b23),
+  [Révolution 304ee8a](https://github.com/azertylm/revolution.alphabette.fr/commit/304ee8ad31a17c439fc4c5fe4317e6b0039b9c93),
+  [Frigo-Placard 573919e](https://github.com/azertylm/frigoplacard-alphabette.fr/commit/573919e1f8e20483bcb52f803a2f596e260f2b87).
+
+### Pour information
+- 0 avis nouveau à trier, 0 rejeté, 0 Niveau 2, aucune réponse nouvelle dans `autorisations.json`.
+- Repéré, pas encore corrigé : en BIG « Très grande » à 280-320 px, le contenu de quelques pages du hub dépasse
+  (Podcasts, Mémo-Méninges, Dico loufoque, Petits jeux, quiz Femmes / Gens extraordinaires). À reprendre au prochain passage.
+- Alerte « sauvegarde des avis arrêtée depuis 73 h » du Concierge : fausse alerte (le robot tourne, il n'y a juste
+  pas d'avis nouveau). Crédit OpenRouter toujours épuisé ([ajouter du crédit](https://openrouter.ai/settings/credits)).
+- alphabette.eu n'est pas joignable depuis la tâche planifiée : vérification en ligne par l'Agent Chaos de cette nuit.
+
+## 27/11/2026 (soir) — Passage quotidien : Orbit réparé en ligne, 2 corrections de l'Atelier qualité, rien n'attend ton ordre
+
+### ✅ Fait — Orbit : les 2 anomalies de l'Agent Chaos ont disparu en ligne
+- **Résumé** : le rapport de nuit montrait encore l'erreur « unsupported MIME type » et le bouton « Publier » qui sort de
+  l'écran à 320 px sur [alphabette.eu/orbit/](https://alphabette.eu/orbit/).
+- **Mon avis critique** : le correctif du 26/11 était juste, il n'était simplement pas encore en ligne : OVH bloquait la
+  publication. Le blocage est levé (publication confirmée à 19 h 22). Refaire le correctif aurait été inutile.
+- **Ce que j'ai fait** : relancé l'Agent Chaos sur le vrai site à 20 h 21 : **0 anomalie sur 29 applis**
+  ([journal](https://github.com/azertylm/Alphabette/actions/workflows/labo-chaos.yml)). Nouvelle règle dans
+  RULES_AND_MEMORY.md pour ne plus confondre « correctif raté » et « publication bloquée ».
+
+### ✅ Fait — Atelier qualité : 2 corrections (Niveau 1, « OK pour publier » de qa-verifier)
+- **Résumé** : Orbit empêchait de zoomer avec deux doigts ; dans Wikicom, la recherche et les champs du formulaire
+  d'ajout n'étaient pas annoncés par les lecteurs d'écran.
+- **Mon avis critique** : deux vrais freins pour les personnes qui voient mal, réglés sans rien changer à l'affichage.
+  Wikicom n'est corrigé que sur alphabette.eu : sa copie figée d'alphabette.fr n'est pas touchée.
+- **Ce que j'ai fait** : zoom autorisé sur [Orbit](https://alphabette.eu/orbit/) ; 12 champs nommés dans
+  [Wikicom](https://alphabette.eu/wikicom/). Contrôlé à 280 et 320 px : aucun défilement de côté.
+
+### Pour information
+- 0 avis nouveau à trier, 0 rejeté, 0 Niveau 2. Aucune appli éligible au passage vers .fr.
+- Les autres points « important » de l'Atelier viennent surtout de la barre commune (petits boutons « Faire un don »,
+  « BIG »…), qui sert aussi alphabette.fr : pas de retouche sans ton ordre. Info Perso (en pause) n'est pas touchée.
+- Toujours en attente de ton côté, sans urgence : crédit OpenRouter épuisé (le Mode Gratuit continue,
+  [ajouter du crédit](https://openrouter.ai/settings/credits)) ; certificat de proxilien.eu (ProxiLien en pause).
+- Signalements, propositions et boîte à idées : non relus ce passage (adresses illisibles depuis la tâche planifiée).
+
+## 27/11/2026 — Sur ta demande : de vraies actualités dans ALPHABETTE INFO ; Orbit n'est plus en pause
+
+### ✅ Fait — ALPHABETTE INFO montre les actualités du jour (avis fb_1795683657_7422, ta demande du 27/11)
+- **Résumé** : « les articles sont inventés, je veux vraiment de l'actualité, inspire-toi d'Info Perso […] surtout pour
+  les mécanismes ».
+- **Mon avis critique** : tu avais raison, retirer les fausses dates ne suffisait pas : la page restait vide de vraie
+  information. J'ai repris le mécanisme d'Info Perso, le plus sûr : les flux des médias sont lus au moment de la
+  publication du site (toutes les 3 heures), pas par le téléphone du visiteur. Rien n'est envoyé à un site tiers à
+  l'ouverture, et la page reste rapide. Limite : les nouvelles ont au plus 3 heures de retard. On ne montre que le
+  titre et le court résumé publiés par le média, avec le lien vers l'article complet chez lui.
+- **Ce que j'ai fait** : 15 flux de grands médias (franceinfo, Le Monde, Le Figaro, BFM TV, France 24, Futura,
+  Numerama), en 7 rubriques (Actualité, International, Économie, Science, Technologie, Culture,
+  Sport). Doublons retirés (le même sujet chez deux médias n'apparaît qu'une fois) et médias variés en tête. Les 16
+  articles inventés sont supprimés. Chaque article a son heure (« il y a 25 min ») ; un article enregistré reste lisible
+  quand il sort du fil ; tes propres flux restent dans « Mes flux ». « OK pour publier » de qa-verifier, 9 tests
+  automatiques. [Commit f91c1b8](https://github.com/azertylm/alphabette/commit/f91c1b853a1f693f2ee5e15b8e6fd7efecc64773).
+  Première lecture sur GitHub le 27/11 à 11 h 37 : 120 actualités, 14 flux sur 16 ; Les Échos (refus d'accès) et Le Parisien
+  (rien de lisible) remplacés par Le Monde Économie.
+
+### ✅ Fait — Orbit n'est plus en pause (ta décision du 27/11)
+- Ses défauts sur alphabette.eu se corrigeront désormais comme ceux des autres applis, sans attendre ton ordre
+  (CLAUDE.md, RULES_AND_MEMORY.md et les agents sont à jour).
+
+### ⚠️ À savoir — mise en ligne bloquée chez OVH depuis le 26/11 à 21 h 27
+- Les corrections d'Orbit et les vraies actualités sont prêtes sur GitHub, mais elles n'arriveront sur alphabette.eu
+  qu'après le déblocage d'OVH (ticket CS17244990, ouvert le 27/11 à 9 h 59). Rien à faire de ton côté en dehors du ticket.
+
+## 26/11/2026 — Passage quotidien : 1 avis corrigé, Orbit attend ton ordre
+
+### ✅ Fait — ALPHABETTE INFO : plus de fausse date de septembre (avis fb_1795683657_7422, +1)
+- **Résumé** : « Les infos date de septembre il faut corriger ça ».
+- **Mon avis critique** : avis juste. Sans flux d'actualités choisi, la page montre des articles d'exemple inventés, datés
+  de septembre, sous la date du jour : on croit à des nouvelles périmées. Le bandeau « exemples inventés » ne suffisait pas.
+  Je n'ai pas chargé de vraies actualités d'office : il faudrait appeler un service extérieur à chaque ouverture, sans
+  que le visiteur l'ait demandé. Pour avoir de vraies nouvelles, il suffit d'appuyer sur « Ajouter mes sources d'actualités ».
+- **Ce que j'ai fait** : les exemples n'affichent plus aucune date (liste, lecture, copie, impression). Les vrais flux
+  gardent la leur. « OK pour publier » de qa-verifier ; en ligne sur [alphabette.eu/info.html](https://alphabette.eu/info.html)
+  avec ce passage. alphabette.fr n'est pas touché : son adresse renvoie vers .eu.
+
+### ✅ FAIT le 26/11 sur ton ordre — Orbit corrigé (« Je t'autorise fais-le »)
+- **Résumé** : correctif ci-dessous appliqué, plus deux compléments : 1) le manifeste vise `/orbit/` : l'appli installée
+  ouvre Orbit (et plus l'accueil du Labo), ses icônes sont trouvées, le partage vers Orbit arrive dans Orbit ;
+  2) veto de qa-verifier, justifié : une fois son service worker actif, Orbit aurait vidé les fichiers hors ligne de
+  TOUTES les applis d'alphabette.eu (même adresse pour toutes) ; il ne vide plus que les siens.
+- **Mon avis critique** : le code principal d'Orbit vide encore tous les caches à 2 endroits ; je l'ai neutralisé depuis la
+  page sans toucher ce gros fichier. Si Orbit est reconstruit un jour, corriger ces 2 endroits à la source. Ce fichier
+  contient aussi des adresses e-mail en clair, dont la tienne (azertylm@…) : visibles par tout le monde.
+- **Ce que j'ai fait** : testé (aucun défilement de côté de 280 à 1280 px, plus d'erreur, appli installable sans erreur,
+  cache des autres applis conservé), « OK pour publier » de qa-verifier, publié sur [alphabette.eu/orbit/](https://alphabette.eu/orbit/).
+
+### (Préparé ce soir, appliqué ensuite) — Orbit : 2 anomalies de l'Agent Chaos (nuit du 26/11)
+- **Résumé** : sur [alphabette.eu/orbit/](https://alphabette.eu/orbit/), une erreur « unsupported MIME type » à chaque
+  ouverture, et le bouton « Publier » qui sort de l'écran sur petit téléphone (320 px et moins).
+- **Mon avis critique** : même erreur que le 19/11 sur 3 applis. Orbit v4, restauré hier, a été construit pour la racine
+  d'un site, alors qu'il vit dans `/orbit/`. Son manifeste vise aussi la racine : installé depuis .eu, il ouvrirait la page
+  d'accueil du Labo au lieu d'Orbit. Le correctif ne règle pas ce point. Orbit est en pause, donc je n'y ai pas touché.
+- **Ce que j'ai fait** : correctif prêt et testé (plus d'erreur, aucun défilement de côté à 280, 320, 360, 390 et 1280 px),
+  « OK pour publier » de qa-verifier : [orbit-service-worker-et-barre-etroite.patch](https://github.com/azertylm/alphabette/blob/main/docs/labo/correctifs/orbit-service-worker-et-barre-etroite.patch).
+  Phrase à me dire : « Applique le correctif orbit-service-worker-et-barre-etroite du Laboratoire et publie-le. »
+
+### Pour information
+- 0 avis rejeté, 0 Niveau 2. Aucune appli éligible au passage vers .fr.
+- Alerte « sauvegarde des avis arrêtée depuis 49 h » du Concierge : fausse alerte, le relevé a tourné avec succès
+  aujourd'hui à 4 h 45 et 18 h 17 ([journal](https://github.com/azertylm/Alphabette/actions/workflows/labo-avis.yml)).
+- Concierge : certificat HTTPS illisible pour proxilien.eu (ProxiLien est en pause). Pour le réparer : dans l'espace OVH,
+  Hébergement → Multisite, vérifier que proxilien.eu est rattaché avec le SSL activé.
+- Crédit OpenRouter toujours épuisé (Économe) : le Mode Gratuit continue. Pour relancer les débats Premium :
+  [ajouter du crédit](https://openrouter.ai/settings/credits).
+- Atelier qualité : pas de nouvelle correction ce passage (petits boutons et petits textes relevés surtout dans la barre
+  commune, qui touche aussi alphabette.fr). Signalements, propositions et boîte à idées : non relus ce passage
+  (adresses illisibles depuis la tâche planifiée).
+- Nouvelles applis de `data/apps-sources.json` (Radar, Curioz, Omnistat…) : cette session n'a pas eu l'accès en écriture
+  à leurs dépôts. Omnistat, la seule contrôlée cette nuit par l'Agent Chaos, n'avait pas d'anomalie ; les autres ne sont
+  pas encore dans sa ronde.
+
 ## 25/11/2026 — Passage quotidien : 2 avis, 4 corrections, correctif Sentinelle appliqué sur ton ordre
 
 ### ✅ FAIT le 25/11 sur ton ordre — Sentinelle : faux retrait d'Info Perso sur alphabette.fr

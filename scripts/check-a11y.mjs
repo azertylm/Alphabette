@@ -19,7 +19,7 @@ export function contraste(a, b) { const [x, y] = [lum(a), lum(b)].sort((m, n) =>
 // 1. Pages
 const dirPages = path.join(racine, 'labo', 'pages');
 // Pages du Lot 6 (les pages plus anciennes ont leurs propres contrôles).
-const PAGES = new Set(['aidant.html', 'idees.html', 'kits.html', 'presse.html', 'transfert.html']);
+const PAGES = new Set(['aidant.html', 'idees.html', 'kits.html', 'presse.html', 'transfert.html', 'passeport.html', 'evolutions.html']);
 for (const f of (await readdir(dirPages)).filter((n) => PAGES.has(n))) {
   const h = await readFile(path.join(dirPages, f), 'utf8');
   if (!/<html[^>]+lang="fr"/i.test(h)) ko(`${f} : <html lang="fr"> manquant`);

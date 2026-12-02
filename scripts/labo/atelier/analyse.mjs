@@ -254,12 +254,15 @@ export function analyser(m) {
     id: cible.id, nom, url: cible.url, ...(cible.url_app ? { url_app: cible.url_app } : {}),
     communaute: Boolean(cible.communaute), heberge: Boolean(cible.heberge), ...(cible.ref ? { ref: cible.ref } : {}),
     date: m.date ?? new Date().toISOString(),
-    scores, controle_technique: controle, note, apte,
+    scores, controle_technique: controle, note, apte, erreurs_js: erreurs.length,
     compte: { bloquant: bloquants.length, important: problemes.filter((x) => x.gravite === 'important').length, conseil: problemes.filter((x) => x.gravite === 'conseil').length },
     problemes,
     mesures: {
       poids_ko: totalKo, js_ko: jsKo, requetes: reseau.requetes.length, dom: p?.dom ?? null, ecoindex: eco.score, chargement_ms: duree,
       tiers, traceurs: (m.traceurs ?? []).map((t) => t.hote), contraste_ok_pct: Math.round(pContraste * 100),
+      // Conformité WCAG AAA mesurée (gouvernance .eu / .fr : data/labo/gouvernance.json, scripts/labo/gouvernance.mjs).
+      contraste_aaa_pct: p?.opticien?.cMesures && p.opticien.cAaa !== undefined ? Math.round((p.opticien.cAaa / p.opticien.cMesures) * 100) : null,
+      accessibilite: p ? { sans_alt: p.opticien.nbImagesSansAlt, sans_etiquette: p.opticien.nbSansEtiquette, sans_nom: p.opticien.nbSansNom, focus_visible: m.focus?.atteints >= 3 ? Math.round(ratioFocus * 100) / 100 : null } : null,
     },
     plume: p?.plume ?? null,
     temoin: m.temoin ? { capture: m.temoin.capture ?? null, changement: m.temoin.changement ?? null, blanc: estBlanche(m) } : null,

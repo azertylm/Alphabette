@@ -4,7 +4,8 @@ import type { EcosystemApp } from './apps';
 import { useShell } from './ShellContext';
 import { lireMembre, type Membre } from './membre';
 import { MeteoPastille } from './MeteoPastille';
-import { surLeLaboratoire } from './labo/confidentialite';
+import { cheminCourant, surLeLaboratoire } from './labo/confidentialite';
+import { ouvrirTiroirAvis } from './labo/tiroirAvis';
 
 /** L'inscription de ce navigateur, relue quand on revient sur l'onglet. */
 function useMembre(): Membre | null {
@@ -44,6 +45,7 @@ interface EcosystemBarProps {
 export function EcosystemBar({ app, hubUrl, apps }: EcosystemBarProps) {
   const { t, favoris, nouveautesNonVues, openPanel, openPayment } = useShell();
   const membre = useMembre();
+  const [octetOk, setOctetOk] = useState(true);
   const favorisApps = favoris
     .map((cle) => apps.find((a) => a.key === cle))
     .filter((a): a is EcosystemApp => Boolean(a));
@@ -57,7 +59,7 @@ export function EcosystemBar({ app, hubUrl, apps }: EcosystemBarProps) {
         aria-label={t('Aller sur alphabette.fr')}
       >
         <span className="ab-eco__brand-mark" aria-hidden="true">
-          α
+          <img src="/icons/logo.svg?v=2" alt="" width={24} height={24} decoding="async" />
         </span>
         <span>alphabette</span>
       </a>
@@ -79,9 +81,22 @@ export function EcosystemBar({ app, hubUrl, apps }: EcosystemBarProps) {
         data-ab-tip={t('Nouveautés')}
         aria-label={t('Nouveautés')}
       >
-        🆕
+        <span className="ab-new" aria-hidden="true">NEW</span>
         {nouveautesNonVues > 0 && <span className="ab-eco__point" aria-hidden="true" />}
       </button>
+
+      {/* Laboratoire d'Octet : depuis alphabette.fr il mène à alphabette.eu (tester et proposer des idées) ; sur .eu il ouvre la section d'idées. */}
+      <a
+        className={`ab-eco__icone ab-eco__labo${octetOk ? '' : ' ab-eco__labo--txt'}`}
+        href={surLeLaboratoire() ? '/#idees' : 'https://alphabette.eu/#idees'}
+        data-ab-tip={t('Laboratoire d’Octet : tester et proposer des idées')}
+        aria-label={t('Laboratoire d’Octet : tester et proposer des idées')}
+      >
+        {octetOk && (
+          <img className="ab-eco__octet" src="https://alphabette.fr/assets/octet/octet-icone.webp" alt="" width={28} height={28} decoding="async" aria-hidden="true" onError={() => setOctetOk(false)} />
+        )}
+        <span className="ab-eco__labo-txt">{t('Laboratoire')}</span>
+      </a>
 
       <nav className="ab-eco__favoris" aria-label={t('Mes favoris')}>
         {favorisApps.map((fav) =>
@@ -98,6 +113,20 @@ export function EcosystemBar({ app, hubUrl, apps }: EcosystemBarProps) {
       </nav>
 
       <div className="ab-eco__right">
+        {/* « 💬 Avis » : uniquement sur alphabette.eu (jamais sur .fr), pendant ou juste après le test d'une appli (pas sur la page d'accueil du hub). */}
+        {surLeLaboratoire() && app.key !== 'alphabette' && (
+          <button
+            type="button"
+            className="ab-eco__avis"
+            title={t('Donner mon avis en 10 secondes')}
+            aria-label={t('Donner mon avis en 10 secondes')}
+            aria-haspopup="dialog"
+            onClick={() => ouvrirTiroirAvis({ appId: app.key, nom: app.name, chemin: cheminCourant() })}
+          >
+            <span aria-hidden="true">💬</span>
+            <span className="ab-eco__avis-txt">Avis</span>
+          </button>
+        )}
         {/* Météo du Labo : uniquement sur alphabette.eu (jamais sur alphabette.fr). */}
         {surLeLaboratoire() && <MeteoPastille />}
         {membre ? (

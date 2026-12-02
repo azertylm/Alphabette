@@ -8,6 +8,7 @@
  * laboratoire (RULES_AND_MEMORY.md) : décisions, évolutions, maturité, bêtas.
  */
 
+import { memoriserAvisEnvoye } from '@alphabette/shell';
 import { cheminCourant, contexteTechnique, nettoyerTexte } from '@alphabette/shell';
 
 /** Vrai sur alphabette.eu (ou avec ?labo pour un essai en local). */
@@ -127,6 +128,29 @@ function ecrireLimites(l: Limites) {
 
 export const AVIS_PAR_JOUR = 3;
 export const avisRestants = (appId: string) => AVIS_PAR_JOUR - (lireLimites().avis[appId] ?? 0);
+
+/* ---------- Anti-spam invisible (boîte à avis) : délai humain et anti-rafale, tout reste sur l'appareil ---------- */
+/** En dessous de ce délai après l'ouverture du formulaire, l'envoi est ignoré en silence (un humain n'écrit pas aussi vite). */
+export const DELAI_HUMAIN_MS = 2000;
+/** Anti-rafale : au plus 3 avis par heure et par appareil (toutes applis confondues). */
+export const AVIS_PAR_HEURE = 3;
+const CLE_AVIS_HEURE = 'labo_avis_heure';
+const avisDeLHeure = (): number[] => {
+  try {
+    const l = JSON.parse(localStorage.getItem(CLE_AVIS_HEURE) || '[]');
+    return Array.isArray(l) ? l.filter((t) => typeof t === 'number' && Date.now() - t < 3600000) : [];
+  } catch {
+    return [];
+  }
+};
+export const avisCetteHeure = () => avisDeLHeure().length;
+export const noterAvisHeure = () => {
+  try {
+    localStorage.setItem(CLE_AVIS_HEURE, JSON.stringify([...avisDeLHeure(), Date.now()]));
+  } catch {
+    /* navigation privée : le serveur limite aussi */
+  }
+};
 export const dejaPlus1 = (id: string) => lireLimites().plus1.includes(id);
 export const dejaVoteAb = (appId: string) => lireLimites().ab.includes(appId);
 
@@ -169,6 +193,7 @@ export interface NouvelAvis {
 export async function envoyerAvis(avis: NouvelAvis) {
   const { chemin, ...reste } = avis;
   const res = await envoyer<{ ok: true; id: string }>({ action: 'avis', source: 'formulaire', ...reste, pseudo: reste.pseudo?.trim() || undefined, incident_api: reste.incident_api ? { fournisseur: reste.incident_api.de, type: reste.incident_api.type, statut: reste.incident_api.statut } : undefined, comment: nettoyerTexte(reste.comment, 1000), telemetry: telemetrie(chemin) });
+  memoriserAvisEnvoye(res.id, avis.app_id);
   const l = lireLimites();
   l.avis[avis.app_id] = (l.avis[avis.app_id] ?? 0) + 1;
   ecrireLimites(l);
@@ -200,6 +225,17 @@ export function ilYa(date: string): string {
   if (s < 86400) return `il y a ${Math.round(s / 3600)} h`;
   const j = Math.round(s / 86400);
   return j < 31 ? `il y a ${j} jour${j > 1 ? 's' : ''}` : `le ${new Date(t).toLocaleDateString('fr-FR')}`;
+}
+
+/** Version courte de ilYa pour les lignes compactes : « 5 j », « 3 h », « 12 min » (sinon la date). */
+export function ilYaCourt(date: string): string {
+  const t = new Date(date).getTime();
+  if (!Number.isFinite(t)) return '';
+  const s = Math.max(0, (Date.now() - t) / 1000);
+  if (s < 3600) return `${Math.max(1, Math.round(s / 60))} min`;
+  if (s < 86400) return `${Math.round(s / 3600)} h`;
+  const j = Math.round(s / 86400);
+  return j < 31 ? `${j} j` : new Date(t).toLocaleDateString('fr-FR');
 }
 
 /** Notes de version « citoyennes » pour la vitrine .fr (vides tant qu'aucune mise à jour n'est passée). */
@@ -343,4 +379,35 @@ export function titreHonneur(n: number): { titre: string; icone: string } {
   if (n >= 5) return { titre: 'Dompteur de bugs', icone: '🦁' };
   if (n >= 3) return { titre: 'Voix du labo', icone: '📣' };
   return { titre: 'Œil de lynx', icone: '👁️' };
+}
+
+/* ---------- Gouvernance .eu / .fr : statuts et critères (alphabette.eu) ---------- */
+
+export type StatutGouvernance = 'incubation' | 'test_communautaire' | 'validee';
+export interface CritereGouvernance { ok: boolean; manque: string[]; mesure?: Record<string, unknown> | null }
+export interface FicheGouvernance {
+  id: string; nom: string; statut: StatutGouvernance; proprietaire: boolean; auteur: string;
+  destination: 'eu' | 'fr_possible'; sur_fr: boolean; regression: boolean;
+  badge: { libelle: string; emoji: string } | null;
+  criteres: { stabilite: CritereGouvernance; accessibilite: CritereGouvernance; communaute: CritereGouvernance };
+  prochaine_etape: string | string[];
+}
+export interface DonneesGouvernance {
+  regle: { titre: string; texte: string };
+  statuts: { id: StatutGouvernance; libelle: string; emoji: string; phrase: string }[];
+  criteres: Record<string, { libelle: string; explication: string }>;
+  apps: Record<string, FicheGouvernance>;
+}
+
+/** statuts.json (scripts/labo/gouvernance.mjs, chaque nuit). Absent ou illisible → null : l'ancien affichage « En test » reste. */
+export async function chargerGouvernance(): Promise<DonneesGouvernance | null> {
+  try {
+    const r = await fetch('/api/labo/statuts.json', { cache: 'no-cache' });
+    if (!r.ok) return null;
+    const d = (await r.json()) as Partial<DonneesGouvernance>;
+    if (!d.apps || !d.statuts || !d.criteres || !d.regle) return null;
+    return { regle: d.regle, statuts: d.statuts, criteres: d.criteres, apps: d.apps };
+  } catch {
+    return null;
+  }
 }

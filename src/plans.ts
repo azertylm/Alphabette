@@ -2,7 +2,8 @@ import type { PlanType } from './types';
 
 /**
  * Tarification officielle de l'écosystème alphabette.fr : UN seul prix, 15 €/an par application
- * (10 € créateur / 5 € Alphabette). Aucun bouquet, aucun prorata (CLAUDE.md).
+ * (10 € créateur / 5 € Alphabette), aucun prorata (CLAUDE.md). Les quatre offres sont décrites
+ * dans `packages/shell/src/offres.ts`.
  *
  * Source de vérité côté hub : `/api/config.json` (voir `server.ts`). Ces valeurs
  * en sont le reflet côté vitrine, pour les libellés et les simulations.
@@ -18,22 +19,22 @@ export const PRICES = {
 export type PlanTier = 'trial' | 'app' | 'ecosystem' | 'pro' | 'free';
 
 /**
- * Palier commercial d'un plan. Les identifiants historiques (single_byok,
- * single_managed, bouquet_byok, bouquet_integral, alphabette_pass, single_app)
- * sont traduits vers les paliers actuels : un profil enregistré avant la bascule
- * tarifaire continue de fonctionner sans migration de données.
+ * Relit un plan enregistré dans le navigateur ou renvoyé par un serveur.
+ * Les valeurs actuelles sont gardées ; « single… » (anciens profils d'une seule appli) devient `app` ;
+ * tout le reste redevient un simple essai : on n'accorde jamais un accès que l'on ne reconnaît pas.
  */
+export function migrerPlan(brut: unknown): PlanType {
+  if (typeof brut !== 'string') return 'trial_7d';
+  if (brut === 'trial_7d' || brut === 'app' || brut === 'ecosystem' || brut === 'pilot_free' || brut === 'pro_b2b') return brut;
+  return brut.startsWith('single') ? 'app' : 'trial_7d';
+}
+
+/** Palier commercial d'un plan. */
 export function planTier(plan: PlanType): PlanTier {
-  switch (plan) {
+  switch (migrerPlan(plan)) {
     case 'ecosystem':
-    case 'alphabette_pass':
-    case 'bouquet_integral':
-    case 'bouquet_byok':
       return 'ecosystem';
     case 'app':
-    case 'single_app':
-    case 'single_byok':
-    case 'single_managed':
       return 'app';
     case 'pro_b2b':
       return 'pro';

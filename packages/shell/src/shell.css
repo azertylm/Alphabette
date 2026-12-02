@@ -115,14 +115,14 @@ html[data-ab-theme='nuit'] .ab-shell {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.25rem;
-  height: 1.25rem;
-  border-radius: 999px;
-  background: var(--ab-accent);
-  color: #fff;
-  font-size: 0.7rem;
-  font-weight: 900;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: transparent;
+  flex: none;
 }
+.ab-eco__brand-mark img { display: block; width: 100%; height: 100%; }
 
 .ab-eco__sites {
   display: flex;
@@ -886,7 +886,7 @@ html[data-ab-theme='nuit'] .ab-don-carte > .ab-etiquette {
   opacity: 0.92;
 }
 .ab-eco__logo:hover { opacity: 1; text-decoration: underline; }
-.ab-eco__logo .ab-eco__brand-mark { width: 1rem; height: 1rem; font-size: 0.6rem; }
+.ab-eco__logo .ab-eco__brand-mark { width: 20px; height: 20px; }
 .ab-eco__icone {
   position: relative;
   display: inline-flex;
@@ -905,7 +905,20 @@ html[data-ab-theme='nuit'] .ab-don-carte > .ab-etiquette {
   cursor: pointer;
 }
 .ab-eco__icone:hover { background: color-mix(in srgb, #fff 24%, transparent); }
+.ab-eco__labo { text-decoration: none; gap: 0.3rem; font-size: 0.9rem; font-weight: 700; padding: 0 0.6rem; }
+.ab-eco__octet { flex: 0 0 auto; display: block; width: 30px; height: 30px; min-width: 30px; aspect-ratio: 1 / 1; border-radius: 999px; background: #fffaf0; object-fit: cover; object-position: center top; }
+.ab-eco__labo:not(.ab-eco__labo--txt) { padding: 0 6px; }
+.ab-eco__labo-txt { display: none; }
+@media (min-width: 760px) { .ab-eco__labo-txt { display: inline; } }
+.ab-eco__labo--txt .ab-eco__labo-txt { display: inline; }
 .ab-eco__icone:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* « 💬 Avis » (alphabette.eu seulement) : pastille jaune, encre foncée sur jaune = 14:1, cible de 32 px au moins. */
+.ab-eco__avis {
+  flex: none; display: inline-flex; align-items: center; gap: 0.25rem; height: 2rem; padding: 0 0.6rem; border: 0; border-radius: 999px;
+  background: #fde047; color: #0b1220; font: inherit; font-size: 0.85rem; font-weight: 800; line-height: 1; cursor: pointer; white-space: nowrap;
+}
+.ab-eco__avis:hover { background: #facc15; }
+.ab-eco__avis:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .ab-eco__point {
   position: absolute;
   top: 0.1rem;
@@ -1215,3 +1228,16 @@ html[data-ab-calme="oui"] .ab-barres { transition: none; }
 .ab-transfert__qr { display: block; width: min(100%, 16rem); margin: 0.5rem auto; background: #fff; padding: 0.4rem; border-radius: 0.5rem; }
 .ab-transfert__qr svg { display: block; width: 100%; height: auto; }
 .ab-transfert__code { font: 800 1.3rem ui-monospace, monospace; letter-spacing: 0.15em; }
+
+/* ---- Page des offres (quatre offres, sans dark pattern) ---- */
+.ab-engagements { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; font-size: 14px; line-height: 1.45; color: var(--ab-ink); }
+.ab-engagements li { display: flex; gap: 6px; align-items: flex-start; }
+.ab-engagements svg { flex: none; margin-top: 3px; color: var(--ab-ok); }
+.ab-offre--carte { display: block; margin: 0 0 12px; padding: 14px; border: 1px solid var(--ab-border); border-radius: 14px; background: var(--ab-surface); }
+.ab-offre--carte h4 { margin: 0 0 4px; font-size: 17px; }
+.ab-offre--carte p { margin: 0 0 8px; font-size: 14px; line-height: 1.5; }
+.ab-offre--carte .ab-offre__prix { font-size: 15px; }
+.ab-offre--carte ul { margin: 0 0 8px; padding-left: 18px; font-size: 14px; line-height: 1.5; }
+.ab-licences { list-style: none; padding-left: 0 !important; margin-top: 10px !important; display: grid; gap: 8px; }
+.ab-licences a { font-weight: 700; text-decoration: underline; color: inherit; }
+.ab-offre--carte .ab-btn[disabled], .ab-offre--carte .ab-btn[aria-disabled='true'] { opacity: .6; cursor: not-allowed; }

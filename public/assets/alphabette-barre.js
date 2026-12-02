@@ -10,7 +10,7 @@
  *
  * Barre 1 : α alphabette (petit, vers www.alphabette.fr) · ▦ toutes les applis ·
  *           🆕 nouveautés · favoris · S'abonner.
- * Barre 2 : nom de l'appli · ♥ don · BIG · ☀️/🌙 · 🔊 · ⋯ (favori, mode simple,
+ * Barre 2 : nom de l’appli · ♥ don · ↗ partager · BIG · ☀️/🌙 · 🔊 · ⋯ (favori, mode simple,
  *           installer, avis, imprimer, langue).
  *
  * Option data-masquer="defilement" : les barres se masquent quand on descend dans le contenu.
@@ -30,6 +30,19 @@
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var HUB = local ? location.origin : 'https://alphabette.fr';
   var app = { cle: d.cle || '', nom: d.nom || document.title, sousTitre: d.sousTitre || '', accent: d.accent || '#2563eb', categorie: d.categorie || '' };
+
+  // ------------------------------------------------------------ Connexion partagée (SSO) et installation (PWA)
+  // Trois petits scripts communs à tout l'écosystème (alphabette-sso.js, alphabette-pwa.js, alphabette-passeport.js : réglages synchronisés, sans effet tant qu'aucun Passeport n'est activé), chargés à côté de celui-ci.
+  // Le hub React les charge lui-même dans index.html : le garde-fou window.__abSso / __abPwa évite le double chargement.
+  (function communs() {
+    var base = (script && script.src) ? script.src.replace(/alphabette-barre\.js(\?.*)?$/, '') : 'https://alphabette.fr/assets/';
+    ['alphabette-sso.js', 'alphabette-pwa.js', 'alphabette-passeport.js', 'alphabette-socle.js'].forEach(function (nom) {
+      var cle = nom === 'alphabette-sso.js' ? '__abSso' : nom === 'alphabette-pwa.js' ? '__abPwa' : nom === 'alphabette-passeport.js' ? '__abPasseport' : '__abSocle';
+      if (window[cle] || document.querySelector('script[data-ab-commun="' + nom + '"]')) return;
+      var sc = document.createElement('script'); sc.src = base + nom; sc.async = true; sc.setAttribute('data-ab-commun', nom);
+      (document.head || document.documentElement).appendChild(sc);
+    });
+  })();
 
   // ------------------------------------------------------------ Lien recommandé (Lot 5)
   // /go/<appli>?ref=… ajoute ?clic=clk_… à l'adresse : gardé pour CET onglet seulement (sessionStorage, jamais de cookie),
@@ -66,6 +79,7 @@
     var m = null;
     try { var c = document.cookie.match(/(?:^|; )ab_membre=([^;]*)/); if (c) m = JSON.parse(decodeURIComponent(c[1])); } catch (e) { m = null; }
     if (!m) { try { m = JSON.parse(localStorage.getItem('alphabette.membre') || 'null'); } catch (e) { m = null; } }
+    if (m && m.jusquau && Date.parse(m.jusquau) < Date.now()) return null; // accès offert terminé
     return m && typeof m.prenom === 'string' && m.prenom.trim() ? m : null;
   }
   var membre = lireMembre();
@@ -93,14 +107,16 @@
 
   // ------------------------------------------------------------ Langue de la barre
   var EN = {
-    'Aller sur alphabette.fr': 'Go to alphabette.fr', 'Toutes les applis': 'All apps', 'Nouveautés': 'What’s new', 'S’abonner': 'Subscribe', 'Mon inscription': 'My membership', 'S’inscrire avec un code': 'Join with a code',
+    'Aller sur alphabette.fr': 'Go to alphabette.fr', 'Afficher Octet': 'Show Octet', 'Masquer Octet': 'Hide Octet', 'Laboratoire': 'Lab', 'Laboratoire d’Octet : tester et proposer des idées': 'Octet’s Lab: test apps and suggest ideas', 'Toutes les applis': 'All apps', 'Nouveautés': 'What’s new', 'S’abonner': 'Subscribe', 'Mon inscription': 'My membership', 'S’inscrire avec un code': 'Join with a code',
     'Faire un don': 'Donate', 'Passer en mode nuit': 'Switch to night mode', 'Passer en mode jour': 'Switch to day mode',
     'Lire à voix haute': 'Read aloud', 'Arrêter la lecture': 'Stop reading', 'Plus d’options': 'More options', 'Taille du texte': 'Text size',
     'Normale': 'Normal', 'Grande': 'Large', 'Très grande': 'Extra large', 'Épingler cette appli': 'Pin this app', 'Retirer de mes favoris': 'Remove from favorites',
     'Mode simple': 'Simple mode', 'Quitter le mode simple': 'Leave simple mode', 'Installer sur mon téléphone': 'Install on my phone', 'Donner mon avis': 'Send feedback',
-    'Imprimer': 'Print', 'Langue': 'Language', 'Fermer': 'Close', 'Mes favoris': 'My favorites', 'Gratuit': 'Free',
+    'Imprimer': 'Print', 'Partager cette appli': 'Share this app', 'Langue': 'Language', 'Fermer': 'Close', 'Mes favoris': 'My favorites', 'Gratuit': 'Free',
   };
   var langue = prefs.lang === 'en' ? 'en' : 'fr';
+  // Page sans langue déclarée : on dit au navigateur qu'elle est en français (sinon il peut proposer de la « traduire »).
+  if (langue === 'fr' && !document.documentElement.getAttribute('lang')) document.documentElement.setAttribute('lang', 'fr');
   function T(mot) { return langue === 'en' && EN[mot] ? EN[mot] : mot; }
 
   // ------------------------------------------------------------ Taille (BIG) et thème
@@ -138,6 +154,160 @@
   appliquerTaille(); appliquerTheme(false); appliquerSimple(); // tout de suite, avant l'affichage
   document.addEventListener('DOMContentLoaded', function () { window.dispatchEvent(new CustomEvent('alphabette:theme', { detail: theme })); });
 
+  // ------------------------------------------------------------ Couleurs de la double barre (propres à chaque application, WCAG AAA)
+  /* BARRE-COULEUR:DEBUT (généré par scripts/sync-barre-couleur.mjs depuis packages/shell/src/ui/barreCouleur.ts : ne pas modifier ici) */
+const MIN = 7.2;
+const MIN_UI = 3.2;
+const BLANC = "#ffffff";
+function borne(v, a, b) {
+  return Math.max(a, Math.min(b, v));
+}
+function hexVersRgb(hex) {
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex).trim());
+  if (!m) return null;
+  let h = m[1];
+  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+function hexVersHsl(hex) {
+  const rgb = hexVersRgb(hex) || [37, 99, 235];
+  const r = rgb[0] / 255, g = rgb[1] / 255, b = rgb[2] / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  let h = 0, s = 0;
+  if (d > 0) {
+    s = d / (1 - Math.abs(2 * l - 1));
+    if (max === r) h = (g - b) / d % 6;
+    else if (max === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h = (h * 60 + 360) % 360;
+  }
+  return { h, s, l };
+}
+function hslVersHex(h, s, l) {
+  const S = borne(s, 0, 1), L = borne(l, 0, 100) / 100, c = (1 - Math.abs(2 * L - 1)) * S;
+  const x = c * (1 - Math.abs(h / 60 % 2 - 1)), m = L - c / 2;
+  const hh = (h % 360 + 360) % 360;
+  const [r, g, b] = hh < 60 ? [c, x, 0] : hh < 120 ? [x, c, 0] : hh < 180 ? [0, c, x] : hh < 240 ? [0, x, c] : hh < 300 ? [x, 0, c] : [c, 0, x];
+  const hx = (v) => ("0" + Math.round((v + m) * 255).toString(16)).slice(-2);
+  return "#" + hx(r) + hx(g) + hx(b);
+}
+function luminance(hex) {
+  const rgb = hexVersRgb(hex) || [0, 0, 0];
+  const f = (v) => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]);
+}
+function contrasteBarre(a, b) {
+  const x = luminance(a), y = luminance(b);
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+function clarteTenant(h, s, depart, limite, fonds, min) {
+  const pas = limite >= depart ? 1 : -1;
+  let l = depart;
+  for (; ; ) {
+    const c = hslVersHex(h, s, l);
+    if (fonds.every((f) => contrasteBarre(c, f) >= min) || l === limite) return c;
+    l += pas;
+  }
+}
+function plafondSousBlanc(h, s, min) {
+  let l = 45;
+  while (l > 5 && contrasteBarre(BLANC, hslVersHex(h, s, l)) < min) l--;
+  return l;
+}
+function paletteBarre(couleur, theme, site) {
+  const base = hexVersHsl(couleur);
+  const h = base.h;
+  const eu = site === "eu";
+  if (theme === "jour") {
+    const S2 = borne(base.s, 0.4, 0.7);
+    let lmax = 40;
+    while (lmax > 8 && contrasteBarre(BLANC, hslVersHex(h, S2, lmax)) < MIN) lmax--;
+    const pFr = Math.max(6, Math.round(lmax * 0.5));
+    const pEu = Math.min(lmax - 1, Math.max(pFr + 4, lmax - 8));
+    const P = eu ? pEu : pFr;
+    const L2 = Math.min(lmax, P + 5);
+    const primary2 = hslVersHex(h, S2, P);
+    const secondary2 = hslVersHex(h, S2 * 0.95, L2);
+    const chip2 = hslVersHex(h, S2 * 0.9, Math.max(3, L2 - 5));
+    const chipH2 = hslVersHex(h, S2 * 0.9, Math.max(2, L2 - 9));
+    const fonds2 = [secondary2, chip2, chipH2];
+    const doux2 = clarteTenant(h, S2 * 0.5, 90, 99, [primary2], MIN);
+    const muted22 = clarteTenant(h, S2 * 0.5, 88, 99, fonds2, MIN);
+    const border2 = clarteTenant(h, S2 * 0.7, 55, 95, [secondary2, chip2], MIN_UI + 0.8);
+    const accent2 = hslVersHex(h, S2 * 0.8, 90);
+    const onAccent2 = clarteTenant(h, S2, 16, 3, [accent2], 7.4);
+    return { primary: primary2, secondary: secondary2, text: BLANC, doux: doux2, text2: BLANC, muted2: muted22, border: border2, chip: chip2, chipH: chipH2, accent: accent2, onAccent: onAccent2, siteOn: accent2, onSiteOn: onAccent2, focus: BLANC, focus2: BLANC };
+  }
+  const S = borne(base.s * 0.8, 0.3, 0.55);
+  const niveau = (s, cibleEu, cibleFr, min) => {
+    const c = plafondSousBlanc(h, s, min);
+    return eu ? Math.min(cibleEu, c) : Math.min(cibleFr, Math.round(c * 0.7));
+  };
+  const primary = hslVersHex(h, S, Math.max(4, niveau(S, 19, 12, 7.4)));
+  const secondary = hslVersHex(h, S * 0.9, Math.max(5, niveau(S * 0.9, 25, 17, 7.4)));
+  const chipH = hslVersHex(h, S * 0.8, Math.max(7, niveau(S * 0.8, 35, 29, 7.4)));
+  const chip = hslVersHex(h, S * 0.8, Math.max(5, niveau(S * 0.8, 30, 24, 7.4)));
+  const text = clarteTenant(h, S * 0.3, 95, 99, [primary], MIN);
+  const doux = clarteTenant(h, S * 0.5, 84, 99, [primary], MIN);
+  const fonds = [secondary, chip, chipH];
+  const text2 = clarteTenant(h, S * 0.2, 94, 100, fonds, MIN);
+  const muted2 = clarteTenant(h, S * 0.5, 80, 99, fonds, MIN);
+  const border = clarteTenant(h, S, 40, 90, [secondary, chip], MIN_UI + 0.8);
+  const onAccent = hslVersHex(h, S, 6);
+  const accent = clarteTenant(h, S + 0.1, 70, 98, [onAccent], 7.4);
+  const siteOn = accent;
+  const onSiteOn = onAccent;
+  return { primary, secondary, text, doux, text2, muted2, border, chip, chipH, accent, onAccent, siteOn, onSiteOn, focus: BLANC, focus2: BLANC };
+}
+const VARIABLES = [
+  ["--app-bar-primary", "primary"],
+  ["--app-bar-secondary", "secondary"],
+  ["--app-bar-text", "text"],
+  ["--app-bar-doux", "doux"],
+  ["--app-bar-text-2", "text2"],
+  ["--app-bar-muted-2", "muted2"],
+  ["--app-bar-border", "border"],
+  ["--app-bar-chip", "chip"],
+  ["--app-bar-chip-h", "chipH"],
+  ["--app-bar-accent", "accent"],
+  ["--app-bar-on-accent", "onAccent"],
+  ["--app-bar-site-on", "siteOn"],
+  ["--app-bar-on-site-on", "onSiteOn"],
+  ["--app-bar-focus", "focus"],
+  ["--app-bar-focus-2", "focus2"]
+];
+function appliquerCouleursBarre(accent, racine) {
+  if (typeof document === "undefined") return () => {
+  };
+  const r = racine || document.documentElement;
+  const poser = () => {
+    const theme = r.getAttribute("data-ab-theme") === "nuit" ? "nuit" : "jour";
+    const univers = r.getAttribute("data-univers");
+    const site = univers === "labo" || !univers && /(^|\.)alphabette\.eu$/i.test(location.hostname) ? "eu" : "fr";
+    const p = paletteBarre(accent || "#2563eb", theme, site);
+    VARIABLES.forEach((v) => r.style.setProperty(v[0], p[v[1]]));
+    r.setAttribute("data-app-bar", site);
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "theme-color";
+      (document.head || r).appendChild(meta);
+    }
+    if (meta.content !== p.primary) meta.content = p.primary;
+  };
+  poser();
+  if (typeof MutationObserver === "undefined") return () => {
+  };
+  const obs = new MutationObserver(poser);
+  obs.observe(r, { attributes: true, attributeFilter: ["data-ab-theme", "data-univers"] });
+  return () => obs.disconnect();
+}
+/* BARRE-COULEUR:FIN */
+  appliquerCouleursBarre(app.accent);
+
   // ------------------------------------------------------------ Style
   var css = [
     '#ab-barres{--ab-accent:' + app.accent + ';--ab-bar-fond:#fff;--ab-bar-encre:#0f172a;--ab-bar-trait:#e2e8f0;--ab-chip:#f1f5f9;--ab-chip-h:#e2e8f0;--ab-muted:#64748b;--ab-eco:color-mix(in oklab,var(--ab-accent) 32%,#0a1226);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.2;}',
@@ -147,14 +317,15 @@
     '.ab-eco::-webkit-scrollbar{display:none;}',
     '.ab-eco__logo{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#fff;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:.03em;white-space:nowrap;opacity:.92;}',
     '.ab-eco__logo:hover{opacity:1;text-decoration:underline;}',
-    '.ab-eco__marque{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:var(--ab-accent);color:#fff;font-size:12px;font-weight:900;}',
+    '.ab-eco__marque{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;overflow:hidden;background:transparent;flex:none;}.ab-eco__marque img,.ab-eco__brand-mark img{display:block;width:100%;height:100%;}',
     '.ab-eco__icone{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 6px;border:0;border-radius:999px;background:rgba(255,255,255,.13);color:#fff;font:inherit;font-size:17px;line-height:1;cursor:pointer;}',
     '.ab-eco__icone:hover{background:rgba(255,255,255,.25);}',
+    '.ab-eco__labo--txt .ab-eco__labo-txt{display:inline;}.ab-eco__avis{flex:none;display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 10px;border:0;border-radius:999px;background:#fde047;color:#0b1220;font:inherit;font-size:13px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap;}.ab-eco__avis:hover{background:#facc15;}.ab-eco__avis:focus-visible{outline:2px solid #fff;outline-offset:2px;}.ab-eco__labo{text-decoration:none;gap:6px;font-size:14px;font-weight:700;padding:0 10px;}.ab-eco__octet{flex:0 0 auto;display:block;width:30px;height:30px;min-width:30px;aspect-ratio:1/1;border-radius:999px;background:#fffaf0;object-fit:cover;object-position:center top;}.ab-eco__labo:not(.ab-eco__labo--txt){padding:0 6px;}.ab-eco__labo-txt{display:none;}@media (min-width:760px){.ab-eco__labo-txt{display:inline;}}',
     '.ab-eco__point{position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:999px;background:#ef4444;border:2px solid #0a1226;}',
     '.ab-eco__favoris{display:flex;align-items:center;gap:4px;min-width:0;}',
     '.ab-site{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;color:#cdd6ea;text-decoration:none;white-space:nowrap;font-size:13px;}',
     '.ab-site:hover{background:rgba(255,255,255,.16);color:#fff;}.ab-site--actif{background:var(--ab-accent);color:#fff;font-weight:700;}',
-    '.ab-eco__droite{display:flex;align-items:center;margin-left:auto;}',
+    '.ab-eco__droite{display:flex;align-items:center;gap:6px;margin-left:auto;}',
     '.ab-abonner{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:#f5b50a;color:#3a2a00;font:inherit;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer;text-decoration:none;}',
     '.ab-abonner:hover{background:#dba207;}',
     '.ab-abonner--membre{background:rgba(245,181,10,.18);color:#fff;border:1px solid rgba(245,181,10,.7);max-width:150px;overflow:hidden;text-overflow:ellipsis;}',
@@ -209,6 +380,10 @@
     '#ab-barres{transition:margin-top .25s ease;}:root[data-ab-barres="cachees"] #ab-barres{margin-top:calc(-1 * var(--ab-hauteur-barres,0px));}',
     '@media (prefers-reduced-motion:reduce){#ab-barres{transition:none;}}',
     '@media (max-width:480px){:root[data-ab-density="xlarge"] .ab-bar{gap:6px;padding:6px 8px;}:root[data-ab-density="xlarge"] .ab-bar__actions{gap:3px;}:root[data-ab-density="xlarge"] .ab-pico{min-width:32px;height:34px;padding:0 4px;font-size:17px;}}',
+    // Six boutons dans la barre 2 (don, partager, BIG, nuit, voix, ⋯) : on resserre sur petit écran, sans jamais en masquer.
+    '@media (max-width:340px){#ab-barres .ab-bar{gap:4px;padding-inline:6px;}#ab-barres .ab-bar__actions{gap:3px;}#ab-barres .ab-pico{min-width:40px;padding:0 4px;}}',
+    '@media (max-width:480px){:root[data-ab-density="xlarge"] #ab-barres .ab-bar__actions{gap:2px;}:root[data-ab-density="xlarge"] #ab-barres .ab-pico{min-width:30px;height:36px;padding:0 3px;font-size:16px;}:root[data-ab-density="xlarge"] #ab-barres .ab-pico--big{font-size:12px;}}',
+    '@media (max-width:340px){:root[data-ab-density="xlarge"] #ab-barres .ab-pico{min-width:26px;padding:0 2px;font-size:15px;}:root[data-ab-density="xlarge"] #ab-barres .ab-bar{padding-inline:3px;gap:2px;}}',
     '@media (max-width:760px){.ab-eco__favoris{display:none;}.ab-menu{grid-template-columns:1fr;}.ab-bar__nom{font-size:18px;}.ab-pico{min-width:36px;height:36px;padding:0 6px;}.ab-bar__actions{gap:4px;}}',
   ].join('\n');
   var style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
@@ -313,6 +488,14 @@
     var s = document.createElement('script'); s.id = 'ab-audio-js'; s.src = src; s.async = true;
     (document.head || document.documentElement).appendChild(s);
   })();
+  // Octet, le compagnon d'aide (accueil, aide vocale simple, suivi des retours) : alphabette-octet.js, chargé à côté de ce script.
+  // Il choisit lui-même de rester muet (pause, masqué, Mode Calme) ; la personne le contrôle depuis sa bulle et depuis le menu ⋯.
+  (function chargerOctet() {
+    if (window.AlphabetteOctet || document.getElementById('ab-octet-js')) return;
+    var src = (script && script.src) ? script.src.replace(/alphabette-barre\.js(\?.*)?$/, 'alphabette-octet.js') : 'https://alphabette.fr/assets/alphabette-octet.js';
+    var s = document.createElement('script'); s.id = 'ab-octet-js'; s.src = src; s.async = true; s.setAttribute('data-app', app.cle || '');
+    (document.head || document.documentElement).appendChild(s);
+  })();
   function etatVoix() { var a = window.alphabetteAudio; return a ? a.lireEtat().etat : (lectureEnCours ? 'preparation' : 'repos'); }
   function majLecture() {
     var b = document.getElementById('ab-lire'); if (!b) return; var e = etatVoix();
@@ -355,64 +538,72 @@
   window.addEventListener('pagehide', function () { if (window.alphabetteAudio) window.alphabetteAudio.stop(); });
 
   // ------------------------------------------------------------ Installer, avis, imprimer, langue
-  var installation = null;
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installation = e; });
-  window.addEventListener('appinstalled', function () { installation = null; });
-  function dejaInstallee() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+  // Installation sur l'écran d'accueil : la logique (invite native, bandeau, manifeste, service worker) est dans alphabette-pwa.js.
+  var SITE = /(^|\.)alphabette\.eu$/.test(location.hostname) ? 'eu' : 'fr';
+  var JUMEAU = SITE === 'eu' ? { nom: 'alphabette.fr', url: 'https://alphabette.fr/?installer=1' } : { nom: 'alphabette.eu', url: 'https://alphabette.eu/?installer=1' };
+  var NOM_SITE = 'alphabette.' + SITE;
+  function pwa() { return window.alphabettePwa || null; }
+  function dejaInstallee() { return pwa() ? pwa().dejaInstallee() : ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true); }
+  function plateforme() { return pwa() ? pwa().plateforme() : (/iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'ios' : /Android/i.test(navigator.userAgent) ? 'android' : 'pc'); }
   function installer() {
-    if (installation) { installation.prompt(); installation = null; return; }
-    var ua = navigator.userAgent, plate = /iPhone|iPad|iPod/i.test(ua) ? 'ios' : /Android/i.test(ua) ? 'android' : 'pc';
+    var plate = plateforme(), deja = dejaInstallee(), natif = pwa() && pwa().peutInstaller();
     var etapes = {
-      ios: ['Ouvrez cette page dans Safari.', 'Touchez le bouton Partager (le carré avec une flèche vers le haut).', 'Choisissez « Sur l’écran d’accueil », puis « Ajouter ».'],
+      ios: ['Ouvrez ce site dans Safari.', 'Touchez Partager (le carré avec une flèche vers le haut).', 'Touchez « Sur l’écran d’accueil », puis « Ajouter ».'],
       android: ['Touchez les trois points ⋮ en haut à droite du navigateur.', 'Choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».', 'Validez : l’icône apparaît parmi vos applications.'],
       pc: ['Dans la barre d’adresse, cherchez l’icône « Installer » (un écran avec une flèche).', 'Sinon, ouvrez le menu du navigateur et choisissez « Installer » ou « Créer un raccourci ».'],
     }[plate];
-    modale(T('Installer sur mon téléphone'), function (boite) {
-      var ol = el('ol', { style: 'padding-left:20px;display:grid;gap:8px;margin:0 0 12px;' }); etapes.forEach(function (t) { ol.appendChild(el('li', { text: t })); }); boite.appendChild(ol);
-      boite.appendChild(el('p', { text: 'L’installation ajoute un raccourci sur l’écran d’accueil : l’application s’ouvre ensuite en plein écran, sans passer par un magasin d’applications.' }));
+    modale(T('Installer sur mon téléphone'), function (boite, clore) {
+      boite.appendChild(el('p', { style: 'font-weight:700;', text: deja ? '✅ ' + NOM_SITE + ' est déjà installé sur cet appareil.' : 'Installer ' + NOM_SITE + ' sur l’écran d’accueil' }));
+      if (!deja) {
+        if (natif) {
+          boite.appendChild(el('button', { type: 'button', class: 'ab-btn ab-btn--accent', text: '📲 Installer ' + NOM_SITE, onclick: function () { pwa().installer(); clore(); } }));
+        } else {
+          var ol = el('ol', { style: 'padding-left:20px;display:grid;gap:8px;margin:0 0 12px;' }); etapes.forEach(function (t) { ol.appendChild(el('li', { text: t })); }); boite.appendChild(ol);
+        }
+        boite.appendChild(el('p', { style: 'margin-top:12px;color:var(--ab-muted);font-size:14px;', text: 'L’application s’ouvre ensuite en plein écran, sans magasin d’applications.' }));
+      }
+      boite.appendChild(el('hr', { style: 'border:0;border-top:1px solid var(--ab-bar-trait,#e2e8f0);margin:12px 0;' }));
+      boite.appendChild(el('p', { style: 'font-weight:700;', text: 'Le site jumeau : ' + JUMEAU.nom }));
+      boite.appendChild(el('p', { style: 'font-size:14px;color:var(--ab-muted);', text: 'Chaque site s’installe séparément : un navigateur ne peut pas installer un site depuis un autre. Ouvrez ' + JUMEAU.nom + ' pour y installer l’application aussi ; votre inscription vous y suit.' }));
+      boite.appendChild(el('a', { class: 'ab-btn', href: JUMEAU.url, text: '➜ Ouvrir ' + JUMEAU.nom }));
     });
   }
+  window.addEventListener('alphabette:installer', installer);
   function avisParMail() {
     location.href = 'mailto:contact@alphabette.fr?subject=' + encodeURIComponent('Avis sur ' + app.nom) + '&body=' + encodeURIComponent('Bonjour,\n\nMon avis sur ' + app.nom + ' :\n\n\n(Page : ' + location.href + ')');
   }
-  // Retour en 3 touches, sans compte ni e-mail : alphabette.eu (le Laboratoire) l'enregistre ; ailleurs, repli sur l'e-mail.
+  // Avis en 10 secondes : sur alphabette.eu, le tiroir express partagé (public/assets/alphabette-avis.js, chargé au premier clic) ;
+  // ailleurs, repli sur l'e-mail. Même tiroir que sur le hub et dans les applis React : une seule expérience.
   var surLabo = /(^|\.)alphabette\.eu$/.test(location.hostname) || local;
+  function dossierAssets() { return (script && script.src) ? script.src.replace(/alphabette-barre\.js(\?.*)?$/, '') : 'https://alphabette.fr/assets/'; }
   function donnerAvis() {
     if (!surLabo) { avisParMail(); return; }
-    modale('Votre retour', function (boite, clore) {
-      var genre = '', info = el('p', { class: 'ab-note', role: 'status', 'aria-live': 'polite', style: 'margin:8px 0 0;font-size:14px;' });
-      var CHOIX = [['Bug', '😕 Ça m’a bloqué', 'Qu’est-ce qui n’a pas marché ?'], ['Autre', '👍 Ça m’a été utile', 'Qu’est-ce qui vous a plu ? (facultatif)'], ['Idée', '💡 J’ai une idée', 'Quelle amélioration proposez-vous ?']];
-      var rang = el('div', { class: 'ab-choix', style: 'grid-template-columns:1fr;' });
-      var zone = el('textarea', { rows: '4', maxlength: '800', 'aria-label': 'Votre message', style: 'width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #94a3b8;border-radius:12px;margin-top:10px;background:transparent;color:inherit;' });
-      var piege = el('input', { type: 'text', name: 'site_web', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', style: 'position:absolute;left:-9999px;' });
-      var consigne = el('p', { class: 'ab-note', style: 'margin:10px 0 0;', text: 'Touchez un choix ci-dessus.' });
-      CHOIX.forEach(function (c) {
-        rang.appendChild(el('button', { type: 'button', class: 'ab-btn', 'aria-pressed': 'false', text: c[1], onclick: function (e) {
-          genre = c[0]; Array.prototype.forEach.call(rang.children, function (b) { b.setAttribute('aria-pressed', 'false'); });
-          e.currentTarget.setAttribute('aria-pressed', 'true'); consigne.textContent = c[2]; zone.focus();
-        } }));
-      });
-      var envoyer = el('button', { type: 'button', class: 'ab-btn ab-btn--accent', text: 'Envoyer', onclick: function () {
-        if (!genre) { info.textContent = 'Choisissez d’abord l’une des trois propositions.'; return; }
-        var texte = zone.value.trim();
-        if (genre !== 'Autre' && texte.length < 5) { info.textContent = 'Écrivez quelques mots pour que l’on comprenne.'; zone.focus(); return; }
-        envoyer.disabled = true; info.textContent = 'Envoi…';
-        var corps = { action: 'avis', app_id: app.cle, chemin: location.pathname, category: genre, comment: texte, version_tested: 'main', source: 'formulaire', site_web: piege.value,
-          telemetry: { viewport: innerWidth + 'x' + innerHeight, platform: String(navigator.platform || '').slice(0, 40) } };
-        if (genre === 'Autre') corps.rating = 5;
-        fetch('/api/feedback.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) })
-          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || j.erreur || ''); }); })
-          .then(function () { boite.textContent = ''; boite.appendChild(el('h2', { text: 'Merci !' })); boite.appendChild(el('p', { text: 'Votre retour est bien arrivé. Les corrections sont publiées au fil des jours.' }));
-            var f = el('button', { type: 'button', class: 'ab-btn', text: T('Fermer'), onclick: clore }); boite.appendChild(f); f.focus(); })
-          .catch(function (err) { envoyer.disabled = false; info.textContent = (err && err.message) || 'L’envoi a échoué. Réessayez, ou écrivez-nous par e-mail ci-dessous.'; });
-      } });
-      boite.appendChild(el('p', { text: 'Dites-nous en une touche ce qui s’est passé. Pas de compte, pas d’e-mail demandé : n’écrivez pas d’informations personnelles.' }));
-      boite.appendChild(rang); boite.appendChild(consigne); boite.appendChild(zone); boite.appendChild(piege);
-      var actions = el('div', { class: 'ab-modale__actions', style: 'display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;' });
-      actions.appendChild(envoyer);
-      actions.appendChild(el('button', { type: 'button', class: 'ab-btn', text: '✉️ Par e-mail', onclick: avisParMail }));
-      boite.appendChild(actions); boite.appendChild(info);
-    });
+    var ouvrir = function () { window.alphabetteAvis.ouvrir({ appId: app.cle, nom: app.nom, chemin: location.pathname }); };
+    if (window.alphabetteAvis) { ouvrir(); return; }
+    var s = document.createElement('script'); s.src = dossierAssets() + 'alphabette-avis.js'; s.async = true;
+    s.onload = function () { if (window.alphabetteAvis) ouvrir(); else avisParMail(); };
+    s.onerror = avisParMail;
+    document.head.appendChild(s);
+  }
+  // alphabette.eu : plus aucun bouton flottant en bas d'écran (⚙ Confort, Pause / Masquer d'Octet) : tout passe par le menu « … ».
+  if (surLabo && !document.getElementById('abt-bas-libre')) {
+    var stl = document.createElement('style'); stl.id = 'abt-bas-libre';
+    stl.textContent = 'html body .ab-socle-bouton,html body #octet-controls,html body div.ab-octet{display:none!important}';
+    document.head.appendChild(stl);
+  }
+  function btnOctet(id) { return document.getElementById(id); }
+  function octetReglable() { return !!(btnOctet('btn-octet-pause') && btnOctet('btn-octet-hide')); }
+  // Bulle d'Octet après 45 s d'utilisation (le module partagé n'est chargé qu'à ce moment-là ; une seule fois par appli).
+  if (surLabo && app.cle) {
+    var vuMs = 0, depuisMs = document.visibilityState === 'visible' ? Date.now() : 0, minuterie = setInterval(function () {
+      if (depuisMs) { vuMs += Date.now() - depuisMs; depuisMs = Date.now(); }
+      if (vuMs < 45000) return;
+      clearInterval(minuterie);
+      var go = function () { if (window.alphabetteAvis && window.alphabetteAvis.proposer) window.alphabetteAvis.proposer({ appId: app.cle, nom: app.nom, chemin: location.pathname }); };
+      if (window.alphabetteAvis) { go(); return; }
+      var sc = document.createElement('script'); sc.src = dossierAssets() + 'alphabette-avis.js'; sc.async = true; sc.onload = go; document.head.appendChild(sc);
+    }, 1000);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') depuisMs = Date.now(); else { if (depuisMs) vuMs += Date.now() - depuisMs; depuisMs = 0; } });
   }
   function panneauLangue() {
     modale(T('Langue'), function (boite, clore) {
@@ -424,6 +615,38 @@
       boite.appendChild(el('p', { style: 'margin-top:14px;', text: 'Les applications sont écrites en français. Pour les lire en anglais, une traduction automatique par Google Traduction s’ouvre dans un nouvel onglet : la page lui est alors transmise, et vos données restent sur l’original.' }));
       var a = el('div', { class: 'ab-modale__actions' }, [el('a', { class: 'ab-btn ab-btn--accent', href: 'https://translate.google.com/translate?sl=fr&tl=en&u=' + encodeURIComponent(location.href), target: '_blank', rel: 'noopener noreferrer', text: '🌍 Open in English' })]);
       boite.appendChild(a);
+    });
+  }
+
+  // ------------------------------------------------------------ Partager cette appli
+  // Lien = adresse de la page sans paramètre de suivi ni ancre. Une appli peut imposer son adresse officielle :
+  // data-url-partage="https://…" sur la balise de ce script, ou <html data-ab-url-partage="https://…">.
+  function lienDePartage() {
+    var force = d.urlPartage || document.documentElement.dataset.abUrlPartage || '';
+    if (/^https:\/\//i.test(force)) return force;
+    return location.origin + location.pathname;
+  }
+  function partager() {
+    var lien = lienDePartage(), message = 'Je te recommande « ' + app.nom + ' » sur Alphabette', texte = message + ' : ' + lien;
+    modale(T('Partager cette appli'), function (boite) {
+      boite.appendChild(el('p', { style: 'word-break:break-all;font-weight:700;', text: lien }));
+      var actions = el('div', { class: 'ab-modale__actions' });
+      if (navigator.share) {
+        actions.appendChild(el('button', { type: 'button', class: 'ab-btn ab-btn--accent', text: '↗ Partager…', onclick: function () {
+          try { navigator.share({ title: app.nom, text: message, url: lien }).catch(function () {}); } catch (e) {}
+        } }));
+      }
+      var copier = el('button', { type: 'button', class: 'ab-btn' + (navigator.share ? '' : ' ab-btn--accent'), text: '📋 Copier le lien' });
+      copier.addEventListener('click', function () { copierTexte(lien, copier, 'lien'); });
+      actions.appendChild(copier);
+      boite.appendChild(actions);
+      var canaux = el('div', { class: 'ab-modale__actions' });
+      [['WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(texte)], ['SMS', 'sms:?&body=' + encodeURIComponent(texte)],
+       ['E-mail', 'mailto:?subject=' + encodeURIComponent('Alphabette : ' + app.nom) + '&body=' + encodeURIComponent(texte)],
+       ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(lien)]].forEach(function (c) {
+        canaux.appendChild(el('a', { class: 'ab-btn', href: c[1], target: '_blank', rel: 'noopener noreferrer', text: c[0] }));
+      });
+      boite.appendChild(canaux);
     });
   }
 
@@ -505,8 +728,14 @@
     menuEl.appendChild(entreeMenu(epingle ? '★' : '⭐', T(epingle ? 'Retirer de mes favoris' : 'Épingler cette appli'), function () { basculerFavori(app.cle || location.pathname); }, epingle));
     menuEl.appendChild(membre ? entreeMenu('👤', T('Mon inscription'), panneauMembre) : entreeMenu('🎟️', T('S’inscrire avec un code'), function () { location.href = lienInscription(); }));
     menuEl.appendChild(entreeMenu('🧘', T(simple ? 'Quitter le mode simple' : 'Mode simple'), function () { simple = !simple; ecrirePrefs({ simple: simple }); appliquerSimple(); }, simple));
-    if (!dejaInstallee()) menuEl.appendChild(entreeMenu('📲', T('Installer sur mon téléphone'), installer));
+    menuEl.appendChild(entreeMenu('📲', T('Installer sur mon téléphone'), installer));
     menuEl.appendChild(entreeMenu('💬', T('Donner mon avis'), donnerAvis));
+    if (surLabo && window.AlphabetteTiroir) menuEl.appendChild(entreeMenu('⚙️', T('Réglages et confort'), function () { window.AlphabetteTiroir.ouvrir(); }));
+    if (surLabo && octetReglable()) {
+      var enPause = btnOctet('btn-octet-pause').getAttribute('aria-pressed') === 'true', masque = btnOctet('btn-octet-hide').getAttribute('aria-pressed') === 'true';
+      menuEl.appendChild(entreeMenu('⏸️', enPause ? 'Octet : reprendre' : 'Octet : pause', function () { btnOctet('btn-octet-pause').click(); }, enPause));
+      menuEl.appendChild(entreeMenu('👁️', masque ? 'Afficher Octet' : 'Masquer Octet', function () { btnOctet('btn-octet-hide').click(); }, masque));
+    } else if (window.AlphabetteOctet) menuEl.appendChild(entreeMenu('👁️', T(window.AlphabetteOctet.mode() === 'masque' ? 'Afficher Octet' : 'Masquer Octet'), function () { window.AlphabetteOctet.basculer(); }));
     menuEl.appendChild(entreeMenu('🖨️', T('Imprimer'), function () { window.print(); }));
     menuEl.appendChild(entreeMenu('🌍', T('Langue'), panneauLangue));
     document.getElementById('ab-actions').appendChild(menuEl);
@@ -522,17 +751,38 @@
       favorisZone.appendChild(cle === app.cle ? el('span', { class: 'ab-site ab-site--actif', text: '★ ' + lisible(a.name) }) : el('a', { class: 'ab-site', href: a.url, text: '★ ' + lisible(a.name) }));
     });
   }
+  /** Lien vers le Laboratoire d'Octet : jamais relatif depuis un autre domaine (on ne veut pas tomber sur une page inexistante de .fr). */
+  function lienLabo() { return (/(^|\.)alphabette\.eu$/.test(location.hostname) || local) ? '/#idees' : 'https://alphabette.eu/#idees'; }
+  /** Octet (la petite souris) : vraie illustration, sans image de remplacement : si elle ne charge pas, le libellé « Laboratoire » reste affiché. */
+  function iconeOctet() {
+    var base = (script && script.src) ? script.src.replace(/alphabette-barre\.js(\?.*)?$/, '') : 'https://alphabette.fr/assets/';
+    var img = el('img', { class: 'ab-eco__octet', src: base + 'octet/octet-icone.webp', alt: '', width: '28', height: '28', decoding: 'async', 'aria-hidden': 'true' });
+    img.onerror = function () { var a = img.parentNode; if (a) { a.classList.add('ab-eco__labo--txt'); a.removeChild(img); } };
+    return img;
+  }
+  /** « 💬 Avis » : uniquement sur alphabette.eu, ouvre le tiroir « Donner mon avis en 10 secondes » pour l'appli en cours. */
+  function pastilleAvis() {
+    var b = el('button', { type: 'button', class: 'ab-eco__avis', title: 'Donner mon avis en 10 secondes', 'aria-label': 'Donner mon avis en 10 secondes', 'aria-haspopup': 'dialog', onclick: donnerAvis }, [el('span', { 'aria-hidden': 'true', text: '💬' }), el('span', { class: 'ab-eco__avis-txt', text: 'Avis' })]);
+    return b;
+  }
+  function boutonPartage() {
+    var b = el('button', { type: 'button', class: 'ab-pico ab-pico--partage', id: 'ab-partage', onclick: partager });
+    b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5 15.4 6.5M8.6 13.5l6.8 4"/></svg>';
+    return b;
+  }
   function tip(b, mot) { b.dataset.abTip = mot; b.setAttribute('aria-label', mot); return b; }
 
   function construire() {
     favorisZone = el('nav', { class: 'ab-eco__favoris', 'aria-label': T('Mes favoris') });
     var point = el('span', { class: 'ab-eco__point', id: 'ab-point', 'aria-hidden': 'true' }); point.hidden = true;
     var eco = el('div', { class: 'ab-eco' }, [
-      tip(el('a', { class: 'ab-eco__logo', href: 'https://www.alphabette.fr' }, [el('span', { class: 'ab-eco__marque', 'aria-hidden': 'true', text: 'α' }), el('span', { text: 'alphabette' })]), T('Aller sur alphabette.fr')),
+      tip(el('a', { class: 'ab-eco__logo', href: 'https://www.alphabette.fr' }, [el('span', { class: 'ab-eco__marque', 'aria-hidden': 'true' }, [el('img', { src: '/icons/logo.svg?v=2', alt: '', width: '24', height: '24', decoding: 'async' })]), el('span', { text: 'alphabette' })]), T('Aller sur alphabette.fr')),
       tip(el('button', { type: 'button', class: 'ab-eco__icone', text: '▦', onclick: panneauApps }), T('Toutes les applis')),
-      tip(el('button', { type: 'button', class: 'ab-eco__icone', onclick: panneauNouveautes }, [el('span', { text: '🆕' }), point]), T('Nouveautés')),
+      tip(el('button', { type: 'button', class: 'ab-eco__icone', onclick: panneauNouveautes }, [el('span', { class: 'ab-new', 'aria-hidden': 'true', text: 'NEW' }), point]), T('Nouveautés')),
+      // Laboratoire d'Octet : depuis alphabette.fr il mène à alphabette.eu (on y teste et on y contribue) ; sur .eu il ouvre la section d'idées.
+      tip(el('a', { class: 'ab-eco__icone ab-eco__labo', href: lienLabo(), 'data-ab-labo': '' }, [iconeOctet(), el('span', { class: 'ab-eco__labo-txt', text: T('Laboratoire') })]), T('Laboratoire d’Octet : tester et proposer des idées')),
       favorisZone,
-      el('div', { class: 'ab-eco__droite' }, [membre
+      el('div', { class: 'ab-eco__droite' }, [surLabo && app.cle ? pastilleAvis() : null, membre
         ? tip(el('button', { type: 'button', class: 'ab-abonner ab-abonner--membre', text: '👤 ' + membre.prenom, onclick: panneauMembre }), T('Mon inscription'))
         : el('a', { class: 'ab-abonner', href: HUB + '/#tarifs', text: '⭐ ' + T('S’abonner') })]),
     ]);
@@ -540,6 +790,7 @@
     big.addEventListener('click', function () { indexTaille = (indexTaille + 1) % TAILLES.length; ecrirePrefs({ density: TAILLES[indexTaille].cle }); appliquerTaille(); cacherBulle(); montrerBulle(big, 1600); });
     var actions = el('div', { class: 'ab-bar__actions', id: 'ab-actions' }, [
       tip(el('button', { type: 'button', class: 'ab-pico ab-pico--don', text: '♥', onclick: ouvrirDon }), T('Faire un don')),
+      tip(boutonPartage(), T('Partager cette appli')),
       big,
       el('button', { type: 'button', class: 'ab-pico', id: 'ab-theme', onclick: function (ev) {
         var suivant = theme === 'nuit' ? 'jour' : 'nuit';
@@ -554,7 +805,7 @@
     var vt = (app.cle || '').replace(/[^a-z0-9-]/gi, '');
     var titres = [el('span', vt ? { class: 'ab-bar__nom', text: app.nom, style: 'view-transition-name:vt-' + vt } : { class: 'ab-bar__nom', text: app.nom })]; if (app.sousTitre) titres.push(el('span', { class: 'ab-bar__sous', text: app.sousTitre }));
     var barre = el('div', { class: 'ab-bar' }, [el('div', { class: 'ab-bar__titres' }, titres), actions]);
-    var r = el('div', { id: 'ab-barres' }); r.appendChild(eco); r.appendChild(barre);
+    var r = el('div', { id: 'ab-barres', translate: 'no' }); r.appendChild(eco); r.appendChild(barre);
     return r;
   }
   function reconstruire() { fermerMenu(); var neuf = construire(); racine.replaceWith(neuf); racine = neuf; appliquerTaille(); appliquerTheme(false); majLecture(); dessinerFavoris(); majPoint(); }
@@ -614,4 +865,11 @@
   // ------------------------------------------------------------ Données du hub
   fetch(HUB + '/api/apps').then(function (r) { return r.json(); }).then(function (data) { appsHub = (data && data.apps) || []; dessinerFavoris(); majPoint(); }).catch(function () {});
   fetch(HUB + '/api/config.json').then(function (r) { return r.json(); }).then(function (cfg) { configHub = cfg; }).catch(function () {});
+
+  // ------------------------------------------------------------ Chasse au trésor d'Octet
+  // Fragments d'indice répartis dans les applis (décrits dans /shared/chasse.json) : rien à modifier dans les applis.
+  if ((local || /(^|\.)alphabette\.fr$/i.test(location.hostname)) && !document.getElementById('octet-chasse-js')) {
+    var sc = document.createElement('script'); sc.id = 'octet-chasse-js'; sc.src = HUB + '/shared/octet-chasse.js'; sc.async = true;
+    (document.head || document.documentElement).appendChild(sc);
+  }
 })();

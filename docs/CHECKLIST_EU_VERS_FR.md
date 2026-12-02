@@ -36,8 +36,8 @@ Cette liste sert à décider sur des faits, pas à l'impression.
 - [ ] Un inconnu comprend **ce que fait l'outil en 5 secondes** (titre + une phrase, sans jargon).
 - [ ] Une personne de 70 ans, sans explication, réussit la tâche principale (test d'observation, voir fiche de test).
 - [ ] Le bouton « Donner mon avis » fonctionne (3 touches) et le contact `contact@alphabette.fr` est visible.
-- [ ] Prix cohérent : **15 €/an par application** (10 € créateur + 5 € Alphabette) ou « gratuite pour toujours ». **Aucun bouquet,
-  aucun Pass à 40 €, aucun prorata**, nulle part (texte, modale, code).
+- [ ] Prix cohérent : **15 €/an par application** (10 € créateur + 5 € Alphabette) ou « gratuite pour toujours ». **Un seul prix**, aucun prorata,
+  aucune autre formule tarifaire, nulle part (texte, modale, code).
 
 ## 5. Conformité et sécurité de base
 - [ ] Liens **Mentions légales**, **Confidentialité** et **CGV** présents et sans `[À COMPLÉTER]`.
@@ -53,3 +53,7 @@ Cette liste sert à décider sur des faits, pas à l'impression.
 - Une case bloquante ouverte → l'appli reste sur .eu, le bloquant devient un ticket (gabarit :
   `docs/modeles/FICHE_TEST_BUG.md`).
 - Après la mise en ligne : surveiller 48 h (Sentinelle : retour automatique à N-1 si > 2 % de sessions en erreur fatale).
+
+## 7. Gouvernance
+Toute application **validée** (celle d'Alphabette ou d'un créateur indépendant) peut passer sur alphabette.fr (voir `docs/labo/GOUVERNANCE-EU-FR.md`).
+L'auteur d'une application de créateur reste nommé, avec le badge « Application de créateur ». Vérification : `node scripts/labo/gouvernance.mjs verifier-transfert origin/main`.

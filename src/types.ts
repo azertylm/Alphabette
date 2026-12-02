@@ -9,32 +9,22 @@ export type AppCategory =
   | 'France Service (Zero-Knowledge)';
 
 /**
- * Plans officiels ALPHABETTE :
- * - trial_7d  : Essai 7 jours offerts (clé Mistral Alphabette incluse)
- * - app       : 15 € / an — une application au choix
- * - ecosystem : accès complet pendant l'offre de lancement gratuite (aucun prix : un seul tarif, 15 €/an par appli)
- * - pro_b2b   : 49 € HT / mois (pôle professionnel solaire)
+ * Plans officiels ALPHABETTE (sans publicité, sans formule groupée) :
+ * - trial_7d  : essai de 7 jours (clé Mistral Alphabette incluse)
+ * - app       : formule Confort, 15 € / an pour une application (crédits IA et infrastructure gérés)
+ * - ecosystem : accès libre pendant l'offre de lancement et pour les codes d'invitation (aucun prix)
+ * - pro_b2b   : licence professionnelle solaire (49 € HT / mois)
  * - pilot_free: 100 % gratuit (ex. pilote La Grande-Motte)
  *
- * Les identifiants historiques (single_byok, single_managed, bouquet_byok,
- * bouquet_integral, alphabette_pass, single_app) restent acceptés : les profils
- * déjà enregistrés chez les visiteurs continuent de fonctionner. Ils ne sont
- * plus jamais proposés. Correspondance centralisée dans `planTier()`
- * (`src/plans.ts`).
+ * Un profil enregistré avant la refonte des offres est relu par `migrerPlan()` (`src/plans.ts`) :
+ * aucun identifiant ancien n'est conservé dans ce type.
  */
 export type PlanType = 
   | 'trial_7d'
   | 'app'
   | 'ecosystem'
   | 'pilot_free'
-  | 'pro_b2b'
-  // Alias historiques (acceptés, jamais proposés)
-  | 'single_app'
-  | 'single_byok'
-  | 'single_managed'
-  | 'alphabette_pass'
-  | 'bouquet_byok'
-  | 'bouquet_integral';
+  | 'pro_b2b';
 
 export interface FranceServiceModule {
   id: string;

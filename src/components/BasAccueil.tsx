@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { BoutonModeCalme, useShell } from '@alphabette/shell';
+import { BoutonModeCalme, GRATUIT_JUSQU_AU, useShell } from '@alphabette/shell';
 import { MODE_LABO } from '../labo/labo';
+import { OctetRepos } from './OctetRepos';
 import { dateLongue, decouverteDejaOuverte, decouverteTerminee, etatOffres, lancerDecouverte, passActif, tempsRestant } from '../labo/pass';
 
 /**
@@ -19,7 +20,7 @@ interface BasAccueilProps {
 }
 
 export const BasAccueil: React.FC<BasAccueilProps> = ({ gratuites }) => {
-  const { config, openPanel } = useShell();
+  const { openPanel } = useShell();
   // Laboratoire (.eu) : Pass Découverte 48 h, sans carte bancaire.
   const [pass, setPass] = useState(() => (MODE_LABO ? passActif() : null));
   const [finie, setFinie] = useState(() => MODE_LABO && decouverteTerminee());
@@ -53,17 +54,10 @@ export const BasAccueil: React.FC<BasAccueilProps> = ({ gratuites }) => {
             </div>
           )}
           <div className="accueil__carte">
-            <strong>{config.perAppPerYear} € par an</strong>
-            <span>Par application, dont 10 € pour son créateur.</span>
+            <strong>Tout est gratuit jusqu'au {GRATUIT_JUSQU_AU.libelle}</strong>
+            <span>Rien à payer d'ici là, aucun Pass à prendre.</span>
           </div>
         </div>
-        {MODE_LABO && gratuitJusquAu && (
-          <div className="accueil__carte accueil__carte--vedette accueil__decouverte" role="status">
-            <p>
-              🎉 <strong>Tout est gratuit jusqu'au {dateLongue(gratuitJusquAu)}</strong> : rien à payer, aucun Pass à prendre d'ici là.
-            </p>
-          </div>
-        )}
         {MODE_LABO && (
           <div className="accueil__carte accueil__decouverte">
             {pass ? (
@@ -76,8 +70,7 @@ export const BasAccueil: React.FC<BasAccueilProps> = ({ gratuites }) => {
               <p role="status">Vos 48 h de découverte sont terminées. Le débat Premium offert revient chaque jour, et tout reste gratuit jusqu'au {dateLongue(gratuitJusquAu)}.</p>
             ) : finie ? (
               <p role="status">
-                Vos 48 h de découverte sont terminées. Pour continuer : {config.perAppPerYear} € par an et par appli —{' '}
-                <strong>12 mois, aucun renouvellement automatique.</strong>
+                Vos 48 h de découverte sont terminées. Tout reste gratuit jusqu'au {GRATUIT_JUSQU_AU.libelle}.
               </p>
             ) : (
               <>
@@ -95,12 +88,7 @@ export const BasAccueil: React.FC<BasAccueilProps> = ({ gratuites }) => {
           </div>
         )}
         <p className="accueil__note">
-          Prix TTC, avec {config.trialDays} jours d'essai.{' '}
-          {MODE_LABO
-            ? gratuitJusquAu
-              ? `Offre de lancement : gratuit jusqu'au ${dateLongue(gratuitJusquAu)} inclus. Ensuite : 12 mois, aucun renouvellement automatique.`
-              : `12 mois, aucun renouvellement automatique.${/^https:\/\/buy\.stripe\.com\//.test(config.paymentLinks.perApp) ? '' : ' Le paiement en ligne ouvre bientôt : en attendant, les applications s\'utilisent librement.'}`
-            : 'Le paiement en ligne n\'est pas encore ouvert : aujourd\'hui, les applications s\'utilisent librement.'}
+          Offre de lancement : gratuit jusqu'au {GRATUIT_JUSQU_AU.libelle} inclus. Les tarifs seront annoncés avant la fin de l'offre.
         </p>
         <p className="accueil__note">
           🎟️ Vous avez un code d'invitation ?{' '}
@@ -112,21 +100,16 @@ export const BasAccueil: React.FC<BasAccueilProps> = ({ gratuites }) => {
       </section>
 
       <section className="accueil__bloc" aria-labelledby="titre-engagements">
-        <h2 id="titre-engagements" className="accueil__sous-titre">Ce à quoi nous tenons</h2>
+        <h2 id="titre-engagements" className="accueil__sous-titre">Nos engagements</h2>
         <ul className="accueil__liste">
           <li>
-            <strong>Pas de publicité.</strong> Ni sur ce site, ni dans les applications.
+            <strong>Vos données restent chez vous.</strong> Tout est stocké sur votre appareil. Zéro pub, zéro revente, zéro pistage.
           </li>
           <li>
-            <strong>Vos informations restent chez vous.</strong> La plupart des applications les gardent sur votre
-            appareil, sans compte obligatoire.
+            <strong>Pensé pour tous les âges.</strong> De grands textes, des contrastes renforcés, des boutons larges et la dictée vocale quand elle est utile.
           </li>
           <li>
-            <strong>L'intelligence artificielle, seulement si vous le voulez.</strong> Beaucoup d'applications
-            fonctionnent sans.
-          </li>
-          <li>
-            <strong>Fait par un développeur indépendant</strong>.
+            <strong>Indépendant et européen.</strong> Hébergé en France (OVHcloud), compatible Mistral AI et toute clé IA libre de votre choix.
           </li>
         </ul>
       </section>
@@ -141,7 +124,7 @@ export const BasAccueil: React.FC<BasAccueilProps> = ({ gratuites }) => {
 
       <footer className="accueil__pied">
         <p>
-          © {new Date().getFullYear()} Alphabette ·{' '}
+          © {new Date().getFullYear()} Alphabette SASU ·{' '}
           <a href="mailto:contact@alphabette.fr">contact@alphabette.fr</a>
         </p>
         <p>
@@ -156,7 +139,7 @@ export const BasAccueil: React.FC<BasAccueilProps> = ({ gratuites }) => {
         {MODE_LABO && (
           <p>
             ♥ <a href="#soutenir">Soutenir le laboratoire (hébergement OVH &amp; crédits IA)</a> : 5 €, 10 € ou le montant de votre choix,
-            sans abonnement · <a href="#tableau-honneur">Tableau d'Honneur</a> · <a href="/embarquement/">Proposer une application</a> ·{' '}
+            sans abonnement · <a href="#tableau-honneur">Tableau d'Honneur</a> · <a href="/proposer/">Proposer une application</a> ·{' '}
             <a href="/en-direct/">📱 21 h 13 en direct</a>
           </p>
         )}
@@ -164,6 +147,7 @@ export const BasAccueil: React.FC<BasAccueilProps> = ({ gratuites }) => {
         <p>
           <BoutonModeCalme />
         </p>
+        <p><OctetRepos /></p>
         <p className="accueil__legal">
           <a href="/mentions-legales">Mentions légales</a>
           <a href="/confidentialite">Confidentialité</a>

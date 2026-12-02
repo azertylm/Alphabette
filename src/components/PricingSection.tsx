@@ -6,7 +6,7 @@ import { PRICES } from '../plans';
 /**
  * Tarifs (section d'administration ?admin uniquement).
  * Modèle unique (CLAUDE.md) : 15,00 €/an par application = 10,00 € pour le créateur + 5,00 € pour Alphabette.
- * Aucun bouquet, aucun prorata, aucune promotion simulée.
+ * Aucun prorata, aucune promotion simulée. Les quatre offres : packages/shell/src/offres.ts.
  */
 interface PricingSectionProps {
   user: UserProfile;

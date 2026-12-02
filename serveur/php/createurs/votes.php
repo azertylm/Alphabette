@@ -29,7 +29,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
         $a = charger_publique((string) $_GET['etat']);
         $pos = (int) $a['positiveCount']; $neg = (int) $a['negativeCount'];
         $r = array('positifs' => $pos, 'negatifs' => $neg, 'ratio' => $pos + $neg > 0 ? round($pos / ($pos + $neg), 4) : 0, 'statut' => $a['status'],
-            'seuil' => SEUIL_AVIS_POSITIFS);
+            'seuil' => seuil_avis_courant(db()));
         $u = utilisateur_courant();
         if ($u) {
             $s = db()->prepare('SELECT positive, tags, comment FROM votes WHERE appId = ? AND userId = ? AND valid = 1');

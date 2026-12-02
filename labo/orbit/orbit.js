@@ -62,8 +62,10 @@ function melanger(l, hasard) { const a = l.slice(); for (let i = a.length - 1; i
 
 /* ───────────── état ───────────── */
 
-const prefs = Object.assign({ themes: [], bulle_decouverte: 30, filtre_duree: '', sans_son: false }, lire(localStorage, 'orbit_prefs', {}));
+const prefs = Object.assign({ themes: [], bulle_decouverte: 30, filtre_duree: '', sans_son: false, plateforme: '', liste: '', exemples_masques: false, vue_sobre: false }, lire(localStorage, 'orbit_prefs', {}));
 const sauverPrefs = () => ecrire(localStorage, 'orbit_prefs', prefs);
+const listes = Object.assign({ plus_tard: [], favoris: [] }, lire(localStorage, 'orbit_listes', {}));
+const sauverListes = () => ecrire(localStorage, 'orbit_listes', listes);
 let imports = lire(localStorage, 'orbit_imports', []);
 const cacheLocal = lire(localStorage, 'orbit_fiches', {});
 let ORBITES = [];
@@ -141,7 +143,31 @@ async function chargerFiches(ids, essai = 0) {
 }
 
 /** IA de secours dans le navigateur, avec la clé OpenRouter du visiteur (jamais envoyée à Alphabette). */
+async function iaByok(c, consigne) {
+  try {
+    const f = c.fournisseur, prompt = consigne.systeme + '\n\n' + consigne.prompt;
+    let t = '', modele = f;
+    if (f === 'anthropic') {
+      const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': c.cle, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify({ model: 'claude-3-5-haiku-latest', max_tokens: 700, messages: [{ role: 'user', content: prompt }] }) });
+      t = (await r.json()).content[0].text; modele = 'claude-3-5-haiku';
+    } else if (f === 'gemini') {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=' + encodeURIComponent(c.cle), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) });
+      t = (await r.json()).candidates[0].content.parts[0].text; modele = 'gemini-1.5-flash';
+    } else {
+      const url = { mistral: 'https://api.mistral.ai/v1/chat/completions', openai: 'https://api.openai.com/v1/chat/completions', openrouter: 'https://openrouter.ai/api/v1/chat/completions' }[f] || c.url;
+      modele = { mistral: 'mistral-small-latest', openai: 'gpt-4o-mini', openrouter: 'mistralai/mistral-small' }[f] || c.modele || 'local';
+      const h = { 'content-type': 'application/json' }; if (c.cle) h.authorization = 'Bearer ' + c.cle;
+      const r = await fetch(url, { method: 'POST', headers: h, body: JSON.stringify({ model: modele, temperature: 0.2, max_tokens: 700, messages: [{ role: 'system', content: consigne.systeme }, { role: 'user', content: consigne.prompt }] }) });
+      t = (await r.json()).choices[0].message.content;
+    }
+    const a = t.indexOf('{'), b = t.lastIndexOf('}');
+    if (a < 0 || b <= a) return null;
+    return { json: JSON.parse(t.slice(a, b + 1)), modele };
+  } catch { return null; }
+}
 async function iaVisiteur(consigne) {
+  const cleByok = window.AlphabetteByok?.getActiveKey?.();
+  if (cleByok && consigne) { const r = await iaByok(cleByok, consigne); if (r) return r; }
   const cle = (() => { try { return localStorage.getItem(CLE_OPENROUTER_VISITEUR) || ''; } catch { return ''; } })();
   if (!cle || !consigne) return null;
   const modeles = ['meta-llama/llama-3.3-70b-instruct:free', 'mistralai/mistral-small-3.2-24b-instruct:free', 'deepseek/deepseek-chat-v3-0324:free'];
@@ -254,7 +280,10 @@ function doublonDe(id) {
 
 function filtrer(l) {
   return l.filter((v) => {
-    if (doublons.has(v.id) || v.fiche?.echec || v.fiche?.integrable === false) return false;
+    if (doublons.has(v.id) || v.fiche?.echec) return false;
+    if (prefs.exemples_masques && v.origine === 'catalogue' && !prefs.liste) return false;
+    if (prefs.plateforme && plateformeDe(v) !== prefs.plateforme) return false;
+    if (prefs.liste && !(listes[prefs.liste] || []).includes(v.id)) return false;
     if (prefs.filtre_duree && formatDe(v) !== prefs.filtre_duree) return false;
     if (prefs.sans_son && !sansSonDe(v)) return false;
     return true;
@@ -264,6 +293,7 @@ function filtrer(l) {
 function composer() {
   const hasard = aleatoire(graine);
   const tous = filtrer([...videos.values()]);
+  if (prefs.liste) return { liste: tous.sort((a, b) => (listes[prefs.liste].indexOf(b.id)) - (listes[prefs.liste].indexOf(a.id))), info: '' };
   if (ongletActif !== 'flux') return { liste: melanger(tous.filter((v) => orbiteDe(v) === ongletActif), hasard), info: '' };
   const themes = new Set(prefs.themes);
   const ajouts = tous.filter((v) => v.origine === 'import').sort((a, b) => (b.ajoute_le || '').localeCompare(a.ajoute_le || ''));
@@ -347,12 +377,12 @@ window.addEventListener('message', (e) => {
 function sauverSession() { ecrire(sessionStorage, 'orbit_session', session); }
 function nouvelleSession(mode) {
   session = { mode, ecoule_ms: 0, vues: 0, terminee: false,
-    limite_ms: mode === '5min' ? 300_000 : mode === '15min' ? 900_000 : 0,
+    limite_ms: mode === '5min' ? 300_000 : mode === '15min' ? 900_000 : mode === '20min' ? 1_200_000 : 0,
     limite_vues: mode === '5videos' ? 5 : 0 };
   sauverSession(); majMinuteur();
 }
 function autoriserLecture() {
-  if (!session) { ouvrirSession(); return false; }
+  if (!session) nouvelleSession('libre');
   if (session.terminee) { afficherCalme(); return false; }
   if (session.limite_vues && session.vues >= session.limite_vues) { terminerSession('Vos 5 vidéos sont terminées.'); return false; }
   return true;
@@ -387,7 +417,7 @@ setInterval(() => {
   if (!session || session.terminee || document.visibilityState !== 'visible') return;
   session.ecoule_ms += pas;
   if (session.limite_ms && session.ecoule_ms >= session.limite_ms) {
-    terminerSession(session.mode === '5min' ? 'Vos 5 minutes sont passées.' : session.mode === '15min' ? 'Vos 15 minutes sont passées.' : 'Le temps prévu est passé.');
+    terminerSession(session.mode === '5min' ? 'Vos 5 minutes sont passées.' : session.mode === '20min' ? 'Vos 20 minutes sont passées.' : session.mode === '15min' ? 'Vos 15 minutes sont passées.' : 'Le temps prévu est passé.');
   }
   if (session.ecoule_ms % 5000 < pas) sauverSession();
   majMinuteur();
@@ -430,8 +460,78 @@ function ecranVideo(v, mini = false) {
     el('span', { class: 'o-badge o-badge--plateforme' }, `${p.icone} ${p.nom}`),
     d !== null && !mini ? el('span', { class: 'o-badge o-badge--duree' }, duree(d)) : null,
   );
-  ecran.append(el('button', { type: 'button', class: 'o-ecran__lecture', 'aria-label': `Lire : ${titre}${d !== null ? ', ' + duree(d) : ''}`, onclick: () => jouer(v, ecran) }, '▶'));
+  if (!mini && repli(v)) ecran.append(el('a', { class: 'o-bouton o-bouton--accent o-ecran__repli', href: lienPropre(v), target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Ouvrir proprement sur ' + p.nom + ' : ' + titre + ' (nouvel onglet)' }, 'Ouvrir proprement sur ' + p.nom + ' ↗'));
+  else ecran.append(el('button', { type: 'button', class: 'o-ecran__lecture', 'aria-label': `Lire : ${titre}${d !== null ? ', ' + duree(d) : ''}`, onclick: () => jouer(v, ecran) }, '▶'));
   return ecran;
+}
+
+
+/* ───────────── repli propre, listes, adresses ───────────── */
+
+const PISTAGE = /^(utm_.*|fbclid|gclid|dclid|msclkid|igshid|igsh|si|feature|pp|ref|ref_src|mibextid|sfnsn|_r|_t|is_from_webapp|sender_device|share_app_id|share_item_id|source|s)$/i;
+function nettoyerAdresse(brut) {
+  let u;
+  try { u = new URL(String(brut).trim()); } catch { return null; }
+  if (!/^https?:$/.test(u.protocol)) return null;
+  for (const k of [...u.searchParams.keys()]) if (PISTAGE.test(k)) u.searchParams.delete(k);
+  u.hash = '';
+  return u;
+}
+function empreinte(t) { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); }
+function lireAdresse(brut) {
+  const u = nettoyerAdresse(brut);
+  if (!u) return null;
+  const h = u.hostname.replace(/^(www|m|mobile|vm|vt)\./, '');
+  const chemin = u.pathname;
+  let m;
+  if (h === 'youtu.be') { m = chemin.match(/^\/([\w-]{11})/); if (m) return { plateforme: 'youtube', id: 'yt:' + m[1], url: 'https://www.youtube.com/watch?v=' + m[1] }; }
+  if (/(^|\.)youtube\.com$/.test(h) || /(^|\.)youtube-nocookie\.com$/.test(h)) {
+    const v = u.searchParams.get('v'); m = chemin.match(/^\/(?:shorts|embed|live)\/([\w-]{11})/);
+    const x = v || (m && m[1]);
+    if (x && /^[\w-]{11}$/.test(x)) return { plateforme: 'youtube', id: 'yt:' + x, url: 'https://www.youtube.com/watch?v=' + x, vertical: /\/shorts\//.test(chemin) };
+  }
+  if (/(^|\.)tiktok\.com$/.test(h)) { m = chemin.match(/\/video\/(\d+)/); if (m) return { plateforme: 'tiktok', id: 'tt:' + m[1], url: u.origin + chemin, vertical: true }; }
+  if (/(^|\.)instagram\.com$/.test(h)) { m = chemin.match(/\/(?:p|reel|reels|tv)\/([\w-]+)/); if (m) return { plateforme: 'instagram', id: 'ig:' + m[1], url: 'https://www.instagram.com/p/' + m[1] + '/', vertical: /\/reels?\//.test(chemin) }; }
+  if (/(^|\.)facebook\.com$/.test(h) || h === 'fb.watch' || h === 'fb.com') {
+    const v = u.searchParams.get('v');
+    const cle = u.origin + chemin.replace(/\/$/, '') + (v ? '?v=' + v : '');
+    return { plateforme: 'facebook', id: 'fb:' + empreinte(cle), url: cle };
+  }
+  return { plateforme: null, url: u.href };
+}
+// Instagram et Facebook bloquent presque toujours l'intégration : on n'affiche jamais un cadre gris cassé.
+const repli = (v) => ['instagram', 'facebook'].includes(plateformeDe(v)) || v.fiche?.integrable === false;
+function lienPropre(v) {
+  const u = nettoyerAdresse(v.fiche?.url || '');
+  if (u) return u.href;
+  const x = v.id.slice(3), p = plateformeDe(v);
+  if (p === 'youtube') return 'https://www.youtube.com/watch?v=' + x;
+  if (p === 'instagram') return 'https://www.instagram.com/p/' + x + '/';
+  if (p === 'tiktok') return 'https://www.tiktok.com/@/video/' + x;
+  return 'https://www.facebook.com/';
+}
+function basculerListe(id, nom, bouton) {
+  const l = listes[nom], i = l.indexOf(id);
+  if (i >= 0) l.splice(i, 1); else l.push(id);
+  sauverListes();
+  const oui = l.includes(id);
+  bouton.setAttribute('aria-pressed', String(oui));
+  bouton.textContent = nom === 'plus_tard' ? (oui ? '🕒 Gardée pour plus tard' : '🕒 Plus tard') : (oui ? '⭐ Dans mes favoris' : '⭐ Favori');
+  if (prefs.liste === nom && !oui) afficher();
+}
+function boutonsListes(v) {
+  const mk = (nom, texte, texteOui) => {
+    const oui = listes[nom].includes(v.id);
+    return el('button', { type: 'button', class: 'o-bouton', 'aria-pressed': String(oui), onclick: (e) => basculerListe(v.id, nom, e.currentTarget) }, oui ? texteOui : texte);
+  };
+  return [mk('plus_tard', '🕒 Plus tard', '🕒 Gardée pour plus tard'), mk('favoris', '⭐ Favori', '⭐ Dans mes favoris')];
+}
+function messageVide() {
+  if (!videos.size) return 'Chargement des vidéos…';
+  if (prefs.liste === 'plus_tard') return 'Rien à regarder plus tard pour le moment. Utilisez « 🕒 Plus tard » sur une vidéo.';
+  if (prefs.liste === 'favoris') return 'Aucun favori pour le moment. Utilisez « ⭐ Favori » sur une vidéo.';
+  if (prefs.exemples_masques && !imports.length) return 'Les exemples sont effacés. Mettez votre première vidéo en orbite avec « 🚀 Mettre en orbite ».';
+  return 'Aucune vidéo ne correspond à ces réglages. Élargissez un filtre ou mettez une vidéo en orbite.';
 }
 
 function carte(v) {
@@ -459,9 +559,11 @@ function carte(v) {
   const masques = [...doublons.entries()].filter(([, garde]) => garde === v.id).map(([m]) => PLATEFORMES[plateformeDe(videos.get(m))]?.nom).filter(Boolean);
   if (masques.length) corps.append(el('p', { class: 'o-auteur' }, `♻️ Même vidéo aussi vue sur ${masques.join(', ')} : version la plus fluide gardée.`));
   const actions = el('div', { class: 'o-actions' },
+    repli(v) ? null : el('button', { type: 'button', class: 'o-bouton o-bouton--accent', onclick: (e) => e.currentTarget.closest('.o-carte')?.querySelector('.o-ecran__lecture')?.click() }, '▶ Regarder'),
+    ...boutonsListes(v),
     el('button', { type: 'button', class: 'o-bouton', onclick: () => panneau(v, 'plongee') }, '🐇 Plongée'),
     a?.actu_debat || a?.ton === 'debat' ? el('button', { type: 'button', class: 'o-bouton', onclick: () => panneau(v, 'angle') }, '🔄 Autre point de vue') : null,
-    f?.url ? el('a', { class: 'o-bouton', href: f.url, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `Ouvrir sur ${p.nom} (nouvel onglet)` }, '↗') : null,
+    f?.url ? el('a', { class: 'o-bouton', href: lienPropre(v), target: '_blank', rel: 'noopener noreferrer', 'aria-label': `Ouvrir sur ${p.nom} (nouvel onglet)` }, '↗') : null,
   );
   corps.append(actions);
   const art = el('article', { class: 'o-carte' + (v.vertical ? ' o-carte--vertical' : ''), 'data-id': v.id, 'aria-label': titre || `Vidéo ${p.nom}` }, ecranVideo(v), corps);
@@ -488,11 +590,14 @@ function afficher() {
   const { liste, info } = composer();
   const enfants = [];
   if (info) enfants.push(el('p', { class: 'o-note' }, info));
+  if (!prefs.exemples_masques && !imports.length && !prefs.liste && videos.size) {
+    enfants.push(el('p', { class: 'o-note' }, 'Ces vidéos sont des exemples pour découvrir ORBIT. ', el('button', { type: 'button', class: 'o-bouton', id: 'o-effacer-exemples', onclick: () => { prefs.exemples_masques = true; sauverPrefs(); majTiroirs(); afficher(); } }, 'Effacer les exemples et mettre les miennes')));
+  }
   if (prefs.filtre_duree && [...videos.values()].some((v) => formatDe(v) === 'inconnu' && v.fiche)) {
     enfants.push(el('p', { class: 'o-note' }, 'Les vidéos dont la durée est inconnue (Instagram, Facebook, TikTok) sont masquées par ce filtre.'));
   }
   if (!liste.length) {
-    enfants.push(el('p', { class: 'o-vide' }, videos.size ? 'Aucune vidéo ne correspond à ces réglages. Élargissez un filtre ou mettez une vidéo en orbite.' : 'Chargement des vidéos…'));
+    enfants.push(el('p', { class: 'o-vide' }, messageVide()));
   }
   enfants.push(...liste.slice(0, combien).map(carte));
   if (liste.length > combien) {
@@ -575,12 +680,16 @@ async function importer(adresse) {
   const etat = $('#o-import-etat');
   const bouton = $('#o-import-form button[type="submit"]');
   bouton.disabled = true;
-  etat.textContent = '🔍 Lecture de la vidéo…';
+  etat.textContent = '🔍 Lecture du lien…';
   try {
-    const { fiche } = await appeler(`${API}?meta=${encodeURIComponent(adresse)}`);
-    if (!fiche || fiche.erreur === 'quota') throw new Error('Limite du jour atteinte, réessayez demain.');
-    if (fiche.echec) throw new Error('Cette vidéo est introuvable, privée ou retirée.');
-    if (fiche.integrable === false) throw new Error('Son auteur interdit la lecture en dehors de la plateforme : ouvrez-la directement.');
+    const lu = lireAdresse(adresse);
+    if (!lu || !lu.plateforme) throw Object.assign(new Error('Adresse non reconnue. Collez le lien d\'une vidéo YouTube, TikTok, Instagram ou Facebook.'), { info: true, texte: adresse });
+    adresse = lu.url;
+    let fiche = null;
+    try { ({ fiche } = await appeler(`${API}?meta=${encodeURIComponent(adresse)}`)); } catch { fiche = null; }
+    if (fiche && fiche.erreur === 'quota') throw new Error('Limite du jour atteinte, réessayez demain.');
+    if (fiche && fiche.echec) throw new Error('Cette vidéo est introuvable, privée ou retirée.');
+    if (!fiche) fiche = { id: lu.id, plateforme: lu.plateforme, url: lu.url, titre: '', auteur: '', duree_s: null, integrable: lu.plateforme === 'youtube', vertical: !!lu.vertical, local: true };
     const deja = videos.get(fiche.id);
     if (deja && (deja.origine === 'import' || deja.origine === 'catalogue')) throw Object.assign(new Error('Elle est déjà en orbite.'), { info: true });
     const v = ajouterVideo(fiche.id, { origine: 'import', vertical: !!fiche.vertical, ajoute_le: new Date().toISOString() });
@@ -588,7 +697,8 @@ async function importer(adresse) {
     const copie = doublonDe(fiche.id);
     if (copie) { videos.delete(fiche.id); throw Object.assign(new Error(`Doublon : la même vidéo est déjà là sur ${PLATEFORMES[plateformeDe(copie)]?.nom}, version gardée.`), { info: true }); }
     etat.textContent = '🤖 L\'IA détecte la langue, le titre propre, l\'orbite et le ton…';
-    const a = v.analyse || await analyser(fiche.id);
+    let a = v.analyse || null;
+    if (!a && !fiche.local) { try { a = await analyser(fiche.id); } catch { a = null; } }
     if (a) memoriser(fiche.id, 'a', a);
     imports = [{ id: fiche.id, vertical: !!fiche.vertical, ajoute_le: v.ajoute_le }, ...imports.filter((i) => i.id !== fiche.id)].slice(0, 300);
     ecrire(localStorage, 'orbit_imports', imports);
@@ -601,6 +711,10 @@ async function importer(adresse) {
     ongletActif = 'flux'; combien = PAR_PAGE; onglets(); afficher();
   } catch (e) {
     etat.textContent = (e.info ? 'ℹ️ ' : '⚠️ ') + e.message;
+    if (e.texte && !/^https?:/i.test(String(e.texte).trim())) {
+      const q = String(e.texte).trim();
+      etat.replaceChildren(document.createTextNode('ℹ️ Pour un nom de chaîne ou de vidéo, cherchez-le sur YouTube puis collez son lien : '), el('a', { href: 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q), target: '_blank', rel: 'noopener noreferrer' }, 'chercher « ' + q.slice(0, 40) + ' » ↗'));
+    }
   } finally { bouton.disabled = false; }
 }
 
@@ -661,8 +775,32 @@ function brancherControles() {
   }, { passive: true });
 }
 
+function majTiroirs() {
+  const e = $('#o-exemples-bascule'); if (e) e.textContent = prefs.exemples_masques ? 'Remettre les exemples' : 'Effacer les exemples';
+  const so = $('#o-vue-sobre'); if (so) so.setAttribute('aria-pressed', String(prefs.vue_sobre));
+  document.body.classList.toggle('o-sobre', !!prefs.vue_sobre);
+  const ia = $('#o-ia-etat'); if (ia) ia.textContent = window.AlphabetteByok?.etat?.() || 'Mode 100 % local, sans clé.';
+}
+function brancherPlus() {
+  const zone = $('#o-plateformes');
+  const choix = [['', 'Toutes'], ['youtube', '▶️ YouTube'], ['tiktok', '🎵 TikTok'], ['instagram', '📸 Instagram'], ['facebook', '📘 Facebook'], ['liste:plus_tard', '🕒 À regarder plus tard'], ['liste:favoris', '⭐ Favoris']];
+  const courant = () => (prefs.liste ? 'liste:' + prefs.liste : prefs.plateforme || '');
+  const dessiner = () => zone.replaceChildren(...choix.map(([val, txt]) => el('button', {
+    type: 'button', class: 'o-puce', role: 'radio', 'aria-checked': String(courant() === val), 'data-plateforme': val,
+    onclick: () => { prefs.plateforme = val.startsWith('liste:') ? '' : val; prefs.liste = val.startsWith('liste:') ? val.slice(6) : ''; sauverPrefs(); combien = PAR_PAGE; dessiner(); afficher(); },
+  }, txt)));
+  dessiner();
+  $('#o-exemples-bascule').addEventListener('click', () => { prefs.exemples_masques = !prefs.exemples_masques; sauverPrefs(); majTiroirs(); afficher(); });
+  $('#o-tiroir-ajout').addEventListener('click', () => { $('#o-import-etat').textContent = ''; $('#o-import').showModal(); $('#o-import-url').focus(); });
+  $('#o-calme-20').addEventListener('click', () => { nouvelleSession('20min'); $('#o-calme-20-etat').textContent = 'Minuteur lancé : ORBIT vous préviendra dans 20 minutes.'; });
+  $('#o-vue-sobre').addEventListener('click', () => { prefs.vue_sobre = !prefs.vue_sobre; sauverPrefs(); majTiroirs(); });
+  addEventListener('alphabette:byok-change', majTiroirs);
+  majTiroirs();
+}
+
 async function demarrer() {
   brancherControles();
+  brancherPlus();
   try { navigator.serviceWorker?.getRegistrations?.().then((l) => l.forEach((r) => r.unregister())); } catch { /* ancienne version installée */ }
   const [cat, orb] = await Promise.all([
     fetch('./catalogue.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({ videos: [] })),
@@ -675,7 +813,7 @@ async function demarrer() {
   calculerDoublons();
   majMinuteur();
   afficher();
-  if (!session) ouvrirSession(); else if (session.terminee) afficherCalme();
+  if (session?.terminee) afficherCalme();
   appeler(`${API}?sante`).then((s) => { sante = s; }).catch(() => {});
   const aCharger = [...videos.values()].filter((v) => !v.fiche || (Date.now() - (cacheLocal[v.id]?.t || 0)) > 7 * 86400_000).map((v) => v.id);
   if (aCharger.length) chargerFiches(aCharger);

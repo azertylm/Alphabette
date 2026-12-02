@@ -6,6 +6,11 @@
   <title>ORBIT — Vos vidéos, sans algorithme</title>
   <meta name="description" content="ORBIT réunit vos vidéos YouTube, TikTok, Instagram et Facebook sans algorithme : vous dosez la découverte, vous choisissez la durée, et un minuteur doux arrête le défilement." />
   <meta name="robots" content="index,follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Alphabette" />
+  <meta property="og:title" content="ORBIT - Vos vidéos, sans algorithme" />
+  <meta property="og:description" content="ORBIT réunit vos vidéos YouTube, TikTok, Instagram et Facebook sans algorithme, avec un minuteur doux." />
+  <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#5b3df5" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
@@ -17,7 +22,7 @@
   <a class="o-saut" href="#o-flux">Aller aux vidéos</a>
 
   <header class="o-tete" id="o-tete">
-    <nav class="o-orbites" id="o-orbites" aria-label="Orbites thématiques"></nav>
+    <nav class="o-orbites" id="o-orbites" aria-label="Thèmes d'ORBIT"></nav>
 
     <div class="o-bulle">
       <label for="o-curseur" class="o-bulle__libelle">
@@ -31,6 +36,7 @@
     </div>
 
     <div class="o-filtres" role="group" aria-label="Filtres">
+      <div class="o-puces" role="radiogroup" aria-label="Plateforme ou liste" id="o-plateformes"></div>
       <div class="o-puces" role="radiogroup" aria-label="Durée réelle" id="o-durees">
         <button type="button" class="o-puce" role="radio" data-duree="" aria-checked="true">Toutes durées</button>
         <button type="button" class="o-puce" role="radio" data-duree="express" aria-checked="false">⚡ Express &lt; 1 min</button>
@@ -48,6 +54,19 @@
   <main id="o-flux" class="o-flux" tabindex="-1" aria-live="polite" aria-busy="true">
     <p class="o-vide">Chargement des vidéos…</p>
   </main>
+  <section class="o-tiroirs" aria-label="Réglages discrets">
+    <details><summary>Gérer mes sources</summary>
+      <div class="o-ligne"><button type="button" class="o-bouton o-bouton--accent" id="o-tiroir-ajout">➕ Ajouter une vidéo (coller un lien)</button>
+        <button type="button" class="o-bouton" id="o-exemples-bascule">Effacer les exemples</button></div>
+      <p class="o-aide">Vos listes, vos vidéos et vos réglages restent dans ce navigateur. Utilisez « Confort » pour les sauvegarder en un fichier.</p></details>
+    <details><summary>Mode calme</summary>
+      <div class="o-ligne"><button type="button" class="o-bouton" id="o-calme-20">⏱️ Me prévenir après 20 min</button>
+        <button type="button" class="o-bouton" id="o-vue-sobre" aria-pressed="false">Vue liste sobre (sans miniatures)</button></div>
+      <p class="o-aide" id="o-calme-20-etat" role="status"></p></details>
+    <details><summary>Clé IA (optionnel)</summary>
+      <p class="o-aide">ORBIT fonctionne sans clé. Une clé (Mistral recommandé, OpenAI, Claude, Gemini, OpenRouter ou serveur local) aide seulement à classer et résumer. Elle se règle dans « Confort » et reste sur cet appareil.</p>
+      <p class="o-aide" id="o-ia-etat" role="status"></p></details>
+  </section>
   <p class="o-pied">ORBIT ne suit personne : pas de compte, pas de pub, pas de traceur. Vos choix restent dans ce navigateur.
     Les lecteurs YouTube, TikTok, Instagram ou Facebook ne se chargent qu'au moment où vous lancez une vidéo.</p>
 
@@ -60,6 +79,7 @@
         <button type="submit" class="o-choix" value="5min">⏱️ 5 min</button>
         <button type="submit" class="o-choix" value="15min">⏳ 15 min</button>
         <button type="submit" class="o-choix" value="5videos">🎞️ 5 vidéos</button>
+        <button type="submit" class="o-choix" value="20min">⏱️ 20 min</button>
         <button type="submit" class="o-choix" value="libre">♾️ Libre</button>
       </div>
       <fieldset class="o-themes">
@@ -87,8 +107,8 @@
   <dialog id="o-import" class="o-dialogue" aria-labelledby="o-import-titre">
     <form id="o-import-form">
       <h2 id="o-import-titre">🚀 Mettre en orbite</h2>
-      <label for="o-import-url">Collez l'adresse d'une vidéo YouTube, TikTok, Instagram ou Facebook</label>
-      <input type="url" id="o-import-url" inputmode="url" autocomplete="off" required
+      <label for="o-import-url">Collez un lien YouTube, TikTok, Instagram ou Facebook (les suivis dans l'adresse sont retirés)</label>
+      <input type="text" id="o-import-url" inputmode="url" autocomplete="off" required
              placeholder="https://www.youtube.com/watch?v=…" />
       <p id="o-import-etat" class="o-aide" role="status"></p>
       <div class="o-ligne">
