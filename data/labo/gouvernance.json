@@ -65,22 +65,30 @@
     },
     "communaute": {
       "libelle": "Retours positifs de la communauté",
-      "explication": "Au moins 10 avis vérifiés positifs (note de 4 ou 5 sur 5), et 75 % d'avis positifs au moins. Les signalements de sécurité en cours bloquent la validation.",
+      "explication": "Au moins 10 avis vérifiés positifs (note de 4 ou 5 sur 5) au démarrage, et 75 % d'avis positifs au moins. Ce minimum monte doucement quand la communauté grandit (voir « seuil_adaptatif »). Les signalements de sécurité en cours bloquent la validation.",
       "avis_positifs_min": 10,
       "ratio_positif_min": 0.75,
-      "note_positive_min": 4
+      "note_positive_min": 4,
+      "seuil_adaptatif": {
+        "_aide": "Nombre minimum d'avis positifs = max(base, min(plafond, ⌈base × (participants ÷ participants_reference) ^ exposant⌉)). 'participants' = personnes distinctes ayant donné au moins un avis vérifié ces 90 derniers jours, sur tout l'écosystème. Sous participants_reference le seuil reste à la base (10) : les petites applis ne sont jamais bloquées. Exemples : 100 participants → 10 ; 400 → 20 ; 900 → 30 ; 2 500 → 50 (plafond). Le ratio de 75 % ne bouge pas. Mêmes valeurs dans serveur/php/createurs/_programme.php (un test vérifie qu'elles sont identiques).",
+        "base": 10,
+        "participants_reference": 100,
+        "exposant": 0.5,
+        "plafond": 50,
+        "fenetre_jours": 90
+      }
     }
   },
   "regle_architecture": {
     "titre": "Qui peut aller sur alphabette.fr ?",
-    "texte": "Toute application « validée » — celle d'Alphabette comme celle d'un créateur indépendant — peut être transférée et publiée sur alphabette.fr. Le nom de son auteur et le badge « Application de créateur » restent affichés.",
+    "texte": "Toute application « validée » — celle d'Alphabette comme celle d'un créateur indépendant — est transférée automatiquement sur alphabette.fr dès que le seuil communautaire est atteint. Le nom de son auteur et le badge « Application de créateur » restent affichés.",
     "badge_tiers": {
       "libelle": "Application de créateur",
       "emoji": "🤝"
     }
   },
   "transfert_fr": {
-    "_aide": "Conditions supplémentaires, plus strictes, pour PROPOSER un transfert vers alphabette.fr à Valentin (en plus du statut « validée »). Déjà appliquées par l'Agent de Graduation avant cette gouvernance : conservées.",
+    "_aide": "Applications d'Alphabette : conditions plus strictes pour PROPOSER un transfert à Valentin (en plus du statut « validée »), conservées. Applications de créateurs tiers validées par la communauté : transfert AUTOMATIQUE vers alphabette.fr dès le statut « validée » (ordre de Valentin du 02/12/2026), sans oui explicite ; le Conseil, le Gardien, la Sentinelle et l'audit réseau restent des garde-fous.",
     "note_moyenne_min": 4.5,
     "avis_verifies_min": 20,
     "ordre_du_transfert": [
@@ -90,6 +98,14 @@
       "Agent Gardien",
       "Pull Request",
       "fusion sur ordre de Valentin",
+      "Sentinelle",
+      "audit réseau"
+    ],
+    "tiers_automatique": true,
+    "ordre_du_transfert_tiers": [
+      "statut validée (3 critères, seuil adaptatif)",
+      "Agent Gardien",
+      "publication automatique sur alphabette.fr (nom de l'auteur et badge conservés)",
       "Sentinelle",
       "audit réseau"
     ]

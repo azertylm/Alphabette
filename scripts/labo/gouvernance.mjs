@@ -85,8 +85,34 @@ export function critereAccessibilite(rapport, cfg) {
 }
 
 /** Communauté : avis vérifiés (humains, ni rejetés ni robots) ; positif = note ≥ 4. Un signalement de sécurité en cours bloque. */
+/* ───────────────────────────── seuil adaptatif ─────────────────────────────
+ * avis positifs minimum = max(base, min(plafond, ⌈base × (participants ÷ participants_reference) ^ exposant⌉)).
+ * Mêmes valeurs et même formule que serveur/php/createurs/_programme.php (seuil_avis_adaptatif) : tests/programme/test_seuil.mjs le vérifie. */
+export function seuilAvisAdaptatif(participants, cfg) {
+  const a = cfg.criteres.communaute.seuil_adaptatif;
+  if (!a || participants <= a.participants_reference) return cfg.criteres.communaute.avis_positifs_min;
+  const brut = Math.ceil(a.base * Math.pow(participants / a.participants_reference, a.exposant) - 1e-9);
+  return Math.max(a.base, Math.min(a.plafond, brut));
+}
+
+/** Personnes distinctes ayant laissé un avis vérifié (non rejeté, hors agent) pendant la fenêtre. Sans identifiant de visiteur : un avis = une personne. */
+export function participantsActifs(ctx, cfg, maintenant = Date.now()) {
+  const a = cfg.criteres.communaute.seuil_adaptatif;
+  if (!a) return 0;
+  const depuis = maintenant - a.fenetre_jours * 86400000;
+  const gens = new Set();
+  for (const f of ctx.feedbacks) {
+    if (f.source === 'agent_chaos' || statutAvis(f, ctx.decisions) === 'rejected') continue;
+    const t = Date.parse(f.timestamp);
+    if (Number.isFinite(t) && t < depuis) continue;
+    gens.add(String(f.visitor_id ?? f.visiteur ?? f.session ?? f.id ?? gens.size));
+  }
+  return gens.size;
+}
+
 export function critereCommunaute(appId, ctx, cfg) {
-  const c = cfg.criteres.communaute;
+  const c = { ...cfg.criteres.communaute };
+  c.avis_positifs_min = seuilAvisAdaptatif(participantsActifs(ctx, cfg), cfg);
   const humains = ctx.feedbacks.filter((a) => a.app_id === appId && a.source !== 'agent_chaos' && statutAvis(a, ctx.decisions) !== 'rejected');
   const notes = humains.map((a) => a.rating).filter(Number.isInteger);
   const positifs = notes.filter((n) => n >= c.note_positive_min).length;
@@ -197,7 +223,7 @@ export function entreesSurFr(base) {
     const versionChangee = cle && JSON.stringify(srcA[cle]?.vitrine ?? null) !== JSON.stringify(srcM[cle]?.vitrine ?? null);
     if (nouvelle || versionChangee) noter(app.id, nouvelle);
   }
-  // Collectif : aucune appli du collectif ne doit jamais être marquée « vitrine » ou « certifiée ».
+  // Collectif / créateurs tiers : une appli marquée « vitrine » ou « certifiée » entre sur .fr SEULEMENT si elle est « validée » (contrôlé par verifier-transfert) ; plus d'ordre manuel (décision de Valentin, 02/12/2026).
   for (const app of comM) if (app.vitrine || app.certifie) noter(app.id, !comA.find((a) => a.id === app.id)?.vitrine);
   return [...entrees.values()];
 }

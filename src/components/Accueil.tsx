@@ -131,7 +131,7 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
     chargerGouvernance().then(setGouv);
     chargerChangelogLabo().then(setChangelog);
     // Ancienne adresse du formulaire : la Salle d'embarquement la remplace.
-    if (window.location.hash === '#proposer') window.location.replace('/embarquement/');
+    if (window.location.hash === '#proposer') window.location.replace('/proposer/');
   }, []);
   const soutenirApp = async (id: string) => {
     const r = await soutenir(id);
@@ -196,7 +196,7 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
               Testez les applis du Laboratoire et donnez votre avis en 10 secondes : vos retours guident directement leurs prochaines améliorations.
             </p>
             <div className="collectif-actions">
-              <a className="labo__bouton labo__bouton--envoyer" href="/embarquement/">
+              <a className="labo__bouton labo__bouton--envoyer" href="/proposer/">
                 ＋ Proposer une application
               </a>
               <a className="labo__bouton" href="/rejoindre/">Rejoindre le réseau (badge)</a>

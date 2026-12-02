@@ -1,0 +1,29 @@
+{
+  "_aide": "Programme Créateurs — configuration publique unique (copiée dans eu/api/ et .fr/api/ par scripts/build-static.mjs, lue par le portail /proposer/ et par serveur/php/createurs/_programme.php). Aucun secret ici. CREATOR_DONATION_URL : lien de règlement des 20 €/an (don / contribution de lancement). Le remplacer plus tard par un lien Stripe Checkout (ou définir la variable d'environnement CREATOR_DONATION_URL sur le serveur, qui l'emporte) ne change rien d'autre : la logique d'activation est la même.",
+  "CREATOR_DONATION_URL": "",
+  "hebergement": {
+    "prix_centimes": 2000,
+    "duree_jours": 365,
+    "grace_don_jours": 14,
+    "alertes_jours_avant": [
+      30,
+      7
+    ]
+  },
+  "monetisation_fr": {
+    "abonnement_centimes": 1500,
+    "part_createur_centimes": 1000,
+    "part_alphabette_centimes": 500,
+    "essai_jours": 7,
+    "actions_gratuites_par_jour": 5
+  },
+  "plans": {
+    "external_free": "Référencement simple (iframe externe, gratuit)",
+    "hosted_creator_20": "Hébergement Alphabette + auto-amélioration IA + monétisation (20 €/an)"
+  },
+  "statuts_paiement": [
+    "pending_donation",
+    "active",
+    "expired"
+  ]
+}

@@ -21,6 +21,7 @@ function lister(string $where, array $args, string $ordre, int $limite): array {
     return array_map('fiche', $s->fetchAll());
 }
 
+programme_expirer_paresseux();
 if (isset($_GET['blocs'])) {
     $pion = lister('AND s.isPioneer = 1', array(), 's.positiveCount DESC, s.validatedAt ASC', 12);
     $projecteur = lister('AND s.isPioneer = 0 AND s.positiveCount >= 3 AND s.positiveCount * 4 >= (s.positiveCount + s.negativeCount) * 3', array(), 's.positiveCount DESC, s.validatedAt DESC', 6);
