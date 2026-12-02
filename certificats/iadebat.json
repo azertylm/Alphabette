@@ -4,8 +4,8 @@
   "app_id": "iadebat",
   "nom": "IADÉBAT",
   "url": "https://iadebat.alphabette.fr/",
-  "audite_le": "2026-12-02T12:13:17.680Z",
-  "empreinte_page_sha256": "5a7f5f5ea6a237c5b4ff913f2e1df473a67a1233aca3333299d8afe6a90ded15",
+  "audite_le": "2026-12-02T13:00:17.679Z",
+  "empreinte_page_sha256": "fd7fffa3e3ee2eaffef142e8bad9eb08a42d4ce59920165cc9929ae8b0f0c71d",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -49,12 +49,13 @@
     {
       "hote": "iadebat.alphabette.fr",
       "classe": "premiere_partie",
-      "requetes": 5,
+      "requetes": 6,
       "bloquees": 0,
       "types": [
         "document",
         "script",
-        "stylesheet"
+        "stylesheet",
+        "image"
       ]
     },
     {
@@ -77,5 +78,5 @@
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "8dc509fcd765a45a03b2a77638e5e67807629f25fcd93ffb4d4d38a5fe76c87c"
+  "empreinte_certificat_sha256": "403f30a16c41fc879607593e8c310a6c6221992432c4dfa4855a540ac66945e2"
 }
