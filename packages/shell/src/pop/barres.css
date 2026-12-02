@@ -2,91 +2,125 @@
  * Double barre d'Alphabette — habillage propre à chaque site (28/11/2026).
  *
  * Posé sur <html data-univers> (voir alphabette-barre.js et AppShell) :
- *   - « labo »    = alphabette.eu : parchemin / crème, brun sépia, bordeaux, or patiné, empattements ;
- *   - « vitrine » = alphabette.fr : crème du mode Codex, noyer, sanguine, laiton clair, Plus Jakarta Sans (sans empattement).
- * Plus de bandeau noir froid, de rose fluo, de turquoise criard ni de jaune brut.
+ *   - « labo »    = alphabette.eu : ivoire lumineux, pétrole (exposition relevée), or patiné, empattements ;
+ *   - « vitrine » = alphabette.fr : crème soutenue, pétrole profond (exposition basse), laiton clair, Plus Jakarta Sans.
+ * Une seule famille pétrole sur les deux sites (plus de brun, de rose saumon ni de turquoise criard).
  * Chaque paire texte/fond fait au moins 7:1 (WCAG AAA), jour comme nuit.
  * Fonctionne pour la barre autonome (#ab-barres) et pour celle du shell React (.ab-shell).
  */
 
-/* ------------------------------------------------------------------ Variables */
+/* ------------------------------------------------------------------ Variables
+ * Une seule famille pétrole pour les deux sites ; seule l'exposition change (.eu = plus clair que .fr, jour comme Onyx).
+ * Les deux barres restent dans la même teinte, avec un écart subtil (--abu-eco-fond puis --abu-bar2). */
 html[data-univers='labo'] {
-  --abu-eco-fond: #5a3b27;   /* sépia profond */
-  --abu-eco-encre: #fff7e6;
-  --abu-eco-doux: #f3e3c0;
-  --abu-eco-puce: rgba(251, 241, 220, .14);
-  --abu-eco-puce-h: rgba(251, 241, 220, .26);
-  --abu-fond: #fdf8ea;       /* parchemin */
-  --abu-encre: #2e1c10;
-  --abu-doux: #5a3d25;
-  --abu-trait: #c9a97a;
-  --abu-puce: #f3e6c6;
-  --abu-puce-h: #ead8ad;
-  --abu-accent: #7a1c2a;     /* bordeaux */
-  --abu-sur-accent: #fffaf0;
-  --abu-don: #8a1f2f;
-  --abu-big: #5a3a1e;
+  --abu-eco-fond: #0a524a;   /* pétrole, exposition relevée */
+  --abu-eco-encre: #ffffff;
+  --abu-eco-doux: #e8f7f4;
+  --abu-eco-puce: rgba(255, 255, 255, .14);
+  --abu-eco-puce-h: rgba(255, 255, 255, .26);
+  --abu-bar2: #0e5c53;
+  --abu-bar2-encre: #ffffff;
+  --abu-bar2-doux: #e8f7f4;
+  --abu-bar2-trait: #8fd3c9;
+  --abu-bar2-puce: #0a4a43;
+  --abu-bar2-puce-h: #07403a;
+  --abu-bar2-accent: #e1f6f2;
+  --abu-bar2-sur-accent: #06302b;
+  --abu-fond: #fbf8ec;       /* ivoire lumineux */
+  --abu-encre: #14282a;
+  --abu-doux: #264543;
+  --abu-trait: #58766f;
+  --abu-puce: #ece7d3;
+  --abu-puce-h: #e1dbc2;
+  --abu-accent: #0c5a51;
+  --abu-sur-accent: #ffffff;
+  --abu-don: #a8174f;
+  --abu-big: #0c5a51;
   --abu-or: #e6c06a;         /* or patiné */
   --abu-or-encre: #2b1a08;
   --abu-or-clair: #f0cf85;
   --abu-police: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif;
 }
 html[data-univers='labo'][data-ab-theme='nuit'] {
-  --abu-eco-fond: #3a281c;
-  --abu-eco-encre: #fff3dc;
-  --abu-eco-doux: #ecd9b2;
-  --abu-fond: #33241a;
-  --abu-encre: #fbf0d9;
-  --abu-doux: #e0c9a0;
-  --abu-trait: #6a4f37;
-  --abu-puce: #46332a;
-  --abu-puce-h: #574032;
-  --abu-accent: #f2d089;
-  --abu-sur-accent: #241710;
-  --abu-don: #a32b3c;
-  --abu-big: #ecc979;
+  --abu-eco-fond: #16413b;
+  --abu-eco-encre: #f0f8f6;
+  --abu-eco-doux: #c8dcd8;
+  --abu-bar2: #1a4640;
+  --abu-bar2-encre: #f0f8f6;
+  --abu-bar2-doux: #d9ebe7;
+  --abu-bar2-trait: #7fb5ac;
+  --abu-bar2-puce: #153b36;
+  --abu-bar2-puce-h: #102f2b;
+  --abu-bar2-accent: #9fe0d6;
+  --abu-bar2-sur-accent: #0b1f1c;
+  --abu-fond: #1a2625;
+  --abu-encre: #f0f8f6;
+  --abu-doux: #c8dcd8;
+  --abu-trait: #6a8a83;
+  --abu-puce: #243331;
+  --abu-puce-h: #2e403d;
+  --abu-accent: #9fe0d6;
+  --abu-sur-accent: #12201e;
+  --abu-don: #b0285a;
+  --abu-big: #9fe0d6;
   --abu-or: #ecc979;
-  --abu-or-encre: #241710;
+  --abu-or-encre: #1a1408;
   --abu-or-clair: #f0cf85;
 }
 
 html[data-univers='vitrine'] {
-  --abu-eco-fond: #1f1209;   /* noyer, comme l'encre du mode Codex */
-  --abu-eco-encre: #f4e8cf;
-  --abu-eco-doux: #e6d3ae;
-  --abu-eco-puce: rgba(244, 232, 207, .14);
-  --abu-eco-puce-h: rgba(244, 232, 207, .26);
-  --abu-fond: #ecdcb8;       /* crème du Codex */
-  --abu-encre: #2c1a0e;
-  --abu-doux: #432916;
-  --abu-trait: #8a6a42;
-  --abu-puce: #dcc596;
-  --abu-puce-h: #cfb682;
-  --abu-accent: #611d13;     /* sanguine */
-  --abu-sur-accent: #fff8ea;
-  --abu-don: #7d1f2e;
-  --abu-big: #432916;
+  --abu-eco-fond: #073b36;   /* pétrole profond et riche, exposition basse */
+  --abu-eco-encre: #ffffff;
+  --abu-eco-doux: #d0e8e4;
+  --abu-eco-puce: rgba(255, 255, 255, .14);
+  --abu-eco-puce-h: rgba(255, 255, 255, .26);
+  --abu-bar2: #0b4a43;
+  --abu-bar2-encre: #ffffff;
+  --abu-bar2-doux: #d0e8e4;
+  --abu-bar2-trait: #86c7bd;
+  --abu-bar2-puce: #073c36;
+  --abu-bar2-puce-h: #053029;
+  --abu-bar2-accent: #d6f0ec;
+  --abu-bar2-sur-accent: #06302b;
+  --abu-fond: #e4dcc0;       /* crème soutenue */
+  --abu-encre: #12201e;
+  --abu-doux: #1f3a36;
+  --abu-trait: #4e6a64;
+  --abu-puce: #d6ccaa;
+  --abu-puce-h: #c9bd97;
+  --abu-accent: #0a4a44;
+  --abu-sur-accent: #ffffff;
+  --abu-don: #a8174f;
+  --abu-big: #0a4a44;
   --abu-or: #d9b45e;         /* laiton clair */
-  --abu-or-encre: #2c1a0e;
+  --abu-or-encre: #12201e;
   --abu-or-clair: #ecca7e;
   --abu-police: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 html[data-univers='vitrine'][data-ab-theme='nuit'] {
-  --abu-eco-fond: #170d06;
-  --abu-eco-encre: #f4e8cf;
-  --abu-eco-doux: #e6d3ae;
-  --abu-fond: #21140a;
-  --abu-encre: #f4e8cf;
-  --abu-doux: #e6d3ae;
-  --abu-trait: #7d6240;
-  --abu-puce: #32210f;
-  --abu-puce-h: #432d19;
-  --abu-accent: #f0b8a8;
-  --abu-sur-accent: #170d06;
-  --abu-don: #a32b3c;
-  --abu-big: #f0b8a8;
+  --abu-eco-fond: #0b1f1c;
+  --abu-eco-encre: #e9f4f1;
+  --abu-eco-doux: #bcd3ce;
+  --abu-bar2: #102925;
+  --abu-bar2-encre: #e9f4f1;
+  --abu-bar2-doux: #bcd3ce;
+  --abu-bar2-trait: #5f8a82;
+  --abu-bar2-puce: #0b1f1c;
+  --abu-bar2-puce-h: #08171a;
+  --abu-bar2-accent: #7fd1c6;
+  --abu-bar2-sur-accent: #07100f;
+  --abu-fond: #0b1211;
+  --abu-encre: #e9f4f1;
+  --abu-doux: #bcd3ce;
+  --abu-trait: #6f8f88;
+  --abu-puce: #121c1b;
+  --abu-puce-h: #1b2928;
+  --abu-accent: #7fd1c6;
+  --abu-sur-accent: #0b1211;
+  --abu-don: #b0285a;
+  --abu-big: #7fd1c6;
   --abu-or: #d9b45e;
-  --abu-or-encre: #170d06;
+  --abu-or-encre: #0b1211;
   --abu-or-clair: #ecca7e;
 }
 
@@ -140,21 +174,29 @@ html[data-univers] .ab-shell {
   --ab-muted: var(--abu-doux);
 }
 html[data-univers] .ab-bar {
-  background: var(--abu-fond); color: var(--abu-encre); border-bottom-color: var(--abu-trait);
+  background: var(--abu-bar2); color: var(--abu-bar2-encre); border-bottom-color: var(--abu-bar2-trait);
   font-family: var(--abu-police);
 }
 html[data-univers] .ab-bar__nom,
-html[data-univers] .ab-bar__name { color: var(--abu-accent); font-family: var(--abu-police); }
+html[data-univers] .ab-bar__name { color: var(--abu-bar2-encre); font-family: var(--abu-police); }
 html[data-univers='labo'] .ab-bar__nom,
 html[data-univers='labo'] .ab-bar__name { font-weight: 700; letter-spacing: .005em; }
 html[data-univers] .ab-bar__sous,
-html[data-univers] .ab-bar__tagline { color: var(--abu-doux); }
+html[data-univers] .ab-bar__tagline { color: var(--abu-bar2-doux); }
+html[data-univers] .ab-bar .ab-pico {
+  background: var(--abu-bar2-puce); color: var(--abu-bar2-encre); border-color: var(--abu-bar2-trait);
+}
+html[data-univers] .ab-bar .ab-pico:hover { background: var(--abu-bar2-puce-h); }
 html[data-univers] .ab-pico {
   background: var(--abu-puce); color: var(--abu-encre); border-color: var(--abu-trait);
 }
 html[data-univers] .ab-pico:hover { background: var(--abu-puce-h); }
 html[data-univers] .ab-pico--don { background: var(--abu-don); color: #fff; border-color: transparent; }
 html[data-univers] .ab-pico--don:hover { background: color-mix(in srgb, var(--abu-don) 86%, #000); }
+html[data-univers] .ab-bar .ab-pico--big,
+html[data-univers] .ab-bar .ab-pico--actif { background: var(--abu-bar2-accent); color: var(--abu-bar2-sur-accent); border-color: transparent; }
+html[data-univers] .ab-bar .ab-pico--big:hover,
+html[data-univers] .ab-bar .ab-pico--actif:hover { background: var(--abu-bar2-accent); box-shadow: inset 0 0 0 2px var(--abu-bar2-sur-accent); }
 html[data-univers] .ab-pico--big { background: var(--abu-big); color: var(--abu-sur-accent); border-color: transparent; }
 html[data-univers] .ab-pico--big:hover { background: color-mix(in srgb, var(--abu-big) 88%, #000); }
 html[data-univers] .ab-pico--actif { background: var(--abu-accent); color: var(--abu-sur-accent); border-color: transparent; }
