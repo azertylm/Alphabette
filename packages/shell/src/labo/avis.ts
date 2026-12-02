@@ -35,6 +35,10 @@ export interface NouvelAvis {
   declencheur?: string;
   /** Champ piège invisible : un humain le laisse vide. */
   site_web?: string;
+  /** Puces rapides choisies (tiroir « Donner mon avis en 10 secondes ») : liste blanche côté serveur, champ additif. */
+  tags?: string[];
+  /** Pseudo facultatif (Tableau d'Honneur si l'avis déclenche une amélioration). */
+  pseudo?: string;
 }
 
 async function appeler<T>(corps: Record<string, unknown>): Promise<T> {

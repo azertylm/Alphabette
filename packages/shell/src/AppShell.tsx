@@ -15,7 +15,8 @@ import { ShellOverlay } from './ShellOverlay';
 import { installerMasquageDefilement } from './masquage';
 import { PanneauDebugLocal } from './DebugLocal';
 import { OctetGuide } from './octet/OctetGuide';
-import { surLeLaboratoire } from './labo/confidentialite';
+import { cheminCourant, surLeLaboratoire } from './labo/confidentialite';
+import { ouvrirTiroirAvis } from './labo/tiroirAvis';
 import {
   FALLBACK_CONFIG,
   HUB_URL,
@@ -268,6 +269,8 @@ export function AppShell({
       lecture,
       installation: { installee: installation.installee, directe: installation.directe, installer: installation.installer, plateforme: plateforme() },
       donnerAvis: () => {
+        // Sur alphabette.eu : tiroir « Donner mon avis en 10 secondes » ; ailleurs, repli sur l'e-mail.
+        if (surLeLaboratoire()) { ouvrirTiroirAvis({ appId: app.key, nom: app.name, chemin: cheminCourant() }); return; }
         const objet = encodeURIComponent(`Avis sur ${app.name}`);
         const corps = encodeURIComponent(`Bonjour,\n\nMon avis sur ${app.name} :\n\n\n(Page : ${location.href})`);
         window.location.href = `mailto:contact@alphabette.fr?subject=${objet}&body=${corps}`;

@@ -96,7 +96,6 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
   const [notesFr, setNotesFr] = useState<Record<string, NoteVersion[]>>({});
   const [eco, setEco] = useState<Record<string, EcoScore>>({});
   const [certs, setCerts] = useState<Record<string, CertificatReseau>>({});
-  const [carteOuverte, setCarteOuverte] = useState<string | null>(null);
   const chargerAvis = () =>
     chargerResumes()
       .then((r) => {
@@ -104,6 +103,13 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
         setServeurAvis(true);
       })
       .catch(() => setServeurAvis(false));
+  // Un avis vient d'être envoyé (tiroir express, bouton « 💬 Avis » de la barre) : note et compteur de la carte se mettent à jour sans recharger.
+  useEffect(() => {
+    if (!MODE_LABO) return undefined;
+    const maj = () => { chargerAvis(); };
+    window.addEventListener('alphabette:avis-envoye', maj);
+    return () => window.removeEventListener('alphabette:avis-envoye', maj);
+  }, []);
   // Collectif (alphabette.eu) : filtres, soutiens, proposition d'application.
   const [filtre, setFiltre] = useState<FiltreCollectif>('toutes');
   const [soutiens, setSoutiens] = useState<Record<string, number>>({});
@@ -343,9 +349,6 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
                 messageSoutien={messageSoutien?.id === app.id ? messageSoutien.texte : undefined}
                 donnees={donnees}
                 serveurAvis={serveurAvis !== false}
-                ouverte={carteOuverte === app.id}
-                onOuvrir={(ouvert) => setCarteOuverte(ouvert ? app.id : null)}
-                onMajAvis={chargerAvis}
                 onSoutenir={() => soutenirApp(app.id)}
                 onAvantApres={() => setAvantApres({ id: app.id, nom: nomLisible(app.name) })}
                 onSignaler={() => setASignaler({ id: app.id, nom: nomLisible(app.name) })}
