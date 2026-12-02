@@ -15,6 +15,7 @@
  *   POST {action:"ab", app_id, test_id, ticket_id?, choix:"A"|"B"}   (barre « Bac à sable A/B » en direct)
  *   POST {action:"avis", …, source:"voix", urgence:1-5}              (retour vocal structuré dans le navigateur)
  *   POST {action:"avis", …, incident_api:{fournisseur, type, statut}}  (routeur BYOK : « Incident API Tiers », jamais un bug)
+ *   POST {action:"avis", …, tags:["bug","mobile"]}  (puces rapides du tiroir express ; une note ou une puce suffit, comment = « [🐞 Bug repéré] texte »)
  *   POST {action:"avis", …, pseudo}   (facultatif : Tableau d'Honneur si l'avis est retenu ; 2-24 caractères, ni e-mail ni numéro)
  *
  * Données : un fichier JSON rangé HORS du dossier publié (le dépôt Git d'OVH ne le touche pas).
@@ -117,6 +118,19 @@ function avec_decision($avis, $decisions) {
 }
 
 /** Pseudo du Tableau d'Honneur : vide → null ; un surnom court, sans e-mail, adresse ni numéro → sinon « refus ». */
+/** Puces rapides du tiroir « Donner mon avis en 10 secondes » (liste blanche). */
+const TAGS_AVIS = array('utile', 'bug', 'idee', 'mobile', 'lisibilite', 'complique');
+function tags_propres($t) {
+    $r = array();
+    if (is_array($t)) foreach (array_slice($t, 0, 6) as $x) if (is_string($x) && in_array($x, TAGS_AVIS, true) && !in_array($x, $r, true)) $r[] = $x;
+    return $r;
+}
+/** Vrai si le commentaire contient autre chose que les puces « [🐞 Bug repéré, …] » en tête : seuls ces avis alimentent « demandes en cours ». */
+function commentaire_utile($c) {
+    if ($c === '') return false;
+    return !preg_match('/^\[[^\]]*\]\s*$/u', $c);
+}
+
 function pseudo_propre($p) {
     $p = texte_propre($p, 40);
     if ($p === '') return null;
@@ -209,7 +223,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         $app = (string) $_GET['ouverts'];
         $liste = array();
         foreach ($tous as $a) {
-            if ($a['app_id'] === $app && $a['comment'] !== '' && in_array($a['status'], STATUTS_OUVERTS, true)) {
+            if ($a['app_id'] === $app && commentaire_utile($a['comment']) && in_array($a['status'], STATUTS_OUVERTS, true)) {
                 $liste[] = array('id' => $a['id'], 'category' => $a['category'], 'comment' => $a['comment'], 'upvotes' => $a['upvotes'], 'status' => $a['status']);
             }
         }
@@ -224,7 +238,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $apps = array();
     $file_attente = 0;
     foreach ($tous as $a) {
-        if ($a['comment'] !== '' && in_array($a['status'], STATUTS_OUVERTS, true)) $file_attente++;
+        if (commentaire_utile($a['comment']) && in_array($a['status'], STATUTS_OUVERTS, true)) $file_attente++;
         $id = $a['app_id'];
         if (!isset($apps[$id])) $apps[$id] = array('somme' => 0, 'nb_notes' => 0, 'nb_avis' => 0, 'positifs' => 0, 'ouverts' => array());
         $apps[$id]['nb_avis']++;
@@ -233,7 +247,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             // Avis positif (4 ou 5 étoiles) — jauge « Fiole de Labo » X/10 ; hors avis en revue de sécurité.
             if ($a['rating'] >= 4 && empty($a['flag_security_review'])) $apps[$id]['positifs']++;
         }
-        if ($a['comment'] !== '' && in_array($a['status'], STATUTS_OUVERTS, true)) $apps[$id]['ouverts'][] = $a;
+        if (commentaire_utile($a['comment']) && in_array($a['status'], STATUTS_OUVERTS, true)) $apps[$id]['ouverts'][] = $a;
     }
     $resume = array();
     foreach ($apps as $id => $s) {
@@ -280,6 +294,7 @@ if ($action === 'avis') {
     if ($note !== null && ($note < 1 || $note > 5)) $note = null;
     $categorie = isset($entree['category']) && in_array($entree['category'], CATEGORIES, true) ? $entree['category'] : 'Autre';
     $commentaire = masquer(isset($entree['comment']) ? $entree['comment'] : '', MAX_COMMENTAIRE);
+    $tags = tags_propres(isset($entree['tags']) ? $entree['tags'] : array());
     $source = isset($entree['source']) && in_array($entree['source'], array('sondage', 'voix'), true) ? $entree['source'] : 'formulaire';
     // Incident d'un fournisseur d'IA signalé par le routeur BYOK : classé à part, jamais comme bug de l'appli.
     $incident = null;
@@ -296,7 +311,7 @@ if ($action === 'avis') {
     $urgence = isset($entree['urgence']) && is_numeric($entree['urgence']) ? max(1, min(5, (int) $entree['urgence'])) : null;
     $declencheur = $source === 'sondage' ? masquer(isset($entree['declencheur']) ? $entree['declencheur'] : '', 60) : null;
     if ($source === 'sondage' && $note === null) erreur(400, 'Choisissez une note.');
-    if ($note === null && (function_exists('mb_strlen') ? mb_strlen($commentaire, 'UTF-8') : strlen($commentaire)) < 5) {
+    if ($note === null && !$tags && (function_exists('mb_strlen') ? mb_strlen($commentaire, 'UTF-8') : strlen($commentaire)) < 5) {
         erreur(400, 'Choisissez une note ou écrivez quelques mots.');
     }
     $version = isset($entree['version_tested']) && $entree['version_tested'] === 'beta' ? 'beta' : 'main';
@@ -337,6 +352,7 @@ if ($action === 'avis') {
         'declencheur' => $declencheur,
         'urgence' => $urgence,
         'pseudo' => $pseudo,
+        'tags' => $tags,
         'classement' => $incident ? 'incident_api_tiers' : null,
         'incident_api' => $incident,
         'telemetry' => $telemetrie,
