@@ -1,0 +1,36 @@
+/* socle-aaa.css — Tiroir Réglages & Confort : calme, contrastes >= 7:1, cibles >= 48 px. Préfixe ab-socle- : aucune collision. */
+html.ab-socle-texte body > :not(header):not(.ab-socle-tiroir):not(.ab-socle-bouton):not(.ab-socle-voile) { font-size: 120%; }
+html.ab-socle-contraste body { color: #000 !important; background-color: #fff !important; }
+html.ab-socle-contraste:is(.dark, [data-theme="nuit"]) body { color: #fff !important; background-color: #000 !important; }
+html.ab-socle-contraste a { text-decoration: underline; }
+html.ab-socle-contraste :focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+
+.ab-socle-bouton { position: fixed; left: 12px; bottom: 12px; z-index: 900; min-width: 48px; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border-radius: 24px; border: 2px solid #1e3a8a; background: #fff; color: #1e3a8a; font: 600 16px/1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 2px 8px rgba(15,23,42,.25); }
+.ab-socle-bouton:focus-visible, .ab-socle-tiroir :focus-visible { outline: 3px solid #1e3a8a; outline-offset: 2px; }
+@media (max-width: 420px) { .ab-socle-bouton-lib { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .ab-socle-bouton { padding: 0; width: 48px; } }
+.ab-socle-voile { position: fixed; inset: 0; z-index: 1190; background: rgba(15,23,42,.55); }
+.ab-socle-tiroir { position: fixed; top: 0; bottom: 0; left: 0; z-index: 1200; width: min(380px, 100vw); box-sizing: border-box; padding: 16px; overflow-y: auto; background: #fff; color: #0f172a; font: 400 17px/1.5 system-ui, sans-serif; box-shadow: 4px 0 24px rgba(15,23,42,.35); }
+.ab-socle-tiroir h2 { margin: 0 0 12px; font-size: 22px; }
+.ab-socle-tiroir h3 { margin: 20px 0 8px; font-size: 18px; color: #1e3a8a; }
+.ab-socle-tiroir section { border-top: 1px solid #cbd5e1; }
+.ab-socle-fermer, .ab-socle-btn, .ab-socle-bascule { min-height: 48px; border-radius: 10px; font: 600 16px/1.2 system-ui, sans-serif; cursor: pointer; }
+.ab-socle-fermer { position: absolute; top: 12px; right: 12px; padding: 0 14px; background: #fff; color: #0f172a; border: 2px solid #0f172a; }
+.ab-socle-btn { display: block; width: 100%; margin: 8px 0; padding: 10px 14px; border: 2px solid #1e3a8a; background: #1e3a8a; color: #fff; }
+.ab-socle-btn-2 { background: #fff; color: #1e3a8a; }
+.ab-socle-bascule { display: flex; justify-content: space-between; align-items: center; width: 100%; margin: 8px 0; padding: 10px 14px; border: 2px solid #0f172a; background: #fff; color: #0f172a; }
+.ab-socle-bascule[aria-checked="true"] { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+.ab-socle-tiroir select, .ab-socle-tiroir input[type=password], .ab-socle-tiroir input[type=url], .ab-socle-tiroir input[type=text] { width: 100%; box-sizing: border-box; min-height: 48px; margin: 6px 0; padding: 8px 10px; border: 2px solid #475569; border-radius: 8px; font: 16px system-ui, sans-serif; background: #fff; color: #0f172a; }
+.ab-socle-case { display: flex; align-items: center; gap: 10px; min-height: 48px; }
+.ab-socle-case input { width: 24px; height: 24px; }
+.ab-socle-etat { margin: 8px 0; font-weight: 600; }
+.ab-socle-note, .ab-socle-liens { margin: 6px 0; font-size: 15px; color: #334155; }
+.ab-socle-liens a { color: #1e3a8a; display: inline-block; min-height: 28px; }
+.ab-socle-confirme { margin: 8px 0; padding: 8px; border: 2px solid #1e3a8a; border-radius: 10px; }
+html.dark .ab-socle-tiroir, html[data-theme="nuit"] .ab-socle-tiroir { background: #0f172a; color: #f8fafc; }
+html.dark .ab-socle-tiroir h3, html[data-theme="nuit"] .ab-socle-tiroir h3, html.dark .ab-socle-liens a, html[data-theme="nuit"] .ab-socle-liens a { color: #bfdbfe; }
+html.dark .ab-socle-note, html.dark .ab-socle-liens, html[data-theme="nuit"] .ab-socle-note, html[data-theme="nuit"] .ab-socle-liens { color: #cbd5e1; }
+html.dark .ab-socle-bascule, html.dark .ab-socle-btn-2, html.dark .ab-socle-fermer, html.dark .ab-socle-tiroir select, html.dark .ab-socle-tiroir input, html.dark .ab-socle-bouton,
+html[data-theme="nuit"] .ab-socle-bascule, html[data-theme="nuit"] .ab-socle-btn-2, html[data-theme="nuit"] .ab-socle-fermer, html[data-theme="nuit"] .ab-socle-bouton { background: #0f172a; color: #f8fafc; border-color: #bfdbfe; }
+html.dark .ab-socle-bascule[aria-checked="true"], html.dark .ab-socle-btn { background: #bfdbfe; color: #0f172a; border-color: #bfdbfe; }
+@media print { .ab-socle-bouton, .ab-socle-tiroir, .ab-socle-voile { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ab-socle-tiroir { transition: none; } }

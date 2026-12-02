@@ -36,8 +36,8 @@
   // Le hub React les charge lui-même dans index.html : le garde-fou window.__abSso / __abPwa évite le double chargement.
   (function communs() {
     var base = (script && script.src) ? script.src.replace(/alphabette-barre\.js(\?.*)?$/, '') : 'https://alphabette.fr/assets/';
-    ['alphabette-sso.js', 'alphabette-pwa.js', 'alphabette-passeport.js'].forEach(function (nom) {
-      var cle = nom === 'alphabette-sso.js' ? '__abSso' : nom === 'alphabette-pwa.js' ? '__abPwa' : '__abPasseport';
+    ['alphabette-sso.js', 'alphabette-pwa.js', 'alphabette-passeport.js', 'alphabette-socle.js'].forEach(function (nom) {
+      var cle = nom === 'alphabette-sso.js' ? '__abSso' : nom === 'alphabette-pwa.js' ? '__abPwa' : nom === 'alphabette-passeport.js' ? '__abPasseport' : '__abSocle';
       if (window[cle] || document.querySelector('script[data-ab-commun="' + nom + '"]')) return;
       var sc = document.createElement('script'); sc.src = base + nom; sc.async = true; sc.setAttribute('data-ab-commun', nom);
       (document.head || document.documentElement).appendChild(sc);
