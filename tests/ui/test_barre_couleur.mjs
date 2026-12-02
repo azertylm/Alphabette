@@ -50,12 +50,32 @@ test('copie autonome (alphabette-barre.js) identique à la source TypeScript', (
   for (const a of ['#c0392b', '#0f766e', '#fb7185', '#334155', '#ffff00']) for (const [th, si] of COMBOS) assert.deepEqual(copie.paletteBarre(a, th, si), paletteBarre(a, th, si));
 });
 
-test('les deux barres posent les variables et suivent le thème', () => {
+test('les deux barres ne lisent plus l’accent de l’appli : palette chaude --abu-*, jamais de vert', () => {
   const css = readFileSync(path.join(racine, 'packages/shell/src/pop/barres.css'), 'utf8');
-  for (const v of ['--app-bar-primary', '--app-bar-secondary', '--app-bar-text', '--app-bar-text-2', '--app-bar-border', '--app-bar-accent', '--app-bar-focus']) assert.match(css, new RegExp(v + '\\b'), v);
+  assert.doesNotMatch(css, /var\(--app-bar-/, 'barres.css ne doit plus lire --app-bar-* (teinte de l’appli)');
+  for (const v of ['--abu-eco-fond', '--abu-bar2', '--abu-bar2-accent', '--abu-big', '--abu-or']) assert.match(css, new RegExp(v + '\\b'), v);
+  const sansCommentaires = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const vert = sansCommentaires.match(/#[0-9a-f]{6}\b/gi).filter((h) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); return g > r + 12 && g >= b - 4; });
+  assert.deepEqual(vert, [], 'couleur verte / pétrole restante dans barres.css : ' + vert.join(', '));
   assert.match(readFileSync(path.join(racine, 'public/assets/alphabette-barre.js'), 'utf8'), /appliquerCouleursBarre\(app\.accent\)/);
   assert.match(readFileSync(path.join(racine, 'packages/shell/src/AppShell.tsx'), 'utf8'), /appliquerCouleursBarre\(/);
   assert.match(readFileSync(path.join(racine, 'packages/shell/src/ui/barreCouleur.ts'), 'utf8'), /meta\[name="theme-color"\]/);
+});
+
+test('palette chaude des barres : texte ≥ 7:1 sur chaque fond, jour comme nuit, .fr comme .eu', () => {
+  const css = readFileSync(path.join(racine, 'packages/shell/src/pop/barres.css'), 'utf8');
+  const lum = (h) => { const f = (v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; }; const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const blocs = [...css.matchAll(/(html\[data-univers='(?:labo|vitrine)'\](?:\[data-ab-theme='nuit'\])?) \{([^}]*)\}/g)];
+  assert.equal(blocs.length, 4, 'quatre jeux de jetons (.fr / .eu × jour / nuit)');
+  for (const [, sel, corps] of blocs) {
+    const t = Object.fromEntries([...corps.matchAll(/--abu-([a-z0-9-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]));
+    for (const [fond, texte] of [['eco-fond', 'eco-encre'], ['eco-fond', 'eco-doux'], ['bar2', 'bar2-encre'], ['bar2', 'bar2-doux'], ['bar2-puce', 'bar2-encre'], ['bar2-puce-h', 'bar2-encre'],
+      ['bar2-accent', 'bar2-sur-accent'], ['big', 'sur-accent'], ['fond', 'encre'], ['fond', 'doux'], ['puce', 'encre'], ['puce-h', 'encre'], ['or', 'or-encre'], ['don', null]]) {
+      const c = cr(t[fond], texte ? t[texte] : '#ffffff'); assert.ok(c >= 7, `${sel} ${fond}/${texte || 'blanc'} = ${c.toFixed(2)} < 7`);
+    }
+    for (const [fond, trait] of [['bar2', 'bar2-trait'], ['fond', 'trait'], ['bar2', 'bar2-accent']]) assert.ok(cr(t[fond], t[trait]) >= 3, `${sel} ${fond}/${trait} < 3`);
+  }
 });
 
 console.log(`${ok} vérifications passées`);

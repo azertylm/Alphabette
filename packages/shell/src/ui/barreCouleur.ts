@@ -160,6 +160,9 @@ const VARIABLES: Array<[string, keyof PaletteBarre]> = [
   ['--app-bar-on-site-on', 'onSiteOn'], ['--app-bar-focus', 'focus'], ['--app-bar-focus-2', 'focus2'],
 ];
 
+/** Fond de la barre supérieure (= --abu-eco-fond de pop/barres.css) par thème et site, pour <meta name="theme-color">. */
+const COULEUR_SYSTEME: Record<string, string> = { jourfr: '#33200f', joureu: '#4a2f1b', nuitfr: '#1a0f08', nuiteu: '#2a1a0f' };
+
 /**
  * Pose la palette sur <html> (variables CSS + `data-app-bar`), met à jour <meta name="theme-color"> (barre système d'Android)
  * et suit le thème : un changement jour ↔ Onyx (`data-ab-theme`) ou de site (`data-univers`) recalcule tout aussitôt.
@@ -178,7 +181,9 @@ export function appliquerCouleursBarre(accent: string, racine?: HTMLElement): ()
     r.setAttribute('data-app-bar', site);
     let meta = document.querySelector('meta[name="theme-color"]') as HTMLMetaElement | null;
     if (!meta) { meta = document.createElement('meta'); meta.name = 'theme-color'; (document.head || r).appendChild(meta); }
-    if (meta.content !== p.primary) meta.content = p.primary;
+    // Barre système (Android) : même brun que la barre supérieure (palette chaude de barres.css), jamais la teinte de l'appli.
+    const couleurSysteme = COULEUR_SYSTEME[theme + site];
+    if (meta.content !== couleurSysteme) meta.content = couleurSysteme;
   };
   poser();
   if (typeof MutationObserver === 'undefined') return () => {};
