@@ -107,27 +107,29 @@ export function paletteBarre(couleur: string, theme: Theme, site: Site): Palette
   const h = base.h;
   const eu = site === 'eu';
   if (theme === 'jour') {
-    const S = borne(base.s, 0.4, 0.85);
-    // Barre supérieure : couleur franche et soutenue, texte blanc. Plus clair possible tout en gardant 7:1 pour .eu ;
-    // .fr plus profond (60 % de cette clarté) : l'écart .eu / .fr est donc garanti pour toute teinte.
+    // Jour : les DEUX barres restent dans la même teinte profonde (pétrole pour le hub), texte blanc, avec un écart subtil
+    // entre barre supérieure et barre de l'application (plus de cassure foncé / pastel). .fr = exposition basse, .eu = relevée.
+    const S = borne(base.s, 0.4, 0.7);
     let lmax = 40;
     while (lmax > 8 && contrasteBarre(BLANC, hslVersHex(h, S, lmax)) < MIN) lmax--;
-    const primary = hslVersHex(h, S, eu ? lmax : Math.max(7, Math.round(lmax * 0.6)));
-    const doux = clarteTenant(h, S * 0.6, 88, 99, [primary], MIN);
-    // Barre de l'application : nuance claire de la même famille (plus lumineuse pour .eu).
-    const secondary = hslVersHex(h, S * 0.9, eu ? 95 : 89);
-    const chip = hslVersHex(h, S * 0.9, eu ? 89 : 83);
-    const chipH = hslVersHex(h, S * 0.9, eu ? 84 : 78);
+    const pFr = Math.max(6, Math.round(lmax * 0.5));
+    const pEu = Math.min(lmax - 1, Math.max(pFr + 4, lmax - 8));
+    const P = eu ? pEu : pFr;
+    const L2 = Math.min(lmax, P + 5);
+    const primary = hslVersHex(h, S, P);
+    const secondary = hslVersHex(h, S * 0.95, L2);
+    const chip = hslVersHex(h, S * 0.9, Math.max(3, L2 - 5));
+    const chipH = hslVersHex(h, S * 0.9, Math.max(2, L2 - 9));
     const fonds = [secondary, chip, chipH];
-    const text2 = clarteTenant(h, S, 22, 3, fonds, MIN);
-    const muted2 = clarteTenant(h, S * 0.8, 32, 3, fonds, MIN);
-    const border = clarteTenant(h, S, 52, 4, [secondary, chip], MIN_UI + 0.8);
-    const siteOn = hslVersHex(h, S * 0.7, 92);
-    const onSiteOn = clarteTenant(h, S, 20, 3, [siteOn], MIN);
-    return { primary, secondary, text: BLANC, doux, text2, muted2, border, chip, chipH, accent: primary, onAccent: BLANC, siteOn, onSiteOn, focus: BLANC, focus2: text2 };
+    const doux = clarteTenant(h, S * 0.5, 90, 99, [primary], MIN);
+    const muted2 = clarteTenant(h, S * 0.5, 88, 99, fonds, MIN);
+    const border = clarteTenant(h, S * 0.7, 55, 95, [secondary, chip], MIN_UI + 0.8);
+    const accent = hslVersHex(h, S * 0.8, 90);
+    const onAccent = clarteTenant(h, S, 16, 3, [accent], 7.4);
+    return { primary, secondary, text: BLANC, doux, text2: BLANC, muted2, border, chip, chipH, accent, onAccent, siteOn: accent, onSiteOn: onAccent, focus: BLANC, focus2: BLANC };
   }
   // Onyx : fonds sombres mais nettement teintés (jamais gris neutre), .eu relevé par rapport à .fr.
-  const S = borne(base.s, 0.4, 0.75);
+  const S = borne(base.s * 0.8, 0.3, 0.55); // feutré : jamais criard sur fond sombre
   // Chaque fond est plafonné pour que le texte clair garde 7:1 même sur les teintes lumineuses (orange, jaune, vert) ;
   // .fr = 70 % du plafond au plus : l'écart .eu / .fr reste garanti pour toute teinte.
   const niveau = (s: number, cibleEu: number, cibleFr: number, min: number): number => {
