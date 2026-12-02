@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { AppHeader } from './AppHeader';
 import { EcosystemBar } from './EcosystemBar';
 import { InfoBulle } from './InfoBulle';
 import { installerAudioAlphabette } from './audio/passerelle';
 import { demarrerPasseport } from './coffre-demarrage';
 import { installerEffets, poserCategorie } from './pop/effets';
+import { appliquerCouleursBarre } from './ui/barreCouleur';
 import { plateforme, useFavoris, useModeCalme, useInstallation, useLangue, useLectureVocale, useModeSimple, useNouveautes } from './outils';
 import { demarrerVotes, type ControleVotes } from './labo/votes';
 import { loadEcosystemRegistry, synchroniserSites, type EcosystemApp, type RegistreApps } from './apps';
@@ -80,6 +81,9 @@ const openInNewTab = (url: string) => {
  *
  * La palette s'adapte automatiquement à `app.accent`, la couleur d'identité du site.
  */
+/** useLayoutEffect côté navigateur (couleurs posées avant l'affichage, sans éclair), useEffect au rendu serveur. */
+const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 export function AppShell({
   app,
   sites = DEFAULT_SITES,
@@ -122,6 +126,8 @@ export function AppShell({
   // Design Pop / Néon : univers .eu/.fr, Mode Calme, cartes 3D, ripple (rien de visible au démarrage).
   useEffect(() => installerEffets(), []);
   useEffect(() => poserCategorie(app.categorie), [app.categorie]);
+  // Couleur d'identité : la double barre prend la couleur de l'application (jour/Onyx, .fr/.eu, WCAG AAA) et la barre système d'Android la suit.
+  useIsoLayoutEffect(() => appliquerCouleursBarre(app.accent ?? '#2563eb'), [app.accent]);
   // Règle d'or 2 : en descendant dans le contenu, la double barre (et la Météo du Labo) se masque ; elle revient dès qu'on remonte.
   // Réservé à alphabette.eu (la vitrine .fr garde sa présentation) ; le Mode Calme ne change rien : c'est déjà plus calme.
   useEffect(() => (surLeLaboratoire() ? installerMasquageDefilement() : undefined), []);

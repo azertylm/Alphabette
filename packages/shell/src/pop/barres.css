@@ -212,3 +212,71 @@ html[data-univers] #ab-barres .ab-bar::after {
   html[data-univers] .ab-abonner { padding: 0 9px; font-size: 12.5px; gap: 3px; }
   html[data-univers] .ab-abonner--membre { max-width: 104px; }
 }
+
+/* ------------------------------------------------------------------ Couleur d'identité de chaque application (--app-bar-*)
+ * Variables posées sur <html> par appliquerCouleursBarre (ui/barreCouleur.ts, copiée dans alphabette-barre.js) à partir de la
+ * couleur d'accent de l'application, pour le thème (jour / Onyx) et le site (.fr / .eu) courants : toutes les paires texte/fond
+ * font au moins 7:1, bordures et focus au moins 3:1, et .eu est toujours plus clair que .fr. Sans ces variables (ancienne base,
+ * script absent), les règles ci-dessus restent en place : `data-app-bar` n'est posé qu'avec elles. */
+html[data-app-bar]:root #ab-barres,
+html[data-app-bar]:root .ab-barres {
+  --ab-accent: var(--app-bar-accent);
+  --ab-eco: var(--app-bar-primary);
+  --ab-eco-bg: var(--app-bar-primary);
+  --ab-bar-fond: var(--app-bar-secondary);
+  --ab-bar-encre: var(--app-bar-text-2);
+  --ab-bar-trait: var(--app-bar-border);
+  --ab-chip: var(--app-bar-chip);
+  --ab-chip-h: var(--app-bar-chip-h);
+  --ab-muted: var(--app-bar-muted-2);
+}
+/* Barre supérieure : fond plein de la couleur de l'application */
+html[data-app-bar]:root .ab-eco { background: var(--app-bar-primary); color: var(--app-bar-text); border-bottom: 2px solid var(--app-bar-border); }
+html[data-app-bar]:root .ab-eco__logo,
+html[data-app-bar]:root .ab-eco__brand { color: var(--app-bar-text); }
+html[data-app-bar]:root .ab-eco__icone { background: color-mix(in srgb, var(--app-bar-text) 15%, transparent); color: var(--app-bar-text); }
+html[data-app-bar]:root .ab-eco__icone:hover { background: color-mix(in srgb, var(--app-bar-text) 28%, transparent); }
+html[data-app-bar]:root .ab-site { color: var(--app-bar-doux); }
+html[data-app-bar]:root .ab-site:hover { background: color-mix(in srgb, var(--app-bar-text) 22%, transparent); color: var(--app-bar-text); }
+html[data-app-bar]:root .ab-site--actif,
+html[data-app-bar]:root .ab-site--active { background: var(--app-bar-site-on); color: var(--app-bar-on-site-on); }
+html[data-app-bar]:root .ab-eco__point { border-color: var(--app-bar-primary); }
+html[data-app-bar]:root .ab-abonner--membre { color: var(--app-bar-text); }
+/* Barre de l'application : nuance voisine, même famille, séparée par un trait net */
+html[data-app-bar]:root #ab-barres .ab-bar,
+html[data-app-bar]:root .ab-shell .ab-bar {
+  background: var(--app-bar-secondary); color: var(--app-bar-text-2); border-bottom: 1px solid var(--app-bar-border);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html[data-app-bar]:root .ab-bar__nom,
+html[data-app-bar]:root .ab-bar__name { color: var(--app-bar-text-2); }
+html[data-app-bar]:root .ab-bar__sous,
+html[data-app-bar]:root .ab-bar__tagline { color: var(--app-bar-muted-2); }
+html[data-app-bar]:root .ab-pico { background: var(--app-bar-chip); color: var(--app-bar-text-2); border-color: var(--app-bar-border); }
+html[data-app-bar]:root .ab-pico:hover { background: var(--app-bar-chip-h); }
+html[data-app-bar]:root .ab-pico--don { background: var(--abu-don, #be184d); color: #fff; border-color: transparent; }
+html[data-app-bar]:root .ab-pico--big,
+html[data-app-bar]:root .ab-pico--actif { background: var(--app-bar-accent); color: var(--app-bar-on-accent); border-color: transparent; }
+html[data-app-bar]:root .ab-pico--big:hover,
+html[data-app-bar]:root .ab-pico--actif:hover { background: var(--app-bar-accent); box-shadow: inset 0 0 0 2px var(--app-bar-on-accent); }
+html[data-app-bar]:root .ab-menu { background: var(--app-bar-secondary); border-color: var(--app-bar-border); }
+html[data-app-bar]:root .ab-menu__item { background: var(--app-bar-chip); color: var(--app-bar-text-2); border-color: var(--app-bar-border); }
+html[data-app-bar]:root .ab-menu__item:hover { background: var(--app-bar-chip-h); }
+html[data-app-bar]:root .ab-menu__item[aria-pressed='true'] { border-color: var(--app-bar-text-2); box-shadow: inset 0 0 0 1px var(--app-bar-text-2); }
+html[data-app-bar]:root #ab-barres .ab-bar::after,
+html[data-app-bar]:root .ab-shell .ab-bar::after { background: linear-gradient(90deg, transparent, var(--app-bar-border) 18%, var(--app-bar-border) 82%, transparent); box-shadow: none; }
+/* Focus clavier : anneau de la couleur de texte de chaque barre, doublé du fond (lisible sur toute teinte) */
+html[data-app-bar]:root .ab-eco :is(button, a):focus-visible { outline: 3px solid var(--app-bar-focus); outline-offset: 2px; box-shadow: 0 0 0 5px var(--app-bar-primary); }
+html[data-app-bar]:root .ab-bar :is(button, a):focus-visible { outline: 3px solid var(--app-bar-focus-2); outline-offset: 2px; box-shadow: 0 0 0 5px var(--app-bar-secondary); }
+/* Changement d'application ou de thème : fondu des couleurs, sans éclair neutre */
+html[data-app-bar]:root .ab-eco,
+html[data-app-bar]:root .ab-bar,
+html[data-app-bar]:root .ab-eco__icone,
+html[data-app-bar]:root .ab-site,
+html[data-app-bar]:root .ab-pico,
+html[data-app-bar]:root .ab-menu,
+html[data-app-bar]:root .ab-menu__item { transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-app-bar]:root .ab-eco, html[data-app-bar]:root .ab-bar, html[data-app-bar]:root .ab-eco__icone, html[data-app-bar]:root .ab-site,
+  html[data-app-bar]:root .ab-pico, html[data-app-bar]:root .ab-menu, html[data-app-bar]:root .ab-menu__item { transition: none; }
+}

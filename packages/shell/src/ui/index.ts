@@ -10,3 +10,4 @@ export { Bouton, ChampTexte, ChampZone, CaseACocher, Carte, Modale, BoutonLire, 
 export { appliquerCharte, validerCharte, ErreurCharte, UNIVERS_DE_CHARTE, type NomCharte, type CharteSurMesure, type JeuCharte } from './chartes';
 export { modeCourant, modeInitial, definirMode, basculerMode, EVENEMENT_MODE, type ModeUI } from './theme';
 export { contraste, niveauTexte, verifierJeu, lireCouleur, MIN_TEXTE_AAA, MIN_COMPOSANT, type JeuCouleurs, type ProblemeContraste, type Niveau } from './contraste';
+export { paletteBarre, appliquerCouleursBarre, contrasteBarre, hexVersHsl, hslVersHex, type PaletteBarre } from './barreCouleur';
