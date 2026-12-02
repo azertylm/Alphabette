@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-02T15:40:05.041Z",
-  "empreinte_page_sha256": "1c0de30311bc18f05d865805a4e016369da2f109d969d3d7069809174b9daf46",
+  "audite_le": "2026-12-02T16:04:03.997Z",
+  "empreinte_page_sha256": "6bcccaf5df0b2f62eccb3bf15e2ec6f916f3ffd42a2cfa6b818611ef0622d2ae",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,33 +63,33 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 494,
-      "bloquees": 494,
+      "requetes": 689,
+      "bloquees": 689,
       "types": [
         "image",
         "fetch"
       ]
     },
     {
+      "hote": "i.f1g.fr",
+      "classe": "tierce",
+      "requetes": 3,
+      "bloquees": 3,
+      "types": [
+        "image"
+      ]
+    },
+    {
       "hote": "www.franceinfo.fr",
       "classe": "tierce",
-      "requetes": 5,
-      "bloquees": 5,
+      "requetes": 3,
+      "bloquees": 3,
       "types": [
         "image"
       ]
     },
     {
       "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
-      "classe": "tierce",
-      "requetes": 2,
-      "bloquees": 2,
-      "types": [
-        "image"
-      ]
-    },
-    {
-      "hote": "i.f1g.fr",
       "classe": "tierce",
       "requetes": 2,
       "bloquees": 2,
@@ -123,6 +123,15 @@
       "types": [
         "image"
       ]
+    },
+    {
+      "hote": "media.lesechos.com",
+      "classe": "tierce",
+      "requetes": 1,
+      "bloquees": 1,
+      "types": [
+        "image"
+      ]
     }
   ],
   "resultat": {
@@ -132,14 +141,15 @@
     "envois_autorises": [],
     "tiers_contactes": [
       "images.unsplash.com",
+      "i.f1g.fr",
       "www.franceinfo.fr",
       "io-fsly-bfmtv.cdn.nextradiotv.com",
-      "i.f1g.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
-      "www.google.com"
+      "www.google.com",
+      "media.lesechos.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "66e96f44dd77796f797f7b8d39d1f6d40592ac722dee12b194ce3a13ae4f709d"
+  "empreinte_certificat_sha256": "81c6b90965acf0dded034274b91a05fdcc1e8f511561165735cb8adec944412e"
 }
