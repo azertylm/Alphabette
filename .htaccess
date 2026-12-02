@@ -6,7 +6,7 @@ ErrorDocument 404 /404.html
 # PWA : le manifeste a son type MIME, et le service worker / le manifeste ne restent jamais longtemps en cache.
 AddType application/manifest+json .webmanifest
 <IfModule mod_headers.c>
-  <FilesMatch "^(sw\.js|manifest\.webmanifest)$">
+  <FilesMatch "^(sw\.js|manifest\.webmanifest|alphabette-(barre|pop|ui|effets)\.(js|css))$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>

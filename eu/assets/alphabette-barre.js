@@ -55,17 +55,19 @@
   // ------------------------------------------------------------ Design Pop / Néon (Lot 4)
   // Univers posé tout de suite (avant l'affichage) : alphabette.eu = « Labo Pop Électrique », sinon « Vitrine Solaire ».
   // Mode Calme (localStorage) : coupe les animations. Feuille et effets chargés à côté de ce script, sans bloquer.
+  // Version des feuilles / scripts annexes : à changer à chaque modification de couleurs (les mobiles gardent sinon l'ancien CSS en cache).
+  var VERSION_BARRE = '20261202-chaud';
   (function designPop() {
     var r = document.documentElement;
     r.dataset.univers = /(^|\.)alphabette\.eu$/i.test(location.hostname) || /[?&]labo(=|&|$)/.test(location.search) ? 'labo' : 'vitrine';
     try { if (localStorage.getItem('alphabette.calme') === 'oui') r.dataset.calme = 'oui'; } catch (e) {}
     var base = (script && script.src) ? script.src.replace(/alphabette-barre\.js(\?.*)?$/, '') : 'https://alphabette.fr/assets/';
     if (!document.getElementById('ab-pop-css')) {
-      var l = document.createElement('link'); l.id = 'ab-pop-css'; l.rel = 'stylesheet'; l.href = base + 'alphabette-pop.css';
+      var l = document.createElement('link'); l.id = 'ab-pop-css'; l.rel = 'stylesheet'; l.href = base + 'alphabette-pop.css?v=' + VERSION_BARRE;
       (document.head || r).appendChild(l);
     }
     if (!window.alphabetteEffets && !document.getElementById('ab-effets-js')) {
-      var s = document.createElement('script'); s.id = 'ab-effets-js'; s.src = base + 'alphabette-effets.js'; s.async = true;
+      var s = document.createElement('script'); s.id = 'ab-effets-js'; s.src = base + 'alphabette-effets.js?v=' + VERSION_BARRE; s.async = true;
       (document.head || r).appendChild(s);
     }
     var cat = (app.categorie || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');
@@ -279,6 +281,7 @@ const VARIABLES = [
   ["--app-bar-focus", "focus"],
   ["--app-bar-focus-2", "focus2"]
 ];
+const COULEUR_SYSTEME = { jourfr: "#33200f", joureu: "#4a2f1b", nuitfr: "#1a0f08", nuiteu: "#2a1a0f" };
 function appliquerCouleursBarre(accent, racine) {
   if (typeof document === "undefined") return () => {
   };
@@ -296,7 +299,8 @@ function appliquerCouleursBarre(accent, racine) {
       meta.name = "theme-color";
       (document.head || r).appendChild(meta);
     }
-    if (meta.content !== p.primary) meta.content = p.primary;
+    const couleurSysteme = COULEUR_SYSTEME[theme + site];
+    if (meta.content !== couleurSysteme) meta.content = couleurSysteme;
   };
   poser();
   if (typeof MutationObserver === "undefined") return () => {
