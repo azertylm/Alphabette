@@ -144,12 +144,14 @@ main :is(button:not(:disabled), .bouton):active, dialog button:not(:disabled):ac
   .affiche h2 { font-size: 40pt; } .affiche h3 { font-size: 20pt; } .affiche p, .affiche li { font-size: 14pt; }
 }
 
-/* ===================== Mode Codex (alphabette.eu) : parchemin, encre sépia, sanguine ===================== */
-html[data-ab-codex='oui'][data-ab-theme='jour'], html[data-ab-codex='oui']:not([data-ab-theme]) {
+/* ===================== Mode Codex (alphabette.eu) : parchemin, encre sépia, sanguine =====================
+   Sélecteurs plus précis que ceux du Labo Pop ci-dessus (:root[data-univers='labo'][data-ab-theme]) : sans cela le violet / cyan du
+   Pop passait par-dessus le Codex sur toutes les pages du Laboratoire (02/12/2026). */
+:root[data-univers][data-ab-codex='oui'][data-ab-theme='jour'], html[data-ab-codex='oui']:not([data-ab-theme]) {
   --fond: #f4e8cf; --carte: #efe0c2; --encre: #2c1a0e; --doux: #4a2e1b; --trait: #9c7b55; --acc: #7a2e22; --acc-encre: #fff8ea; --acc-fond: #efe0c2;
   --ok: #1f5130; --err: #7a1d12; --vedette: #7a2e22; color-scheme: light;
 }
-html[data-ab-codex='oui'][data-ab-theme='nuit'] {
+:root[data-univers][data-ab-codex='oui'][data-ab-theme='nuit'] {
   --fond: #20140b; --carte: #2c1d11; --encre: #f4e8cf; --doux: #e6d3ae; --trait: #7d6240; --acc: #e8b27a; --acc-encre: #20140b; --acc-fond: #2c1d11;
   --ok: #a7e3b6; --err: #ffb4a8; --vedette: #f0b8a8; color-scheme: dark;
 }

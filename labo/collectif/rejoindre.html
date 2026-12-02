@@ -6,67 +6,105 @@
 <title>Rejoindre le réseau — Badge du Collectif Alphabette</title>
 <meta name="description" content="Une ligne à copier en bas de votre application pour rejoindre le réseau d'entraide du Collectif Alphabette : chacun fait découvrir les créations des autres.">
 <link rel="canonical" href="https://alphabette.eu/rejoindre/">
+<script src="/labo/codex.js"></script>
+<link rel="stylesheet" href="/labo/pages.css">
 <style>
-  :root { --acc: #5eead4; --fond: #0b1220; --carte: #111a2e; --encre: #f1f5f9; --doux: #cbd5e1; --trait: #24324d; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--fond); color: var(--encre); font: 18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.1rem 3rem; }
-  .retour { color: var(--acc); font-weight: 800; text-decoration: none; display: inline-block; min-height: 44px; padding-top: .6rem; }
-  h1 { font-size: 2rem; line-height: 1.15; margin: .6rem 0 .4rem; letter-spacing: -.02em; }
-  h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
-  p, li { color: var(--doux); }
-  .carte { background: var(--carte); border: 1px solid var(--trait); border-radius: 1.1rem; padding: 1rem; }
-  pre { margin: 0; white-space: pre-wrap; word-break: break-all; font: 600 .95rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--encre); }
-  button { margin-top: .75rem; min-height: 48px; padding: .6rem 1.1rem; border-radius: .9rem; border: 0; background: var(--acc); color: #0b1220; font: 800 1rem system-ui, sans-serif; cursor: pointer; }
+  /* Couleurs : uniquement celles de la charte du site (variables de pages.css : --fond, --carte, --encre, --doux, --trait, --acc…). */
+  pre.code { max-height: none; overflow-x: auto; white-space: pre-wrap; word-break: break-all; padding: .2rem 0 .4rem; }
+  .principal button { width: 100%; min-height: 60px; font-size: 1.15rem; margin-top: .6rem; }
+  .consigne { margin: .8rem 0 0; font-size: 1.05rem; color: var(--encre); }
   .apercu { margin-top: .5rem; border-radius: .9rem; overflow: hidden; border: 1px solid var(--trait); }
-  ol { padding-left: 1.3rem; }
-  #copie { min-height: 1.5em; color: #86efac; font-weight: 700; }
+  .apercu iframe { width: 100%; height: 72px; border: 0; display: block; }
+  .legende { margin: 1.2rem 0 .3rem; font-weight: 800; color: var(--encre); }
+  .points { display: grid; gap: .75rem; padding: 0; margin: 1.4rem 0 0; list-style: none; }
+  .points li { display: flex; gap: .8rem; align-items: flex-start; margin: 0; }
+  .points__icone { flex: 0 0 auto; width: 48px; height: 48px; display: grid; place-items: center; font-size: 1.5rem; border-radius: .9rem; background: var(--acc-fond); border: 1px solid var(--trait); }
+  .points b { display: block; color: var(--encre); }
+  .points span.t { color: var(--doux); }
+  details.avance { margin-top: 1.6rem; border: 1px solid var(--trait); border-radius: 1.1rem; background: var(--carte); }
+  details.avance > summary { cursor: pointer; display: flex; align-items: center; min-height: 52px; padding: .6rem 1rem; font-weight: 800; color: var(--encre); }
+  details.avance > summary:focus-visible { outline: 3px solid var(--vedette); outline-offset: 2px; border-radius: 1.1rem; }
+  details.avance[open] > summary { border-bottom: 1px solid var(--trait); }
+  details.avance .contenu { padding: .2rem 1rem 1rem; }
+  details.avance h2 { margin-top: 1.2rem; }
+  details.avance button { width: 100%; margin-top: .6rem; }
+  .lien-proposer { margin-top: 1.8rem; font-size: 1.05rem; }
+  #copie { min-height: 1.5em; margin: .5rem 0 0; font-weight: 700; color: var(--ok); }
 </style>
 </head>
 <body>
-<main>
+<script src="/assets/alphabette-barre.js?v=20261202-chaud" data-cle="rejoindre" data-nom="Rejoindre le réseau" data-sous-titre="Collectif Alphabette" data-accent="#7a2e22" data-masquer="defilement"></script>
+<main id="contenu">
   <a class="retour" href="/">← Le Collectif Alphabette</a>
   <h1>Rejoindre le réseau</h1>
-  <p>Chaque application du collectif fait découvrir les autres. Placez ce petit bandeau en bas de votre application : vos visiteurs découvrent une autre création du collectif, et les visiteurs des autres découvrent la vôtre.</p>
+  <p class="chapeau">Chaque application affiche un petit bandeau en bas de page pour faire découvrir une autre création du collectif. En échange, elle reçoit des visiteurs venus des autres applications.</p>
 
-  <h2>1. Copiez cette ligne</h2>
-  <div class="carte">
-    <pre id="code">&lt;script src="https://alphabette.eu/badge.js" defer&gt;&lt;/script&gt;</pre>
-    <button type="button" data-copier="code">Copier la ligne</button>
+  <div class="carte principal">
+    <pre class="code" id="code" tabindex="0">&lt;script src="https://alphabette.eu/badge.js" defer&gt;&lt;/script&gt;</pre>
+    <button type="button" data-copier="code" data-libelle="Copier la ligne">Copier la ligne</button>
+    <p class="consigne">Collez cette ligne tout en bas de votre application, ou donnez-la directement à votre IA en lui demandant de l'ajouter en bas de page.</p>
   </div>
+  <p id="copie" role="status" aria-live="polite"></p>
 
-  <h2>2. Collez-la juste avant &lt;/body&gt;</h2>
-  <p>Le bandeau s'adapte au thème clair ou sombre de l'appareil. Pour l'imposer : <code>data-theme="sombre"</code> ou <code>data-theme="clair"</code> dans la balise.</p>
-  <p>Aperçu :</p>
+  <p class="legende">Aperçu du bandeau</p>
   <div class="apercu" id="apercu"></div>
 
-  <h2>Sans JavaScript ?</h2>
-  <div class="carte">
-    <pre id="html">&lt;p style="text-align:center;font:600 14px system-ui,sans-serif"&gt;Membre du collectif &lt;a href="https://alphabette.eu/"&gt;Alphabette&lt;/a&gt; — &lt;a href="https://alphabette.eu/au-hasard/"&gt;Découvrir une autre application&lt;/a&gt;&lt;/p&gt;</pre>
-    <button type="button" data-copier="html">Copier le HTML</button>
-  </div>
-  <p id="copie" role="status"></p>
+  <ul class="points">
+    <li><span class="points__icone" aria-hidden="true">🤝</span><span class="t"><b>Entraide mutuelle</b>Fait découvrir une autre application du collectif.</span></li>
+    <li><span class="points__icone" aria-hidden="true">🎲</span><span class="t"><b>Jamais la vôtre</b>Le lien choisit toujours une autre appli au hasard.</span></li>
+    <li><span class="points__icone" aria-hidden="true">🔒</span><span class="t"><b>100 % respectueux</b>Zéro cookie, zéro suivi, zéro donnée collectée.</span></li>
+  </ul>
 
-  <h2>Ce que fait le badge</h2>
-  <ol>
-    <li>Il affiche « Membre du collectif Alphabette — Découvrir une autre application ».</li>
-    <li>Le lien mène vers une application du collectif tirée au hasard, jamais la vôtre.</li>
-    <li>Aucun cookie, aucun suivi, aucune donnée de vos visiteurs n'est envoyée : c'est un simple lien.</li>
-  </ol>
-  <p>Votre application n'est pas encore dans le collectif ? <a class="retour" href="/embarquement/">Proposez-la</a>.</p>
+  <details class="avance">
+    <summary>Options avancées (thème manuel ou sans JavaScript)</summary>
+    <div class="contenu">
+      <h2>Forcer le thème</h2>
+      <p>Le bandeau suit le thème clair ou sombre de l'appareil. Pour l'imposer, ajoutez <code>data-theme="sombre"</code> ou <code>data-theme="clair"</code> dans la balise.</p>
+      <h2>Sans JavaScript ?</h2>
+      <pre class="code" id="html" tabindex="0">&lt;p style="text-align:center;font:600 14px system-ui,sans-serif"&gt;Membre du collectif &lt;a href="https://alphabette.eu/"&gt;Alphabette&lt;/a&gt; — &lt;a href="https://alphabette.eu/au-hasard/"&gt;Découvrir une autre application&lt;/a&gt;&lt;/p&gt;</pre>
+      <button type="button" class="secondaire" data-copier="html" data-libelle="Copier le HTML">Copier le HTML</button>
+    </div>
+  </details>
+
+  <p class="lien-proposer">Votre application n'est pas encore dans le collectif ? <a href="/embarquement/">Proposez-la</a>.</p>
 </main>
 <script>
+  const statut = document.getElementById('copie');
   document.querySelectorAll('[data-copier]').forEach((b) => b.addEventListener('click', async () => {
     const texte = document.getElementById(b.dataset.copier).textContent;
-    try { await navigator.clipboard.writeText(texte); document.getElementById('copie').textContent = '✅ Copié. Collez-le dans votre page.'; }
-    catch { document.getElementById('copie').textContent = 'Sélectionnez le texte et copiez-le (Ctrl+C).'; }
+    try {
+      await navigator.clipboard.writeText(texte);
+      b.textContent = 'Copié !';
+      statut.textContent = 'Copié ! Collez-le dans votre application.';
+      clearTimeout(b._t);
+      b._t = setTimeout(() => { b.textContent = b.dataset.libelle; statut.textContent = ''; }, 2600);
+    } catch {
+      statut.textContent = 'Sélectionnez le texte et copiez-le (Ctrl+C).';
+    }
   }));
-  // Aperçu du vrai badge, dans un cadre isolé.
-  const f = document.createElement('iframe');
-  f.title = 'Aperçu du badge';
-  f.style.cssText = 'width:100%;height:64px;border:0;display:block';
-  f.srcdoc = '<!doctype html><body style="margin:0;background:#111a2e"><script src="/badge.js" data-theme="sombre"><\/script></body>';
-  document.getElementById('apercu').appendChild(f);
+
+  // Aperçu du vrai badge, dans un cadre isolé, dans le thème courant de la page (bouton Jour / Nuit de la barre, sinon l'appareil).
+  const zone = document.getElementById('apercu');
+  const racine = document.documentElement;
+  function themeCourant() {
+    const t = racine.getAttribute('data-ab-theme');
+    if (t === 'nuit') return 'sombre';
+    if (t === 'jour') return 'clair';
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair';
+  }
+  let affiche = '';
+  function dessiner() {
+    const th = themeCourant();
+    if (th === affiche) return;
+    affiche = th;
+    zone.textContent = '';
+    const f = document.createElement('iframe');
+    f.title = 'Aperçu du badge';
+    f.srcdoc = '<!doctype html><body style="margin:0"><script src="/badge.js" data-theme="' + th + '"><\/script></body>';
+    zone.appendChild(f);
+  }
+  dessiner();
+  new MutationObserver(dessiner).observe(racine, { attributes: true, attributeFilter: ['data-ab-theme', 'data-ab-codex'] });
 </script>
 </body>
 </html>
