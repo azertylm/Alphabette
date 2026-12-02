@@ -1,4 +1,10 @@
-# ⏳ En attente de l'ordre de Valentin (30/11/2026)
+# ⏳ En attente de l'ordre de Valentin (02/12/2026)
+
+| Date | Correctif | Ce qu'il fait |
+|---|---|---|
+| 02/12/2026 | `barre-commune-280px-big-octet-0212.patch` (hub : `public/assets/alphabette-barre.js`, `public/assets/alphabette-octet.js`, `packages/shell/src/octet/style.ts`) | **Remplace le correctif du 30/11** (devenu inapplicable après les changements de la barre du 02/12). Même remède, refait sur la barre « palette chaude » : les 6 boutons de la barre 2 tiennent dans l'écran à toutes les largeurs et dans les 3 tailles BIG (requête de conteneur sur `#ab-barres` au lieu de `@media`, qui ne voit pas le zoom) ; bulle et panneau d'Octet divisés par le zoom BIG. Fin des 17 débordements de l'Agent Chaos du 02/12 (+3 px à 280 px) et des gros débordements en BIG (jusqu'à 75 px en Grande à 280 px). Touche aussi alphabette.fr (barre chargée depuis `alphabette.fr/assets/alphabette-barre.js`). Appliquer : `git apply docs/labo/correctifs/barre-commune-280px-big-octet-0212.patch`, `bun run lint`, `bun run test`, commit, push sur `main`, puis relancer `labo-chaos.yml`. « OK correctif prêt » de qa-verifier (0 débordement de la barre sur 36 combinaisons, menu ⋯ dans l'écran, masquage au défilement intact, `git apply --check` OK sur 4dcf9b5). |
+
+# ⛔ Périmé — ne plus appliquer (remplacé le 02/12/2026)
 
 | Date | Correctif | Ce qu'il fait |
 |---|---|---|

@@ -3,6 +3,40 @@
 Écrites par le cycle du laboratoire (`/cycle-labo`) : demandes de Niveau 2 et propositions de transfert vers
 alphabette.fr. Réponse dans n'importe quelle conversation : « oui pour fb_… » ou « non pour fb_… (raison) ».
 
+## 02/12/2026 — Passage quotidien : la barre commune déborde toujours (correctif refait, ton ordre), 6 pages du Labo réparées en grande taille
+
+### ⏳ Attend ton ordre — Barre commune : les 6 boutons sortent de l'écran (17 anomalies de l'Agent Chaos)
+- **Résumé** : l'Agent Chaos, relancé ce soir sur le site en ligne, voit le même défaut que le 30/11 sur 17 pages du
+  Laboratoire : à 280 px, le dernier bouton de la barre du haut dépasse de 3 px. En grande taille (BIG) c'est pire :
+  jusqu'à 75 px en « Grande » à 280 px. Le correctif du 30/11 ne s'applique plus : la barre a changé aujourd'hui (palette chaude).
+- **Mon avis critique** : vrai défaut, qui touche d'abord les personnes qui agrandissent le texte, notre public prioritaire.
+  J'ai refait le même remède sur la nouvelle barre : les 6 boutons restent tous visibles, un peu plus serrés sur les très
+  petits écrans. Cette barre sert aussi alphabette.fr : je ne la publie pas sans toi.
+- **Ce que j'ai fait** : correctif préparé et testé (0 débordement de la barre de 280 à 390 px dans les 3 tailles BIG,
+  menu ⋯ dans l'écran, masquage au défilement intact), « OK correctif prêt » de qa-verifier :
+  [docs/labo/correctifs/](https://github.com/azertylm/alphabette/tree/main/docs/labo/correctifs). L'ancien correctif du 30/11 est marqué périmé.
+  **Pour l'appliquer, dis-moi : « OK pour appliquer le correctif de la barre commune du 02/12 ».**
+
+### ✅ Fait — 6 pages du Laboratoire lisibles en grande taille sur petit téléphone (Niveau 1)
+- **Résumé** : en BIG « Très grande » à 280-320 px, le contenu de Podcasts, Mémo-Méninges, Dico loufoque, Petits jeux,
+  Femmes extraordinaires et Gens extraordinaires sortait de l'écran (jusqu'à 69 px) : grand titre trop large, onglets et
+  réglages de Podcasts, menu des jeux de Mémo-Méninges.
+- **Mon avis critique** : repéré le 30/11, pas encore fait. Correction de mise en page seulement, sans aucun texte changé ;
+  aux tailles normales, les pages restent identiques.
+- **Ce que j'ai fait** : 0 débordement du contenu sur les 6 pages (280 à 390 px, 3 tailles BIG, onglets et jeux compris),
+  « OK pour publier » de qa-verifier ; dans le commit « Labo : cycle du 2026-12-02 » du hub :
+  [Podcasts](https://alphabette.eu/podcasts/), [Mémo-Méninges](https://alphabette.eu/memo-meninges/),
+  [Dico loufoque](https://alphabette.eu/dico-loufoque/), [Petits jeux](https://alphabette.eu/petits-jeux/),
+  [Femmes extraordinaires](https://alphabette.eu/quiz-femmes/), [Gens extraordinaires](https://alphabette.eu/quiz-extraordinaires/).
+
+### Pour information
+- 0 avis nouveau à trier, 0 rejeté, 0 Niveau 2, aucune réponse nouvelle dans `autorisations.json`. Aucune appli prête pour alphabette.fr.
+- Rapport de l'Agent Chaos daté de la veille : relancé ce soir, même résultat (17 anomalies, toutes dues à la barre commune).
+- Alerte « sauvegarde des avis arrêtée depuis 135 h » du Concierge : fausse alerte (le robot tourne chaque jour, il n'y a
+  juste pas d'avis nouveau). Crédit OpenRouter toujours épuisé ([ajouter du crédit](https://openrouter.ai/settings/credits)).
+- Signalements, propositions et boîte à idées : non relus ce passage (alphabette.eu injoignable depuis la tâche planifiée).
+- Test « double barre autonome » réparé (il échouait depuis l'ajout de `?v=` au lien de la barre, aucune page touchée).
+
 ## 30/11/2026 — Passage quotidien : la barre commune déborde depuis le bouton « Partager » (correctif prêt, ton ordre), 5 corrections faites
 
 ### ⏳ Attend ton ordre — Barre commune : les 6 boutons sortent de l'écran (16 anomalies de l'Agent Chaos)

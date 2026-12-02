@@ -4,7 +4,7 @@ let ko = 0;
 const verif = (nom, cond) => { if (!cond) { ko++; console.error(`✗ ${nom}`); } };
 const h = readFileSync('labo/pages/proposer.html', 'utf8');
 
-verif('double barre autonome', /src="\/assets\/alphabette-barre\.js"[^>]*data-masquer="defilement"/.test(h));
+verif('double barre autonome', /src="\/assets\/alphabette-barre\.js(\?[^"]*)?"[^>]*data-masquer="defilement"/.test(h));
 verif('kit d\'interface chargé', h.includes('/assets/alphabette-ui.css') && h.includes('/assets/alphabette-ui.js'));
 verif('charte .eu / .fr posée avant le kit', h.indexOf('data-abui-charte') < h.indexOf('alphabette-ui.js') && /alphabette\\.eu/.test(h));
 verif('deux onglets accessibles', /role="tablist"/.test(h) && (h.match(/role="tab"\s/g) ?? []).length === 2 && h.includes("J'ai déjà une application") && h.includes('Créez et hébergez mon application pour moi'));
