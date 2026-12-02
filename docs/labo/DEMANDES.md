@@ -15,7 +15,8 @@ alphabette.fr. Réponse dans n'importe quelle conversation : « oui pour fb_… 
 - **Ce que j'ai fait** : correctif préparé et testé (0 débordement de la barre de 280 à 390 px dans les 3 tailles BIG,
   menu ⋯ dans l'écran, masquage au défilement intact), « OK correctif prêt » de qa-verifier :
   [docs/labo/correctifs/](https://github.com/azertylm/alphabette/tree/main/docs/labo/correctifs). L'ancien correctif du 30/11 est marqué périmé.
-  **Appliqué sur ton ordre (« Oui », 02/12 au soir)** : lint, tests et build verts, publié sur alphabette.fr et alphabette.eu, Agent Chaos relancé.
+  **Appliqué sur ton ordre (« Oui », 02/12 au soir)** : lint, tests et build verts, publié sur alphabette.fr et alphabette.eu ([commit ca25ce4](https://github.com/azertylm/alphabette/commit/ca25ce4)).
+  Agent Chaos relancé sur le vrai site à 21 h 17 (UTC) : **0 anomalie sur 29 applis**.
 
 ### ✅ Fait — 6 pages du Laboratoire lisibles en grande taille sur petit téléphone (Niveau 1)
 - **Résumé** : en BIG « Très grande » à 280-320 px, le contenu de Podcasts, Mémo-Méninges, Dico loufoque, Petits jeux,
