@@ -1,10 +1,10 @@
 {
   "_aide": "Calculé par scripts/labo/gouvernance.mjs depuis data/labo/gouvernance.json. Publié sur alphabette.eu/api/labo/statuts.json. Ne pas modifier à la main.",
-  "genere_le": "2026-12-02T13:05:00.517Z",
+  "genere_le": "2026-12-02T13:39:45.342Z",
   "version": 1,
   "regle": {
     "titre": "Qui peut aller sur alphabette.fr ?",
-    "texte": "Toute application « validée » — celle d'Alphabette comme celle d'un créateur indépendant — peut être transférée et publiée sur alphabette.fr. Le nom de son auteur et le badge « Application de créateur » restent affichés.",
+    "texte": "Toute application « validée » — celle d'Alphabette comme celle d'un créateur indépendant — est transférée automatiquement sur alphabette.fr dès que le seuil communautaire est atteint. Le nom de son auteur et le badge « Application de créateur » restent affichés.",
     "badge_tiers": {
       "libelle": "Application de créateur",
       "emoji": "🤝"
@@ -41,7 +41,7 @@
     },
     "communaute": {
       "libelle": "Retours positifs de la communauté",
-      "explication": "Au moins 10 avis vérifiés positifs (note de 4 ou 5 sur 5), et 75 % d'avis positifs au moins. Les signalements de sécurité en cours bloquent la validation."
+      "explication": "Au moins 10 avis vérifiés positifs (note de 4 ou 5 sur 5) au démarrage, et 75 % d'avis positifs au moins. Ce minimum monte doucement quand la communauté grandit (voir « seuil_adaptatif »). Les signalements de sécurité en cours bloquent la validation."
     }
   },
   "compte": {

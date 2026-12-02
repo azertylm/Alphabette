@@ -11,7 +11,7 @@
  */
 declare(strict_types=1);
 
-const SEUIL_AVIS_POSITIFS = 10;
+const SEUIL_AVIS_POSITIFS = 10;      // seuil de DÉPART : le seuil réel grandit avec la communauté (seuil_avis_courant, _programme.php)
 const SEUIL_RATIO = 0.75;           // part d'avis positifs parmi les avis valides
 const PIONNIERS_MAX = 50;
 const SESSION_MIN_SECONDES = 30;    // usage actif minimum avant de pouvoir voter (contrôlé côté serveur)
@@ -24,7 +24,7 @@ const EXTENSIONS_AUTORISEES = array('html', 'htm', 'css', 'js', 'mjs', 'json', '
     'txt', 'md', 'woff', 'woff2', 'ttf', 'otf', 'mp3', 'ogg', 'wav', 'mp4', 'webm', 'xml', 'webmanifest', 'map', 'wasm');
 const CATEGORIES = array('Quotidien', 'Santé & bien-être', 'Éducation', 'Culture', 'Outils', 'Jeux', 'Citoyen', 'Autre');
 const TAGS_AVIS = array('utile', 'clair', 'beau', 'rapide', 'original', 'accessible', 'confus', 'lent', 'bug', 'inutile');
-const STATUTS = array('draft', 'pending_admin_review', 'rejected', 'lab_eu', 'eligible_fr', 'published_fr', 'paused_abuse', 'flag_security_review');
+const STATUTS = array('draft', 'pending_admin_review', 'rejected', 'lab_eu', 'eligible_fr', 'published_fr', 'paused_abuse', 'flag_security_review', 'expired');
 const STATUTS_PUBLICS = array('lab_eu', 'eligible_fr', 'published_fr');
 const EXPEDITEUR = 'Alphabette <createurs@alphabette.eu>';
 
@@ -201,6 +201,7 @@ function reglage(string $k, string $defaut = ''): string {
 function validation_manuelle(): bool { return reglage('requireManualValidation', 'true') !== 'false'; }
 
 require_once __DIR__ . '/_pont.php';
+require_once __DIR__ . '/_programme.php';
 
 /* ───────────────────────────── secrets et empreintes ───────────────────────────── */
 
@@ -341,7 +342,7 @@ function recalculer(PDO $p, string $appId): array {
     if (!$app) return array('positifs' => $pos, 'negatifs' => $neg, 'ratio' => 0.0, 'statut' => '');
     $total = $pos + $neg;
     $ratio = $total > 0 ? $pos / $total : 0.0;
-    $remplit = $pos >= SEUIL_AVIS_POSITIFS && $ratio >= SEUIL_RATIO;
+    $remplit = $pos >= seuil_avis_courant($p) && $ratio >= SEUIL_RATIO;
     if ($app['status'] === 'lab_eu' && $remplit) {
         $p->prepare("UPDATE submissions SET status = 'eligible_fr', updatedAt = ? WHERE id = ?")->execute(array(time(), $appId));
         $app['status'] = 'eligible_fr';

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <script src="/labo/capteur.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programme Créateurs — proposer une appli | Alphabette</title>
+<meta name="description" content="Programme Créateurs d'Alphabette : faites entrer votre application dans le Laboratoire alphabette.eu, puis sur alphabette.fr grâce aux avis de la communauté. Zéro publicité, zéro traçage.">
+<link rel="canonical" href="https://alphabette.fr/proposer/">
+<script>
+/* Charte du site actif (.eu = Laboratoire plus clair, .fr = Vitrine) : posée AVANT le chargement du kit d'interface. */
+(function () {
+  var eu = /(^|\.)alphabette\.eu$/.test(location.hostname) || /[?&]site=eu\b/.test(location.search);
+  var d = document.documentElement;
+  d.setAttribute('data-abui-charte', eu ? 'eu' : 'fr');
+  d.setAttribute('data-univers', eu ? 'labo' : 'vitrine');
+  window.PROPOSER_EU = eu;
+})();
+</script>
+<link rel="stylesheet" href="/assets/alphabette-ui.css">
+<style>
+.pc { max-width: 880px; margin: 0 auto; padding: 16px 16px 120px; }
+.pc h1 { font-size: 1.6em; line-height: 1.2; margin: 12px 0 8px; }
+.pc h2 { font-size: 1.25em; margin: 28px 0 10px; }
+.pc fieldset { border: 2px solid var(--abui-trait); border-radius: var(--abui-rayon); padding: 14px 16px 6px; margin: 0 0 20px; }
+.pc legend { font-weight: 800; padding: 0 8px; }
+.pc details { border: 2px solid var(--abui-trait); border-radius: var(--abui-rayon); padding: 6px 16px; margin: 14px 0; background: var(--abui-surface); }
+.pc summary { min-height: var(--abui-cible); display: flex; align-items: center; cursor: pointer; font-weight: 800; }
+.pc details[open] summary { border-bottom: 1px solid var(--abui-trait); margin-bottom: 10px; }
+.pc-onglets { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 0; }
+.pc-onglets [role=tab] { flex: 1 1 220px; min-height: var(--abui-cible); padding: 10px 14px; border: 2px solid var(--abui-trait); border-bottom-width: 4px; border-radius: var(--abui-rayon); background: var(--abui-surface); color: var(--abui-encre); font: inherit; font-weight: 800; cursor: pointer; }
+.pc-onglets [role=tab][aria-selected=true] { background: var(--abui-accent); color: var(--abui-sur-accent); border-color: var(--abui-accent); }
+.pc [role=tabpanel] { padding-top: 16px; }
+.pc-choix { display: grid; gap: 10px; margin: 0 0 14px; }
+.pc-choix label { display: flex; gap: 12px; align-items: flex-start; border: 2px solid var(--abui-trait); border-radius: var(--abui-rayon); padding: 12px 14px; min-height: var(--abui-cible); background: var(--abui-surface); cursor: pointer; }
+.pc-choix input { width: 26px; height: 26px; margin-top: 2px; flex: none; accent-color: var(--abui-accent); }
+.pc-choix label:has(input:checked) { border-color: var(--abui-accent); box-shadow: 0 0 0 2px var(--abui-accent); }
+.pc-choix small, .pc small { display: block; font-size: .92em; opacity: 1; color: var(--abui-doux); }
+.pc-ligne { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; }
+.pc-pastilles { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+.pc-pastilles button { min-width: var(--abui-cible); min-height: var(--abui-cible); border-radius: 50%; border: 3px solid var(--abui-trait); cursor: pointer; font-size: 1.3em; line-height: 1; background: var(--abui-surface); }
+.pc-pastilles button[aria-pressed=true] { border-color: var(--abui-encre); box-shadow: 0 0 0 3px var(--abui-fond), 0 0 0 6px var(--abui-encre); }
+.pc-carte { border: 2px solid var(--abui-trait); border-top: 10px solid var(--pc-accent, #2563eb); border-radius: var(--abui-rayon); padding: 14px 16px; background: var(--abui-surface); color: var(--abui-encre); display: flex; gap: 14px; align-items: center; }
+.pc-carte__icone { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-size: 30px; background: var(--pc-accent, #2563eb); color: var(--pc-sur, #fff); flex: none; }
+.pc-carte__nom { font-size: 1.15em; font-weight: 800; margin: 0; overflow-wrap: anywhere; }
+.pc-carte__cat { font-size: .9em; color: var(--abui-doux); margin: 2px 0; }
+.pc-carte p { margin: 2px 0; overflow-wrap: anywhere; }
+.pc-apercu { margin: 12px 0; border: 2px dashed var(--abui-trait); border-radius: var(--abui-rayon); overflow: hidden; }
+.pc-apercu__barre { padding: 8px 12px; background: var(--abui-surface); font-size: .92em; }
+.pc-apercu iframe { display: block; width: 100%; height: 420px; border: 0; background: #fff; }
+.pc-etat { margin: 12px 0; padding: 12px 14px; border-radius: var(--abui-rayon); border: 2px solid var(--abui-trait); background: var(--abui-surface); }
+.pc-etat[data-ton=ok] { border-color: var(--abui-succes); }
+.pc-etat[data-ton=ko] { border-color: var(--abui-danger); }
+.pc-controles { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+.pc-controles li { padding-left: 2em; position: relative; }
+.pc-controles li::before { content: '✔'; position: absolute; left: 0; font-weight: 800; color: var(--abui-succes); }
+.pc-controles li[data-ko]::before { content: '✖'; color: var(--abui-danger); }
+.pc .abui-btn--bloc { margin-top: 8px; }
+.pc-piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.pc-prix { font-weight: 800; }
+@media print { .no-print { display: none !important; } }
+</style>
+</head>
+<body class="abui-page">
+<script src="/assets/alphabette-barre.js" data-masquer="defilement" data-cle="proposer" data-nom="Créateurs" data-sous-titre="Proposer une appli" data-accent="#2563eb"></script>
+<a class="abui-saut" href="#contenu">Aller au formulaire</a>
+<main id="contenu" class="pc">
+  <h1>Programme Créateurs : proposez votre application</h1>
+  <p id="intro-site"></p>
+
+  <details id="principe">
+    <summary>Comment ça marche, et combien ça coûte ?</summary>
+    <h2 style="margin-top:0">Le principe</h2>
+    <p>Toute nouvelle application entre d'abord dans le <strong>Laboratoire alphabette.eu</strong> : la communauté la teste, la note, et l'IA aide à l'améliorer. Dès que la communauté l'a validée (au moins <strong id="p-seuil">10</strong> avis positifs vérifiés, dont 75 % ou plus de positifs), elle passe <strong>automatiquement sur alphabette.fr</strong>, sans démarche de votre part.</p>
+    <h2>Les revenus sur alphabette.fr</h2>
+    <p>Chaque application y est <strong>gratuite 7 jours</strong>, puis <strong>5 actions gratuites par jour</strong>, ou <strong>15 € par an</strong> pour tout débloquer. Sur chaque abonnement annuel : <strong>10 € pour vous (le créateur)</strong> et <strong>5 € pour Alphabette</strong>.</p>
+    <h2>L'hébergement et l'auto-amélioration par IA : 20 € par an</h2>
+    <p>Si vous voulez qu'Alphabette héberge votre application et que des agents IA l'améliorent à partir des avis, c'est <strong>20 € par an</strong>. Pendant le lancement, c'est une contribution (un don) directe. <strong>Sans renouvellement après un an, l'hébergement s'arrête automatiquement</strong> : l'application n'est plus affichée et les agents IA sont mis en pause. Rien n'est supprimé.</p>
+    <p>Le simple référencement d'une application que vous hébergez vous-même est <strong>gratuit</strong>, et personne ne touche à son code.</p>
+  </details>
+
+  <div class="pc-onglets no-print" role="tablist" aria-label="Type de proposition">
+    <button type="button" role="tab" id="t-app" aria-controls="p-app" aria-selected="true">J'ai déjà une application</button>
+    <button type="button" role="tab" id="t-idee" aria-controls="p-idee" aria-selected="false" tabindex="-1">Créez et hébergez mon application pour moi</button>
+  </div>
+
+  <form id="formulaire" novalidate autocomplete="on">
+    <div class="pc-piege" aria-hidden="true"><label>Ne pas remplir <input name="site_web" tabindex="-1" autocomplete="off"></label></div>
+
+    <section id="p-app" role="tabpanel" aria-labelledby="t-app">
+      <p class="abui-etat" role="note"><strong>À savoir :</strong> votre application s'affiche directement dans une fenêtre intégrée sous la double barre d'Alphabette. Elle doit donc s'adapter aux petits écrans et <strong>ne pas interdire l'affichage dans un cadre</strong> (pas d'en-tête <code>X-Frame-Options: DENY</code> ni de politique CSP restrictive).</p>
+      <div class="abui-champ">
+        <label class="abui-champ__label" for="url">Adresse de votre application (https)</label>
+        <div class="pc-ligne">
+          <input class="abui-saisie" id="url" name="url" type="url" inputmode="url" placeholder="https://mon-appli.fr" autocomplete="url" aria-describedby="url-aide">
+          <button type="button" class="abui-btn abui-btn--secondaire" id="b-tester">Tester l'intégration dans Alphabette</button>
+        </div>
+        <span class="abui-champ__aide" id="url-aide">Le test ouvre votre application dans un cadre et lance les contrôles automatiques.</span>
+      </div>
+      <div id="apercu" class="pc-apercu" hidden>
+        <div class="pc-apercu__barre"><strong id="apercu-nom">Aperçu</strong> — aperçu dans le cadre Alphabette</div>
+        <iframe id="cadre" title="Aperçu de votre application dans Alphabette" sandbox="allow-scripts allow-forms allow-popups allow-modals" referrerpolicy="no-referrer"></iframe>
+      </div>
+      <div id="rapport" class="pc-etat" hidden role="status" aria-live="polite" tabindex="-1"></div>
+      <fieldset>
+        <legend>Votre formule</legend>
+        <div class="pc-choix">
+          <label><input type="radio" name="plan" value="external_free" checked><span><strong>Référencement simple — gratuit</strong><small>Votre application reste chez vous, affichée dans un cadre. Aucune modification de son code par l'IA, jamais.</small></span></label>
+          <label><input type="radio" name="plan" value="hosted_creator_20"><span><strong>Hébergement Alphabette + auto-amélioration IA + monétisation — <span class="pc-prix">20 €/an</span></strong><small>Alphabette héberge, les agents IA améliorent à partir des avis. Revenus de 10 € / 5 € après le passage sur alphabette.fr. Arrêt automatique après un an sans renouvellement.</small></span></label>
+        </div>
+      </fieldset>
+    </section>
+
+    <section id="p-idee" role="tabpanel" aria-labelledby="t-idee" hidden>
+      <p class="abui-etat" role="note"><strong>Forfait 20 €/an :</strong> décrivez votre projet, Alphabette le réalise et l'héberge pour vous. Arrêt automatique après un an sans renouvellement (rien n'est supprimé).</p>
+      <div class="abui-champ">
+        <label class="abui-champ__label" for="projet">Nom du projet</label>
+        <input class="abui-saisie" id="projet" maxlength="60" autocomplete="off">
+      </div>
+      <div class="abui-champ">
+        <label class="abui-champ__label" for="idee">Quel problème voulez-vous résoudre ? Votre idée</label>
+        <div class="pc-ligne"><textarea class="abui-saisie" id="idee" rows="4" maxlength="600"></textarea>
+        <button type="button" class="abui-btn abui-micro" data-abui-dicter="#idee" aria-label="Dicter la description de mon idée à voix haute">🎙 Dicter</button></div>
+      </div>
+      <div class="abui-champ">
+        <label class="abui-champ__label" for="public-cible">Pour qui ?</label>
+        <input class="abui-saisie" id="public-cible" maxlength="300" placeholder="Par exemple : les seniors, les parents, les artisans">
+      </div>
+      <div class="abui-champ">
+        <label class="abui-champ__label" for="fonctions">Fonctionnalités clés</label>
+        <div class="pc-ligne"><textarea class="abui-saisie" id="fonctions" rows="3" maxlength="800"></textarea>
+        <button type="button" class="abui-btn abui-micro" data-abui-dicter="#fonctions" aria-label="Dicter les fonctionnalités à voix haute">🎙 Dicter</button></div>
+      </div>
+      <div class="abui-champ">
+        <label class="abui-champ__label" for="ia-prevue">Comportement envisagé de l'IA (si besoin)</label>
+        <div class="pc-ligne"><textarea class="abui-saisie" id="ia-prevue" rows="3" maxlength="600"></textarea>
+        <button type="button" class="abui-btn abui-micro" data-abui-dicter="#ia-prevue" aria-label="Dicter le comportement de l'IA à voix haute">🎙 Dicter</button></div>
+      </div>
+    </section>
+
+    <h2>La fiche de votre application</h2>
+    <div class="abui-champ" id="bloc-nom">
+      <label class="abui-champ__label" for="nom">Nom affiché</label>
+      <input class="abui-saisie" id="nom" name="nom" maxlength="60" autocomplete="off">
+    </div>
+    <div class="abui-champ" id="bloc-desc">
+      <label class="abui-champ__label" for="description">Description courte (1 à 2 phrases)</label>
+      <div class="pc-ligne"><textarea class="abui-saisie" id="description" name="description" rows="3" maxlength="300"></textarea>
+      <button type="button" class="abui-btn abui-micro" data-abui-dicter="#description" aria-label="Dicter la description à voix haute">🎙 Dicter</button></div>
+    </div>
+    <div class="abui-champ">
+      <label class="abui-champ__label" for="categorie">Catégorie</label>
+      <select class="abui-saisie" id="categorie" name="categorie">
+        <option>Quotidien</option><option>Santé &amp; bien-être</option><option>Éducation</option><option>Culture</option><option>Outils</option><option>Jeux</option><option>Citoyen</option><option selected>Autre</option>
+      </select>
+    </div>
+    <div class="abui-champ">
+      <span class="abui-champ__label" id="l-emoji">Icône</span>
+      <div class="pc-pastilles" id="emojis" role="group" aria-labelledby="l-emoji"></div>
+    </div>
+    <div class="abui-champ">
+      <span class="abui-champ__label" id="l-couleur">Couleur d'identité (colore la double barre de votre application)</span>
+      <div class="pc-pastilles" id="couleurs" role="group" aria-labelledby="l-couleur"></div>
+    </div>
+
+    <p><strong>Aperçu de votre carte dans Alphabette</strong></p>
+    <div class="pc-carte" id="carte" aria-live="polite">
+      <div class="pc-carte__icone" id="c-icone" aria-hidden="true">✨</div>
+      <div><p class="pc-carte__nom" id="c-nom">Nom de votre application</p><p class="pc-carte__cat" id="c-cat">Autre</p><p id="c-desc">Votre description apparaîtra ici.</p></div>
+    </div>
+
+    <fieldset style="margin-top:22px">
+      <legend>Intelligence artificielle dans votre application</legend>
+      <div class="pc-choix">
+        <label><input type="radio" name="ia" value="sans" checked><span><strong>Sans IA</strong></span></label>
+        <label><input type="radio" name="ia" value="gratuite"><span><strong>IA gratuite intégrée</strong><small>Fournie par Alphabette, sans clé à saisir.</small></span></label>
+        <label><input type="radio" name="ia" value="byok"><span><strong>Clé API de l'utilisateur (BYOK)</strong><small>Chaque visiteur utilise sa propre clé, qui reste dans son navigateur.</small></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Votre identité de créateur</legend>
+      <div class="abui-champ"><label class="abui-champ__label" for="createur">Nom ou pseudo</label><input class="abui-saisie" id="createur" name="createur" maxlength="60" autocomplete="nickname"></div>
+      <div class="abui-champ"><label class="abui-champ__label" for="email">E-mail de suivi</label><input class="abui-saisie" id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120"><span class="abui-champ__aide">Pour vous prévenir de la publication, des avis et des échéances. Jamais revendu.</span></div>
+      <div class="abui-champ"><label class="abui-champ__label" for="lien">Lien personnel (facultatif)</label><input class="abui-saisie" id="lien" name="lien" type="url" inputmode="url" autocomplete="url" placeholder="https://"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>La charte des créateurs</legend>
+      <label class="abui-case"><input type="checkbox" id="c1"><span>Mon application n'affiche <strong>aucune publicité intrusive</strong>, ne revend <strong>aucune donnée</strong> et n'utilise <strong>aucun traçage</strong>.</span></label>
+      <label class="abui-case"><input type="checkbox" id="c2"><span>Son contenu est <strong>légal, utile et respectueux</strong>.</span></label>
+      <label class="abui-case"><input type="checkbox" id="c3"><span>J'accepte l'<strong>intégration directe dans un cadre sous la double barre</strong> et la formule choisie : référencement simple sans aucune modification de mon code, ou hébergement et amélioration par IA à 20 €/an.</span></label>
+    </fieldset>
+
+    <div id="retour" class="pc-etat" hidden role="status" aria-live="polite" tabindex="-1"></div>
+    <button type="submit" class="abui-btn abui-btn--bloc" id="b-envoyer">Envoyer ma proposition</button>
+    <p><small>Contrôles automatiques à l'envoi : https, accessibilité, affichage dans un cadre, adaptation au téléphone, absence de traceurs et de publicité. En cas de réussite, votre application est publiée tout de suite sur le Laboratoire alphabette.eu.</small></p>
+  </form>
+</main>
+<script src="/assets/alphabette-ui.js"></script>
+<script>
+(function () {
+  'use strict';
+  var EU = !!window.PROPOSER_EU;
+  /* Les formulaires de alphabette.fr parlent à l'API du Laboratoire (CORS autorisé uniquement pour alphabette.eu / .fr). */
+  var API = (EU || /localhost|127\.0\.0\.1/.test(location.hostname) ? '' : 'https://alphabette.eu') + '/api/createurs/programme.php';
+  var $ = function (id) { return document.getElementById(id); };
+  var etat = { onglet: 'app', emoji: '✨', accent: '#2563eb' };
+
+  $('intro-site').textContent = EU
+    ? "Vous êtes dans le Laboratoire (alphabette.eu) : c'est ici que toute nouvelle application commence. Elle y est testée par la communauté avant de passer sur la Vitrine alphabette.fr."
+    : "Vous êtes sur la Vitrine (alphabette.fr). Toute nouvelle application entre d'abord dans le Laboratoire alphabette.eu, où la communauté la teste ; elle arrive ensuite ici automatiquement.";
+
+  /* ───── seuil courant (adaptatif) ───── */
+  fetch(API + '?config').then(function (r) { return r.json(); }).then(function (c) { if (c && c.seuil_avis) $('p-seuil').textContent = c.seuil_avis; }).catch(function () {});
+
+  /* ───── onglets (flèches, Début, Fin) ───── */
+  var onglets = [$('t-app'), $('t-idee')];
+  function choisir(nom, focus) {
+    etat.onglet = nom;
+    onglets.forEach(function (t) { var actif = t.id === 't-' + nom; t.setAttribute('aria-selected', actif); t.tabIndex = actif ? 0 : -1; if (actif && focus) t.focus(); });
+    $('p-app').hidden = nom !== 'app';
+    $('p-idee').hidden = nom !== 'idee';
+    majCarte();
+  }
+  onglets.forEach(function (t, i) {
+    t.addEventListener('click', function () { choisir(t.id.slice(2)); });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key, n = k === 'ArrowRight' ? (i + 1) % 2 : k === 'ArrowLeft' ? (i + 1) % 2 : k === 'Home' ? 0 : k === 'End' ? 1 : -1;
+      if (n >= 0) { e.preventDefault(); choisir(onglets[n].id.slice(2), true); }
+    });
+  });
+
+  /* ───── aperçu de la carte ───── */
+  var EMOJIS = ['✨', '📚', '🧘', '🍎', '🏡', '🎨', '🎵', '🧩', '💡', '🌍', '🛠️', '❤️'];
+  var COULEURS = [['Bleu', '#2563eb'], ['Indigo', '#4338ca'], ['Violet', '#7e22ce'], ['Rose', '#be185d'], ['Rouge', '#b91c1c'], ['Orange', '#c2410c'], ['Vert', '#15803d'], ['Turquoise', '#0f766e'], ['Ardoise', '#334155']];
+  function lum(h) { var c = [1, 3, 5].map(function (i) { var v = parseInt(h.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  function texteSur(h) { var l = lum(h); return (1.05 / (l + 0.05)) >= (l + 0.05) / 0.05 ? '#ffffff' : '#000000'; }
+  function majCarte() {
+    var nom = (etat.onglet === 'idee' ? $('projet').value : $('nom').value).trim();
+    $('c-nom').textContent = nom || 'Nom de votre application';
+    $('c-cat').textContent = $('categorie').value;
+    var d = $('description').value.trim() || (etat.onglet === 'idee' ? $('idee').value.trim() : '');
+    $('c-desc').textContent = d || 'Votre description apparaîtra ici.';
+    $('c-icone').textContent = etat.emoji;
+    var c = $('carte'); c.style.setProperty('--pc-accent', etat.accent); c.style.setProperty('--pc-sur', texteSur(etat.accent));
+    $('apercu-nom').textContent = nom || 'Aperçu';
+  }
+  EMOJIS.forEach(function (e) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = e; b.setAttribute('aria-label', 'Icône ' + e); b.setAttribute('aria-pressed', e === etat.emoji);
+    b.onclick = function () { etat.emoji = e; Array.prototype.forEach.call($('emojis').children, function (x) { x.setAttribute('aria-pressed', x === b); }); majCarte(); };
+    $('emojis').appendChild(b);
+  });
+  COULEURS.forEach(function (c) {
+    var b = document.createElement('button'); b.type = 'button'; b.style.background = c[1]; b.setAttribute('aria-label', 'Couleur ' + c[0]); b.setAttribute('aria-pressed', c[1] === etat.accent);
+    b.onclick = function () { etat.accent = c[1]; Array.prototype.forEach.call($('couleurs').children, function (x) { x.setAttribute('aria-pressed', x === b); }); majCarte(); };
+    $('couleurs').appendChild(b);
+  });
+  ['nom', 'description', 'categorie', 'projet', 'idee'].forEach(function (id) { $(id).addEventListener('input', majCarte); });
+
+  /* ───── appel de l'API ───── */
+  function appeler(corps) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Alphabette': '1' }, body: JSON.stringify(corps) })
+      .then(function (r) { return r.json().then(function (d) { d._s = r.status; return d; }); });
+  }
+  function afficher(el, ton, titre, controles) {
+    el.hidden = false; el.setAttribute('data-ton', ton); el.textContent = '';
+    var p = document.createElement('p'); p.style.margin = '0'; var s = document.createElement('strong'); s.textContent = titre; p.appendChild(s); el.appendChild(p);
+    if (controles && controles.length) {
+      var ul = document.createElement('ul'); ul.className = 'pc-controles';
+      controles.forEach(function (c) { var li = document.createElement('li'); if (!c.ok) li.setAttribute('data-ko', ''); li.textContent = c.libelle + ' — ' + c.detail + (c.ok || !c.conseil ? '' : ' ' + c.conseil); ul.appendChild(li); });
+      el.appendChild(ul);
+    }
+    el.focus();
+  }
+
+  /* ───── test d'intégration : contrôles serveur + cadre d'essai avec détection de chargement bloqué ───── */
+  $('b-tester').addEventListener('click', function () {
+    var url = $('url').value.trim();
+    if (!/^https:\/\/[^\s]+$/i.test(url)) { afficher($('rapport'), 'ko', "L'adresse doit commencer par https:// (exemple : https://mon-appli.fr)."); $('url').focus(); return; }
+    var b = $('b-tester'); b.disabled = true; b.textContent = 'Test en cours…';
+    $('apercu').hidden = false;
+    var cadre = $('cadre'), charge = false;
+    var minuterie = setTimeout(function () { if (!charge) afficher($('rapport'), 'ko', "Le cadre n'a rien affiché au bout de 10 secondes : l'application bloque probablement son affichage dans un cadre (X-Frame-Options ou frame-ancestors), ou ne répond pas."); }, 10000);
+    cadre.onload = function () { charge = true; clearTimeout(minuterie); };
+    cadre.src = url;
+    appeler({ action: 'verifier', url: url }).then(function (d) {
+      afficher($('rapport'), d.ok ? 'ok' : 'ko', d.ok ? "Tous les contrôles sont passés : votre application peut entrer dans Alphabette." : d.diagnostic, d.controles);
+    }).catch(function () { afficher($('rapport'), 'ko', 'Le service de contrôle est injoignable pour le moment. Réessayez dans un instant.'); })
+      .then(function () { b.disabled = false; b.textContent = "Tester l'intégration dans Alphabette"; });
+  });
+
+  /* ───── envoi ───── */
+  $('formulaire').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var idee = etat.onglet === 'idee';
+    var nom = (idee ? $('projet').value : $('nom').value).trim() || $('nom').value.trim();
+    var desc = $('description').value.trim() || (idee ? $('idee').value.trim() : '');
+    var manque = [];
+    if (nom.length < 2) manque.push(idee ? 'le nom du projet' : 'le nom affiché');
+    if (desc.length < 10) manque.push('une description (10 caractères au moins)');
+    if (!idee && !/^https:\/\//i.test($('url').value.trim())) manque.push("l'adresse https de votre application");
+    if (!$('createur').value.trim()) manque.push('votre nom ou pseudo');
+    if (!$('email').value.trim()) manque.push('votre e-mail de suivi');
+    if (!($('c1').checked && $('c2').checked && $('c3').checked)) manque.push('les trois engagements de la charte');
+    if (manque.length) { afficher($('retour'), 'ko', 'Il reste à renseigner : ' + manque.join(', ') + '.'); return; }
+    var b = $('b-envoyer'); b.disabled = true; b.textContent = 'Envoi et contrôles en cours…';
+    var plan = idee ? 'hosted_creator_20' : document.querySelector('input[name=plan]:checked').value;
+    appeler({
+      action: 'inscrire', onglet: etat.onglet, plan: plan, nom: nom, description: desc, categorie: $('categorie').value, emoji: etat.emoji, accent: etat.accent,
+      ia: document.querySelector('input[name=ia]:checked').value, createur: $('createur').value.trim(), email: $('email').value.trim(), lien: $('lien').value.trim(),
+      url: idee ? '' : $('url').value.trim(), public_cible: $('public-cible').value, fonctionnalites: $('fonctions').value, ia_prevue: $('ia-prevue').value,
+      charte: [$('c1').checked, $('c2').checked, $('c3').checked], site_web: document.querySelector('[name=site_web]').value
+    }).then(function (d) {
+      if (d._s === 200 && d.ok) {
+        var el = $('retour'); afficher(el, 'ok', d.publiee ? 'Votre application est en ligne sur alphabette.eu !' : 'Votre idée est enregistrée.');
+        var p = document.createElement('p'); p.textContent = d.diagnostic + ' Un e-mail de confirmation vous a été envoyé.'; el.appendChild(p);
+        if (d.url) { var a = document.createElement('a'); a.href = (EU ? '' : 'https://alphabette.eu') + d.url; a.textContent = 'Voir mon application dans le Laboratoire'; el.appendChild(a); }
+        if (d.don_url) { var p2 = document.createElement('p'); var a2 = document.createElement('a'); a2.href = d.don_url; a2.rel = 'noopener'; a2.textContent = 'Régler la contribution de 20 € par an'; p2.appendChild(a2); el.appendChild(p2); }
+        else if (plan === 'hosted_creator_20') { var p3 = document.createElement('p'); p3.textContent = 'Le lien de règlement des 20 € par an vous sera envoyé par e-mail.'; el.appendChild(p3); }
+        $('formulaire').querySelectorAll('input,textarea,select,button').forEach(function (x) { if (x !== b) x.disabled = true; });
+        b.textContent = 'Proposition envoyée';
+      } else {
+        afficher($('retour'), 'ko', d.diagnostic || d.erreur || "L'envoi n'a pas abouti.", d.controles);
+        b.disabled = false; b.textContent = 'Envoyer ma proposition';
+      }
+    }).catch(function () { afficher($('retour'), 'ko', 'Le service est injoignable pour le moment. Réessayez dans un instant.'); b.disabled = false; b.textContent = 'Envoyer ma proposition'; });
+  });
+  majCarte();
+  if (location.hash === '#idee') choisir('idee');
+})();
+</script>
+</body>
+</html>
