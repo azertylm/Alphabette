@@ -39,7 +39,26 @@ function lireMascotte(): { paused?: boolean; hidden?: boolean } & Record<string,
   try { const b = JSON.parse(localStorage.getItem(CLE_MASCOTTE) || 'null'); return b && typeof b === 'object' ? b : {}; } catch { return {}; }
 }
 
+/** alphabette.fr : Octet est toujours affiché et actif, sans réglage « Pause » ni « Masquer » (ordre de Valentin, 02/12/2026). */
+export function surAlphabetteFr(): boolean {
+  const l = globalThis.location;
+  return !!l && /(^|\.)alphabette\.fr$/i.test(l.hostname);
+}
+
+/** Les personnes peuvent-elles mettre Octet en pause ou le masquer ici ? Non sur alphabette.fr. */
+export function octetMasquableIci(): boolean { return !surAlphabetteFr(); }
+
+/** Efface un ancien « masqué / en pause » mémorisé : sur alphabette.fr, Octet reste visible pour tout le monde. */
+function nettoyerMasquageFr(): void {
+  try {
+    const m = lireMascotte();
+    if (m.hidden || m.paused) localStorage.setItem(CLE_MASCOTTE, JSON.stringify({ ...m, hidden: false, paused: false }));
+    if (lirePrefs().octet && lirePrefs().octet !== 'actif') ecrirePrefs({ octet: 'actif' });
+  } catch { /* ignoré */ }
+}
+
 export function lireMode(): ModeOctet {
+  if (surAlphabetteFr()) { nettoyerMasquageFr(); return 'actif'; }
   const m = lirePrefs().octet;
   const mascotte = lireMascotte();
   if (m === 'masque' || mascotte.hidden === true) return 'masque';

@@ -13,7 +13,7 @@
 import type { InstantaneAudio } from '../audio/alphabetteAudio';
 import { lirePrefs } from '../prefs';
 import { BIENVENUE, LIBELLES, SUJETS, type Sujet } from './contenu';
-import { EVENEMENT_OCTET, ecrireMemoire, ecrireMode, lireMemoire, lireMode, noterAnnonce, noterVisite, noterVu, type ModeOctet } from './etat';
+import { EVENEMENT_OCTET, octetMasquableIci, ecrireMemoire, ecrireMode, lireMemoire, lireMode, noterAnnonce, noterVisite, noterVu, type ModeOctet } from './etat';
 import { prochainMessage, type AppReco, type EvenementOctet, type MessageOctet } from './moteur';
 import { chargerChangelog } from './suivi';
 import { CSS_OCTET } from './style';
@@ -116,6 +116,7 @@ export function monterOctet(opts: OptionsOctet = {}): ControleOctet {
   }
 
   function commandes(): HTMLElement {
+    if (!octetMasquableIci()) return h(doc, 'div', { class: 'ab-octet__rang' }, []);
     const mode = lireMode();
     const pause = h(doc, 'button', { type: 'button', class: 'ab-octet__btn ab-octet__btn--2', 'data-octet': 'pause', 'aria-pressed': String(mode === 'pause'), text: mode === 'pause' ? LIBELLES.reprendre : LIBELLES.pause });
     pause.addEventListener('click', () => { arreterVoix(); ecrireMode(lireMode() === 'pause' ? 'actif' : 'pause'); });
