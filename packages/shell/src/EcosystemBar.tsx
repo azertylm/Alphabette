@@ -59,7 +59,7 @@ export function EcosystemBar({ app, hubUrl, apps }: EcosystemBarProps) {
         aria-label={t('Aller sur alphabette.fr')}
       >
         <span className="ab-eco__brand-mark" aria-hidden="true">
-          α
+          <img src="/icons/logo.svg?v=2" alt="" width={24} height={24} decoding="async" />
         </span>
         <span>alphabette</span>
       </a>

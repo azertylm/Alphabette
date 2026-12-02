@@ -54,11 +54,12 @@
       Object.keys(extra || {}).forEach(function (k) { l.setAttribute(k, extra[k]); }); h.appendChild(l);
     }
     function meta(nom, contenu) { if (document.querySelector('meta[name="' + nom + '"]')) return; var m = document.createElement('meta'); m.name = nom; m.content = contenu; h.appendChild(m); }
-    lien('manifest', '/manifest.webmanifest');
-    lien('apple-touch-icon', '/icons/apple-touch-icon.png', { sizes: '180x180' });
-    lien('icon', '/icons/favicon-32.png', { type: 'image/png', sizes: '32x32' });
-    lien('icon', '/icons/favicon-16.png', { type: 'image/png', sizes: '16x16' });
-    meta('theme-color', SITE === 'eu' ? '#231710' : '#2c1a0e');
+    lien('manifest', '/manifest.webmanifest?v=2');
+    lien('apple-touch-icon', '/icons/apple-touch-icon.png?v=2', { sizes: '180x180' });
+    lien('icon', '/icons/favicon.svg?v=2', { type: 'image/svg+xml' });
+    lien('icon', '/icons/favicon-32.png?v=2', { type: 'image/png', sizes: '32x32' });
+    lien('icon', '/icons/favicon-16.png?v=2', { type: 'image/png', sizes: '16x16' });
+    meta('theme-color', SITE === 'eu' ? '#5a3b27' : '#1f1209');
     meta('apple-mobile-web-app-capable', 'yes'); meta('mobile-web-app-capable', 'yes');
     meta('apple-mobile-web-app-title', SITE === 'eu' ? 'Alphabette Labo' : 'Alphabette');
     meta('apple-mobile-web-app-status-bar-style', 'black-translucent');
@@ -99,7 +100,7 @@
     if (!document.getElementById('ab-installer-css')) { var st = document.createElement('style'); st.id = 'ab-installer-css'; st.textContent = CSS; document.head.appendChild(st); }
     var b = document.createElement('div'); b.id = 'ab-installer'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Installer Alphabette'); b.setAttribute('translate', 'no');
     var l1 = document.createElement('div'); l1.className = 'l1';
-    var img = document.createElement('img'); img.src = '/icons/icon-192.png'; img.alt = ''; img.width = 44; img.height = 44; l1.appendChild(img);
+    var img = document.createElement('img'); img.src = '/icons/icon-192.png?v=2'; img.alt = ''; img.width = 44; img.height = 44; l1.appendChild(img);
     var t = document.createElement('span'); t.className = 't';
     t.textContent = ios ? 'Pour installer ' + NOM + ' : touchez Partager (le carré avec une flèche), puis « Sur l’écran d’accueil ».'
       : autre ? 'Installez ' + NOM + ' : ouvrez le menu de votre navigateur, puis « Installer l’application ».'

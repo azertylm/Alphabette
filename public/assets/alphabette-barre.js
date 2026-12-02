@@ -163,7 +163,7 @@
     '.ab-eco::-webkit-scrollbar{display:none;}',
     '.ab-eco__logo{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#fff;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:.03em;white-space:nowrap;opacity:.92;}',
     '.ab-eco__logo:hover{opacity:1;text-decoration:underline;}',
-    '.ab-eco__marque{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:var(--ab-accent);color:#fff;font-size:12px;font-weight:900;}',
+    '.ab-eco__marque{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;overflow:hidden;background:transparent;flex:none;}.ab-eco__marque img,.ab-eco__brand-mark img{display:block;width:100%;height:100%;}',
     '.ab-eco__icone{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 6px;border:0;border-radius:999px;background:rgba(255,255,255,.13);color:#fff;font:inherit;font-size:17px;line-height:1;cursor:pointer;}',
     '.ab-eco__icone:hover{background:rgba(255,255,255,.25);}',
     '.ab-eco__labo--txt .ab-eco__labo-txt{display:inline;}.ab-eco__avis{flex:none;display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 10px;border:0;border-radius:999px;background:#fde047;color:#0b1220;font:inherit;font-size:13px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap;}.ab-eco__avis:hover{background:#facc15;}.ab-eco__avis:focus-visible{outline:2px solid #fff;outline-offset:2px;}.ab-eco__labo{text-decoration:none;gap:6px;font-size:14px;font-weight:700;padding:0 10px;}.ab-eco__octet{flex:0 0 auto;display:block;width:30px;height:30px;min-width:30px;aspect-ratio:1/1;border-radius:999px;background:#fffaf0;object-fit:cover;object-position:center top;}.ab-eco__labo:not(.ab-eco__labo--txt){padding:0 6px;}.ab-eco__labo-txt{display:none;}@media (min-width:760px){.ab-eco__labo-txt{display:inline;}}',
@@ -622,7 +622,7 @@
     favorisZone = el('nav', { class: 'ab-eco__favoris', 'aria-label': T('Mes favoris') });
     var point = el('span', { class: 'ab-eco__point', id: 'ab-point', 'aria-hidden': 'true' }); point.hidden = true;
     var eco = el('div', { class: 'ab-eco' }, [
-      tip(el('a', { class: 'ab-eco__logo', href: 'https://www.alphabette.fr' }, [el('span', { class: 'ab-eco__marque', 'aria-hidden': 'true', text: 'α' }), el('span', { text: 'alphabette' })]), T('Aller sur alphabette.fr')),
+      tip(el('a', { class: 'ab-eco__logo', href: 'https://www.alphabette.fr' }, [el('span', { class: 'ab-eco__marque', 'aria-hidden': 'true' }, [el('img', { src: '/icons/logo.svg?v=2', alt: '', width: '24', height: '24', decoding: 'async' })]), el('span', { text: 'alphabette' })]), T('Aller sur alphabette.fr')),
       tip(el('button', { type: 'button', class: 'ab-eco__icone', text: '▦', onclick: panneauApps }), T('Toutes les applis')),
       tip(el('button', { type: 'button', class: 'ab-eco__icone', onclick: panneauNouveautes }, [el('span', { class: 'ab-new', 'aria-hidden': 'true', text: 'NEW' }), point]), T('Nouveautés')),
       // Laboratoire d'Octet : depuis alphabette.fr il mène à alphabette.eu (on y teste et on y contribue) ; sur .eu il ouvre la section d'idées.
