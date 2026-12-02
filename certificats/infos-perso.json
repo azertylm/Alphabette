@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-01T07:47:15.770Z",
-  "empreinte_page_sha256": "fdff76116ecd96c59c9a60df3d85646bfc7a70d65352bf3e73c0eabb5a9b7c7e",
+  "audite_le": "2026-12-02T05:48:56.421Z",
+  "empreinte_page_sha256": "b5d8ea51d2799bd701f0491446fd76d1a0c58a4140f2c5904bd982635c334e7f",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -62,8 +62,8 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 500,
-      "bloquees": 500,
+      "requetes": 542,
+      "bloquees": 542,
       "types": [
         "image",
         "fetch"
@@ -122,6 +122,15 @@
       "types": [
         "image"
       ]
+    },
+    {
+      "hote": "media.lesechos.com",
+      "classe": "tierce",
+      "requetes": 1,
+      "bloquees": 1,
+      "types": [
+        "image"
+      ]
     }
   ],
   "resultat": {
@@ -136,9 +145,10 @@
       "www.franceinfo.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
-      "www.google.com"
+      "www.google.com",
+      "media.lesechos.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "d1b86599e15dcdcb2d2f50a5b931c769f39221e11c0d10105bc33151464d8a2c"
+  "empreinte_certificat_sha256": "3f47331bb2f3534583f8ac5349fecf098d9386ebf9bbd9553bee609f7da239b0"
 }
