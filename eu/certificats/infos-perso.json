@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-02T09:38:57.450Z",
-  "empreinte_page_sha256": "8b7ba7c843db000303088eac388a4d7937241a96da5b993b8c94b0bcd126f5eb",
+  "audite_le": "2026-12-02T09:48:41.445Z",
+  "empreinte_page_sha256": "01f404aa84e2a95f2bd8874830fb5a85078862c4d3fb78310c47601325fc206d",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -62,8 +62,8 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 588,
-      "bloquees": 588,
+      "requetes": 230,
+      "bloquees": 230,
       "types": [
         "image",
         "fetch"
@@ -81,8 +81,8 @@
     {
       "hote": "www.franceinfo.fr",
       "classe": "tierce",
-      "requetes": 2,
-      "bloquees": 2,
+      "requetes": 3,
+      "bloquees": 3,
       "types": [
         "image"
       ]
@@ -122,15 +122,6 @@
       "types": [
         "image"
       ]
-    },
-    {
-      "hote": "img.lemde.fr",
-      "classe": "tierce",
-      "requetes": 1,
-      "bloquees": 1,
-      "types": [
-        "image"
-      ]
     }
   ],
   "resultat": {
@@ -145,10 +136,9 @@
       "io-fsly-bfmtv.cdn.nextradiotv.com",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
-      "www.google.com",
-      "img.lemde.fr"
+      "www.google.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "91f0b9225c50cb2dbdbda5ff8f28e2165aeac7e3a07c51b35bf85f0209ef555d"
+  "empreinte_certificat_sha256": "d84c178a0283ec35ae096c3f062f246a86a6c7acd2ca73f3a34b58dec9298a1c"
 }
