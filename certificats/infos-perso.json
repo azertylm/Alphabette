@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-02T14:03:31.375Z",
-  "empreinte_page_sha256": "42a185ba4b001fc6d3df4a46cdbb69089a40556a27ac3bb7215a844a83a4a6d5",
+  "audite_le": "2026-12-02T15:27:07.948Z",
+  "empreinte_page_sha256": "f27949e0e45cb09ececd90c4239f53dd54b6b4bd8add1cd10f328f0f158d7af3",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,8 +63,8 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 1318,
-      "bloquees": 1318,
+      "requetes": 596,
+      "bloquees": 596,
       "types": [
         "image",
         "fetch"
@@ -75,15 +75,6 @@
       "classe": "tierce",
       "requetes": 6,
       "bloquees": 6,
-      "types": [
-        "image"
-      ]
-    },
-    {
-      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
-      "classe": "tierce",
-      "requetes": 2,
-      "bloquees": 2,
       "types": [
         "image"
       ]
@@ -123,6 +114,24 @@
       "types": [
         "image"
       ]
+    },
+    {
+      "hote": "focus.telerama.fr",
+      "classe": "tierce",
+      "requetes": 1,
+      "bloquees": 1,
+      "types": [
+        "image"
+      ]
+    },
+    {
+      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "classe": "tierce",
+      "requetes": 1,
+      "bloquees": 1,
+      "types": [
+        "image"
+      ]
     }
   ],
   "resultat": {
@@ -133,13 +142,14 @@
     "tiers_contactes": [
       "images.unsplash.com",
       "i.f1g.fr",
-      "io-fsly-bfmtv.cdn.nextradiotv.com",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
       "www.google.com",
-      "www.franceinfo.fr"
+      "www.franceinfo.fr",
+      "focus.telerama.fr",
+      "io-fsly-bfmtv.cdn.nextradiotv.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "429ea4bb89654ca4601502e0c6c10911d2dd836aa354bd08d93b14ff6a9d8acc"
+  "empreinte_certificat_sha256": "93a28db74a6f5294eeff743b6634c963813f890b985b261bbcd3f4b02b72ffed"
 }
