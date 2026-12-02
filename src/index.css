@@ -560,3 +560,10 @@ html[data-ab-theme='nuit'] .octet__etoiles label { color: #fbbf24; }
 .accueil__passerelle h2 { margin: 0 0 8px; font-size: 22px; }
 .accueil__passerelle p { margin: 0 0 14px; font-size: 17px; line-height: 1.5; }
 .octet-repos-lien { min-height: 48px; padding: 0 14px; border: 2px solid currentColor; border-radius: 10px; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.accueil__tuiles .pop-carte__bouton { min-height: 48px; display: inline-flex; align-items: center; }
+.accueil__tuiles .pop-carte__pied { flex-wrap: wrap; gap: 8px; min-width: 0; }
+.accueil__tuiles .pop-prix { min-width: 0; overflow-wrap: anywhere; }
+
+.accueil__tuiles .accueil__tuile { min-width: 0; max-width: 100%; overflow: hidden; }
+.accueil__tuiles .pop-carte__pied, .accueil__tuiles .pop-prix { white-space: normal; max-width: 100%; display: flex; flex-wrap: wrap; }
+.accueil__tuiles .pop-carte__bouton { white-space: normal; max-width: 100%; text-align: center; }
