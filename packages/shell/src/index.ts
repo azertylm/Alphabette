@@ -148,3 +148,6 @@ export * from './octet/index';
 
 // Alphabette UI : socle d'interface WCAG AAA (composants, chartes .fr/.eu, clair/Onyx, dictée et lecture).
 export * from './ui/index';
+
+export { libererBasEcran } from './labo/basLibre';
+export { noterTest, installerRetourTest, surveillerUtilisation } from './labo/retourTest';

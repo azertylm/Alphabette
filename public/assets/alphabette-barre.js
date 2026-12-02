@@ -431,6 +431,26 @@
     s.onerror = avisParMail;
     document.head.appendChild(s);
   }
+  // alphabette.eu : plus aucun bouton flottant en bas d'écran (⚙ Confort, Pause / Masquer d'Octet) : tout passe par le menu « … ».
+  if (surLabo && !document.getElementById('abt-bas-libre')) {
+    var stl = document.createElement('style'); stl.id = 'abt-bas-libre';
+    stl.textContent = 'html body .ab-socle-bouton,html body #octet-controls,html body div.ab-octet{display:none!important}';
+    document.head.appendChild(stl);
+  }
+  function btnOctet(id) { return document.getElementById(id); }
+  function octetReglable() { return !!(btnOctet('btn-octet-pause') && btnOctet('btn-octet-hide')); }
+  // Bulle d'Octet après 45 s d'utilisation (le module partagé n'est chargé qu'à ce moment-là ; une seule fois par appli).
+  if (surLabo && app.cle) {
+    var vuMs = 0, depuisMs = document.visibilityState === 'visible' ? Date.now() : 0, minuterie = setInterval(function () {
+      if (depuisMs) { vuMs += Date.now() - depuisMs; depuisMs = Date.now(); }
+      if (vuMs < 45000) return;
+      clearInterval(minuterie);
+      var go = function () { if (window.alphabetteAvis && window.alphabetteAvis.proposer) window.alphabetteAvis.proposer({ appId: app.cle, nom: app.nom, chemin: location.pathname }); };
+      if (window.alphabetteAvis) { go(); return; }
+      var sc = document.createElement('script'); sc.src = dossierAssets() + 'alphabette-avis.js'; sc.async = true; sc.onload = go; document.head.appendChild(sc);
+    }, 1000);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') depuisMs = Date.now(); else { if (depuisMs) vuMs += Date.now() - depuisMs; depuisMs = 0; } });
+  }
   function panneauLangue() {
     modale(T('Langue'), function (boite, clore) {
       var choix = el('div', { class: 'ab-choix' });
@@ -556,7 +576,12 @@
     menuEl.appendChild(entreeMenu('🧘', T(simple ? 'Quitter le mode simple' : 'Mode simple'), function () { simple = !simple; ecrirePrefs({ simple: simple }); appliquerSimple(); }, simple));
     menuEl.appendChild(entreeMenu('📲', T('Installer sur mon téléphone'), installer));
     menuEl.appendChild(entreeMenu('💬', T('Donner mon avis'), donnerAvis));
-    if (window.AlphabetteOctet) menuEl.appendChild(entreeMenu('👁️', T(window.AlphabetteOctet.mode() === 'masque' ? 'Afficher Octet' : 'Masquer Octet'), function () { window.AlphabetteOctet.basculer(); }));
+    if (surLabo && window.AlphabetteTiroir) menuEl.appendChild(entreeMenu('⚙️', T('Réglages et confort'), function () { window.AlphabetteTiroir.ouvrir(); }));
+    if (surLabo && octetReglable()) {
+      var enPause = btnOctet('btn-octet-pause').getAttribute('aria-pressed') === 'true', masque = btnOctet('btn-octet-hide').getAttribute('aria-pressed') === 'true';
+      menuEl.appendChild(entreeMenu('⏸️', enPause ? 'Octet : reprendre' : 'Octet : pause', function () { btnOctet('btn-octet-pause').click(); }, enPause));
+      menuEl.appendChild(entreeMenu('👁️', masque ? 'Afficher Octet' : 'Masquer Octet', function () { btnOctet('btn-octet-hide').click(); }, masque));
+    } else if (window.AlphabetteOctet) menuEl.appendChild(entreeMenu('👁️', T(window.AlphabetteOctet.mode() === 'masque' ? 'Afficher Octet' : 'Masquer Octet'), function () { window.AlphabetteOctet.basculer(); }));
     menuEl.appendChild(entreeMenu('🖨️', T('Imprimer'), function () { window.print(); }));
     menuEl.appendChild(entreeMenu('🌍', T('Langue'), panneauLangue));
     document.getElementById('ab-actions').appendChild(menuEl);

@@ -61,12 +61,6 @@ export const LaboAvis: React.FC<Props> = ({ appId, nom, chemin, resume, donnees,
 
   const detailsLabo = (
     <>
-      {evolution && (
-        <p className="labo__evolution">
-          <span aria-hidden="true">✨</span> <strong>Dernière évolution IA</strong> · {ilYa(evolution.date)} : {evolution.message}
-        </p>
-      )}
-
       {donnees.notes[appId]?.[0]?.technique?.length ? (
         <details className="labo__notes">
           <summary>Notes techniques · {ilYa(donnees.notes[appId][0].date)}</summary>
@@ -122,6 +116,11 @@ export const LaboAvis: React.FC<Props> = ({ appId, nom, chemin, resume, donnees,
 
   return (
     <div className="labo carte-labo__avis" data-octet-zone="avis">
+      {evolution && (
+        <p className="labo__evolution carte-labo__impact">
+          <span aria-hidden="true">💬</span> <strong>Suite aux retours du Labo</strong> → {evolution.message} <span className="carte-labo__impact-date">({ilYa(evolution.date)})</span>
+        </p>
+      )}
       {serveurOk ? (
         <div className="carte-labo__cta">
           <p className="carte-labo__accroche" id={`accroche-${appId}`}>Votre avis fait évoluer cette appli — dites-nous ce qui manque ou coince :</p>

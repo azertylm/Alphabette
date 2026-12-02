@@ -14,7 +14,7 @@
  *    commençant par « [🐞 Bug repéré, …] » pour que les agents comprennent le retour, plus `tags` (champ additif, liste blanche) ;
  *  · tout est dans le navigateur : seul le brouillon et le pseudo volontaire restent dans localStorage.
  */
-import { envoyerAvisLabo, type CategorieAvis } from './avis';
+import { envoyerAvisLabo, soutenirTicket, ticketsOuverts, type CategorieAvis } from './avis';
 import { surLeLaboratoire } from './confidentialite';
 
 export interface CibleAvis {
@@ -73,6 +73,7 @@ const CLE_LIMITES = 'labo_limites_v1';
 const CLE_HEURE = 'labo_avis_heure';
 const CLE_PSEUDO = 'labo_pseudo';
 const CLE_BROUILLON = 'alphabette.avis.brouillon';
+const ICONES: Record<string, string> = { Bug: '🐞', Idée: '💡', Design: '🎨', Autre: '💬' };
 export const AVIS_PAR_JOUR = 3;
 export const AVIS_PAR_HEURE = 3;
 /** Un humain ne choisit pas une note et n'envoie pas en moins de ce délai : au-dessous, envoi ignoré en silence (anti-robot). */
@@ -159,6 +160,14 @@ html[data-ab-theme='nuit'] .abt button:focus-visible,html[data-ab-theme='nuit'] 
 .abt__signature input{width:100%;min-height:48px;font:inherit;font-size:1rem;border:2px solid var(--abt-bord);border-radius:12px;padding:0 10px;background:var(--abt-bg);color:var(--abt-txt)}
 .abt__msg{margin:0;min-height:0;font-size:.95rem;font-weight:700}
 .abt__msg--erreur{color:var(--abt-err)}
+.abt__idees{border:2px solid var(--abt-bord);border-radius:12px;padding:0 10px}
+.abt__idees>summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:.95rem;color:var(--abt-txt)}
+.abt__idees ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:6px}
+.abt__idees li{display:flex;align-items:center;gap:8px;font-size:.95rem;line-height:1.3}
+.abt__idees li span{flex:1;min-width:0;overflow-wrap:anywhere}
+.abt__plus1{flex:none;min-width:64px;min-height:48px;border-radius:12px;border:2px solid var(--abt-acc);background:transparent;color:var(--abt-acc);font:inherit;font-weight:800;cursor:pointer}
+.abt__plus1:disabled{background:var(--abt-acc);color:var(--abt-acc-txt);cursor:default}
+.abt__plus1:focus-visible{outline:3px solid var(--abt-txt);outline-offset:2px}
 .abt__pied{position:sticky;bottom:0;background:var(--abt-bg);padding:8px 0 calc(10px + env(safe-area-inset-bottom,0px));margin-top:auto}
 .abt__envoyer{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--abt-acc);color:var(--abt-sur);font:inherit;font-size:1.1rem;font-weight:900;cursor:pointer}
 .abt__envoyer[disabled]{opacity:.75;cursor:progress}
@@ -343,6 +352,32 @@ export function ouvrirTiroirAvis(cible: CibleAvis): void {
   ]);
   if (champPseudo.value) signature.open = true;
   form.appendChild(signature);
+
+  // Idées déjà proposées par d'autres visiteurs : un visiteur sans inspiration peut en soutenir une en 1 tap.
+  const idees = h('details', { class: 'abt__idees', hidden: true });
+  form.appendChild(idees);
+  void ticketsOuverts(cle).then((tous) => {
+    if (!d.isConnected) return;
+    const propres = tous.map((t) => ({ ...t, texte: t.comment.replace(/^\[[^\]]*\]\s*/, '').trim() })).filter((t) => t.texte)
+      .sort((a, b) => (b.timestamp ?? '').localeCompare(a.timestamp ?? '')).slice(0, 3);
+    if (!propres.length) return;
+    const liste = h('ul', {});
+    propres.forEach((t) => {
+      const deja = limites().plus1.includes(t.id);
+      const b = h('button', { type: 'button', class: 'abt__plus1', 'aria-label': `Je veux ça aussi : ${t.texte.slice(0, 60)}`, text: `+1 · ${t.upvotes}` });
+      if (deja) { b.disabled = true; b.textContent = `✓ ${t.upvotes}`; }
+      b.addEventListener('click', () => {
+        b.disabled = true;
+        soutenirTicket(t.id).then((r) => {
+          const l = limites(); if (!l.plus1.includes(t.id)) l.plus1.push(t.id); ecrire(CLE_LIMITES, l);
+          b.textContent = `✓ ${r.upvotes}`; dire('Merci, votre soutien est pris en compte.');
+        }).catch(() => { b.disabled = false; dit('Soutien impossible pour le moment. Réessayez.', true); });
+      });
+      liste.appendChild(h('li', {}, [h('span', { text: `${ICONES[t.category] ?? '💬'} ${t.texte.length > 90 ? t.texte.slice(0, 89) + '…' : t.texte}` }), b]));
+    });
+    idees.append(h('summary', { text: `💡 Soutenir une idée déjà proposée (${propres.length})` }), liste);
+    idees.hidden = false;
+  }).catch(() => { /* serveur muet : on n'affiche rien */ });
 
   const piege = h('input', { class: 'abt__piege', type: 'text', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', name: 'site_web' });
   form.appendChild(piege);

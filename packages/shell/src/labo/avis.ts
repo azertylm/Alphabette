@@ -17,6 +17,7 @@ export interface TicketOuvert {
   comment: string;
   upvotes: number;
   status: string;
+  timestamp?: string;
 }
 
 export interface NouvelAvis {

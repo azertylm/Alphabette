@@ -1,5 +1,7 @@
 import { basculerAffichageOctet } from './octet/dock';
 import { lireMode as lireModeOctet } from './octet/etat';
+import { surLeLaboratoire } from './labo/confidentialite';
+import { basculerMasqueOctet, basculerPauseOctet, confortDisponible, octetEnPause, octetMasque, octetReglable, ouvrirConfort } from './labo/basLibre';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import type { AlphaAppConfig } from './config';
@@ -178,7 +180,15 @@ export function AppHeader({ app, onToggleNav }: AppHeaderProps) {
             {entree('🛠️', t('Publier une appli (Gagnez 10 €/an)'), () => sh.openPanel('publier'))}
             {entree('🎁', t('Inviter un ami'), () => sh.openPanel('inviter'))}
             {entree('🕊️', t('Mode Calme'), sh.basculerCalme, sh.calme)}
-            {entree('👁️', lireModeOctet() === 'masque' ? t('Afficher Octet') : t('Masquer Octet'), basculerAffichageOctet)}
+            {surLeLaboratoire() && confortDisponible() && entree('⚙️', t('Réglages et confort'), ouvrirConfort)}
+            {surLeLaboratoire() && octetReglable() ? (
+              <>
+                {entree('⏸️', octetEnPause() ? t('Octet : reprendre') : t('Octet : pause'), basculerPauseOctet, octetEnPause())}
+                {entree('👁️', octetMasque() ? t('Afficher Octet') : t('Masquer Octet'), basculerMasqueOctet, octetMasque())}
+              </>
+            ) : (
+              entree('👁️', lireModeOctet() === 'masque' ? t('Afficher Octet') : t('Masquer Octet'), basculerAffichageOctet)
+            )}
             {entree('🖨️', t('Imprimer'), sh.imprimer)}
             {entree('🌍', t('Langue'), () => sh.openPanel('langue'))}
             {entree('👤', t('Mon compte'), sh.openAccount)}
