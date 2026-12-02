@@ -166,12 +166,12 @@
     '.ab-eco__marque{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:var(--ab-accent);color:#fff;font-size:12px;font-weight:900;}',
     '.ab-eco__icone{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 6px;border:0;border-radius:999px;background:rgba(255,255,255,.13);color:#fff;font:inherit;font-size:17px;line-height:1;cursor:pointer;}',
     '.ab-eco__icone:hover{background:rgba(255,255,255,.25);}',
-    '.ab-eco__labo--txt .ab-eco__labo-txt{display:inline;}.ab-eco__labo{text-decoration:none;gap:6px;font-size:14px;font-weight:700;padding:0 10px;}.ab-eco__octet{flex:0 0 auto;display:block;width:30px;height:30px;min-width:30px;aspect-ratio:1/1;border-radius:999px;background:#fffaf0;object-fit:cover;object-position:center top;}.ab-eco__labo:not(.ab-eco__labo--txt){padding:0 6px;}.ab-eco__labo-txt{display:none;}@media (min-width:760px){.ab-eco__labo-txt{display:inline;}}',
+    '.ab-eco__labo--txt .ab-eco__labo-txt{display:inline;}.ab-eco__avis{flex:none;display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 10px;border:0;border-radius:999px;background:#fde047;color:#0b1220;font:inherit;font-size:13px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap;}.ab-eco__avis:hover{background:#facc15;}.ab-eco__avis:focus-visible{outline:2px solid #fff;outline-offset:2px;}.ab-eco__labo{text-decoration:none;gap:6px;font-size:14px;font-weight:700;padding:0 10px;}.ab-eco__octet{flex:0 0 auto;display:block;width:30px;height:30px;min-width:30px;aspect-ratio:1/1;border-radius:999px;background:#fffaf0;object-fit:cover;object-position:center top;}.ab-eco__labo:not(.ab-eco__labo--txt){padding:0 6px;}.ab-eco__labo-txt{display:none;}@media (min-width:760px){.ab-eco__labo-txt{display:inline;}}',
     '.ab-eco__point{position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:999px;background:#ef4444;border:2px solid #0a1226;}',
     '.ab-eco__favoris{display:flex;align-items:center;gap:4px;min-width:0;}',
     '.ab-site{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;color:#cdd6ea;text-decoration:none;white-space:nowrap;font-size:13px;}',
     '.ab-site:hover{background:rgba(255,255,255,.16);color:#fff;}.ab-site--actif{background:var(--ab-accent);color:#fff;font-weight:700;}',
-    '.ab-eco__droite{display:flex;align-items:center;margin-left:auto;}',
+    '.ab-eco__droite{display:flex;align-items:center;gap:6px;margin-left:auto;}',
     '.ab-abonner{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:#f5b50a;color:#3a2a00;font:inherit;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer;text-decoration:none;}',
     '.ab-abonner:hover{background:#dba207;}',
     '.ab-abonner--membre{background:rgba(245,181,10,.18);color:#fff;border:1px solid rgba(245,181,10,.7);max-width:150px;overflow:hidden;text-overflow:ellipsis;}',
@@ -418,44 +418,18 @@
   function avisParMail() {
     location.href = 'mailto:contact@alphabette.fr?subject=' + encodeURIComponent('Avis sur ' + app.nom) + '&body=' + encodeURIComponent('Bonjour,\n\nMon avis sur ' + app.nom + ' :\n\n\n(Page : ' + location.href + ')');
   }
-  // Retour en 3 touches, sans compte ni e-mail : alphabette.eu (le Laboratoire) l'enregistre ; ailleurs, repli sur l'e-mail.
+  // Avis en 10 secondes : sur alphabette.eu, le tiroir express partagé (public/assets/alphabette-avis.js, chargé au premier clic) ;
+  // ailleurs, repli sur l'e-mail. Même tiroir que sur le hub et dans les applis React : une seule expérience.
   var surLabo = /(^|\.)alphabette\.eu$/.test(location.hostname) || local;
+  function dossierAssets() { return (script && script.src) ? script.src.replace(/alphabette-barre\.js(\?.*)?$/, '') : 'https://alphabette.fr/assets/'; }
   function donnerAvis() {
     if (!surLabo) { avisParMail(); return; }
-    modale('Votre retour', function (boite, clore) {
-      var genre = '', info = el('p', { class: 'ab-note', role: 'status', 'aria-live': 'polite', style: 'margin:8px 0 0;font-size:14px;' });
-      var CHOIX = [['Bug', '😕 Ça m’a bloqué', 'Qu’est-ce qui n’a pas marché ?'], ['Autre', '👍 Ça m’a été utile', 'Qu’est-ce qui vous a plu ? (facultatif)'], ['Idée', '💡 J’ai une idée', 'Quelle amélioration proposez-vous ?']];
-      var rang = el('div', { class: 'ab-choix', style: 'grid-template-columns:1fr;' });
-      var zone = el('textarea', { rows: '4', maxlength: '800', 'aria-label': 'Votre message', style: 'width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #94a3b8;border-radius:12px;margin-top:10px;background:transparent;color:inherit;' });
-      var piege = el('input', { type: 'text', name: 'site_web', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', style: 'position:absolute;left:-9999px;' });
-      var consigne = el('p', { class: 'ab-note', style: 'margin:10px 0 0;', text: 'Touchez un choix ci-dessus.' });
-      CHOIX.forEach(function (c) {
-        rang.appendChild(el('button', { type: 'button', class: 'ab-btn', 'aria-pressed': 'false', text: c[1], onclick: function (e) {
-          genre = c[0]; Array.prototype.forEach.call(rang.children, function (b) { b.setAttribute('aria-pressed', 'false'); });
-          e.currentTarget.setAttribute('aria-pressed', 'true'); consigne.textContent = c[2]; zone.focus();
-        } }));
-      });
-      var envoyer = el('button', { type: 'button', class: 'ab-btn ab-btn--accent', text: 'Envoyer', onclick: function () {
-        if (!genre) { info.textContent = 'Choisissez d’abord l’une des trois propositions.'; return; }
-        var texte = zone.value.trim();
-        if (genre !== 'Autre' && texte.length < 5) { info.textContent = 'Écrivez quelques mots pour que l’on comprenne.'; zone.focus(); return; }
-        envoyer.disabled = true; info.textContent = 'Envoi…';
-        var corps = { action: 'avis', app_id: app.cle, chemin: location.pathname, category: genre, comment: texte, version_tested: 'main', source: 'formulaire', site_web: piege.value,
-          telemetry: { viewport: innerWidth + 'x' + innerHeight, platform: String(navigator.platform || '').slice(0, 40) } };
-        if (genre === 'Autre') corps.rating = 5;
-        fetch('/api/feedback.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) })
-          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || j.erreur || ''); }); })
-          .then(function () { boite.textContent = ''; boite.appendChild(el('h2', { text: 'Merci !' })); boite.appendChild(el('p', { text: 'Votre retour est bien arrivé. Les corrections sont publiées au fil des jours.' }));
-            var f = el('button', { type: 'button', class: 'ab-btn', text: T('Fermer'), onclick: clore }); boite.appendChild(f); f.focus(); })
-          .catch(function (err) { envoyer.disabled = false; info.textContent = (err && err.message) || 'L’envoi a échoué. Réessayez, ou écrivez-nous par e-mail ci-dessous.'; });
-      } });
-      boite.appendChild(el('p', { text: 'Dites-nous en une touche ce qui s’est passé. Pas de compte, pas d’e-mail demandé : n’écrivez pas d’informations personnelles.' }));
-      boite.appendChild(rang); boite.appendChild(consigne); boite.appendChild(zone); boite.appendChild(piege);
-      var actions = el('div', { class: 'ab-modale__actions', style: 'display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;' });
-      actions.appendChild(envoyer);
-      actions.appendChild(el('button', { type: 'button', class: 'ab-btn', text: '✉️ Par e-mail', onclick: avisParMail }));
-      boite.appendChild(actions); boite.appendChild(info);
-    });
+    var ouvrir = function () { window.alphabetteAvis.ouvrir({ appId: app.cle, nom: app.nom, chemin: location.pathname }); };
+    if (window.alphabetteAvis) { ouvrir(); return; }
+    var s = document.createElement('script'); s.src = dossierAssets() + 'alphabette-avis.js'; s.async = true;
+    s.onload = function () { if (window.alphabetteAvis) ouvrir(); else avisParMail(); };
+    s.onerror = avisParMail;
+    document.head.appendChild(s);
   }
   function panneauLangue() {
     modale(T('Langue'), function (boite, clore) {
@@ -607,6 +581,11 @@
     img.onerror = function () { var a = img.parentNode; if (a) { a.classList.add('ab-eco__labo--txt'); a.removeChild(img); } };
     return img;
   }
+  /** « 💬 Avis » : uniquement sur alphabette.eu, ouvre le tiroir « Donner mon avis en 10 secondes » pour l'appli en cours. */
+  function pastilleAvis() {
+    var b = el('button', { type: 'button', class: 'ab-eco__avis', title: 'Donner mon avis en 10 secondes', 'aria-label': 'Donner mon avis en 10 secondes', 'aria-haspopup': 'dialog', onclick: donnerAvis }, [el('span', { 'aria-hidden': 'true', text: '💬' }), el('span', { class: 'ab-eco__avis-txt', text: 'Avis' })]);
+    return b;
+  }
   function boutonPartage() {
     var b = el('button', { type: 'button', class: 'ab-pico ab-pico--partage', id: 'ab-partage', onclick: partager });
     b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5 15.4 6.5M8.6 13.5l6.8 4"/></svg>';
@@ -624,7 +603,7 @@
       // Laboratoire d'Octet : depuis alphabette.fr il mène à alphabette.eu (on y teste et on y contribue) ; sur .eu il ouvre la section d'idées.
       tip(el('a', { class: 'ab-eco__icone ab-eco__labo', href: lienLabo(), 'data-ab-labo': '' }, [iconeOctet(), el('span', { class: 'ab-eco__labo-txt', text: T('Laboratoire') })]), T('Laboratoire d’Octet : tester et proposer des idées')),
       favorisZone,
-      el('div', { class: 'ab-eco__droite' }, [membre
+      el('div', { class: 'ab-eco__droite' }, [surLabo && app.cle ? pastilleAvis() : null, membre
         ? tip(el('button', { type: 'button', class: 'ab-abonner ab-abonner--membre', text: '👤 ' + membre.prenom, onclick: panneauMembre }), T('Mon inscription'))
         : el('a', { class: 'ab-abonner', href: HUB + '/#tarifs', text: '⭐ ' + T('S’abonner') })]),
     ]);

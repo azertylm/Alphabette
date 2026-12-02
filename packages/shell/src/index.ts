@@ -97,6 +97,7 @@ export { similarite, doublonsProbables, normaliser } from './labo/similarite';
 export { AppIsolee, SANDBOX_CREATEUR, CSP_SANDBOX_CREATEUR, type AppIsoleeProps } from './labo/AppIsolee';
 export { demarrerVotes, envoyerSignalement, ouvrirSignalement, messageErreurAvis, MesureUsage, TAGS_AVIS, MOTIFS_SIGNALEMENT, COMMENTAIRE_MAX, DELAI_USAGE_ACTIF_MS, type OptionsVotes, type ControleVotes, type EtatAvis } from './labo/votes';
 export { ABTestToggle, useABTest, appDepuisAdresse, type ABTestToggleProps, type VarianteAB } from './labo/ABTestToggle';
+export { ouvrirTiroirAvis, installerTiroirAvis, categorieDepuisPuces, composerCommentaire, NOTES as NOTES_RAPIDES, PUCES as PUCES_RAPIDES, type CibleAvis } from './labo/tiroirAvis';
 export { useVoiceFeedback, BoutonMicro, moteurDisponible, type Voix, type MoteurVocal, type EtatVocal } from './labo/useVoiceFeedback';
 export { structurerAvisVocal, categorieDuType, type AvisVocal, type TypeAvisVocal } from './labo/structurerAvisVocal';
 export { InteractiveSpotlight, MicroTuto, useMicroTuto, type EtapeSpotlight, type InteractiveSpotlightProps, type TutoAgent } from './labo/InteractiveSpotlight';

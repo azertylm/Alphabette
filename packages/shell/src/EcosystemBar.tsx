@@ -4,7 +4,8 @@ import type { EcosystemApp } from './apps';
 import { useShell } from './ShellContext';
 import { lireMembre, type Membre } from './membre';
 import { MeteoPastille } from './MeteoPastille';
-import { surLeLaboratoire } from './labo/confidentialite';
+import { cheminCourant, surLeLaboratoire } from './labo/confidentialite';
+import { ouvrirTiroirAvis } from './labo/tiroirAvis';
 
 /** L'inscription de ce navigateur, relue quand on revient sur l'onglet. */
 function useMembre(): Membre | null {
@@ -112,6 +113,20 @@ export function EcosystemBar({ app, hubUrl, apps }: EcosystemBarProps) {
       </nav>
 
       <div className="ab-eco__right">
+        {/* « 💬 Avis » : uniquement sur alphabette.eu (jamais sur .fr), pendant ou juste après le test d'une appli (pas sur la page d'accueil du hub). */}
+        {surLeLaboratoire() && app.key !== 'alphabette' && (
+          <button
+            type="button"
+            className="ab-eco__avis"
+            title={t('Donner mon avis en 10 secondes')}
+            aria-label={t('Donner mon avis en 10 secondes')}
+            aria-haspopup="dialog"
+            onClick={() => ouvrirTiroirAvis({ appId: app.key, nom: app.name, chemin: cheminCourant() })}
+          >
+            <span aria-hidden="true">💬</span>
+            <span className="ab-eco__avis-txt">Avis</span>
+          </button>
+        )}
         {/* Météo du Labo : uniquement sur alphabette.eu (jamais sur alphabette.fr). */}
         {surLeLaboratoire() && <MeteoPastille />}
         {membre ? (

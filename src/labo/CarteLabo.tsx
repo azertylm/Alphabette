@@ -40,9 +40,6 @@ export interface CarteLaboProps {
   messageSoutien?: string;
   donnees: DonneesLabo;
   serveurAvis: boolean;
-  ouverte: boolean;
-  onOuvrir: (ouvert: boolean) => void;
-  onMajAvis: () => void;
   onSoutenir: () => void;
   onAvantApres: () => void;
   onSignaler: () => void;
@@ -50,7 +47,7 @@ export interface CarteLaboProps {
 
 export const CarteLabo: React.FC<CarteLaboProps> = ({
   app, nom, createur, createurHref, cheminApp, resultatNutri, resume, seuilFr, gouv, atelier, passage, soutiens, dejaSoutenu, messageSoutien,
-  donnees, serveurAvis, ouverte, onOuvrir, onMajAvis, onSoutenir, onAvantApres, onSignaler,
+  donnees, serveurAvis, onSoutenir, onAvantApres, onSignaler,
 }) => {
   const fiche = gouv?.apps[app.id];
   const evolution = donnees.evolutions[app.id]?.[0];
@@ -66,7 +63,7 @@ export const CarteLabo: React.FC<CarteLaboProps> = ({
 
   return (
     <article
-      className={`labo-carte carte-labo${ouverte ? ' labo-carte--ouverte' : ''}`}
+      className="labo-carte carte-labo"
       data-octet-card="" data-octet-perch="card" data-octet-summary={app.description || undefined} data-octet-url={app.url || undefined}
       data-app-id={app.id}
     >
@@ -111,9 +108,6 @@ export const CarteLabo: React.FC<CarteLaboProps> = ({
         resume={resume}
         donnees={donnees}
         serveurOk={serveurAvis}
-        ouvert={ouverte}
-        onOuvrir={onOuvrir}
-        onMaj={onMajAvis}
         actions={
           <div className="carte-labo__actions">
             <a className="labo__bouton carte-labo__tester" href={lien} data-ab-prefetch="" {...externe}>
