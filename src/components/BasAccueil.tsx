@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BoutonModeCalme, GRATUIT_JUSQU_AU, useShell } from '@alphabette/shell';
 import { MODE_LABO } from '../labo/labo';
+import { OctetRepos } from './OctetRepos';
 import { dateLongue, decouverteDejaOuverte, decouverteTerminee, etatOffres, lancerDecouverte, passActif, tempsRestant } from '../labo/pass';
 
 /**
@@ -99,21 +100,16 @@ export const BasAccueil: React.FC<BasAccueilProps> = ({ gratuites }) => {
       </section>
 
       <section className="accueil__bloc" aria-labelledby="titre-engagements">
-        <h2 id="titre-engagements" className="accueil__sous-titre">Ce à quoi nous tenons</h2>
+        <h2 id="titre-engagements" className="accueil__sous-titre">Nos engagements</h2>
         <ul className="accueil__liste">
           <li>
-            <strong>Pas de publicité.</strong> Ni sur ce site, ni dans les applications.
+            <strong>Vos données restent chez vous.</strong> Tout est stocké sur votre appareil. Zéro pub, zéro revente, zéro pistage.
           </li>
           <li>
-            <strong>Vos informations restent chez vous.</strong> La plupart des applications les gardent sur votre
-            appareil, sans compte obligatoire.
+            <strong>Pensé pour tous les âges.</strong> De grands textes, des contrastes renforcés, des boutons larges et la dictée vocale quand elle est utile.
           </li>
           <li>
-            <strong>L'intelligence artificielle, seulement si vous le voulez.</strong> Beaucoup d'applications
-            fonctionnent sans.
-          </li>
-          <li>
-            <strong>Fait par un développeur indépendant</strong>.
+            <strong>Indépendant et européen.</strong> Hébergé en France (OVHcloud), compatible Mistral AI et toute clé IA libre de votre choix.
           </li>
         </ul>
       </section>
@@ -128,7 +124,7 @@ export const BasAccueil: React.FC<BasAccueilProps> = ({ gratuites }) => {
 
       <footer className="accueil__pied">
         <p>
-          © {new Date().getFullYear()} Alphabette ·{' '}
+          © {new Date().getFullYear()} Alphabette SASU ·{' '}
           <a href="mailto:contact@alphabette.fr">contact@alphabette.fr</a>
         </p>
         <p>
@@ -151,6 +147,7 @@ export const BasAccueil: React.FC<BasAccueilProps> = ({ gratuites }) => {
         <p>
           <BoutonModeCalme />
         </p>
+        <p><OctetRepos /></p>
         <p className="accueil__legal">
           <a href="/mentions-legales">Mentions légales</a>
           <a href="/confidentialite">Confidentialité</a>

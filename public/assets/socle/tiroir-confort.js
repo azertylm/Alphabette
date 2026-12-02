@@ -49,6 +49,7 @@
     return el('section', { 'aria-labelledby': 'ab-socle-t1' }, [
       el('h3', { id: 'ab-socle-t1', texte: 'Confort de lecture' }),
       interrupteur('ab-socle-texte', 'Texte agrandi (+20 %)', c.texte, function (v) { var x = lireConfort(); x.texte = v; ecrireConfort(x); appliquer(x); }),
+      (window.AlphabetteOctet ? interrupteur('ab-socle-octet', 'Octet au repos', window.AlphabetteOctet.estAuRepos(), function (v) { if (v) window.AlphabetteOctet.auRepos(); else window.AlphabetteOctet.reveiller(); }) : null),
       interrupteur('ab-socle-contraste', 'Contraste renforcé', c.contraste, function (v) { var x = lireConfort(); x.contraste = v; ecrireConfort(x); appliquer(x); }),
     ]);
   }

@@ -198,10 +198,15 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
             </p>
           </>
         ) : (
-        <h1 className="accueil__banniere">
-          <img src="/assets/alphabette-banniere.webp" width={1800} height={692} fetchPriority="high" decoding="async"
-            alt="Alphabette — L'atelier collectif des applications utiles et indépendantes." />
-        </h1>
+        <div className="accueil__hero">
+          <img className="accueil__logo" src="/assets/alphabette-banniere.webp" width={1800} height={692} fetchPriority="high" decoding="async" alt="Alphabette" />
+          <h1 className="accueil__titre" data-octet-perch="hero">Des applications françaises utiles, sans pub et sans pistage</h1>
+          <p className="accueil__promesse">Alphabette rassemble des applications simples, utilisables tout de suite par tous les âges. Vos données restent sur votre appareil.</p>
+          <div className="accueil__cta">
+            <a className="accueil__cta-principal" href="#nos-applications">Explorer les applications</a>
+            <a className="accueil__cta-secondaire" href="https://alphabette.eu">Découvrir le Labo (alphabette.eu)</a>
+          </div>
+        </div>
         )}
 
         <label className="accueil__recherche">
@@ -258,7 +263,7 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
               <a key={app.id} className="accueil__tuile pop-carte" href={app.url || '#'}
                 {...(!MODE_LABO ? { 'data-ab-3d': '' } : {})}
                 data-ab-categorie={cleCategorie(app.categorie) ?? undefined} data-ab-vt={app.slug || app.id} data-ab-prefetch=""
-                data-octet-card="" data-octet-summary={app.description || undefined} data-octet-url={app.url || undefined}
+                data-octet-card="" data-octet-perch="card" data-octet-summary={app.description || undefined} data-octet-url={app.url || undefined}
                 {...(app.communaute && !app.heberge ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                 <span className={app.cover ? 'pop-carte__vignette pop-carte__vignette--cover' : 'pop-carte__vignette'} data-ab-vt-cible="" {...(app.cover ? {} : { 'aria-hidden': true })}>
                   {app.cover ? (
@@ -392,11 +397,12 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
         {MODE_LABO && <Signaler appId={aSignaler?.id ?? null} nom={aSignaler?.nom ?? ''} onFermer={() => setASignaler(null)} />}
         {MODE_LABO && <AvantApres app={avantApres} passage={avantApres ? changelog[avantApres.id] : undefined} onFermer={() => setAvantApres(null)} />}
 
-        {!MODE_LABO && etat === 'ok' && (
-          <p className="accueil__message accueil__labo-lien">
-            🧪 D'autres applications sont en test sur le Laboratoire :{' '}
-            <a className="accueil__lien" href="https://alphabette.eu">alphabette.eu</a> — essayez-les et donnez votre avis.
-          </p>
+        {!MODE_LABO && (
+          <aside className="accueil__passerelle" aria-labelledby="passerelle-eu">
+            <h2 id="passerelle-eu">Le Labo : là où naissent les nouvelles idées</h2>
+            <p>Sur alphabette.eu, de nouvelles applications sont testées en avant-première. Chaque jeudi, une création est mise à l'essai, et vos avis améliorent les applications chaque semaine.</p>
+            <a className="accueil__cta-secondaire" href="https://alphabette.eu">Visiter le Labo</a>
+          </aside>
         )}
       </section>
 

@@ -1016,6 +1016,7 @@
       if (this.config.selector !== "auto") return document.querySelectorAll(this.config.selector);
       // Parents des textes visibles à l'écran (titres de cartes, paragraphes, liens…)
       const set = new Set();
+      document.querySelectorAll("[data-octet-perch]").forEach((n) => { const r = n.getBoundingClientRect(); if (r.bottom >= 0 && r.top <= window.innerHeight) set.add(n); });
       const vh = window.innerHeight;
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
         acceptNode(node) {
@@ -1052,7 +1053,7 @@
 
     _extractLineRects(el) {
       const rects = [];
-      if (el.matches("button, .btn, .eyebrow")) {
+      if (el.matches("button, .btn, .eyebrow, [data-octet-perch='card']")) {
         const r = el.getBoundingClientRect();
         rects.push({ left: r.left + 6, right: r.right - 6, top: r.top, height: r.height });
         return rects;
@@ -1762,14 +1763,16 @@
         { icon: "👁️", label: "Confort de lecture & voix", run: (api) => api.showComfortView() },
         { icon: "💡", label: "Lire une astuce", run: (api) => api.showTipView() },
         { icon: "🎩", label: "Mes petits secrets", run: () => this._vueDecouvertes() },
-        { icon: "🐾", label: "Faire repartir Octet en balade", run: (api) => api.closeAndJumpNow() }
+        { icon: "🐾", label: "Faire repartir Octet en balade", run: (api) => api.closeAndJumpNow() },
+        { icon: "\uD83D\uDCA4", label: "Mettre Octet au repos", run: () => { try { window.AlphabetteOctet && window.AlphabetteOctet.auRepos(); } catch (e) {} } }
       ];
       if (this.site === "eu") {
         return [
           { icon: "🧪", label: "Signaler un souci / Proposer une amélioration", run: (api) => api.showFeedbackView() },
           ...commun.slice(0, 2),
           { icon: "⚙️", label: "Voir les applications", run: (api) => api.goTo(["#nos-applications", "#applications"], "https://alphabette.eu/") },
-          commun[2]
+          commun[2],
+          commun[commun.length - 1]
         ];
       }
       return [
@@ -2043,6 +2046,7 @@
       const m = this._getMetrics();
       if (m.isBottomSheet) { this.bubbleEl.dataset.placement = "sheet"; return; }
       const pad = 12, vw = window.innerWidth, vh = window.innerHeight;
+      this.bubbleEl.style.maxHeight = (vh - 2 * pad) + "px"; this.bubbleEl.style.overflowY = "auto";
       const bw = this.bubbleEl.offsetWidth || 310, bh = this.bubbleEl.offsetHeight || 220;
       const placement = this.y - (m.size + 6) >= bh + pad ? "top" : "bottom";
       let top = placement === "top" ? this.y - m.size - bh - 14 : this.y + 14;
@@ -2053,6 +2057,7 @@
       this.bubbleEl.style.left = `${left.toFixed(0)}px`;
       this.bubbleEl.style.top = `${top.toFixed(0)}px`;
       this.bubbleArrow.style.left = `${Math.max(20, Math.min(bw - 32, this.x - left - 6)).toFixed(0)}px`;
+      if (!this._bubbleRO && typeof ResizeObserver !== "undefined") { this._bubbleRO = new ResizeObserver(() => this._positionBubble()); this._bubbleRO.observe(this.bubbleEl); }
     }
 
     /* -------------------------------------------------------------------------

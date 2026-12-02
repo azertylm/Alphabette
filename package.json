@@ -24,6 +24,7 @@
     "test:info": "node tests/info-actualites/test_actualites.mjs",
     "test:offres": "bun tests/offres/test_offres.mjs",
     "test:octet": "bun tests/octet/test_octet.mjs && bun tests/octet/test_compagnon.mjs",
+    "test:octet-marcheur": "python3 tests/octet-marcheur/test_octet_marcheur.py",
     "test:socle": "python3 tests/socle/test_socle.py",
     "test:secrets": "node tests/octet/test_secrets.mjs",
     "build:octet": "esbuild packages/shell/src/octet/navigateur.ts --bundle --format=iife --minify --target=es2019 --outfile=public/assets/alphabette-octet.js",
