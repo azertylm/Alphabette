@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-02T11:57:48.070Z",
-  "empreinte_page_sha256": "43198e01460a85cedb0633b04d2c79b57f41f2d38dc2f1de6a3d6c6cf0768845",
+  "audite_le": "2026-12-02T12:13:46.054Z",
+  "empreinte_page_sha256": "7079ce61d9e31a19f0f24e3e262d71f0898e586a061cfb49c539755cab4827ed",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -62,8 +62,8 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 324,
-      "bloquees": 324,
+      "requetes": 187,
+      "bloquees": 187,
       "types": [
         "image",
         "fetch"
@@ -72,23 +72,23 @@
     {
       "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
       "classe": "tierce",
-      "requetes": 5,
-      "bloquees": 5,
-      "types": [
-        "image"
-      ]
-    },
-    {
-      "hote": "www.franceinfo.fr",
-      "classe": "tierce",
-      "requetes": 2,
-      "bloquees": 2,
+      "requetes": 4,
+      "bloquees": 4,
       "types": [
         "image"
       ]
     },
     {
       "hote": "i.f1g.fr",
+      "classe": "tierce",
+      "requetes": 3,
+      "bloquees": 3,
+      "types": [
+        "image"
+      ]
+    },
+    {
+      "hote": "www.franceinfo.fr",
       "classe": "tierce",
       "requetes": 2,
       "bloquees": 2,
@@ -132,13 +132,13 @@
     "tiers_contactes": [
       "images.unsplash.com",
       "io-fsly-bfmtv.cdn.nextradiotv.com",
-      "www.franceinfo.fr",
       "i.f1g.fr",
+      "www.franceinfo.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
       "www.google.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "3680e4638e420caaf940d0e3a30143f587942b0961368ab48b556064eee62c7a"
+  "empreinte_certificat_sha256": "a75c0cb41511858c88e9229603cca380608c9c3ad24548091b110a5eb1b48fee"
 }
