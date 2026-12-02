@@ -1,16 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { BoutonMicro, NOMS_FOURNISSEURS, categorieDuType, doublonsProbables, incidentRecent, ticketsOuverts, useVoiceFeedback, type TicketOuvert } from '@alphabette/shell';
 import {
+  AVIS_PAR_HEURE,
   AVIS_PAR_JOUR,
   CATEGORIES,
+  DELAI_HUMAIN_MS,
   type Categorie,
   type DonneesLabo,
   type ResumeApp,
+  avisCetteHeure,
   avisRestants,
   dejaPlus1,
   dejaVoteAb,
   envoyerAvis,
   ilYa,
+  noterAvisHeure,
   plus1,
   voterAb,
 } from './labo';
@@ -84,6 +88,18 @@ export const LaboAvis: React.FC<Props> = ({ appId, nom, chemin, resume, donnees,
   const tickets = useRef<TicketOuvert[] | null>(null);
   const [doublons, setDoublons] = useState<(TicketOuvert & { score: number })[]>([]);
   const [different, setDifferent] = useState(false);
+  // Boîte à avis en 10 secondes : moment d'ouverture (délai humain) et zone de texte à viser après un bouton rapide.
+  const ouvertLe = useRef(0);
+  const zoneTexte = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    if (ouvert) ouvertLe.current = Date.now();
+  }, [ouvert]);
+  const choisirRapide = (choix: 'utile' | 'idee' | 'coince') => {
+    if (choix === 'utile') { setNote(5); setCategorie('Autre'); }
+    else if (choix === 'idee') { setCategorie('Idée'); }
+    else { setCategorie('Bug'); }
+    if (choix !== 'utile') window.setTimeout(() => zoneTexte.current?.focus(), 0);
+  };
   useEffect(() => {
     if (!ouvert || tickets.current) return;
     tickets.current = [];
@@ -121,6 +137,11 @@ export const LaboAvis: React.FC<Props> = ({ appId, nom, chemin, resume, donnees,
       setMessage('Ce point est déjà signalé : ajoutez votre « +1 » ci-dessus, ou dites-nous que c’est autre chose.');
       return;
     }
+    if ((categorie === 'Bug' || categorie === 'Idée') && commentaire.trim().length < 10) {
+      setEtat('erreur');
+      setMessage('Quelques mots de plus nous aident vraiment : dites-nous en un peu plus (10 lettres au moins).');
+      return;
+    }
     const refus = refusPseudo(pseudo);
     if (refus) {
       setEtat('erreur');
@@ -130,6 +151,17 @@ export const LaboAvis: React.FC<Props> = ({ appId, nom, chemin, resume, donnees,
     if (avisRestants(appId) <= 0) {
       setEtat('erreur');
       setMessage(`Merci ! Vous avez déjà donné ${AVIS_PAR_JOUR} avis aujourd'hui sur ${nom}. Revenez demain.`);
+      return;
+    }
+    if (avisCetteHeure() >= AVIS_PAR_HEURE) {
+      setEtat('erreur');
+      setMessage(`Merci ! Vous avez déjà envoyé ${AVIS_PAR_HEURE} avis cette heure-ci. Revenez dans un moment.`);
+      return;
+    }
+    if (piege.trim() || Date.now() - ouvertLe.current < DELAI_HUMAIN_MS) {
+      // Robot probable (champ piège rempli ou envoi instantané) : remerciement identique, rien n'est envoyé.
+      setEtat('merci');
+      setMessage('Merci ! Votre avis est enregistré.');
       return;
     }
     setEtat('envoi');
@@ -147,6 +179,7 @@ export const LaboAvis: React.FC<Props> = ({ appId, nom, chemin, resume, donnees,
         ...(incident ? { incident_api: { de: incident.de, type: incident.type, statut: incident.statut } } : {}),
       });
       try { if (pseudo.trim()) localStorage.setItem(CLE_PSEUDO, pseudo.trim()); else localStorage.removeItem(CLE_PSEUDO); } catch { /* rien */ }
+      noterAvisHeure();
       setEtat('merci');
       setMessage(pseudo.trim()
         ? `Merci ${pseudo.trim()} ! Votre avis est enregistré. S’il déclenche une amélioration, vous apparaîtrez au Tableau d’Honneur du mois.`
@@ -258,7 +291,7 @@ export const LaboAvis: React.FC<Props> = ({ appId, nom, chemin, resume, donnees,
 
       {serveurOk ? (
         <button type="button" className="labo__bouton" aria-expanded={ouvert} onClick={() => onOuvrir(!ouvert)}>
-          {ouvert ? 'Fermer' : '💬 Donner mon avis'}
+          {ouvert ? 'Fermer' : '💬 Donner mon avis en 10 secondes'}
         </button>
       ) : (
         <p className="labo__petit">Les avis s'ouvrent bientôt pour cette application.</p>
@@ -266,6 +299,11 @@ export const LaboAvis: React.FC<Props> = ({ appId, nom, chemin, resume, donnees,
 
       {ouvert && serveurOk && (
         <form className="labo__form" onSubmit={envoyer} noValidate>
+          <div className="labo__rapide" role="group" aria-label="Avis en un clic">
+            <button type="button" className="labo__puce labo__puce--rapide" onClick={() => choisirRapide('utile')}>Super utile</button>
+            <button type="button" className="labo__puce labo__puce--rapide" onClick={() => choisirRapide('idee')}>Une idée d'amélioration</button>
+            <button type="button" className="labo__puce labo__puce--rapide" onClick={() => choisirRapide('coince')}>Quelque chose coince</button>
+          </div>
           <fieldset className="labo__etoiles" onMouseLeave={() => setSurvol(null)}>
             <legend>Votre note</legend>
             {[1, 2, 3, 4, 5].map((n) => (
@@ -296,6 +334,7 @@ export const LaboAvis: React.FC<Props> = ({ appId, nom, chemin, resume, donnees,
           <label className="labo__champ">
             <span>Votre commentaire</span>
             <textarea
+              ref={zoneTexte}
               value={commentaire}
               onChange={(e) => { setCommentaire(e.target.value); if (!e.target.value) setDifferent(false); }}
               maxLength={1000}

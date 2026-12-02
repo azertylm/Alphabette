@@ -10,6 +10,8 @@
  *    remplace dès le démarrage : la page est utile même avant le JavaScript.
  */
 
+import { existsSync } from 'node:fs';
+
 const echapper = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const nomLisible = (n) => (n === n.toUpperCase() ? n.charAt(0) + n.slice(1).toLowerCase() : n);
 
@@ -22,7 +24,9 @@ export function preRendre(html, app, certification) {
   const nom = nomLisible(app.name);
   const description = (app.description || `${nom}, une application Alphabette.`).slice(0, 300);
   const url = app.url.endsWith('/') ? app.url : `${app.url}/`;
-  const image = app.cover ? `https://alphabette.fr${app.cover}` : 'https://alphabette.fr/og-image.png';
+  // Carte de partage Alphabette (scripts/generer-visibilite.mjs) si elle existe ; sinon la couverture, sinon l'image du site.
+  const carte = app.id && existsSync(new URL(`../../public/og/${app.id}.png`, import.meta.url)) ? `https://alphabette.fr/og/${app.id}.png` : null;
+  const image = carte ?? (app.cover ? `https://alphabette.fr${app.cover}` : 'https://alphabette.fr/og-image.png');
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
