@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>1200 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
-    <meta name="description" content="1200 idées d'applications utiles : 120 qui devinent, 120 pour le quotidien, 120 informatique, 120 bien-être, 120 bricolage, 120 sport, 120 création et arts, 120 famille et école, 120 jeux et soirées, 120 voyages et vacances au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
+    <title>1320 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
+    <meta name="description" content="1320 idées d'applications utiles : 120 qui devinent, 120 pour le quotidien, 120 informatique, 120 bien-être, 120 bricolage, 120 sport, 120 création et arts, 120 famille et école, 120 jeux et soirées, 120 voyages et vacances, 120 culture et sciences au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
     <link rel="canonical" href="https://alphabette.fr/50-idees-logiciels-decouverte.html" />
     <style>
       :root {
@@ -55,8 +55,8 @@
       h1 em { color: var(--sang); font-style: normal; }
       [hidden] { display: none !important; }
       .sous-u { margin: -.4rem 0 1rem; font-weight: 800; color: var(--sang); font-size: 1.05rem; }
-      .onglets { display: grid; grid-template-columns: repeat(10, 1fr); gap: .6rem; margin: 0 0 1.4rem; }
-      .onglets .onglet { grid-column: span 2; }
+      .onglets { display: grid; grid-template-columns: repeat(12, 1fr); gap: .6rem; margin: 0 0 1.4rem; }
+      .onglets .onglet { grid-column: span 3; }
       .onglet {
         font: inherit; text-align: left; cursor: pointer; min-height: 64px; padding: .7rem .9rem;
         display: flex; flex-direction: column; gap: .2rem; border-radius: 14px;
@@ -194,14 +194,14 @@
     </style>
   </head>
   <body>
-    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="1200 idées" data-accent="#7a2e22"></script>
+    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="1320 idées" data-accent="#7a2e22"></script>
     <div class="page">
       <div class="marque"><span>◉</span> ALPHABETTE · atelier d'idées</div>
-      <h1>1200 idées d'applications <em>utiles</em></h1>
-      <p class="sous-u">120 qui devinent · 120 quotidien · 120 informatique · 120 bien-être · 120 bricolage · 120 sport · 120 création &amp; arts · 120 famille &amp; école · 120 jeux &amp; soirées · 120 voyages &amp; vacances</p>
+      <h1>1320 idées d'applications <em>utiles</em></h1>
+      <p class="sous-u">120 qui devinent · 120 quotidien · 120 informatique · 120 bien-être · 120 bricolage · 120 sport · 120 création &amp; arts · 120 famille &amp; école · 120 jeux &amp; soirées · 120 voyages &amp; vacances · 120 culture &amp; sciences</p>
       <p class="sous">
         Chaque carte est une question : cliquez sur celles qui vous parlent. Vous pouvez changer d'onglet sans perdre
-        votre sélection, et mélanger les dix univers. Le prompt de projet se construit tout seul, en bas.
+        votre sélection, et mélanger les onze univers. Le prompt de projet se construit tout seul, en bas.
       </p>
 
       <div class="onglets" role="tablist" aria-label="Choisir l'univers d'idées">
@@ -244,6 +244,10 @@
         <button type="button" class="onglet" role="tab" id="onglet-v" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Voyages, vacances &amp; road-trips</span>
           <span class="onglet-meta">120 idées · 12 familles <b id="cpt-v"></b></span>
+        </button>
+        <button type="button" class="onglet" role="tab" id="onglet-x" aria-controls="panneau" aria-selected="false" tabindex="-1">
+          <span class="onglet-nom">Culture, sciences &amp; curiosité</span>
+          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-x"></b></span>
         </button>
       </div>
 
@@ -293,6 +297,11 @@
         <div><strong>Vos documents restent chez vous</strong> Aucun numéro d'identité envoyé, tout reste sur l'appareil.</div>
         <div><strong>Voyager l'esprit léger</strong> Des listes courtes, des réponses nettes, zéro pub.</div>
       </div>
+      <div class="principe" id="intro-x" hidden>
+        <div><strong>Comprendre, pas réciter</strong> Des schémas et des essais à faire soi-même.</div>
+        <div><strong>Le vrai et le discuté</strong> Les faits établis sont séparés des hypothèses ouvertes.</div>
+        <div><strong>Zéro pub, zéro pistage</strong> Les découvertes et carnets restent sur l'appareil.</div>
+      </div>
       <div class="principe" id="intro-q" hidden>
         <div><strong>Utile tout de suite</strong> Un geste du quotidien, une réponse claire et pratique.</div>
         <div><strong>Chez vous, sans compte</strong> Les données restent sur l'appareil, sans cloud imposé.</div>
@@ -305,7 +314,7 @@
       </div>
 
       <p class="rien">
-        <span id="resume">1200 idées, 10 univers, 120 familles.</span> Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
+        <span id="resume">1320 idées, 11 univers, 132 familles.</span> Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
         Aperçu de la base commune : <a href="http://localhost:3000/base">localhost:3000/base</a>
       </p>
     </div>
@@ -497,6 +506,18 @@
         { id: 910, aff: 10, u: "v", titre: "Imprévus, sécurité & SOS sur la route", desc: "Garder la tête froide quand un vol saute, qu'un bagage se perd ou qu'un souci survient loin de chez soi." },
         { id: 911, aff: 11, u: "v", titre: "Vacances en famille, solos, seniors & accessibilité", desc: "Adapter le rythme, les besoins et les plaisirs à chaque façon de voyager." },
         { id: 912, aff: 12, u: "v", titre: "Hébergement, mer, montagne & micro-aventures", desc: "Éviter les galères de location, réussir ses micro-aventures et voyager léger même sans smartphone." },
+        { id: 1001, aff: 1, u: "x", titre: "Astronomie, cosmologie & observation du ciel", desc: "Lever les yeux, comprendre le cosmos sans mathématiques intimidantes et préparer ses nuits d'observation." },
+        { id: 1002, aff: 2, u: "x", titre: "Histoire vivante, grandes frises & civilisations", desc: "Relier les époques, sentir la vie quotidienne d'autrefois et donner chair aux dates." },
+        { id: 1003, aff: 3, u: "x", titre: "Géographie vivante, cartes & cultures du monde", desc: "Voir la planète autrement, comprendre les territoires et dépasser les clichés." },
+        { id: 1004, aff: 4, u: "x", titre: "Expériences de physique & chimie sûres à la maison", desc: "Manipuler, observer et comprendre les lois de la nature avec ce qu'il y a dans la cuisine, en toute sécurité." },
+        { id: 1005, aff: 5, u: "x", titre: "Sciences du vivant, Terre, climat & évolution", desc: "Comprendre la grande histoire du vivant, le fonctionnement de notre planète et de notre propre corps." },
+        { id: 1006, aff: 6, u: "x", titre: "Mathématiques ludiques, logique & probabilités", desc: "Jouer avec les nombres, déjouer les pièges du hasard et voir les mathématiques s'animer." },
+        { id: 1007, aff: 7, u: "x", titre: "Cinéma, séries & culture de l'image", desc: "Explorer l'histoire du septième art, affiner son regard et bâtir sa propre culture filmique." },
+        { id: 1008, aff: 8, u: "x", titre: "Littérature, bande dessinée & histoire des arts", desc: "Explorer la BD, la peinture, l'architecture, la poésie et la musique sans jamais être intimidé." },
+        { id: 1009, aff: 9, u: "x", titre: "Langues vivantes, étymologie & plaisir des mots", desc: "Explorer la richesse du français et des langues du monde par le jeu, l'histoire et l'oreille." },
+        { id: 1010, aff: 10, u: "x", titre: "Philosophie, éthique & débats d'idées", desc: "Prendre de la hauteur, muscler sa nuance et réfléchir à la vie bonne sans jargon poussiéreux." },
+        { id: 1011, aff: 11, u: "x", titre: "Esprit critique, médias, biais & méthode scientifique", desc: "Aiguiser son sens critique sans tomber dans le cynisme, et décrypter l'information avec calme." },
+        { id: 1012, aff: 12, u: "x", titre: "Inventions, « Comment ça marche ? » & culture générale vivante", desc: "Percer les mystères des objets du quotidien et nourrir sa curiosité un peu chaque jour." },
       ];
 
       const IDEES = [
@@ -5539,6 +5560,510 @@
           q:"Où garder toutes ces idées de villages, trains mythiques et coins rêvés entendus chez des amis pour les prochains congés ?",
           i:"lieu noté en 5 secondes + saison idéale + durée requise (Week-end / 1 semaine / Grand voyage) + budget estimé", o:"boîte à rêves filtrable en 1 tap dès que 3 jours se libèrent dans l'agenda",
           p:"Crée un carnet d'envies de voyage 100 % local (`localStorage` + export JSON) qui répond instantanément à « J'ai 4 jours en octobre et un petit budget : quelle idée déjà notée colle parfaitement ? »." },
+
+        // ── Culture · groupe 1 ──
+        { n:10001, aff:1, u:"x", g:1001, t:"Calendrier des Éclipses, Pluies d'Étoiles & Conjonctions",
+          q:"Quel spectacle astronomique visible à l'œil nu ne dois-je surtout pas rater dans les prochains mois ?",
+          i:"position GPS ou hémisphère Nord/Sud", o:"calendrier clair des prochaines éclipses, Perséides/Géminides, pleines lunes et rapprochements planétaires + export `.ics`",
+          p:"Crée un agenda astronomique grand public 100 % local (calculs lunaires + catalogue des pluies de météores et éclipses majeures) indiquant l'heure optimale d'observation, la direction du ciel et un rappel calendrier `.ics` en 1 tap." },
+        { n:10002, aff:2, u:"x", g:1001, t:"Échelle Réelle du Système Solaire",
+          q:"Si le Soleil avait la taille d'un ballon de basket, où seraient la Terre, Jupiter et Neptune dans ma rue ?",
+          i:"1 objet de référence choisi (Grain de poivre, Orange, Ballon de foot, 1 mètre)", o:"distances et diamètres exacts transposés dans le réel + balade à l'échelle autour de ta position",
+          p:"Crée un simulateur d'échelles cosmiques interactif 100 % local qui convertit tailles et distances du Système solaire (et jusqu'à Proxima du Centaure) en repères concrets du quotidien, idéal à parcourir à pied avec des enfants ou des curieux." },
+        { n:10003, aff:3, u:"x", g:1001, t:"Guide du Ciel aux Jumelles (Objets de Messier Faciles)",
+          q:"Que peut-on vraiment voir de magnifique ce mois-ci avec une simple paire de jumelles sans télescope ?",
+          i:"mois courant + qualité du ciel (Ville / Banlieue / Campagne)", o:"5 cibles accessibles (Pléiades, Orion, Andromède, cratères lunaires, lunes de Jupiter) + méthode de repérage par sauts d'étoiles",
+          p:"Crée un guide d'observation débutant en mode nuit rouge/Onyx préservant la vision nocturne, filtrant automatiquement les objets visibles selon la saison et la pollution lumineuse." },
+        { n:10004, aff:4, u:"x", g:1001, t:"Cosmologie Moderne Expliquée Simplement",
+          q:"Comment comprendre les trous noirs, la dilatation du temps, la matière noire ou le fond diffus sans doctorat ?",
+          i:"concept choisi (Relativité, Trous noirs primordiaux, Expansion, Temps 3D/Quantique, Gravité) + niveau (Curieux / Avancé)", o:"1 analogie visuelle claire + ce que la science sait solidement vs ce qui reste hypothèse ouverte",
+          p:"Crée un explorateur de cosmologie rigoureux et accessible qui distingue toujours faits observés, modèles standards et hypothèses théoriques en débat (base locale documentée + approfondissement dialogue via Mistral BYOK)." },
+        { n:10005, aff:5, u:"x", g:1001, t:"Mon Âge & Mon Poids sur les Autres Planètes",
+          q:"Quel âge aurais-je sur Mars, combien je pèserais sur la Lune et combien durerait une journée sur Vénus ?",
+          i:"date de naissance + poids optionnel", o:"passeport interplanétaire complet (prochain anniversaire martien, hauteur d'un saut sur la Lune, durée du jour)",
+          p:"Crée un calculateur ludique et rigoureux d'astronomie planétaire 100 % local comparant gravité, période de révolution et rotation des 8 planètes, de la Lune et de Pluton, avec fiche souvenir imprimable." },
+        { n:10006, aff:6, u:"x", g:1001, t:"Simulateur d'Équation de Drake & Exoplanètes",
+          q:"Combien de civilisations pourraient théoriquement exister dans notre galaxie selon mes propres hypothèses ?",
+          i:"7 curseurs pédagogiques (taux de formation d'étoiles, planètes habitables, apparition de la vie, durée de vie...)", o:"estimation en direct + comparaison avec les vraies découvertes récentes d'exoplanètes",
+          p:"Crée un laboratoire interactif autour de l'équation de Drake et du paradoxe de Fermi, illustré de profils d'exoplanètes réelles fascinantes (TRAPPIST-1, Proxima b, mondes océans)." },
+        { n:10007, aff:7, u:"x", g:1001, t:"Carnet d'Observation Astronomique (Vision Nocturne)",
+          q:"Comment noter proprement mes observations de la Lune, de Saturne ou d'une comète dans le noir sans m'éblouir ?",
+          i:"date, lieu, instrument, grossissement, objet observé, note/croquis rapide", o:"journal d'astronome 100 % rouge/noir (mode vision nocturne) sauvegardé en local et exportable",
+          p:"Crée un carnet de terrain astronomique en `localStorage` avec thème rouge inactinique verrouillable, mini-toile de croquis oculaire sur Canvas et export JSON/imprimable." },
+        { n:10008, aff:8, u:"x", g:1001, t:"Calculateur d'Optique Télescope & Oculaires",
+          q:"Quel grossissement réel et quel champ de vision j'obtiens avec mon télescope et un oculaire de 10 mm ?",
+          i:"diamètre (mm), focale de l'instrument et focale/champ apparent de l'oculaire", o:"grossissement exact, pupille de sortie, rapport f/D, grossissement max utile et aperçu comparatif de la Lune/Saturne",
+          p:"Crée un simulateur d'oculaires sur SVG 100 % local qui montre visuellement la taille de la Lune ou de Jupiter dans le champ selon sa combinaison optique, pour choisir ses oculaires sans gaspiller." },
+        { n:10009, aff:9, u:"x", g:1001, t:"Météo du Ciel Clair & Phase de la Lune",
+          q:"Est-ce que ça vaut le coup de sortir observer les étoiles ce soir ou les nuages et la pleine lune vont-ils tout cacher ?",
+          i:"position GPS actuelle", o:"couverture nuageuse heure par heure (Open-Meteo), pourcentage d'illumination lunaire et note de nuit étoilée",
+          p:"Crée un bulletin express d'observation nocturne (Open-Meteo sans clé + calcul lunaire local) qui donne un verdict simple (Nuit idéale / Voile / Couvert) et l'heure exacte de la nuit astronomique noire." },
+        { n:10010, aff:10, u:"x", g:1001, t:"Les Grandes Missions Spatiales en Frise",
+          q:"De Spoutnik et Apollo 11 jusqu'à Voyager, James Webb et Artémis, où en est l'exploration de l'espace ?",
+          i:"époque ou destination en 1 tap (Lune, Mars, Système solaire externe, Télescopes spatiaux)", o:"frise interactive illustrée avec distance actuelle estimée des sondes Voyager et anecdotes d'ingénierie",
+          p:"Crée une frise de la conquête spatiale 100 % locale incluant un compteur temps réel estimé de la distance parcourue par Voyager 1 en milliards de kilomètres et les grandes étapes clés." },
+
+        // ── Culture · groupe 2 ──
+        { n:10011, aff:11, u:"x", g:1002, t:"Frise Synchronique (« Au Même Moment Ailleurs »)",
+          q:"Que se passait-il au Japon, au Mali, en Amérique et en France exactement la même année ?",
+          i:"curseur sur une année ou un siècle (de -3000 à aujourd'hui)", o:"5 colonnes parallèles par continent montrant les événements simultanés (ex. Université de Tombouctou, cathédrales, samouraïs, Incas)",
+          p:"Crée une frise historique mondiale synchronisée 100 % locale qui casse la vision cloisonnée de l'histoire en montrant en un regard ce qui se joue partout sur Terre à la même décennie." },
+        { n:10012, aff:12, u:"x", g:1002, t:"Une Journée Ordinaire en… (Voyage dans le Temps)",
+          q:"Que mangeait-on, comment s'éclairait-on et combien de temps travaillait-on vraiment en 1350, 1780 ou 1920 ?",
+          i:"époque + condition sociale en 2 taps (Artisan, Paysan, Marchand, Étudiant)", o:"récit concret heure par heure du lever au coucher, sans clichés de cinéma",
+          p:"Crée un explorateur d'histoire du quotidien documenté (base locale de 15 époques détaillées + questions libres via Mistral BYOK) centré sur la vie matérielle réelle (nourriture, hygiène, bruit, éclairage, salaires)." },
+        { n:10013, aff:13, u:"x", g:1002, t:"Ma Frise Historique Familiale (Histoire & Généalogie)",
+          q:"Quels événements historiques ont traversé mes grands-parents et arrière-grands-parents pendant leur jeunesse ?",
+          i:"années de naissance de 2 à 6 membres de sa famille", o:"frise croisée imprimable superposant leurs âges clés aux grands événements du XXe siècle (front populaire, 1969, chute du mur...)",
+          p:"Crée un générateur de frise intergénérationnelle 100 % local (`@media print`) qui rend l'histoire immédiatement intime en calculant quel âge avait chaque aïeul lors des grands tournants historiques." },
+        { n:10014, aff:14, u:"x", g:1002, t:"Convertisseur de Calendriers & Pouvoir d'Achat Historique",
+          q:"À quelle date correspond le 18 Brumaire an VIII et combien valaient 100 anciens francs de 1950 ou 1975 aujourd'hui ?",
+          i:"date républicaine/julienne/grégorienne OU somme en francs d'une année (1901–2001)", o:"conversion exacte + équivalent concret (combien de baguettes ou d'heures de SMIC cela représentait)",
+          p:"Crée un double outil historique 100 % hors-ligne : convertisseur exact du calendrier républicain français (et chiffres romains) + estimateur de pouvoir d'achat historique basé sur les tables indicatives INSEE embarquées." },
+        { n:10015, aff:15, u:"x", g:1002, t:"L'Histoire du Monde en 50 Objets Ordinaires",
+          q:"Comment la fourchette, le bouton, le savon, la boussole ou la boîte de conserve ont-ils transformé nos vies ?",
+          i:"objet choisi (ou tirage « Objet du jour »)", o:"origine surprenante, date approximative et conséquence inattendue sur la société en 90 secondes de lecture/audio",
+          p:"Crée un musée de poche des inventions modestes 100 % local (50+ fiches vivantes avec lecture vocale) prouvant que la petite histoire explique souvent la grande." },
+        { n:10016, aff:16, u:"x", g:1002, t:"Les Grandes Figures Oubliées de l'Histoire",
+          q:"Quelles scientifiques, exploratrices, artistes ou pionniers incroyables ont été effacés des manuels scolaires ?",
+          i:"domaine en 1 tap (Sciences, Arts, Exploration, Droits, Inventions)", o:"portrait court et captivant (Ada Lovelace, Rosalind Franklin, Ibn Battuta, Olympe de Gouges, Hedy Lamarr...)",
+          p:"Crée une galerie de portraits historiques méconnus 100 % locale avec frise, citation authentique et mode lecture audio de 2 minutes." },
+        { n:10017, aff:17, u:"x", g:1002, t:"Décodeur de Vieux Métiers & Sigles d'Autrefois",
+          q:"Que faisait exactement un bourrelier, un rémouleur, un charron ou un garde-barrière sur un vieux recensement ?",
+          i:"nom de métier ancien cherché ou découvert au hasard", o:"description claire du savoir-faire, outils utilisés et métier équivalent aujourd'hui",
+          p:"Crée un dictionnaire vivant des anciens métiers (150+ métiers de France et d'Europe en local + Mistral BYOK pour les cas rares), précieux pour la généalogie et la curiosité patrimoniale." },
+        { n:10018, aff:18, u:"x", g:1002, t:"Les Grands Discours qui ont Marqué l'Histoire",
+          q:"Qu'ont réellement dit Victor Hugo, Simone Veil, Martin Luther King ou Robert Badinter dans leurs discours clés ?",
+          i:"thème ou époque en 1 tap", o:"contexte historique en 3 lignes, passage clé commenté et lecture à voix haute",
+          p:"Crée une anthologie pédagogique de grands moments d'éloquence historique 100 % locale expliquant le contexte politique, les procédés oratoires et l'impact réel de chaque prise de parole." },
+        { n:10019, aff:19, u:"x", g:1002, t:"Atlas Comparé des Mythologies du Monde",
+          q:"Quels liens et différences entre les dieux grecs, nordiques, égyptiens, mésopotamiens, japonais et d'Afrique de l'Ouest ?",
+          i:"1 thème universel (Création du monde, Déluge, Ruse/Trickster, Soleil, Au-delà) ou 1 panthéon", o:"comparatif vivant des récits fondateurs + arbre simplifié des figures principales",
+          p:"Crée un explorateur comparatif des mythologies mondiales 100 % hors-ligne permettant de naviguer soit par civilisation, soit par grand mythe universel commun à l'humanité." },
+        { n:10020, aff:20, u:"x", g:1002, t:"L'Histoire Cachée de Ma Ville ou Ma Région",
+          q:"Que racontent les vieux noms de rues, blasons et monuments historiques autour de moi ?",
+          i:"nom de ville ou position GPS (+ photo de plaque de rue/blason optionnelle)", o:"3 repères historiques locaux fiables + explication de l'origine du nom de la commune (toponymie)",
+          p:"Crée un compagnon d'histoire locale combinant un guide de toponymie française local (suffixes `-ac`, `-ville`, `-court`, `-heim`, `Mont-`, `Saint-`, `Motte-`...) et des fiches enrichies via Mistral BYOK / Wikipédia." },
+
+        // ── Culture · groupe 3 ──
+        { n:10021, aff:21, u:"x", g:1003, t:"Vraie Taille des Pays (Détecteur d'Illusion Mercator)",
+          q:"Quelle est la vraie taille de l'Afrique, du Groenland ou de la France comparés sur une même latitude ?",
+          i:"2 pays choisis à superposer", o:"comparaison visuelle exacte des superficies (rapport chiffré ex. « L'Afrique = 55 fois la France ») et explication simple des projections cartographiques",
+          p:"Crée un comparateur visuel de superficies et populations 100 % local (données exactes des 195 pays + schémas SVG proportionnels) qui démonte les distorsions de la projection Mercator." },
+        { n:10022, aff:22, u:"x", g:1003, t:"Aux Antipodes : Où Arriverais-Je en Creusant Tout Droit ?",
+          q:"Quel point exact de la planète (océan ou terre ferme) se trouve exactement sous mes pieds ?",
+          i:"position GPS ou ville choisie", o:"coordonnées antipodales exactes (latitude inversée, longitude ±180°), lieu le plus proche et carte SVG comparée",
+          p:"Crée un calculateur d'antipodes ludique 100 % local qui calcule aussi la distance à vol d'oiseau et le temps de vol entre deux villes quelconques de la Terre (formule de Haversine)." },
+        { n:10023, aff:23, u:"x", g:1003, t:"Explorateur des Climats & Biomes de la Planète",
+          q:"Quelle différence réelle entre taïga, toundra, savane, garrigue, steppe et forêt boréale ?",
+          i:"biome choisi (ou ville comparée)", o:"fiche sensorielle claire (températures moyennes, pluies, faune/flore emblématique, vie humaine)",
+          p:"Crée un atlas pédagogique des grands milieux naturels (classification de Köppen simplifiée en langage courant) illustrant comment climat, relief et végétation façonnent la planète." },
+        { n:10024, aff:24, u:"x", g:1003, t:"Géographie Vivante de la France (Fleuves, Massifs, Terroirs)",
+          q:"Où prend sa source la Loire, quels départements entourent le mien et d'où viennent les noms des régions ?",
+          i:"carte ou liste des 101 départements, fleuves et massifs français", o:"fiches concises (préfecture, relief, climat, spécialité, anecdote) + mini-défi de localisation ludique",
+          p:"Crée un atlas interactif de France métropolitaine et Outre-mer 100 % hors-ligne mettant en valeur rivières, montagnes, parcs naturels et cultures locales sans tonalité scolaire ennuyeuse." },
+        { n:10025, aff:25, u:"x", g:1003, t:"Frontières Insolites, Enclaves & Curiosités du Globe",
+          q:"Saviez-vous que la plus longue frontière terrestre de la France est avec le Brésil ?",
+          i:"1 tap « Découvrir une bizarrerie géographique »", o:"1 curiosité géographique réelle expliquée en 4 lignes avec schéma clair (Guyane, Llívia, Baarle-Nassau, île des Faisans...)",
+          p:"Crée un cabinet de curiosités géographiques 100 % local (60+ anomalies réelles de frontières, fuseaux horaires, lacs et îles) idéal pour les esprits curieux." },
+        { n:10026, aff:26, u:"x", g:1003, t:"Codes Culturels & Savoir-Vivre dans le Monde",
+          q:"Quel geste poli chez nous peut surprendre au Japon, au Maroc, au Mali, au Brésil ou en Chine ?",
+          i:"pays choisi (50+ pays)", o:"5 repères concrets de respect local (salutations, repas, pourboire, chaussures, mots de politesse)",
+          p:"Crée un guide d'ouverture culturelle respectueux et concret (base locale de 50 pays + nuances via Mistral BYOK) évitant les stéréotypes et favorisant des rencontres chaleureuses." },
+        { n:10027, aff:27, u:"x", g:1003, t:"L'Atlas des Grands Fleuves, Sommets & Océans",
+          q:"Combien de pays traverse le Niger ou le Danube et comment se forment les grands courants marins ?",
+          i:"catégorie (Grands fleuves, Chaînes de montagnes, Mers & Détroits, Déserts)", o:"profil comparatif visuel (longueur, débit, altitude, enjeux humains et écologiques)",
+          p:"Crée un explorateur de géographie physique comparative en SVG (comparaison visuelle de hauteurs de sommets et longueurs de fleuves) 100 % hors-ligne." },
+        { n:10028, aff:28, u:"x", g:1003, t:"Villes Sœurs en Latitude & Climat",
+          q:"Quelle ville du monde partage exactement la même latitude que Lille, Lyon ou Montpellier (ex. Montréal vs Bordeaux) ?",
+          i:"une ville française ou mondiale", o:"4 villes sur le même parallèle avec leurs climats contrastés (expliquant le rôle du Gulf Stream et des océans)",
+          p:"Crée un comparateur de parallèles et climats 100 % local qui éclaire immédiatement pourquoi New York est à la latitude de Naples ou pourquoi l'Europe est plus douce que le Canada." },
+        { n:10029, aff:29, u:"x", g:1003, t:"Le Monde Ramenée à un Village de 100 Personnes",
+          q:"Si la Terre entière était un village de 100 habitants, combien parleraient français, vivraient en ville ou auraient accès à l'eau ?",
+          i:"thème en 1 tap (Continents, Âges, Langues, Énergie, Éducation, Eau)", o:"grille visuelle de 100 silhouettes SVG rendant instantanément lisibles les grands ordres de grandeur humains",
+          p:"Crée un visualiseur démographique et humain inspiré du « Village de 100 personnes » (données statistiques mondiales sourcées embarquées en local), puissant outil pédagogique pour tous les âges." },
+        { n:10030, aff:30, u:"x", g:1003, t:"Un Pays par Semaine (Carnet de Curiosité)",
+          q:"Comment découvrir vraiment un pays du monde par semaine en 5 minutes (musique, plat, mot, écrivain, lieu) ?",
+          i:"1 tap « Pays de la semaine » (ou tirage sur la carte)", o:"fiche culturelle vivante en 5 facettes + suivi local des pays déjà explorés",
+          p:"Crée un passeport de découverte culturelle 100 % local qui mêle géographie, gastronomie, musique traditionnelle/moderne et un mot local pour voyager depuis chez soi." },
+
+        // ── Culture · groupe 4 ──
+        { n:10031, aff:31, u:"x", g:1004, t:"Labo Cuisine 100 % Sûr (30 Expériences Vérifiées)",
+          q:"Quelle expérience scientifique bluffante et sans aucun danger faire cet après-midi avec du vinaigre, du chou rouge ou un œuf ?",
+          i:"âge (6–10 ans / 11–15 ans / Tout public) + matériel dispo (Eau, Huile, Bicarbonate, Citron, Paille, Ballon)", o:"protocole étape par étape, règle de sécurité claire et l'explication scientifique vraie sans jargon",
+          p:"Crée un cahier d'expériences domestiques 100 % sûres (strictement sans produits dangereux, feu non supervisé ni pression risquée : chou rouge indicateur de pH, fluide non-newtonien maïzena, densité arc-en-ciel, tension superficielle poivre/savon, réfraction verre d'eau) avec fiche imprimable." },
+        { n:10032, aff:32, u:"x", g:1004, t:"Tableau Périodique Vivant (« À Quoi Sert Cet Élément ? »)",
+          q:"Où trouve-t-on concrètement du néodyme, du silicium, du potassium ou du tungstène dans ma maison ?",
+          i:"1 tap sur n'importe lequel des 118 éléments (ou filtre « Dans mon téléphone », « Dans mon corps », « Dans les étoiles »)", o:"fiche limpide avec usages réels quotidiens, état à 20 °C, origine cosmique et anecdote marquante",
+          p:"Crée un tableau périodique des éléments interactif et accessible (WCAG AAA, vue grille ou liste mobile) qui relie chaque atome à des objets concrets de la vie réelle et à son origine astrophysique." },
+        { n:10033, aff:33, u:"x", g:1004, t:"Laboratoire d'Optique : Miroirs, Lentilles & Prisme",
+          q:"Comment se forme un arc-en-ciel, pourquoi une loupe inverse l'image et comment fonctionne une fibre optique ?",
+          i:"rayon lumineux, angle d'incidence, indice de réfraction (Air/Eau/Verre) manipulés au doigt sur Canvas", o:"tracé en direct des rayons réfléchis, réfractés et dispersés (lois de Snell-Descartes)",
+          p:"Crée un banc d'optique géométrique tactile sur Canvas/SVG 100 % local permettant de manipuler miroirs, lentilles convergentes/divergentes et prismes pour visualiser instantanément la marche de la lumière." },
+        { n:10034, aff:34, u:"x", g:1004, t:"Simulateur de Circuits Électriques Doux (Sans Court-Circuit)",
+          q:"Quelle différence concrète entre brancher deux ampoules en série ou en parallèle, et que fait une résistance ?",
+          i:"pile, interrupteur, ampoules, résistance placés sur une planche virtuelle", o:"intensité lumineuse réelle, loi d'Ohm ($U = R \\cdot I$) calculée en direct et sens du courant visualisé",
+          p:"Crée un simulateur pédagogique de circuits électriques continus 100 % local où l'on teste loi d'Ohm, série vs dérivation et puissance sans risque, idéal collégiens et curieux." },
+        { n:10035, aff:35, u:"x", g:1004, t:"Labo d'Acoustique : Ondes, Fréquences & Harmoniques",
+          q:"Pourquoi une flûte et un violon jouant exactement le même La 440 Hz n'ont-ils pas du tout le même son ?",
+          i:"curseurs de fréquence (Hz) et d'harmoniques (sinus, triangle, carré, dents de scie) + micro oscilloscope optionnel", o:"écoute directe Web Audio + oscilloscope temps réel montrant la forme de l'onde et les battements acoustiques",
+          p:"Crée un laboratoire du son 100 % Web Audio API + Canvas (avec limiteur de volume doux pour protéger les oreilles) qui visualise instantanément la hauteur, le timbre, les harmoniques et l'effet des battements entre deux fréquences proches." },
+        { n:10036, aff:36, u:"x", g:1004, t:"Calculateur de Physique du Quotidien",
+          q:"À quelle distance est tombé cet éclair (secondes avant le tonnerre) ou quelle profondeur a ce puits (chute d'un caillou) ?",
+          i:"outil choisi (Distance orage, Profondeur par chute, Vitesse du son/lumière, Effet Doppler, Énergie cinétique d'un choc)", o:"calcul exact instantané + explication en 2 lignes de la formule physique réelle",
+          p:"Crée une boîte à mini-calculateurs de physique concrète 100 % locale qui transforme les phénomènes du quotidien (orage, freinage voiture, écho en montagne, bouilloire) en découvertes vivantes." },
+        { n:10037, aff:37, u:"x", g:1004, t:"Musée Interactif des Illusions d'Optique & Perception",
+          q:"Pourquoi mon cerveau voit-il ces deux lignes de longueurs différentes ou ces couleurs changer alors qu'elles sont identiques ?",
+          i:"12 illusions interactives (Müller-Lyer, échiquier d'Adelson, grille d'Hermann, cercles d'Ebbinghaus, effet Stroop...)", o:"bouton « Révéler la preuve » (règle qui coulisse / masque qui prouve l'égalité) + explication neuroscientifique claire",
+          p:"Crée un cabinet interactif d'illusions visuelles et auditives 100 % local (respectant le Mode calme en évitant les stroboscopes agressifs) où l'utilisateur peut vérifier par lui-même comment le cerveau interprète le monde." },
+        { n:10038, aff:38, u:"x", g:1004, t:"La Chimie Secrète de la Cuisine",
+          q:"Pourquoi le pain lève, pourquoi l'oignon fait pleurer, et qu'est-ce que la réaction de Maillard qui dore la croûte ?",
+          i:"phénomène culinaire en 1 tap (Mayonnaise, Meringue, Caramel, Levure vs Levain, Cuisson œuf, Marinade)", o:"explication moléculaire limpide + le geste concret qui fait réussir le plat à tous les coups",
+          p:"Crée un guide de gastronomie moléculaire du quotidien 100 % local reliant science et cuisine (protéines, émulsions, amidon, acidité) pour comprendre le « pourquoi » derrière chaque geste culinaire." },
+        { n:10039, aff:39, u:"x", g:1004, t:"Bac à Sable de Gravité, Pendules & Orbites",
+          q:"Comment une planète reste-t-elle en orbite sans tomber sur son étoile, et qu'est-ce qu'un double pendule chaotique ?",
+          i:"lancement tactile d'une planète autour d'une étoile (vitesse + masse) OU pendule simple/double", o:"simulation physique temps réel sur Canvas avec tracé des trajectoires (ellipses, fronde gravitationnelle, chaos)",
+          p:"Crée un mini-simulateur mécanique interactif sur Canvas (pause/ralenti, bouton réinitialiser, compatible Mode calme par pas-à-pas) pour toucher du doigt les lois de Kepler, la gravité et la sensibilité aux conditions initiales." },
+        { n:10040, aff:40, u:"x", g:1004, t:"Labo de Mesure avec les Capteurs du Smartphone",
+          q:"Comment mesurer l'inclinaison d'une pente, le niveau sonore relatif ou l'accélération d'un ascenseur avec mon téléphone ?",
+          i:"capteur choisi (Inclinomètre, Accéléromètre g, Décibels relatifs micro, Boussole magnétique)", o:"graphique temps réel propre + 3 mini-expériences scientifiques amusantes à faire chez soi ou dans le train",
+          p:"Crée un mini-laboratoire de physique mobile 100 % navigateur exploitant les API capteurs standards (avec simulateur interactif de repli sur ordinateur) pour mesurer le monde réel sans pub ni traceur." },
+
+        // ── Culture · groupe 5 ──
+        { n:10041, aff:41, u:"x", g:1005, t:"L'Arbre du Vivant (« Quel Est Notre Cousin Commun ? »)",
+          q:"Il y a combien de millions d'années vivait l'ancêtre commun entre un humain, un chat, un chêne et une pieuvre ?",
+          i:"2 espèces choisies parmi 60 représentatives du vivant", o:"âge estimé de leur dernier ancêtre commun, traits partagés et chemin sur l'arbre phylogénétique",
+          p:"Crée un explorateur de l'arbre de l'évolution 100 % local qui montre de façon visuelle et humble la parenté réelle de tous les êtres vivants (animaux, plantes, champignons, bactéries)." },
+        { n:10042, aff:42, u:"x", g:1005, t:"L'Histoire de la Terre sur une Horloge de 24 Heures",
+          q:"Si les 4,5 milliards d'années de la Terre duraient une seule journée, à quelle heure apparaîtraient les dinosaures et les humains ?",
+          i:"curseur temporel de 00h00 (formation de la Terre) à 23h59m59s (aujourd'hui)", o:"cadran 24h interactif montrant oxygène, premiers animaux, forêts, dinosaures (~22h40) et Homo sapiens (~23h59m56s)",
+          p:"Crée une horloge géologique interactive en SVG 100 % locale permettant de saisir d'un coup d'œil l'immensité du temps profond et les grandes transitions du vivant." },
+        { n:10043, aff:43, u:"x", g:1005, t:"Atlas Visuel des Nuages & Météo à l'Œil Nu",
+          q:"Est-ce que ce nuage en enclume, en moutons ou en filaments annonce de la pluie dans les 12 heures ?",
+          i:"sélection visuelle dans les 10 grands genres (Cumulus, Cumulonimbus, Cirrus, Stratus, Altocumulus...) ou photo", o:"nom latin expliqué, altitude habituelle et ce qu'il annonce pour la météo locale",
+          p:"Crée un guide néphologique de terrain (schémas SVG d'altitude de 0 à 12 km + reconnaissance photo optionnelle Mistral Vision) pour apprendre à lire le ciel comme un marin ou un montagnard." },
+        { n:10044, aff:44, u:"x", g:1005, t:"Volcans, Séismes & Tectonique des Plaques",
+          q:"Pourquoi certains volcans coulent calmement (effusifs) et d'autres explosent, et que mesure vraiment la magnitude ?",
+          i:"phénomène choisi (Subduction, Dorsale, Volcan effusif vs explosif, Échelle logarithmique de magnitude)", o:"schémas interactifs clairs + comparateur d'énergie entre magnitude 4, 6 et 8 (×32 par degré !)",
+          p:"Crée un atelier interactif de géodynamique 100 % local expliquant la dérive des continents, les types de volcans et l'échelle logarithmique réelle des tremblements de terre." },
+        { n:10045, aff:45, u:"x", g:1005, t:"Le Corps Humain en Chiffres Étonnants",
+          q:"Combien de kilomètres de vaisseaux sanguins, de battements de cœur ou de neurones travaillent en moi en ce moment ?",
+          i:"système exploré en 1 tap (Cœur, Cerveau, Poumons, Digestion, Sens, Microbiote, Os) + ton âge optionnel", o:"fiche visuelle émerveillée et rigoureuse (calcul personnalisé ex. « Ton cœur a déjà battu environ X milliards de fois »)",
+          p:"Crée un atlas pédagogique du corps humain sans jargon médical rébarbatif, 100 % local, mettant en lumière l'ingéniosité du vivant et les grands ordres de grandeur biologiques." },
+        { n:10046, aff:46, u:"x", g:1005, t:"Le Grand Zoom des Échelles (Du Proton à l'Univers Observable)",
+          q:"Quelle est la taille réelle d'un virus face à une bactérie, un cheveu, une baleine, la Terre et une galaxie ?",
+          i:"1 curseur logarithmique fluide de $10^{-15}\\text{ m}$ à $10^{26}\\text{ m}$", o:"voyage visuel continu mettant chaque objet en comparaison directe avec son voisin d'échelle",
+          p:"Crée un explorateur d'échelles logarithmiques sur SVG/Canvas 100 % local où l'on glisse d'un doigt de l'infiniment petit à l'infiniment grand avec repères familiers à chaque puissance de 10." },
+        { n:10047, aff:47, u:"x", g:1005, t:"Génétique & ADN Expliqués Simplement",
+          q:"C'est quoi exactement un gène, un chromosome, l'épigénétique ou un caractère récessif ?",
+          i:"concept choisi ou mini-simulateur de transmission de caractères simples (pois de Mendel, groupes sanguins)", o:"schéma limpide (livre → chapitre → phrase → lettre A/T/C/G) + simulateur pédagogique de croisements",
+          p:"Crée un module d'initiation à la génétique claire et rigoureuse (démontant le tout-génétique simpliste en expliquant aussi le rôle de l'environnement), avec tableau de Punnett interactif 100 % local." },
+        { n:10048, aff:48, u:"x", g:1005, t:"Biomimétisme : Les Inventions Copiées sur la Nature",
+          q:"Quel rapport entre un martin-pêcheur et le TGV japonais, ou entre la bardane et le Velcro ?",
+          i:"1 tap « Découvrir une bio-inspiration » (Architecture, Transport, Matériaux, Énergie, Médecine)", o:"paire illustrée « Animal/Plante → Invention humaine » expliquée en 3 lignes concrètes",
+          p:"Crée une galerie de 40+ exemples fascinants de biomimétisme 100 % locale (peau de requin, termitière climatisée, feuille de lotus, soie d'araignée, nageoire de baleine) pour stimuler l'imagination technique et écologique." },
+        { n:10049, aff:49, u:"x", g:1005, t:"Comprendre le Climat & l'Énergie en Schémas Simples",
+          q:"Quelle différence entre météo et climat, qu'est-ce que l'effet de serre naturel et que pèse 1 tonne de CO₂ ?",
+          i:"question clé choisie (Effet de serre, Cycle du carbone, Albédo, Ordres de grandeur kWh / CO₂)", o:"schéma cause-conséquence limpide et neutre, appuyé sur des repères physiques concrets",
+          p:"Crée un explicatif scientifique clair et non moralisateur des mécanismes physiques du climat et de l'énergie, illustré par des ordres de grandeur tangibles (ex. 1 kWh = combien d'heures de vélo d'un humain)." },
+        { n:10050, aff:50, u:"x", g:1005, t:"Plongée dans l'Océan : De la Surface aux Abysses (11 000 m)",
+          q:"Jusqu'où descend la lumière du soleil, où plonge le cachalot et quelles créatures vivent à 4 000 mètres ?",
+          i:"défilement vertical progressif de 0 m à 10 994 m (fosse des Mariannes)", o:"changement graduel de lumière et de pression (bars) avec repères d'espèces marines et d'épaves/record à chaque palier",
+          p:"Crée une expérience verticale éducative 100 % locale (compatible Mode calme) faisant ressentir la pression hydrostatique (+1 bar tous les 10 m) et la richesse insoupçonnée des zones pélagique, mésopélagique et abyssale." },
+
+        // ── Culture · groupe 6 ──
+        { n:10051, aff:51, u:"x", g:1006, t:"Laboratoire des Paradoxes de Probabilités",
+          q:"Pourquoi faut-il TOUJOURS changer de porte au problème de Monty Hall, et pourquoi 23 personnes suffisent pour deux anniversaires identiques ?",
+          i:"paradoxe choisi (Monty Hall, Paradoxe des anniversaires, Piège des tests médicaux, Loi des grands nombres)", o:"joue d'abord 5 fois à la main, puis lance 10 000 simulations en 1 tap pour VOIR la preuve mathématique sous tes yeux",
+          p:"Crée un simulateur interactif de probabilités contre-intuitives 100 % local qui permet d'expérimenter soi-même puis de simuler des milliers de tirages instantanés pour comprendre sans formule opaque." },
+        { n:10052, aff:52, u:"x", g:1006, t:"La Vérité Mathématique des Jeux de Hasard & Paris",
+          q:"Quelles sont les vraies chances mathématiques de gagner au Loto, à la roulette ou sur un pari sportif combiné ?",
+          i:"jeu simulé (Loto, Roulette, Paris combinés à cotes, Grattage) + mise fictive virtuelle", o:"espérance mathématique réelle, probabilité traduite en image concrète et simulateur de 1 000 tirages fictifs",
+          p:"Crée un outil d'éducation mathématique lucide sur le hasard et la marge des opérateurs (zéro argent réel, vocation 100 % pédagogique et prévention) démontrant l'illusion des martingales et la loi des grands nombres." },
+        { n:10053, aff:53, u:"x", g:1006, t:"Géométrie Vivante (Pythagore, Thalès, Pi & Nombre d'Or)",
+          q:"Comment VOIR en 5 secondes pourquoi $a^2 + b^2 = c^2$ ou d'où vient vraiment $\\pi \\approx 3,14159$ ?",
+          i:"démonstration visuelle choisie + sommets déplaçables au doigt sur SVG", o:"preuve géométrique visuelle animée en direct (aire qui se transvase, roue qui déroule $\\pi$, spirale de Fibonacci)",
+          p:"Crée un musée interactif de preuves sans mots en géométrie sur SVG/Canvas 100 % local, passionnant aussi bien pour les curieux que pour les collégiens." },
+        { n:10054, aff:54, u:"x", g:1006, t:"Explorateur de Fractales & Motifs de la Nature",
+          q:"Comment une règle mathématique minuscule de 2 lignes crée-t-elle des fougères, des flocons et l'ensemble de Mandelbrot ?",
+          i:"fractale choisie (Flocon de Koch, Triangle de Sierpiński, Arbre récursif, Mandelbrot) + curseur d'itérations/zoom", o:"rendu net sur Canvas avec contrôle d'angle/profondeur et lien vers le motif naturel correspondant (chou romanesco, côtes bretonnes)",
+          p:"Crée un explorateur visuel de fractales léger et fluide sur Canvas HTML5 (calcul optimisé pour mobile, zéro gel d'écran) avec explication claire de l'autosimilarité." },
+        { n:10055, aff:55, u:"x", g:1006, t:"Le Jeu de la Vie de Conway (Émergence & Complexité)",
+          q:"Comment 3 règles minuscules sur une grille suffisent-elles à faire naître des structures qui se déplacent toutes seules ?",
+          i:"cellules dessinées au doigt + figures célèbres prêtes (Planeur, Clignotant, Canon à planeurs)", o:"simulation pas à pas ou continue sur Canvas montrant l'émergence de la complexité à partir de règles simples",
+          p:"Crée une implémentation soignée et accessible du Jeu de la Vie (avec mode pas à pas pour le Mode calme, bibliothèque de motifs mythiques et explication du concept d'émergence)." },
+        { n:10056, aff:56, u:"x", g:1006, t:"Gymnastique Douce de Calcul Mental Malin",
+          q:"Quelles 10 astuces visuelles permettent de calculer $15\\%$ d'un prix ou $37 \\times 99$ de tête en 2 secondes ?",
+          i:"astuce choisie (Multiplier par 5/9/11/99, Pourcentages, Carrés rapides, Fractions)", o:"décomposition visuelle limpide + 5 petits entraînements doux sans stress",
+          p:"Crée un atelier de calcul mental astucieux 100 % hors-ligne qui enseigne le sens des nombres et la décomposition plutôt que le par cœur mécanique." },
+        { n:10057, aff:57, u:"x", g:1006, t:"Atelier de Cryptographie (De César à la Clé Publique)",
+          q:"Comment deux personnes peuvent-elles échanger un secret sous les yeux de tout le monde sur internet ?",
+          i:"expérience choisie (Chiffre de César, Vigenère, Analyse de fréquences en français, Analogie des pots de peinture Diffie-Hellman)", o:"démonstration interactive où l'on chiffre, déchiffre et casse un message simple soi-même",
+          p:"Crée une initiation ludique à la cryptographie 100 % locale, culminant avec l'analogie visuelle des couleurs mélangées pour comprendre instantanément l'échange de clés sécurisé." },
+        { n:10058, aff:58, u:"x", g:1006, t:"Moyenne, Médiane & Pièges Statistiques",
+          q:"Pourquoi le \"salaire moyen\" change-t-il du tout au tout si un milliardaire entre dans un café de 10 personnes ?",
+          i:"jeu de données manipulable au doigt (ajoute ou déplace un point extrême sur un axe)", o:"moyenne, médiane et écart-type recalculés en temps réel sous tes yeux + 5 pièges statistiques courants",
+          p:"Crée un laboratoire visuel de statistiques citoyennes 100 % local rendant évidents les effets des valeurs extrêmes, du paradoxe de Simpson et des pourcentages trompeurs." },
+        { n:10059, aff:59, u:"x", g:1006, t:"Casse-Têtes Logiques & Énigmes Mathématiques",
+          q:"Comment traverser la rivière avec le loup, la chèvre et le chou, ou peser la fausse pièce en 2 pesées ?",
+          i:"énigme interactive choisie parmi 30 grands classiques (Tours de Hanoï, Traversée de rivière, 3 interrupteurs, Ponts de Königsberg)", o:"plateau manipulable à l'écran (pas juste du texte !), indice progressif et explication élégante",
+          p:"Crée un recueil d'énigmes classiques jouables visuellement (Tours de Hanoï interactives, pesées à balance, graphes à tracer sans lever le crayon) 100 % hors-ligne." },
+        { n:10060, aff:60, u:"x", g:1006, t:"Visualiseur de Grands Nombres (Million vs Milliard)",
+          q:"Quelle différence réelle entre 1 million et 1 milliard quand on lit un budget public ou une distance astronomique ?",
+          i:"2 nombres saisis (ex. 1 000 000 vs 1 000 000 000)", o:"traduction instantanée en temps (11 jours vs 31 ans !), en hauteur de billets et en blocs visuels proportionnels",
+          p:"Crée un traducteur intuitif d'ordres de grandeur 100 % local qui convertit tout chiffre abstrait (millions, milliards, billions) en durées, distances ou surfaces immédiatement compréhensibles par le cerveau humain." },
+
+        // ── Culture · groupe 7 ──
+        { n:10061, aff:61, u:"x", g:1007, t:"Arbre d'Influences Cinéma (« Remonter la Source »)",
+          q:"Si j'ai adoré *Avatar*, *Inception*, *Pulp Fiction* ou *Le Voyage de Chihiro*, quels grands films anciens les ont inspirés ?",
+          i:"1 film moderne choisi ou dicté", o:"chaîne généalogique de 3 films racines (du plus récent au classique fondateur) expliquant la filiation visuelle ou narrative",
+          p:"Crée un explorateur de filiations cinématographiques reliant films populaires récents et classiques du patrimoine mondial (base locale de 40 lignées riches + exploration libre via Mistral BYOK)." },
+        { n:10062, aff:62, u:"x", g:1007, t:"Décodeur de Langage Cinématographique",
+          q:"C'est quoi l'effet Koulechov, un plan-séquence, la règle des 180°, un travelling compensé ou un MacGuffin ?",
+          i:"procédé de mise en scène choisi en 1 tap", o:"démonstration visuelle interactive sur schémas SVG (dont un vrai mini-test de l'effet Koulechov !) + 2 films exemples célèbres",
+          p:"Crée une école de cinéma de poche 100 % locale expliquant par des mini-démonstrations visuelles comment cadrage, montage et son fabriquent l'émotion." },
+        { n:10063, aff:63, u:"x", g:1007, t:"Mon Carnet Critique de Cinéphile (100 % Local)",
+          q:"Quels films ai-je vus cette année, qui les a réalisés et quelle scène m'a le plus marqué ?",
+          i:"titre, réalisateur, année, note nuancée (ou 3 mots d'ambiance) et 1 souvenir de scène", o:"cinémathèque personnelle privée en local, stats par décennies/pays et liste « À voir absolument »",
+          p:"Crée un équivalent souverain et sobre de Letterboxd en `localStorage` (export JSON/CSV + affiche bilan annuel imprimable), sans fil social bruyant ni pub." },
+        { n:10064, aff:64, u:"x", g:1007, t:"Tour du Monde en 100 Films Incontournables",
+          q:"Quel grand film découvrir du Japon, d'Iran, d'Italie, du Mali, de Corée, de Suède ou d'Argentine ?",
+          i:"pays ou région du monde choisi sur une carte simple", o:"2 à 3 œuvres majeures du pays avec contexte culturel et ce qui fait la singularité de ce cinéma",
+          p:"Crée un atlas curieux du cinéma mondial 100 % local permettant de sortir des seuls blockbusters habituels et de cocher les cinémas nationaux déjà explorés." },
+        { n:10065, aff:65, u:"x", g:1007, t:"Histoire des Effets Spéciaux & de l'Animation",
+          q:"Comment Méliès, le stop-motion, la peinture sur verre (matte painting) et la 3D ont-ils créé la magie à l'écran ?",
+          i:"technique choisie (Arrêt de caméra, Stop-motion, Transparence, Maquettes, Rotoscopie, Motion capture)", o:"explication limpide + schéma du trucage + films pionniers à voir",
+          p:"Crée un musée des trucages et de l'animation 100 % hors-ligne racontant l'ingéniosité artisanale et numérique qui fait croire à l'impossible." },
+        { n:10066, aff:66, u:"x", g:1007, t:"Comprendre les Grands Courants du Cinéma",
+          q:"Qu'est-ce qui caractérise vraiment la Nouvelle Vague, le Néo-réalisme italien, le Film Noir ou le Nouvel Hollywood ?",
+          i:"courant choisi sur une frise 1895–aujourd'hui", o:"3 codes visuels à repérer tout de suite + contexte historique + 3 films portes d'entrée",
+          p:"Crée une carte historique des mouvements cinématographiques 100 % locale, claire et sans jargon universitaire, avec frise chronologique interactive." },
+        { n:10067, aff:67, u:"x", g:1007, t:"Les Grands Compositeurs de Musiques de Films",
+          q:"Comment Ennio Morricone, Joe Hisaishi, John Williams, Vladimir Cosma ou Hans Zimmer construisent-ils leurs thèmes ?",
+          i:"compositeur ou émotion musicale choisie", o:"signature musicale expliquée (instruments fétiches, leitmotiv) + 4 thèmes emblématiques à écouter",
+          p:"Crée un guide d'écoute des musiques de films 100 % local aidant à repérer comment une mélodie ou un silence transforme la lecture d'une scène." },
+        { n:10068, aff:68, u:"x", g:1007, t:"Lire une Affiche de Film ou une Photographie Culte",
+          q:"Comment décrypter en 60 secondes la composition, les couleurs et les symboles d'une grande image ?",
+          i:"1 image importée localement (affiche, photogramme, photo) ou galerie d'exemples guidés", o:"grille d'observation en 4 axes (Lignes, Couleurs, Regards, Hors-champ) + analyse assistée optionnelle par Mistral Vision",
+          p:"Crée un atelier d'éducation à l'image qui apprend à décomposer n'importe quelle affiche ou photographie sans tout plaquer d'avance." },
+        { n:10069, aff:69, u:"x", g:1007, t:"Défi Ciné : 1 Décennie par Semaine",
+          q:"Comment parcourir 100 ans de cinéma (des années 1920 aux années 2020) à mon rythme sans m'ennuyer ?",
+          i:"1 tap « Lancer mon parcours 10 semaines »", o:"1 décennie par semaine avec 3 choix d'ambiances (Comédie, Suspense, Émotion) et suivi de progression local",
+          p:"Crée un parcours ludique d'histoire du cinéma en 10 étapes adaptées aux goûts de l'utilisateur (zéro film pensum obligatoire), sauvegardé en local." },
+        { n:10070, aff:70, u:"x", g:1007, t:"Qui Fait Quoi dans un Générique de Film ?",
+          q:"Quel est le vrai rôle du directeur de la photo, du scripte, du chef électro, du mixeur ou de l'étalonneur ?",
+          i:"métier choisi (ou cherché dans la liste du générique)", o:"mission concrète sur le plateau ou en post-production expliquée en 3 lignes vivantes",
+          p:"Crée un guide des métiers du cinéma et de l'audiovisuel 100 % local valorisant les artisans de l'ombre qu'on voit défiler à la fin de chaque film." },
+
+        // ── Culture · groupe 8 ──
+        { n:10071, aff:71, u:"x", g:1008, t:"Explorateur d'Écoles de Bande Dessinée",
+          q:"Qu'est-ce qui distingue la Ligne Claire franco-belge, l'école de Marcinelle, le Comics, le Manga et le Roman graphique ?",
+          i:"courant ou grand auteur choisi (Hergé, Franquin, Moebius, Tezuka, Kirby, Reiser, Cabu...)", o:"codes graphiques à repérer (trait, cadrage, rythme, bulles), grands albums jalons et frise de la BD",
+          p:"Crée un atlas passionné du 9e art 100 % local explorant l'histoire, les styles visuels et les grandes écoles de bande dessinée mondiale." },
+        { n:10072, aff:72, u:"x", g:1008, t:"Décrypter un Tableau en 3 Clés Simples",
+          q:"Par où commencer quand je suis devant un tableau au musée pour ne pas juste dire \"j'aime / j'aime pas\" ?",
+          i:"1 œuvre célèbre de la galerie pédagogique (ou 1 photo prise au musée)", o:"3 clés d'entrée concrètes (Lumière, Gestes/Regards, Contexte de l'époque) + lecture audio 60s",
+          p:"Crée un guide de lecture d'œuvres d'art anti-snobisme (25 grandes œuvres du domaine public commentées en local + analyse de photo de musée via Mistral Vision)." },
+        { n:10073, aff:73, u:"x", g:1008, t:"Frise des Mouvements Artistiques (De Lascaux à Aujourd'hui)",
+          q:"Quelle différence entre Baroque et Classique, Impressionnisme et Expressionnisme, Cubisme et Surréalisme ?",
+          i:"mouvement choisi sur une frise visuelle claire", o:"l'idée révolutionnaire en 1 phrase, 3 indices visuels pour le reconnaître à coup sûr et 3 artistes repères",
+          p:"Crée un mémento visuel d'histoire de l'art 100 % hors-ligne permettant de situer et reconnaître les 20 grands mouvements picturaux en 1 coup d'œil." },
+        { n:10074, aff:74, u:"x", g:1008, t:"Reconnaître un Style Architectural dans la Rue",
+          q:"Cette façade ou cette église devant moi est-elle romane, gothique, Renaissance, haussmannienne ou Art déco ?",
+          i:"3 indices visuels cliqués (forme des arcs, fenêtres, matériaux, ornements) ou 1 photo", o:"style probable, époque approximative et 2 détails précis à observer sur la façade",
+          p:"Crée une clé de détermination architecturale de poche 100 % hors-ligne (schémas SVG d'arcs plein cintre/brisés, linteaux, balcons, modénatures) enrichie par Mistral Vision sur photo." },
+        { n:10075, aff:75, u:"x", g:1008, t:"50 Livres Phares Expliqués Sans Snobisme",
+          q:"De quoi parlent vraiment *Les Misérables*, *1984*, *Don Quichotte*, *L'Étranger* ou *Les Mille et Une Nuits* ?",
+          i:"grande œuvre choisie (ou filtre : Court / Drôle / Aventure / Réflexion)", o:"pourquoi ce livre reste vivant aujourd'hui, 1 extrait marquant et le meilleur moment pour le lire",
+          p:"Crée une bibliothèque d'envies littéraires 100 % locale qui démystifie les grands textes classiques et modernes sans ton scolaire." },
+        { n:10076, aff:76, u:"x", g:1008, t:"Un Poème par Jour (Lu à Voix Haute)",
+          q:"Et si je découvrais un beau poème court (Baudelaire, Prévert, Éluard, Rimbaud, Dickinson, haïkus) en 1 minute par jour ?",
+          i:"ouverture directe (ou filtre d'humeur : Lumineux, Rebelle, Tendre, Voyage)", o:"1 poème du domaine public mis en page sobrement + 2 lignes sur le poète + lecture vocale posée",
+          p:"Crée un recueil quotidien de poésie libre de droits 100 % hors-ligne avec typographie soignée, favoris locaux et option d'impression carte postale poétique." },
+        { n:10077, aff:77, u:"x", g:1008, t:"Les Grands Courants de la Photographie",
+          q:"Qu'est-ce qui relie la photo humaniste (Doisneau, Cartier-Bresson), le portrait studio, la street photo et le photojournalisme ?",
+          i:"courant ou thème choisi", o:"philosophie du regard, matériel d'époque, figures clés et 1 exercice pratique inspiré de ce style à tenter aujourd'hui",
+          p:"Crée une histoire vivante de la photographie 100 % locale associant chaque grand mouvement à un petit défi photo concret pour passer de la théorie à l'œil." },
+        { n:10078, aff:78, u:"x", g:1008, t:"L'Arbre Généalogique des Styles Musicaux",
+          q:"Comment le blues, le jazz, le folk, le reggae, le rock, la soul et le rap découlent-ils les uns des autres ?",
+          i:"1 style choisi sur la carte généalogique interactive", o:"ses racines, ses descendants, ses instruments typiques, son tempo/groove caractéristique et 3 albums repères",
+          p:"Crée une carte interactive de l'histoire des musiques modernes et classiques 100 % locale montrant les métissages culturels et musicaux du XXe et XXIe siècles." },
+        { n:10079, aff:79, u:"x", g:1008, t:"Vocabulaire Secret des Musées & des Arts",
+          q:"Ça veut dire quoi clair-obscur, sfumato, contrapposto, anamorphose, eau-forte ou lithographie ?",
+          i:"terme choisi ou cherché", o:"explication limpide en 2 phrases + exemple célèbre qui fixe l'image en tête",
+          p:"Crée un lexique illustré de poche pour visiteurs de musées et galeries 100 % hors-ligne, en gros caractères accessibles." },
+        { n:10080, aff:80, u:"x", g:1008, t:"Deux Œuvres en Écho (Dialogues à Travers les Siècles)",
+          q:"Comment un même thème (la nuit, la mer, le portrait, la foule) a-t-il été réinventé à 400 ans d'écart ?",
+          i:"1 thème universel choisi", o:"mise en regard de 2 œuvres d'époques différentes (peinture, photo, cinéma ou littérature) montrant ce qui change et ce qui demeure",
+          p:"Crée un comparateur culturel thématique 100 % local qui stimule le regard transversal entre peinture, photographie, BD, musique et cinéma." },
+
+        // ── Culture · groupe 9 ──
+        { n:10081, aff:81, u:"x", g:1009, t:"L'Histoire Secrète d'un Mot Français (Étymologie)",
+          q:"Pourquoi dit-on \"travail\", \"salaire\", \"bistro\", \"copain\" ou \"algorithme\" ?",
+          i:"mot choisi dans la galerie (150+ mots fascinants) ou mot libre tapé", o:"voyage du mot à travers les langues (latin, grec, arabe, gaulois, italien, anglais...) et glissement de sens étonnant",
+          p:"Crée un explorateur d'étymologie vivante 100 % local (150+ histoires de mots vérifiées + recherche libre via Mistral BYOK) avec carte des origines linguistiques." },
+        { n:10082, aff:82, u:"x", g:1009, t:"Chasse aux Faux Amis (Anglais, Espagnol, Italien, Allemand)",
+          q:"Quels mots piégeux comme *actually*, *embarazada*, *library* ou *morbid* font faire des contresens drôles ?",
+          i:"langue choisie + mode Découverte ou Quiz express", o:"paire vrai sens / faux ami + phrase mnémotechnique amusante pour ne plus jamais tomber dans le panneau",
+          p:"Crée un guide anti-faux-amis multilingue 100 % hors-ligne couvrant les 120 pièges les plus courants entre le français et ses langues voisines." },
+        { n:10083, aff:83, u:"x", g:1009, t:"Expressions du Monde Entier (Traduites Mot à Mot)",
+          q:"Comment dit-on \"avoir le cafard\" ou \"quand les poules auront des dents\" au Japon, en Espagne ou en Angleterre ?",
+          i:"expression française choisie", o:"équivalents dans 5 langues avec leur traduction littérale savoureuse (ex. « Quand les grenouilles auront des poils »)",
+          p:"Crée un comparateur poétique et drôle d'expressions idiomatiques internationales 100 % local, parfait pour découvrir l'imaginaire de chaque culture." },
+        { n:10084, aff:84, u:"x", g:1009, t:"Mini-Dialogues Vivants (Écouter, Comprendre, Répéter)",
+          q:"Comment pratiquer 3 minutes d'anglais, d'espagnol ou d'italien à l'oral sur une vraie situation quotidienne ?",
+          i:"langue + scène (Café, Gare, Rencontre, Marché, Imprévu)", o:"dialogue court de 6 répliques lu à voix haute (`speechSynthesis` dans la langue cible) avec traduction masquable en 1 tap",
+          p:"Crée un atelier de micro-dialogues audio 100 % navigateur (vitesse normale ou lente 0,8x, mode « Je joue le rôle B ») avec 30 scènes locales + scénarios infinis via Mistral BYOK." },
+        { n:10085, aff:85, u:"x", g:1009, t:"Lire un Nouvel Alphabet en 15 Minutes",
+          q:"Comment arriver enfin à déchiffrer un panneau en alphabet grec, cyrillique, japonais (hiragana) ou coréen (hangul) ?",
+          i:"écriture choisie (Grec, Cyrillique, Hiragana, Hangul, Arabe découverte)", o:"mini-parcours progressif par groupes de 5 lettres avec son audio, mots transparents à déchiffrer (ex. `МЕТРО` = Métro !) et quiz doux",
+          p:"Crée un initiateur d'écritures du monde 100 % local qui donne une victoire immédiate en faisant lire de vrais mots transparents dès les 3 premières minutes." },
+        { n:10086, aff:86, u:"x", g:1009, t:"Grammaire & Temps Expliqués par l'Image",
+          q:"Quelle est enfin la différence concrète entre *Present Perfect* et *Prétérit* en anglais, ou *Por* et *Para* en espagnol ?",
+          i:"point de blocage classique choisi (EN / ES / FR)", o:"1 ligne du temps visuelle limpide + 2 phrases contrastées qui règlent le doute pour toujours",
+          p:"Crée un débloqueur de grammaire visuel 100 % hors-ligne ciblant uniquement les 25 difficultés réelles des francophones (zéro tableau indigeste)." },
+        { n:10087, aff:87, u:"x", g:1009, t:"Le Musée des Mots Intraduisibles",
+          q:"Que veulent dire *Saudade*, *Komorebi*, *Hygge*, *Sobremesa* ou *Dépaysement* qui n'ont pas d'équivalent exact ailleurs ?",
+          i:"1 tap « Mot intraduisible du jour » (ou filtre par émotion)", o:"mot original, prononciation audio, nuance précise et contexte d'usage sur une belle carte imprimable",
+          p:"Crée un cabinet de 80+ mots intraduisibles du monde entier 100 % local célébrant les nuances fines des cultures humaines." },
+        { n:10088, aff:88, u:"x", g:1009, t:"Coach de Prononciation & Virelangues",
+          q:"Comment apprivoiser le *th* anglais, le *r* roulé espagnol ou les sons nasaux du français en s'amusant ?",
+          i:"son difficile choisi + langue", o:"astuce physique simple (où poser la langue/les lèvres), écoute modèle lente et enregistrement local pour se réécouter tout de suite",
+          p:"Crée un miroir vocal de prononciation 100 % local (`MediaRecorder` + `speechSynthesis`) permettant de comparer sereinement son propre essai à la voix modèle sans aucun envoi serveur." },
+        { n:10089, aff:89, u:"x", g:1009, t:"Trésors des Langues Régionales & Parlers de France",
+          q:"D'où viennent les mots du Nord (ch'ti/picard), de l'occitan, du breton, du provençal, de l'alsacien ou du basque ?",
+          i:"région choisie sur la carte de France", o:"10 expressions savoureuses avec sens, origine et mini-quiz convivial",
+          p:"Crée une célébration des langues régionales et parlers locaux de France 100 % hors-ligne mettant en valeur la diversité linguistique des territoires (Roncq/Lille, Occitanie, Bretagne, Corse, Alsace, Pays Basque, Outre-mer...)." },
+        { n:10090, aff:90, u:"x", g:1009, t:"Histoires Courtes Bilingues (Mot Cliquable)",
+          q:"Comment lire une vraie nouvelle courte en anglais ou espagnol sans ouvrir le dictionnaire toutes les 10 secondes ?",
+          i:"langue + niveau (A2 / B1 / B2) + 1 histoire choisie", o:"texte fluide où chaque mot cliqué affiche sa traduction contextuelle instantanée + écoute audio de la phrase",
+          p:"Crée un lecteur d'histoires bilingues immersives 100 % local (15 récits courts annotés intégrés + génération d'histoires sur mesure via Mistral BYOK) avec carnet personnel des mots cliqués." },
+
+        // ── Culture · groupe 10 ──
+        { n:10091, aff:91, u:"x", g:1010, t:"Un Philosophe face à Mon Questionnement",
+          q:"Qu'auraient conseillé Marc Aurèle, Montaigne, Spinoza, Simone de Beauvoir ou Confucius sur ce qui m'interroge aujourd'hui ?",
+          i:"situation quotidienne choisie (Temps qui passe, Travail, Solitude, Injustice, Choix difficile, Liberté)", o:"3 regards philosophiques contrastés en langage clair + 1 question ouverte pour te faire ton propre avis",
+          p:"Crée un salon philosophique accessible (base locale de grands thèmes + dialogue nuancé via Mistral BYOK) qui confronte toujours plusieurs écoles de pensée plutôt que d'imposer une morale unique." },
+        { n:10092, aff:92, u:"x", g:1010, t:"Les Grandes Expériences de Pensée Interactives",
+          q:"Si l'on remplace toutes les planches du bateau de Thésée une à une, est-ce encore le même bateau ?",
+          i:"expérience choisie (Allégorie de la Caverne, Bateau de Thésée, Voile d'ignorance de Rawls, Dilemme du tramway, Anneau de Gygès, Chambre chinoise)", o:"mise en scène interactive en 3 choix successifs révélant la logique éthique que tu viens d'appliquer",
+          p:"Crée un parcours interactif des 15 plus célèbres expériences de pensée philosophiques 100 % local qui fait réfléchir par l'action avant de nommer les concepts (utilitarisme, déontologie, éthique de la vertu, identité)." },
+        { n:10093, aff:93, u:"x", g:1010, t:"Carte Claire des Grands Courants Philosophiques",
+          q:"Quelle différence réelle entre stoïcisme, épicurisme, cynisme, existentialisme, pragmatisme et humanisme ?",
+          i:"courant choisi sur une frise ou boussole visuelle", o:"l'idée centrale en 1 phrase, l'idée reçue fausse à corriger (ex. Épicure ≠ excès !) et 2 penseurs clés",
+          p:"Crée un atlas anti-idées-reçues de la philosophie mondiale (Occident, Asie, monde arabe, Ubuntu africain) 100 % hors-ligne." },
+        { n:10094, aff:94, u:"x", g:1010, t:"Duel d'Idées Nuancé (Pour / Contre / Troisième Voie)",
+          q:"Quels sont les meilleurs arguments de chaque camp sur un grand sujet de société, sans caricature ?",
+          i:"sujet choisi (IA & travail, Ville sans voiture, Revenu universel, Souveraineté numérique, Réseaux sociaux) ou sujet libre", o:"les 3 arguments les plus solides de la thèse A, les 3 de la thèse B (principe de charité) et 1 angle de dépassement",
+          p:"Crée une arène de nuance intellectuelle qui applique systématiquement le « principe de charité » (présenter la meilleure version de chaque point de vue), avec 25 grands débats locaux + sujets libres via Mistral BYOK." },
+        { n:10095, aff:95, u:"x", g:1010, t:"Kit Café-Philo entre Amis ou en Famille",
+          q:"Comment animer une vraie discussion passionnante d'1 heure autour d'une table sans que ça tourne au débat télé ?",
+          i:"1 tap « Tirer une grande question » (ex. « Peut-on être libre seul ? », « Le progrès technique rend-il plus heureux ? »)", o:"question du soir, 3 relances fines pour relancer le dialogue, règle de parole bienveillante et chrono doux",
+          p:"Crée un animateur de café-philo de salon 100 % local (60+ questions fertiles + sous-questions socratiques) encourageant l'écoute active plutôt que d'avoir raison à tout prix." },
+        { n:10096, aff:96, u:"x", g:1010, t:"Un Grand Texte Philosophique en 3 Minutes Claires",
+          q:"Comment goûter directement un extrait de Montaigne, Sénèque, Descartes, Kant ou Hannah Arendt sans décrocher ?",
+          i:"texte choisi (15 à 20 lignes authentiques)", o:"texte original côte à côte avec sa traduction en français simple d'aujourd'hui + 1 question d'écho personnel",
+          p:"Crée une anthologie vivante de courts extraits philosophiques du domaine public 100 % locale avec lecture vocale et annotations cliquables." },
+        { n:10097, aff:97, u:"x", g:1010, t:"Atelier de Pensée Complexe (Relier les Conséquences)",
+          q:"Si on prend telle décision, quels seront les effets directs ET les effets rebonds inattendus à 2e et 3e niveau ?",
+          i:"une idée, une règle ou une innovation saisie au centre", o:"carte visuelle en 3 cercles (Effets immédiats / Effets secondaires / Tensions ou paradoxes) inspirée de la pensée complexe",
+          p:"Crée un outil de cartographie systémique simple (inspiré d'Edgar Morin : relier plutôt que morceler) permettant d'explorer les conséquences imprévues d'une décision individuelle ou collective, exportable en Markdown/SVG." },
+        { n:10098, aff:98, u:"x", g:1010, t:"Vraie Citation ou Fausse Citation d'Internet ?",
+          q:"Einstein, Gandhi, Voltaire ou Churchill ont-ils vraiment dit cette phrase partagée partout ?",
+          i:"quiz ou catalogue de 50 citations célèbres très souvent mal attribuées", o:"verdict sourcé (Vraie / Apocryphe / Déformée) + le vrai auteur quand il existe",
+          p:"Crée un vérificateur ludique de citations célèbres 100 % local qui sensibilise avec humour à la vérification des sources." },
+        { n:10099, aff:99, u:"x", g:1010, t:"Philo pour Enfants & Ados (Grandes Questions Simples)",
+          q:"Comment répondre avec profondeur et simplicité quand un enfant demande \"Pourquoi on existe ?\" ou \"C'est quoi être juste ?\"",
+          i:"grande question choisie (Amitié, Justice, Courage, Vérité, Temps, Nature, Différence)", o:"1 petite histoire-dilemme de 4 lignes + 3 questions ouvertes pour réfléchir ensemble sans imposer la réponse",
+          p:"Crée un compagnon de discussions philosophiques familiales (6 à 14 ans) 100 % hors-ligne, conçu pour ouvrir l'émerveillement et l'esprit critique des jeunes." },
+        { n:10100, aff:100, u:"x", g:1010, t:"Carnet de Mes Nuances & Idées qui Évoluent",
+          q:"Sur quoi ai-je changé d'avis ou affiné ma pensée ces dernières années ?",
+          i:"1 sujet, ce que je pensais avant, ce qui m'a fait évoluer et ma position actuelle", o:"journal intellectuel privé en `localStorage` valorisant la curiosité et l'évolution d'esprit",
+          p:"Crée un carnet de réflexion personnelle sobre et privé (export Markdown/JSON) pour conserver ses lectures marquantes, ses questions ouvertes et ses changements d'avis assumés." },
+
+        // ── Culture · groupe 11 ──
+        { n:10101, aff:101, u:"x", g:1011, t:"Guide Illustré des Biais Cognitifs du Quotidien",
+          q:"Comment le biais de confirmation, l'effet de halo ou les coûts irrécupérables influencent-ils mes choix tous les jours ?",
+          i:"situation quotidienne (Achat, Info, Débat, Travail) ou 1 biais parmi 35 incontournables", o:"exemple concret de la vie réelle + le petit réflexe pratique pour déjouer ce biais chez soi d'abord",
+          p:"Crée un catalogue clair et bienveillant de 35 biais cognitifs majeurs 100 % local (classés par situation de vie) avec mini-scénarios interactifs pour les repérer sur le vif." },
+        { n:10102, aff:102, u:"x", g:1011, t:"Détecteur de Sophismes & Arguments Piégés",
+          q:"Quelle différence entre un homme de paille, un faux dilemme, une pente glissante et un appel à la nature ?",
+          i:"galerie des 24 sophismes classiques OU argument collé à examiner", o:"nom du mécanisme, exemple drôle et phrase calme pour recadrer la discussion sans agressivité",
+          p:"Crée un manuel d'autodéfense argumentative 100 % hors-ligne (24 cartes claires + analyse bienveillante de textes via Mistral BYOK) qui apprend à repérer les raccourcis logiques tout en gardant le respect dans le débat." },
+        { n:10103, aff:103, u:"x", g:1011, t:"Corrélation ≠ Causalité (Atelier des Coïncidences)",
+          q:"Pourquoi les ventes de glaces et les coups de soleil montent-ils exactement ensemble sans que l'un cause l'autre ?",
+          i:"10 paires étonnantes à démêler (facteur confondant caché, causalité inverse, pure coïncidence)", o:"schéma clair en 3 nœuds (A ← C → B) révélant la vraie cause cachée",
+          p:"Crée un jeu pédagogique visuel sur la causalité 100 % local qui entraîne à chercher systématiquement la « variable cachée » derrière les titres sensationnalistes." },
+        { n:10104, aff:104, u:"x", g:1011, t:"Check-List « Lire une Étude ou un Sondage Sans se Faire Avoir »",
+          q:"Ce gros titre \"Une étude prouve que…\" repose-t-il sur 12 souris ou sur 10 000 humains suivis pendant 10 ans ?",
+          i:"6 vérifications guidées en 1 tap (Taille échantillon, Groupe témoin, Humains vs souris, Financement, Risque relatif vs absolu, Méta-analyse)", o:"jauge de solidité de l'information + explication limpide de la différence risque relatif vs risque absolu",
+          p:"Crée un tamis de lecture scientifique citoyen 100 % local qui aide à décoder un article de presse santé/science ou un sondage en 60 secondes." },
+        { n:10105, aff:105, u:"x", g:1011, t:"Réflexes Anti-Intox & Vérification d'Image",
+          q:"Cette photo ou vidéo choquante qui tourne en ligne est-elle vraie, hors contexte ou générée par IA ?",
+          i:"check-list guidée (ou image déposée localement pour inspection des détails)", o:"protocole en 4 réflexes simples (source primaire, date d'origine, incohérences visuelles, recherche inversée expliquée)",
+          p:"Crée un guide pratique de vérification d'information accessible à tous (notamment collégiens et seniors) enseignant la méthode SIFT (Stop, Investiguer la source, Chercher une meilleure couverture, Remonter à l'original)." },
+        { n:10106, aff:106, u:"x", g:1011, t:"L'Échelle de la Preuve Scientifique en 1 Écran",
+          q:"Pourquoi un témoignage isolé, un essai randomisé en double aveugle et une revue systématique n'ont-ils pas le même poids ?",
+          i:"pyramide interactive à 7 niveaux cliquables", o:"ce que chaque niveau permet de conclure (et ne permet pas encore), illustré par un exemple concret",
+          p:"Crée une pyramide interactive de la méthode scientifique 100 % locale expliquant simplement groupe placebo, double aveugle, reproductibilité et consensus scientifique." },
+        { n:10107, aff:107, u:"x", g:1011, t:"Labo des Graphiques Trompeurs",
+          q:"Comment un même tableau de chiffres peut-il raconter deux histoires opposées juste en coupant l'axe vertical ?",
+          i:"1 jeu de données + boutons de « trucage » (Couper l'axe Y à 95, Changer l'échelle, 3D déformée, Choisir la date de départ)", o:"comparaison côte à côte entre le graphique manipulé et le graphique honnête",
+          p:"Crée un atelier interactif de littératie graphique sur SVG 100 % local où l'utilisateur manipule lui-même les trucs classiques pour ne plus jamais s'y laisser prendre dans les médias ou les présentations." },
+        { n:10108, aff:108, u:"x", g:1011, t:"Boussole de Mise à Jour des Croyances (Bayes Simple)",
+          q:"De combien devrais-je réviser mon opinion quand un nouvel indice solide (ou faible) apparaît ?",
+          i:"niveau de confiance initial (%) + force de la nouvelle preuve en 1 tap", o:"nouvelle probabilité mise à jour visuellement sans équation effrayante + éloge de la nuance (« 70 % » au lieu de « 0 % ou 100 % »)",
+          p:"Crée une initiation intuitive à la pensée probabiliste (théorème de Bayes visuel par aires de carrés) 100 % locale, encourageant une pensée calibrée et ouverte aux preuves." },
+        { n:10109, aff:109, u:"x", g:1011, t:"Comprendre les Institutions Françaises & Européennes en Schémas",
+          q:"Qui décide vraiment entre Maire, Département, Région, Préfet, Assemblée, Sénat et Parlement européen ?",
+          i:"sujet concret en 1 tap (École, Routes, Transports, Impôts locaux, Lois, Santé, Environnement)", o:"schéma clair « Qui a la compétence ? » + parcours simple d'une loi de l'idée au Journal officiel",
+          p:"Crée un guide civique neutre, clair et 100 % local expliquant concrètement comment fonctionnent les compétences territoriales et le vote de la loi en France et dans l'Union européenne." },
+        { n:10110, aff:110, u:"x", g:1011, t:"Mini-Gym d'Esprit Critique (5 Minutes)",
+          q:"Saurais-tu repérer en 5 situations rapides le biais, le raccourci statistique ou la source fragile ?",
+          i:"1 tap « Lancer 5 cas pratiques »", o:"5 courts scénarios réalistes avec explication bienveillante et astuce mémorable après chaque réponse",
+          p:"Crée un entraînement ludique d'autodéfense intellectuelle 100 % hors-ligne (50+ micro-cas variés) sans ton moralisateur, idéal pour la curiosité personnelle ou les ateliers citoyens." },
+
+        // ── Culture · groupe 12 ──
+        { n:10111, aff:111, u:"x", g:1012, t:"« Comment Ça Marche Vraiment ? » (Objets du Quotidien)",
+          q:"Comment un GPS connaît-il ma position au mètre près, comment chauffe un micro-ondes ou comment vole un avion ?",
+          i:"objet choisi parmi 40 merveilles du quotidien (Frigo, Fibre optique, Écran tactile, Moteur électrique, Panneau solaire, Vaccin, Fermeture Éclair...)", o:"explication en 3 étapes illustrées par un schéma clair + 1 détail génial méconnu",
+          p:"Crée une encyclopédie illustrée en SVG du fonctionnement des technologies courantes 100 % locale, traduisant l'ingénierie en images simples et exactes." },
+        { n:10112, aff:112, u:"x", g:1012, t:"Les Grandes Inventions Nées par Hasard (Sérendipité)",
+          q:"Quel point commun entre la pénicilline, le Post-it, le four à micro-ondes, le Velcro et la tarte Tatin ?",
+          i:"1 tap « Tirer une heureuse erreur »", o:"histoire vraie en 90 secondes expliquant ce qui était cherché au départ et pourquoi l'observation attentive a tout changé",
+          p:"Crée un recueil vivant de 40+ histoires de sérendipité scientifique et technique 100 % local (lecture audio incluse) célébrant le droit à l'erreur curieuse." },
+        { n:10113, aff:113, u:"x", g:1012, t:"Estimations de Fermi (Calculer l'Impossible de Tête)",
+          q:"Combien y a-t-il d'accordeurs de piano à Paris, ou combien de litres d'eau coulent dans ma douche en une vie ?",
+          i:"défi choisi parmi 25 problèmes de Fermi + tes propres étapes d'estimation guidées", o:"multiplication automatique de tes hypothèses et comparaison avec l'ordre de grandeur réel",
+          p:"Crée un atelier de méthode de Fermi 100 % local qui apprend à décomposer n'importe quelle question vertigineuse en 4 petites estimations accessibles pour tomber étonnamment proche de la réalité." },
+        { n:10114, aff:114, u:"x", g:1012, t:"1 Savoir Étonnant par Jour (Pour le Plaisir)",
+          q:"Quelle petite découverte vraie (science, histoire, nature, culture) va illuminer ma pause café aujourd'hui ?",
+          i:"ouverture directe (1 carte par jour, zéro défilement infini)", o:"1 capsule courte de 60 secondes vérifiée, lisible ou écoutable, avec bouton « Archiver dans mes favoris »",
+          p:"Crée un distributeur calme de curiosité quotidienne 100 % local (365 capsules courtes multi-disciplines ou enrichies par thème) conçu pour apprendre sans jamais scroller une heure." },
+        { n:10115, aff:115, u:"x", g:1012, t:"Les Grandes Énigmes Non Résolues de la Science",
+          q:"Qu'est-ce que la science ne sait PAS encore expliquer aujourd'hui (conscience, sommeil, énergie noire, origine de la vie) ?",
+          i:"grand mystère choisi", o:"ce qu'on sait déjà, où se situe exactement le mur actuel et les 2 ou 3 grandes pistes explorées par les chercheurs",
+          p:"Crée un carnet d'humilité scientifique 100 % local montrant que la science est une aventure vivante pleine de questions ouvertes fascinantes." },
+        { n:10116, aff:116, u:"x", g:1012, t:"Histoire des Unités de Mesure (Mètre, Seconde, Degré)",
+          q:"Pourquoi une heure fait 60 minutes, un cercle 360 degrés, un mètre cette longueur précise et 0 °C le gel de l'eau ?",
+          i:"unité choisie (Temps, Longueur, Masse, Température, Octet, Décibel, Nœud marin)", o:"récit passionnant de son invention (Babyloniens, Révolution française, constante de la lumière) + repères concrets",
+          p:"Crée un guide culturel des mesures 100 % hors-ligne reliant histoire, astronomie et vie pratique derrière les unités que nous utilisons tous les jours." },
+        { n:10117, aff:117, u:"x", g:1012, t:"Le Musée des Inventions Oubliées & Utopies Techniques",
+          q:"À quoi ressemblaient la machine d'Anticythère, les tours à vent persanes, les véhicules solaires pionniers ou le Minitel ?",
+          i:"époque ou domaine (Antiquité, XIXe, Low-tech géniale, Futur imaginé autrefois)", o:"fiche illustrée d'une invention oubliée ou visionnaire + ce qui en reste d'utile aujourd'hui",
+          p:"Crée un cabinet d'ingénierie historique et low-tech 100 % local inspirant aussi bien les inventeurs du dimanche que les amateurs d'histoire des techniques." },
+        { n:10118, aff:118, u:"x", g:1012, t:"Mon Carnet de Questions Ouvertes (« Je Veux Comprendre »)",
+          q:"Où noter toutes ces questions fugaces qui me viennent sous la douche ou en balade pour les explorer plus tard ?",
+          i:"question dictée en 5 secondes au micro", o:"boîte personnelle de curiosités classée par thème en local + exploration en 1 tap avec Mistral BYOK quand tu as 5 minutes",
+          p:"Crée un carnet de curiosité personnel 100 % local (`localStorage` + export Markdown) qui capture les questions spontanées au fil de la journée et permet d'y répondre sereinement plus tard (avec résumé structuré Mistral ou liens encyclopédiques)." },
+        { n:10119, aff:119, u:"x", g:1012, t:"« Explique-Moi en 3 Niveaux » (10 Ans / Curieux / Expert)",
+          q:"Comment comprendre l'ordinateur quantique, la photosynthèse, l'inflation ou l'ARN messager exactement à mon niveau ?",
+          i:"sujet tapé ou choisi dans 50 grands sujets locaux + curseur 3 crans (Simple 10 ans / Curieux adulte / Approfondi)", o:"3 explications calibrées sur le même écran pour monter en compréhension marche par marche",
+          p:"Crée un vulgarisateur progressif à 3 étages combinant 50 grands thèmes pré-rédigés en local (fonctionnant hors-ligne) et une génération infinie à la demande via Mistral BYOK." },
+        { n:10120, aff:120, u:"x", g:1012, t:"Mon Passeport de Curiosité Annuel",
+          q:"Quels sujets, livres, documentaires, expos et découvertes m'ont nourri l'esprit cette année ?",
+          i:"ajout rapide en 10 secondes d'une découverte marquante (catégorie + 1 phrase retenue)", o:"mosaïque personnelle de ta curiosité de l'année + affiche bilan imprimable A4 en local",
+          p:"Crée un journal de culture personnelle 100 % souverain (`localStorage` + export JSON/imprimable) qui transforme tes découvertes éparses en une belle carte annuelle de tes explorations intellectuelles." },
       ];
 
       GROUPES.forEach((g) => { g.u = g.u || "d"; g.aff = g.aff || g.id; });
@@ -5548,7 +6073,7 @@
       let actif = "d";
       const sautsEl = document.getElementById("sauts");
       const groupesEl = document.getElementById("groupes");
-      const UNIV = ["d", "q", "i", "b", "r", "s", "c", "f", "j", "v"];
+      const UNIV = ["d", "q", "i", "b", "r", "s", "c", "f", "j", "v", "x"];
 
       for (const g of GROUPES) {
         const section = document.createElement("section");
@@ -5606,7 +6131,7 @@
           a.setAttribute("aria-label", "Famille " + g.aff + " : " + g.titre);
           sautsEl.appendChild(a);
         }
-        if (majHash) history.replaceState(null, "", u === "q" ? "#quotidien" : u === "i" ? "#informatique" : u === "b" ? "#bien-etre" : u === "r" ? "#bricolage" : u === "s" ? "#sport" : u === "c" ? "#creation" : u === "f" ? "#famille" : u === "j" ? "#jeux" : u === "v" ? "#voyages" : "#devinent");
+        if (majHash) history.replaceState(null, "", u === "q" ? "#quotidien" : u === "i" ? "#informatique" : u === "b" ? "#bien-etre" : u === "r" ? "#bricolage" : u === "s" ? "#sport" : u === "c" ? "#creation" : u === "f" ? "#famille" : u === "j" ? "#jeux" : u === "v" ? "#voyages" : u === "x" ? "#culture" : "#devinent");
       }
       for (const k of UNIV) {
         const t = document.getElementById("onglet-" + k);
@@ -5659,7 +6184,7 @@
       (function () {
         const h = location.hash.replace("#", "");
         const m = /^g(\d+)$/.exec(h);
-        const u = h === "quotidien" ? "q" : h === "informatique" ? "i" : h === "bien-etre" ? "b" : h === "bricolage" ? "r" : h === "sport" ? "s" : h === "creation" ? "c" : h === "famille" ? "f" : h === "jeux" ? "j" : h === "voyages" ? "v" : m ? (GROUPES.find((g) => g.id === Number(m[1])) || { u: "d" }).u : "d";
+        const u = h === "quotidien" ? "q" : h === "informatique" ? "i" : h === "bien-etre" ? "b" : h === "bricolage" ? "r" : h === "sport" ? "s" : h === "creation" ? "c" : h === "famille" ? "f" : h === "jeux" ? "j" : h === "voyages" ? "v" : h === "culture" ? "x" : m ? (GROUPES.find((g) => g.id === Number(m[1])) || { u: "d" }).u : "d";
         ouvrirOnglet(u, false);
         if (m) { const el = document.getElementById(h); if (el) setTimeout(() => el.scrollIntoView(), 50); }
       })();
