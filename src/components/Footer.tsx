@@ -103,10 +103,10 @@ export const Footer: React.FC<FooterProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"
-                  title="840 idées d'applications — construire son prompt de projet"
+                  title="960 idées d'applications — construire son prompt de projet"
                 >
                   <Lightbulb className="w-3.5 h-3.5 text-amber-400" />
-                  <span>840 idées d'applications</span>
+                  <span>960 idées d'applications</span>
                 </a>
               </li>
               <li>
