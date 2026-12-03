@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>1440 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
-    <meta name="description" content="1440 idées d'applications utiles : 120 qui devinent, 120 pour le quotidien, 120 informatique, 120 bien-être, 120 bricolage, 120 sport, 120 création et arts, 120 famille et école, 120 jeux et soirées, 120 voyages et vacances, 120 culture et sciences, 120 écologie et vie citoyenne au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
+    <title>1 440 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
+    <meta name="description" content="1 440 idées d'applications utiles, réparties en 12 univers : applications qui devinent, quotidien, informatique, bien-être, bricolage, sport, création, famille, jeux, voyages, culture et écologie. Copiez le prompt d'une idée ou façonnez-le sur L'Établi à Prompts." />
     <link rel="canonical" href="https://alphabette.fr/50-idees-logiciels-decouverte.html" />
     <style>
       :root {
@@ -54,6 +54,7 @@
       h1 { font-size: clamp(1.6rem, 4vw, 2.15rem); margin: 0 0 .5rem; line-height: 1.25; }
       h1 em { color: var(--sang); font-style: normal; }
       [hidden] { display: none !important; }
+      .sous-u b { color: var(--texte); }
       .sous-u { margin: -.4rem 0 1rem; font-weight: 800; color: var(--sang); font-size: 1.05rem; }
       .onglets { display: grid; grid-template-columns: repeat(12, 1fr); gap: .6rem; margin: 0 0 1.4rem; }
       .onglets .onglet { grid-column: span 3; }
@@ -66,14 +67,12 @@
       .onglet:focus-visible { outline: 3px solid var(--sang); outline-offset: 2px; }
       .onglet[aria-selected="true"] { background: var(--sang); border-color: var(--sang); color: var(--sur-sang); }
       .onglet-nom { font-weight: 800; font-size: .98rem; line-height: 1.25; }
-      .onglet-meta { font-size: .78rem; font-weight: 600; }
-      .onglet-meta b { font-weight: 800; }
       @media (max-width: 700px) {
         .onglets { grid-template-columns: 1fr; gap: .4rem; }
         .onglets .onglet, .onglets .onglet:nth-child(n+4) { grid-column: auto; }
-        .onglet { min-height: 56px; padding: .45rem .8rem; flex-direction: row; align-items: center; justify-content: space-between; gap: .6rem; }
-        .onglet-nom { font-size: .9rem; }
-        .onglet-meta { font-size: .72rem; text-align: right; flex-shrink: 0; }
+        .onglet { min-height: 52px; padding: .45rem .9rem; flex-direction: row; align-items: center; justify-content: space-between; gap: .6rem; }
+        .onglet-nom { font-size: .92rem; }
+        .onglet::after { content: "›"; font-size: 1.4rem; font-weight: 700; line-height: 1; flex-shrink: 0; opacity: .75; }
       }
       .sous { color: var(--gris); margin: 0 0 1.4rem; max-width: 62ch; }
       .principe {
@@ -295,11 +294,11 @@
     </style>
   </head>
   <body>
-    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="1440 idées" data-accent="#7a2e22"></script>
+    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="1 440 idées" data-accent="#7a2e22"></script>
     <div class="page">
       <div class="marque"><span>◉</span> ALPHABETTE · atelier d'idées</div>
-      <h1>1440 idées d'applications <em>utiles</em></h1>
-      <p class="sous-u">120 qui devinent · 120 quotidien · 120 informatique · 120 bien-être · 120 bricolage · 120 sport · 120 création &amp; arts · 120 famille &amp; école · 120 jeux &amp; soirées · 120 voyages &amp; vacances · 120 culture &amp; sciences · 120 écologie &amp; citoyenneté</p>
+      <h1>1 440 idées d'applications <em>utiles</em></h1>
+      <p class="sous-u"><b>12 univers à explorer :</b> <span>Applications qui devinent · Du quotidien · Informatique · Bien-être · Bricolage · Sport · Création &amp; arts · Famille &amp; école · Jeux &amp; soirées · Voyages &amp; vacances · Culture &amp; sciences · Écologie &amp; citoyenneté</span></p>
       <p class="sous">
         Chaque carte est une question : copiez son prompt tel quel, ou passez-la sur L'Établi pour le façonner.
         Vous pouvez changer d'onglet et mélanger les douze univers : L'Établi travaille sur une idée à la fois.
@@ -314,52 +313,40 @@
 
       <div class="onglets" role="tablist" aria-label="Choisir l'univers d'idées">
         <button type="button" class="onglet" role="tab" id="onglet-d" aria-controls="panneau" aria-selected="true">
-          <span class="onglet-nom">Les applications qui devinent</span>
-          <span class="onglet-meta">120 idées · 12 familles</span>
+          <span class="onglet-nom">Applications qui devinent</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-q" aria-controls="panneau" aria-selected="false" tabindex="-1">
-          <span class="onglet-nom">Les applications qui aident dans le quotidien</span>
-          <span class="onglet-meta">120 idées · 12 familles</span>
+          <span class="onglet-nom">Du quotidien</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-i" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Informatique, numérique &amp; outils tech</span>
-          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-b" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Bien-être, sérénité &amp; équilibre</span>
-          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-r" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Bricolage, travaux &amp; réparation</span>
-          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-s" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Sport, mouvement &amp; plaisir du jeu</span>
-          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-c" aria-controls="panneau" aria-selected="false" tabindex="-1">
-          <span class="onglet-nom">Création, Arts, Photo &amp; Musique</span>
-          <span class="onglet-meta">120 idées · 12 familles</span>
+          <span class="onglet-nom">Création, arts, photo &amp; musique</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-f" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Famille, enfants &amp; école</span>
-          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-j" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Jeux, soirées &amp; fêtes entre amis</span>
-          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-v" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Voyages, vacances &amp; road-trips</span>
-          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-x" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Culture, sciences &amp; curiosité</span>
-          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-e" aria-controls="panneau" aria-selected="false" tabindex="-1">
-          <span class="onglet-nom">Écologie pratique, énergie &amp; vie citoyenne</span>
-          <span class="onglet-meta">120 idées · 12 familles</span>
+          <span class="onglet-nom">Écologie, énergie &amp; vie citoyenne</span>
         </button>
       </div>
 
