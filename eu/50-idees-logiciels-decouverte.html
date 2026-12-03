@@ -9,20 +9,36 @@
     <link rel="canonical" href="https://alphabette.fr/50-idees-logiciels-decouverte.html" />
     <style>
       :root {
-        --nuit: #0a1226;
-        --nuit2: #101c3a;
-        --nuit3: #0c1730;
-        --or: #f5b301;
-        --texte: #e2e8f0;
-        --gris: #94a3b8;
-        --bord: #22304f;
+        --nuit: #f4e8cf;      /* fond parchemin */
+        --nuit2: #efe0c2;     /* carte */
+        --nuit3: #f9f1df;     /* carte d'idée */
+        --carte-survol: #f2e6cb;
+        --carte-sel: #ecd9b4;
+        --puce: #efe0c2;
+        --or: #b08d3c;        /* laiton : décor seulement */
+        --sang: #7a2e22;      /* texte, liens et boutons : sanguine */
+        --sur-sang: #fff8ea;
+        --texte: #2c1a0e;
+        --gris: #4a2e1b;
+        --bord: #9c7b55;
+        --bord-fort: #7d6240;
+        --barre-fond: rgba(244, 232, 207, .95);
+        --halo: rgba(176, 141, 60, .16);
+        --ok: #166534;
+      }
+      html[data-ab-theme="nuit"] {
+        --nuit: #20140b; --nuit2: #2c1d11; --nuit3: #261910;
+        --carte-survol: #33220f; --carte-sel: #3a2814; --puce: #33220f;
+        --or: #d9b45e; --sang: #f0b8a8; --sur-sang: #20140b;
+        --texte: #f4e8cf; --gris: #e6d3ae; --bord: #7d6240; --bord-fort: #a68656;
+        --barre-fond: rgba(32, 20, 11, .95); --halo: rgba(217, 180, 94, .12); --ok: #86efac;
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
       body {
         margin: 0;
         background:
-          radial-gradient(900px 420px at 15% -10%, rgba(245, 179, 1, .09), transparent 60%),
+          radial-gradient(900px 420px at 15% -10%, var(--halo), transparent 60%),
           var(--nuit);
         color: var(--texte);
         font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -35,9 +51,9 @@
         font-weight: 800; letter-spacing: .18em; font-size: .76rem; color: var(--gris);
         text-transform: uppercase; margin-bottom: .5rem;
       }
-      .marque span { color: var(--or); font-size: 1.1rem; }
+      .marque span { color: var(--sang); font-size: 1.1rem; }
       h1 { font-size: clamp(1.6rem, 4vw, 2.15rem); margin: 0 0 .5rem; line-height: 1.25; }
-      h1 em { color: var(--or); font-style: normal; }
+      h1 em { color: var(--sang); font-style: normal; }
       .sous { color: var(--gris); margin: 0 0 1.4rem; max-width: 62ch; }
       .principe {
         display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -45,9 +61,9 @@
       }
       .principe div {
         border: 1px solid var(--bord); background: var(--nuit2);
-        border-radius: 12px; padding: .75rem .9rem; font-size: .85rem; color: #cbd5e1;
+        border-radius: 12px; padding: .75rem .9rem; font-size: .85rem; color: var(--gris);
       }
-      .principe strong { color: var(--or); display: block; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
+      .principe strong { color: var(--sang); display: block; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
 
       .page { font-size: calc(1rem * var(--ab-zoom, 1)); }
       .sauts { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 2rem; }
@@ -56,9 +72,9 @@
         border: 1px solid var(--bord); background: var(--nuit2); color: var(--texte);
         border-radius: 999px; font-size: .82rem; font-weight: 700; text-decoration: none;
       }
-      .sauts a b { color: var(--or); font-size: .74rem; }
-      .sauts a:hover { border-color: var(--or); }
-      .sauts a:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+      .sauts a b { color: var(--sang); font-size: .74rem; }
+      .sauts a:hover { border-color: var(--sang); }
+      .sauts a:focus-visible { outline: 3px solid var(--sang); outline-offset: 2px; }
       @media (max-width: 520px) { .sauts a { flex: 1 1 calc(33.33% - .45rem); justify-content: center; padding: 0 .4rem; } .sauts a span { display: none; } }
       @media (prefers-reduced-motion: reduce), (update: slow) { html { scroll-behavior: auto; } .carte { transition: none; } }
       html[data-ab-simple] { scroll-behavior: auto; }
@@ -69,7 +85,7 @@
       .groupe-tete h2 { font-size: 1.12rem; margin: 0; }
       .badge-g {
         font-size: .72rem; font-weight: 900; letter-spacing: .1em;
-        color: var(--nuit); background: var(--or); border-radius: 999px;
+        color: var(--sur-sang); background: var(--sang); border-radius: 999px;
         padding: .16rem .55rem;
       }
       .groupe-desc { color: var(--gris); font-size: .88rem; margin: 0 0 .9rem; }
@@ -78,7 +94,7 @@
         font: inherit; font-size: .78rem; font-weight: 700; padding: 0 .9rem; min-height: 48px;
         border-radius: 999px; cursor: pointer;
       }
-      .tout:hover { border-color: var(--or); color: var(--or); }
+      .tout:hover { border-color: var(--sang); color: var(--sang); }
 
       .cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: .7rem; }
       .carte {
@@ -87,52 +103,53 @@
         padding: .85rem .95rem .8rem 2.6rem; color: inherit; font: inherit;
         cursor: pointer; transition: border-color .15s, background .15s, transform .15s;
       }
-      .carte:hover { border-color: #3a4d78; background: #101c38; }
-      .carte:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+      .carte:hover { border-color: var(--sang); background: var(--carte-survol); }
+      .carte:focus-visible { outline: 3px solid var(--sang); outline-offset: 2px; }
       .carte .case {
         position: absolute; left: .85rem; top: .95rem;
         width: 1.15rem; height: 1.15rem; border-radius: 6px;
-        border: 1.5px solid #3c4d74; display: grid; place-items: center;
-        font-size: .7rem; font-weight: 900; color: var(--nuit);
+        border: 1.5px solid var(--bord-fort); display: grid; place-items: center;
+        font-size: .7rem; font-weight: 900; color: var(--sur-sang);
       }
       .carte .num {
         position: absolute; right: .8rem; top: .9rem;
-        font-size: .7rem; font-weight: 800; color: #a5b6d8; letter-spacing: .05em;
+        font-size: .7rem; font-weight: 800; color: var(--gris); letter-spacing: .05em;
       }
       .carte .titre { font-weight: 800; font-size: .94rem; display: block; margin-bottom: .12rem; }
-      .carte .question { display: block; color: #c3d0e8; font-size: .82rem; font-style: italic; }
+      .carte .question { display: block; color: var(--gris); font-size: .82rem; font-style: italic; }
       .carte .chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .55rem; }
       .carte .chips span {
-        font-size: .72rem; color: #c3d0e8; background: #16233f; border: 1px solid #223050;
+        font-size: .72rem; color: var(--gris); background: var(--puce); border: 1px solid var(--bord);
         border-radius: 999px; padding: .1rem .45rem; font-style: normal;
       }
       .carte[aria-checked="true"] {
-        border-color: var(--or); background: #1a2440;
-        box-shadow: 0 0 0 1px rgba(245, 179, 1, .35), 0 8px 24px -18px var(--or);
+        border-color: var(--sang); background: var(--carte-sel);
+        box-shadow: 0 0 0 1px var(--sang), 0 8px 24px -18px var(--sang);
       }
-      .carte[aria-checked="true"] .case { background: var(--or); border-color: var(--or); }
-      .carte[aria-checked="true"] .num { color: var(--or); }
+      .carte[aria-checked="true"] .case { background: var(--sang); border-color: var(--sang); }
+      .carte[aria-checked="true"] .num { color: var(--sang); }
       .barre { padding-bottom: calc(.7rem + env(safe-area-inset-bottom, 0px)); }
 
       .barre {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-        background: rgba(10, 18, 38, .93); backdrop-filter: blur(10px);
+        background: var(--barre-fond); backdrop-filter: blur(10px);
         border-top: 1px solid var(--bord);
         padding: .7rem 1.25rem; display: none; align-items: center; gap: .9rem; justify-content: center;
         flex-wrap: wrap;
       }
       .barre.visible { display: flex; }
       .barre .compte { font-size: .85rem; color: var(--gris); }
-      .barre .compte b { color: var(--or); font-size: 1rem; }
+      .barre .compte b { color: var(--sang); font-size: 1rem; }
       .bouton {
         font: inherit; font-weight: 800; cursor: pointer;
-        background: var(--or); color: var(--nuit); border: 0;
+        background: var(--sang); color: var(--sur-sang); border: 0;
         padding: .55rem 1.05rem; border-radius: 10px; min-height: 48px;
       }
       .bouton:hover { filter: brightness(1.08); }
       .bouton.ghost { background: none; color: var(--gris); border: 1px solid var(--bord); }
-      .bouton.ghost:hover { color: var(--texte); border-color: #3a4d78; }
-      .bouton.fait { background: #16a34a; color: #fff; }
+      .bouton.ghost:hover { color: var(--texte); border-color: var(--sang); }
+      .bouton.fait { background: var(--ok); color: var(--sur-sang); }
+      html[data-ab-theme="nuit"] .bouton.fait { color: #20140b; }
 
       dialog {
         border: 1px solid var(--bord); background: var(--nuit2); color: var(--texte);
@@ -148,15 +165,15 @@
       #prompt {
         margin: 0; padding: 1.1rem; white-space: pre-wrap; word-break: break-word;
         font-family: "Cascadia Code", Consolas, monospace; font-size: .8rem;
-        color: #dbe4f0; max-height: 56vh; overflow: auto;
+        color: var(--texte); max-height: 56vh; overflow: auto;
       }
       .dlg-pied { display: flex; gap: .6rem; justify-content: flex-end; padding: .8rem 1.1rem; border-top: 1px solid var(--bord); }
       .rien { color: var(--gris); font-size: .8rem; text-align: center; margin-top: 2.5rem; }
-      .rien a { color: var(--or); }
+      .rien a { color: var(--sang); }
     </style>
   </head>
   <body>
-    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="120 idées" data-accent="#92400e"></script>
+    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="120 idées" data-accent="#7a2e22"></script>
     <div class="page">
       <div class="marque"><span>◉</span> ALPHABETTE · atelier d'idées</div>
       <h1>120 logiciels qui <em>devinent</em> au lieu de demander</h1>
