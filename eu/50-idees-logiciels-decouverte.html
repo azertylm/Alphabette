@@ -4,8 +4,8 @@
     <script src="/labo/capteur.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>360 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
-    <meta name="description" content="360 idées d'applications utiles : 120 qui devinent, 120 pour le quotidien, 120 informatique et numérique au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
+    <title>480 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
+    <meta name="description" content="480 idées d'applications utiles : 120 qui devinent, 120 pour le quotidien, 120 informatique, 120 bien-être au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
     <link rel="canonical" href="https://alphabette.fr/50-idees-logiciels-decouverte.html" />
     <style>
       :root {
@@ -56,7 +56,7 @@
       h1 em { color: var(--sang); font-style: normal; }
       [hidden] { display: none !important; }
       .sous-u { margin: -.4rem 0 1rem; font-weight: 800; color: var(--sang); font-size: 1.05rem; }
-      .onglets { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: 0 0 1.4rem; }
+      .onglets { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; margin: 0 0 1.4rem; }
       .onglet {
         font: inherit; text-align: left; cursor: pointer; min-height: 64px; padding: .7rem .9rem;
         display: flex; flex-direction: column; gap: .2rem; border-radius: 14px;
@@ -193,14 +193,14 @@
     </style>
   </head>
   <body>
-    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="360 idées" data-accent="#7a2e22"></script>
+    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="480 idées" data-accent="#7a2e22"></script>
     <div class="page">
       <div class="marque"><span>◉</span> ALPHABETTE · atelier d'idées</div>
-      <h1>360 idées d'applications <em>utiles</em></h1>
-      <p class="sous-u">120 qui devinent · 120 pour le quotidien · 120 informatique &amp; numérique</p>
+      <h1>480 idées d'applications <em>utiles</em></h1>
+      <p class="sous-u">120 qui devinent · 120 quotidien · 120 informatique · 120 bien-être</p>
       <p class="sous">
         Chaque carte est une question : cliquez sur celles qui vous parlent. Vous pouvez changer d'onglet sans perdre
-        votre sélection, et mélanger les trois univers. Le prompt de projet se construit tout seul, en bas.
+        votre sélection, et mélanger les quatre univers. Le prompt de projet se construit tout seul, en bas.
       </p>
 
       <div class="onglets" role="tablist" aria-label="Choisir l'univers d'idées">
@@ -216,6 +216,10 @@
           <span class="onglet-nom">Informatique, numérique &amp; outils tech</span>
           <span class="onglet-meta">120 idées · 12 familles <b id="cpt-i"></b></span>
         </button>
+        <button type="button" class="onglet" role="tab" id="onglet-b" aria-controls="panneau" aria-selected="false" tabindex="-1">
+          <span class="onglet-nom">Bien-être, sérénité &amp; équilibre</span>
+          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-b"></b></span>
+        </button>
       </div>
 
       <div id="panneau" role="tabpanel" aria-labelledby="onglet-d">
@@ -229,6 +233,11 @@
         <div><strong>Sans jargon</strong> Chaque outil explique simplement, étape par étape.</div>
         <div><strong>Sans abonnement caché</strong> Zéro pub, zéro compte, zéro traceur.</div>
       </div>
+      <div class="principe" id="intro-b" hidden>
+        <div><strong>Doux, sans culpabilité</strong> Aucun score, aucune pression : on avance à son rythme.</div>
+        <div><strong>Privé par défaut</strong> Tout reste sur l'appareil, sans compte, sans pub, sans traceur.</div>
+        <div><strong>Un appui, pas un soignant</strong> Ces outils ne remplacent pas un suivi médical ou psychologique.</div>
+      </div>
       <div class="principe" id="intro-q" hidden>
         <div><strong>Utile tout de suite</strong> Un geste du quotidien, une réponse claire et pratique.</div>
         <div><strong>Chez vous, sans compte</strong> Les données restent sur l'appareil, sans cloud imposé.</div>
@@ -241,7 +250,7 @@
       </div>
 
       <p class="rien">
-        <span id="resume">360 idées, 3 univers, 36 familles.</span> Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
+        <span id="resume">480 idées, 4 univers, 48 familles.</span> Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
         Aperçu de la base commune : <a href="http://localhost:3000/base">localhost:3000/base</a>
       </p>
     </div>
@@ -349,6 +358,18 @@
         { id: 210, aff: 10, u: "i", titre: "Matériel, montage PC & stockage", desc: "Bien choisir, entretenir, comparer et rentabiliser son équipement informatique." },
         { id: 211, aff: 11, u: "i", titre: "E-mails, communication & organisation numérique", desc: "Garder sa boîte mail légère, ses notes claires et ses journées numériques sous contrôle." },
         { id: 212, aff: 12, u: "i", titre: "Indépendants, assos & petits commerces en ligne", desc: "Des outils numériques concrets et sans abonnement caché pour travailler, facturer et se faire connaître." },
+        { id: 301, aff: 1, u: "b", titre: "Respiration, souffle & relâchement immédiat", desc: "Réguler son système nerveux en quelques cycles de souffle, les yeux ouverts ou fermés." },
+        { id: 302, aff: 2, u: "b", titre: "Sommeil, repos & nuits apaisées", desc: "Retrouver des nuits réparatrices sans montre connectée anxiogène ni score culpabilisant." },
+        { id: 303, aff: 3, u: "b", titre: "Gestion du stress, anxiété & émotions", desc: "Accueillir ce qui traverse l'esprit, faire redescendre la pression et retrouver du recul." },
+        { id: 304, aff: 4, u: "b", titre: "Corps en mouvement, souplesse & posture", desc: "Remettre le corps en mouvement avec douceur, sans performance ni salle de sport." },
+        { id: 305, aff: 5, u: "b", titre: "Alimentation sereine, plaisir & hydratation", desc: "Manger avec plaisir, écoute de soi et simplicité, sans régime restrictif ni comptage obsessif." },
+        { id: 306, aff: 6, u: "b", titre: "Pleine conscience, silence & reconnexion aux sens", desc: "Ralentir vraiment, réveiller les cinq sens et retrouver de l'espace mental." },
+        { id: 307, aff: 7, u: "b", titre: "Nature, lumière & rythme biologique", desc: "S'accorder au soleil, aux saisons et au plein air pour recharger naturellement ses batteries." },
+        { id: 308, aff: 8, u: "b", titre: "Énergie mentale, clarté & prévention du burn-out", desc: "Protéger sa bande passante mentale, faire moins mais mieux et sentir venir l'épuisement à temps." },
+        { id: 309, aff: 9, u: "b", titre: "Hygiène numérique & repos des écrans", desc: "Retrouver la maîtrise de son attention et de son téléphone sans vivre dans une grotte." },
+        { id: 310, aff: 10, u: "b", titre: "Confiance, estime de soi & journal intime", desc: "Nourrir un dialogue intérieur plus juste, célébrer les vrais progrès et mieux se connaître." },
+        { id: 311, aff: 11, u: "b", titre: "Relations saines, limites & écoute de soi", desc: "Dire non avec respect, désamorcer les tensions et nourrir des liens authentiques." },
+        { id: 312, aff: 12, u: "b", titre: "Rituels doux, créativité apaisante & joie quotidienne", desc: "Se ressourcer par le jeu calme, la création libre, la musique et les plaisirs simples." },
       ];
 
       const IDEES = [
@@ -1863,6 +1884,510 @@
           q:"Qu'est-ce qui manque sur mon site pour que mes visiteurs m'appellent ou me trouvent facilement ?",
           i:"auto-audit guidé en 10 questions visuelles (ou capture d'écran de sa page d'accueil)", o:"note de clarté + les 3 corrections prioritaires à faire en premier",
           p:"Crée un auditeur pragmatique de site vitrine : vérifie ce qui compte vraiment pour un client (activité comprise en 5 secondes, téléphone/adresse visibles sur mobile, horaires clairs, lisibilité contraste, mentions légales) par capture (Mistral Vision) ou check-list locale, et livre un plan d'action en 3 priorités." },
+
+        // ── Bien-être · groupe 1 ──
+        { n:3001, aff:1, u:"b", g:301, t:"Cohérence Cardiaque 365",
+          q:"Comment apaiser mon rythme cardiaque en 5 minutes chrono, 3 fois par jour ?",
+          i:"1 tap « Démarrer 5 min » (rythme 5s / 5s)", o:"guide visuel lent et/ou bip doux Web Audio pour 30 respirations parfaites",
+          p:"Crée un guide de cohérence cardiaque 100 % autonome (Web Audio API + repère visuel fluide respectant le Mode calme) calé sur 6 respirations/minute pendant 5 minutes, avec mode yeux fermés (son doux inspire/expire) et compteur discret des séances du jour en `localStorage`." },
+        { n:3002, aff:2, u:"b", g:301, t:"Respiration Carrée Anti-Trac",
+          q:"Comment garder mon calme juste avant une prise de parole ou un rendez-vous tendu ?",
+          i:"durée en 1 tap (1, 2 ou 3 minutes)", o:"cycle 4-4-4-4 guidé sans texte parasite, prêt à utiliser discrètement",
+          p:"Crée un minuteur de respiration carrée (4s inspirer, 4s retenir, 4s expirer, 4s pause) ajustable de 3 à 5 secondes selon le confort pulmonaire, avec vibration douce optionnelle sur mobile et guidage vocal chuchoté." },
+        { n:3003, aff:3, u:"b", g:301, t:"Le Double Soupir Physiologique",
+          q:"Quel est le geste respiratoire le plus rapide pour casser un pic de stress en 30 secondes ?",
+          i:"1 tap « Calmer maintenant »", o:"5 cycles de double inspiration nasale suivie d'une longue expiration relâchée",
+          p:"Crée un bouton d'urgence calme basé sur le soupir physiologique (deux courtes inspirations successives par le nez, une longue expiration lente par la bouche) guidé visuellement et vocalement sur 5 répétitions, utilisable instantanément sans menu." },
+        { n:3004, aff:4, u:"b", g:301, t:"Expiration Longue 4-7-8",
+          q:"Comment ralentir mon corps le soir quand les pensées tournent en boucle ?",
+          i:"1 tap sur le mode Soir (écran Onyx tamisé)", o:"4 à 8 cycles doux (4s inspire, 7s pause, 8s expire) avec extinction visuelle douce",
+          p:"Crée un guide de respiration 4-7-8 pensé pour le coucher : écran sombre très peu lumineux, rythme adaptable si 7s de rétention paraît trop long (variante douce 3-4-6), et fin de séance silencieuse sans alarme brusque." },
+        { n:3005, aff:5, u:"b", g:301, t:"Relâchement Musculaire Progressif (Jacobson)",
+          q:"Comment dénouer mes épaules, ma mâchoire et mon dos crispés sans massage ?",
+          i:"durée (5 ou 10 min) + position (Assis / Allongé)", o:"séance guidée à la voix contracte/relâche zone par zone (visage, nuque, mains, ventre, jambes)",
+          p:"Crée une séance audio guidée de relaxation musculaire progressive (`speechSynthesis` + scripts locaux vérifiés + variantes Mistral) qui fait alterner 5 secondes de tension douce et 10 secondes de relâchement profond sur chaque groupe musculaire." },
+        { n:3006, aff:6, u:"b", g:301, t:"Alerte Mâchoire & Épaules Crispées",
+          q:"Et si un petit rappel doux me faisait décrocher les dents et baisser les épaules ?",
+          i:"1 tap « Micro-check corporel »", o:"4 relâchements express en 20 secondes (front, mâchoire, épaules, mains)",
+          p:"Crée un micro-rituel de 20 secondes contre les tensions invisibles devant écran : 4 cartes ultra-lisibles (décoller la langue du palais, abaisser les épaules, ouvrir les mains, regarder au loin) avec suivi local de l'état de tension avant/après." },
+        { n:3007, aff:7, u:"b", g:301, t:"Souffle de Transition (Fin de Travail)",
+          q:"Comment couper vraiment entre ma journée de travail et ma soirée personnelle ?",
+          i:"1 tap « Fermer la journée »", o:"rituel guidé de 3 minutes (clôture mentale + 10 souffles profonds + 1 intention de soirée)",
+          p:"Crée un sas de décompression fin de journée : 1 phrase pour déposer ce qui attendra demain (sauvegardée localement pour le lendemain matin), 2 minutes de respiration lente et une carte calme signalant le vrai début du temps libre." },
+        { n:3008, aff:8, u:"b", g:301, t:"Respiration Ventrale pour Débutants",
+          q:"Comment réapprendre à respirer par le ventre plutôt que par le haut du thorax ?",
+          i:"1 tap « Apprendre en 3 minutes »", o:"guidage pas à pas main sur le ventre / main sur la poitrine + cadence lente",
+          p:"Crée un mini-cours interactif et vocal de respiration diaphragmatique accessible à tous (y compris seniors et débutants) avec tempo réglable et explication simple des sensations à repérer sans forcer." },
+        { n:3009, aff:9, u:"b", g:301, t:"Mini-Scan Corporel de 3 Minutes",
+          q:"Comment reprendre contact avec mon corps quand je suis 100 % dans ma tête ?",
+          i:"1 tap (Debout / Assis / Allongé)", o:"balayage vocal calme des pieds jusqu'au sommet du crâne sans jugement",
+          p:"Crée un générateur de balayages corporels courts (3, 5 ou 10 minutes) lus d'une voix lente avec de vraies pauses silencieuses entre les consignes, personnalisés selon le moment de la journée (matin, pause midi, soir)." },
+        { n:3010, aff:10, u:"b", g:301, t:"Souffle Énergisant du Coup de Barre",
+          q:"Comment retrouver un coup de frais à 15h sans reprendre un troisième café ?",
+          i:"1 tap « Réveil doux 2 min »", o:"1 minute de respiration rythmée tonique + 1 étirement d'ouverture thoracique + 1 verre d'eau",
+          p:"Crée un rituel de relance d'après-midi naturel : associe une respiration dynamisante douce et sûre, une ouverture des épaules debout et un rappel hydratation, avec chrono vocal et zéro jargon." },
+
+        // ── Bien-être · groupe 2 ──
+        { n:3011, aff:11, u:"b", g:302, t:"Journal Doux du Sommeil",
+          q:"Qu'est-ce qui m'aide vraiment à mieux dormir d'une semaine à l'autre ?",
+          i:"3 taps au réveil (Énergie, Heure coucher, Facteur clé : café tardif, sport, écran)", o:"vue claire sur 14 jours révélant tes 2 meilleurs alliés du sommeil en local",
+          p:"Crée un agenda du sommeil minimaliste 100 % privé (sans score stressant sur 100) qui corrèle localement tes horaires, réveils nocturnes et petites habitudes du soir pour faire ressortir simplement ce qui t'aide le plus, avec export imprimable pour un médecin du sommeil si besoin." },
+        { n:3012, aff:12, u:"b", g:302, t:"Minuteur de Sieste Parfaite (10 / 20 / 90 min)",
+          q:"Combien de temps faire la sieste pour me réveiller frais et pas groggy ?",
+          i:"1 tap sur le type de sieste (Flash 10 min, Récup 20 min, Cycle complet 90 min) + temps d'endormissement estimé", o:"réveil sonore progressif très doux (carillon Web Audio) au moment exact",
+          p:"Crée un minuteur de sieste intelligent qui ajoute automatiquement ton délai moyen d'endormissement (ex. +7 min), propose un fond sonore calme optionnel et te réveille avec un carillon montant tout en douceur." },
+        { n:3013, aff:13, u:"b", g:302, t:"Vide-Tête de Minuit (Insomnie)",
+          q:"Comment sortir de mon crâne tout ce qui m'empêche de dormir à 2h du matin ?",
+          i:"pensées dictées à voix basse ou tapées en mode Onyx ultra-sombre", o:"pensées rangées en sécurité dans « À voir demain à 9h » + écran noir apaisant",
+          p:"Crée un carnet de nuit conçu pour ne pas réveiller les yeux (fond noir profond, texte ambre doux haute lisibilité) : on dépose en 20 secondes ses soucis nocturnes dans un coffre daté « Demain matin », puis l'app lance 5 cycles de respiration lente." },
+        { n:3014, aff:14, u:"b", g:302, t:"Calculateur de Fenêtre Caféine & Thé",
+          q:"À quelle heure boire mon dernier café ou thé pour ne pas abîmer mon sommeil profond ?",
+          i:"heure de coucher habituelle + sensibilité en 1 tap", o:"heure limite personnalisée + courbe simple de demi-vie de la caféine restante le soir",
+          p:"Crée un calculateur visuel de caféine (café, expresso, thé vert/noir, maté, cola, chocolat noir) basé sur la demi-vie moyenne (~5–6 h) : montre combien de mg restent actifs au moment de se coucher et suggère une boisson douce de remplacement." },
+        { n:3015, aff:15, u:"b", g:302, t:"Routine du Soir en 3 Étapes",
+          q:"Comment préparer une vraie piste d'atterrissage de 30 minutes avant de dormir ?",
+          i:"heure de coucher souhaitée", o:"3 repères doux (T-45 min lumière douce, T-20 min calme, T-5 min respiration) cochables sans pression",
+          p:"Crée un constructeur de rituel du soir sur mesure et local : l'utilisateur choisit ses 3 gestes apaisants préférés (tisane, lecture, étirement, douche tiède, journal) et suit une feuille de route calme en mode Onyx." },
+        { n:3016, aff:16, u:"b", g:302, t:"Ambiances Sonores de Nuit (100 % Local)",
+          q:"Quel bruit de fond naturel peut masquer les bruits de rue ou d'immeuble sans pub YouTube ?",
+          i:"mixeur simple 4 curseurs (Pluie douce, Vent marin, Bruit brun, Feu de cheminée) + minuterie d'arrêt", o:"paysage sonore synthétisé localement en Web Audio API avec fondu d'extinction progressif",
+          p:"Crée un générateur de paysages sonores apaisants 100 % navigateur (Web Audio API, zéro fichier lourd, zéro coupure publicitaire) combinant bruit brun/rose, pluie douce, vagues lentes et minuterie fade-out (15, 30, 60 min)." },
+        { n:3017, aff:17, u:"b", g:302, t:"Réveil en Douceur (Plan Matinal)",
+          q:"Comment éviter le réveil brutal en mode panique et démarrer calmement ?",
+          i:"heure de lever + 15 minutes disponibles", o:"3 gestes progressifs (lumière naturelle, eau, mouvement lent) sans regarder les actus",
+          p:"Crée un compagnon de réveil lent qui remplace l'ouverture réflexe des mails/réseaux par une carte matinale apaisante en 3 étapes progressives, adaptable aux matins pressés (5 min) comme aux dimanches (20 min)." },
+        { n:3018, aff:18, u:"b", g:302, t:"Recaler son Sommeil en Douceur",
+          q:"Comment retrouver des horaires normaux après un décalage horaire, des vacances ou un rythme décalé ?",
+          i:"heure actuelle de coucher + heure cible souhaitée", o:"plan progressif sur 5 à 7 jours (décalage de 20–30 min/jour + exposition lumière du matin)",
+          p:"Crée un planificateur de recalage circadien réaliste : calcule les paliers progressifs jour par jour (horaires de lumière, repas du soir et coucher) sans méthode brutale impossible à tenir." },
+        { n:3019, aff:19, u:"b", g:302, t:"Checklist Chambre Reposante",
+          q:"Qu'est-ce qui perturbe discrètement mon sommeil dans ma propre chambre ?",
+          i:"6 taps visuels (Température, Lumière LED, Bruit, Téléphone sur la table de nuit, Literie, Aération)", o:"2 ajustements gratuits à fort impact à tester dès ce soir",
+          p:"Crée un audit d'environnement de sommeil ultra-rapide et sans achat imposé : identifie les 2 facteurs les plus faciles à corriger ce soir même (température ~18 °C, aération 10 min, chargeur loin du lit, obscurité)." },
+        { n:3020, aff:20, u:"b", g:302, t:"Se Rendormir Après un Réveil à 3h",
+          q:"Je suis réveillé en pleine nuit : est-ce que je reste au lit ou je me lève ?",
+          i:"1 tap « Réveillé la nuit » (écran rouge/ambre ultra-doux)", o:"un protocole calme (jeu mental doux de brassage cognitif ou pause lecture 15 min) pour éviter de ruminer",
+          p:"Crée un compagnon de réveil nocturne basé sur le brassage cognitif (mots neutres aléatoires à visualiser doucement pour couper l'analyse logique) et la règle apaisée des 20 minutes, en écran nocturne minimaliste." },
+
+        // ── Bien-être · groupe 3 ──
+        { n:3021, aff:21, u:"b", g:303, t:"Ancrage Sensoriel 5-4-3-2-1",
+          q:"Comment revenir dans le présent quand l'angoisse monte d'un coup ?",
+          i:"1 tap « Revenir ici maintenant »", o:"parcours pas à pas rassurant (5 choses vues, 4 touchées, 3 entendues, 2 senties, 1 savourée)",
+          p:"Crée un guide d'ancrage d'urgence ultra-épuré (1 seule consigne géante par écran, gros bouton « Suivant », voix calme optionnelle) pour faire redescendre un pic d'anxiété en 2 minutes, sans aucune saisie obligatoire." },
+        { n:3022, aff:22, u:"b", g:303, t:"Roue des Émotions Simple",
+          q:"Qu'est-ce que je ressens vraiment là, au-delà de \"je suis tendu\" ou \"ça va pas\" ?",
+          i:"2 taps visuels (famille d'émotion → nuance précise)", o:"mot juste sur l'émotion + le besoin caché dessous + 1 petit geste concret adapté",
+          p:"Crée une boussole émotionnelle accessible (inspirée de la roue de Plutchik simplifiée et de la CNV) : aide à nommer finement son ressenti en 2 taps, identifie le besoin associé (repos, clarté, reconnaissance, sécurité) et propose 1 micro-action douce." },
+        { n:3023, aff:23, u:"b", g:303, t:"Cercle de Contrôle (Lâcher Prise)",
+          q:"Qu'est-ce qui dépend vraiment de moi dans ce qui m'inquiète aujourd'hui ?",
+          i:"3 à 5 soucis dictés ou tapés rapidement", o:"tri visuel en 2 zones (« J'ai la main » vs « Je dépose ») + 1 seul premier pas concret",
+          p:"Crée un outil de tri mental stoïcien visuel : permet de glisser ou classer chaque inquiétude en 1 tap entre ce qui dépend de soi et ce qui n'en dépend pas, pour concentrer son énergie sur une seule action utile aujourd'hui." },
+        { n:3024, aff:24, u:"b", g:303, t:"Désamorcer une Pensée Catastrophe",
+          q:"Comment prendre du recul quand mon cerveau imagine le pire scénario ?",
+          i:"pensée inquiétante dictée ou écrite en 1 phrase", o:"3 questions calmes de recul (Pire / Meilleur / Plus probable) + formulation plus équilibrée",
+          p:"Crée un outil inspiré des techniques cognitives douces de prise de recul : guide l'utilisateur en 3 écrans simples pour comparer son scénario catastrophe au scénario le plus réaliste, avec reformulation bienveillante par Mistral BYOK (et trame locale complète)." },
+        { n:3025, aff:25, u:"b", g:303, t:"Météo Intérieure en 10 Secondes",
+          q:"Comment repérer les tendances de mon moral sans écrire un journal de 3 pages ?",
+          i:"1 icône météo intérieure + 1 mot-clé contextuel en local", o:"mosaïque mensuelle de couleurs apaisantes révélant tes moments ressources",
+          p:"Crée un suivi d'humeur visuel minimaliste 100 % privé (`localStorage`) qui met en valeur autant les petits moments calmes que les coups de mou, avec export/effacement instantané et zéro notification intrusive." },
+        { n:3026, aff:26, u:"b", g:303, t:"Boîte à Calme Personnelle",
+          q:"Quelles sont MES 5 astuces qui marchent vraiment quand je suis débordé(e) ?",
+          i:"constitution calme de ses propres ressources (musique, proche à appeler, balade, souffle, phrase)", o:"bouton d'accès rapide « Ouvrir ma boîte à calme » qui propose tout de suite 1 ressource tirée de ta liste",
+          p:"Crée une trousse de secours émotionnelle sur mesure stockée en local : on y range à tête reposée ses 5 à 10 appuis personnels pour ne pas avoir à réfléchir le jour où le stress déborde." },
+        { n:3027, aff:27, u:"b", g:303, t:"Décharger sa Charge Mentale",
+          q:"Comment vider tout ce qui s'empile dans ma tête en 2 minutes ?",
+          i:"tout ce qui trotte en tête dicté en vrac au micro", o:"tri automatique en 3 paniers sobres : Aujourd'hui (max 3), Plus tard, À oublier",
+          p:"Crée un « vide-cerveau » vocal bienveillant : écoute 60 secondes de vrac mental, trie proprement les tâches sans culpabiliser et limite volontairement le panier « Aujourd'hui » à 3 priorités réalistes. Mistral BYOK + tri manuel tactile en repli local." },
+        { n:3028, aff:28, u:"b", g:303, t:"Se Préparer à un Moment Difficile",
+          q:"Comment aborder sereinement un examen, un entretien ou une discussion tendue ?",
+          i:"événement + ce qui fait peur en 1 phrase", o:"fiche de préparation calme (1 phrase d'ancrage, 2 points forts, plan B rassurant + souffle 60s)",
+          p:"Crée un préparateur mental doux avant un cap important : aide à clarifier son intention, se rappeler deux expériences déjà surmontées et lancer 60 secondes de respiration avant d'entrer en scène." },
+        { n:3029, aff:29, u:"b", g:303, t:"Pause Anti-Rumination (Timer de Soucis)",
+          q:"Comment éviter de ressasser le même problème toute la journée ?",
+          i:"le souci noté en 1 ligne + créneau « 10 min à 18h »", o:"coffre temporaire qui range le souci jusqu'à l'heure choisie et libère le reste de la journée",
+          p:"Crée une application de la technique du « temps de souci planifié » : chaque fois qu'une rumination surgit, on la note en 1 tap pour la traiter pendant 10 minutes dédiées en fin de journée (souvent elle a déjà perdu de sa force à l'heure dite)." },
+        { n:3030, aff:30, u:"b", g:303, t:"Accompagner un Jour Sans",
+          q:"Que faire les jours où l'énergie est à zéro sans me sentir coupable ?",
+          i:"1 tap « Journée batterie faible »", o:"mode minimum vital bienveillant (boire, manger simple, 5 min de lumière, 1 tâche minuscule)",
+          p:"Crée un mode « Économie d'énergie » humain pour les jours de grande fatigue : remplace les listes de productivité par 4 gestes tout doux et réalisables, avec ton chaleureux et rappel des ressources d'écoute si le mal-être dure (3114, médecin)." },
+
+        // ── Bien-être · groupe 4 ──
+        { n:3031, aff:31, u:"b", g:304, t:"Pause Dos & Nuque de Bureau (3 Minutes)",
+          q:"Quels 3 mouvements simples faire entre deux visios pour éviter le mal de dos ?",
+          i:"1 tap « Pause 3 min » (Assis ou Debout)", o:"3 mouvements doux illustrés + chrono vocal sans transpirer",
+          p:"Crée un compagnon de micro-pauses posturales pour travailleurs sur écran : alterne mobilité cervicale douce, ouverture thoracique et déverrouillage lombaire en 3 minutes chronométrées à la voix, avec suivi local des pauses réussies." },
+        { n:3032, aff:32, u:"b", g:304, t:"Routine Mobilité Matinale 5 Minutes",
+          q:"Comment dérouiller mes articulations au réveil sans tapis ni matériel ?",
+          i:"intensité en 1 tap (Très doux / Standard / Dynamique)", o:"enchaînement fluide de 5 mouvements (nuque, épaules, colonne, hanches, chevilles) guidé à la voix",
+          p:"Crée une routine matinale de mobilité articulaire accessible à tous les âges, avec grandes cartes visuelles, lecture vocale rythmée et adaptation automatique si une zone sensible est signalée (genoux, bas du dos)." },
+        { n:3033, aff:33, u:"b", g:304, t:"Règle 20-20-20 pour Reposer ses Yeux",
+          q:"Comment réduire la fatigue oculaire et les yeux secs après des heures d'écran ?",
+          i:"1 tap « Activer le rythme doux »", o:"pause guidée de 20 secondes (regarder au loin, cligner lentement, palming doux)",
+          p:"Crée un protecteur visuel discret pour écrans : propose un minuteur doux toutes les 20 ou 40 minutes accompagné d'un mini-rituel de 20 secondes (regard à 6 mètres, battements de paupières conscients, repos des yeux mains en coupe)." },
+        { n:3034, aff:34, u:"b", g:304, t:"Reprise de la Marche en Douceur",
+          q:"Comment reprendre plaisir à marcher régulièrement sans objectif absurde de 10 000 pas ?",
+          i:"niveau actuel en 1 tap (10, 20 ou 30 min)", o:"progression bienveillante sur 4 semaines + chrono aller-retour simple",
+          p:"Crée un coach de marche douce centré sur la régularité et le plaisir plutôt que la performance : valide chaque sortie en 1 tap, suggère une mini-variation agréable (marcher après déjeuner, varier une rue) et suit le temps total cumulé en local." },
+        { n:3035, aff:35, u:"b", g:304, t:"Étirements du Soir Après une Journée Debout",
+          q:"Comment soulager les jambes lourdes et les pieds fatigués le soir ?",
+          i:"1 tap « Soulager mes jambes »", o:"4 postures apaisantes (jambes au mur, mollets, hanches, chevilles) guidées en 6 minutes",
+          p:"Crée une séquence de récupération du soir pour métiers debout, piétinement ou longues balades : consignes calmes et sécuritaires, minuteur par côté (gauche/droite automatique) et musique/silence au choix." },
+        { n:3036, aff:36, u:"b", g:304, t:"Yoga sur Chaise Accessible à Tous",
+          q:"Comment pratiquer un yoga doux sans jamais avoir à s'asseoir par terre ?",
+          i:"durée (5 ou 10 min) + objectif (Souplesse / Calme / Énergie)", o:"séance complète réalisable sur une simple chaise, guidée à la voix et en grand format",
+          p:"Crée un atelier de yoga sur chaise inclusif (seniors, bureau, récupération, mobilité réduite) : postures sûres et illustrées en SVG clair, rythme respiratoire synchronisé et guidage audio doux." },
+        { n:3037, aff:37, u:"b", g:304, t:"Automassage Express des Mains, Pieds & Tempes",
+          q:"Quels 3 gestes simples d'automassage soulagent vite la fatigue nerveuse ?",
+          i:"zone en 1 tap (Mains/Poignets, Nuque, Visage/Tempes, Voûte plantaire)", o:"protocole illustré de 2 minutes avec pression douce guidée",
+          p:"Crée un guide d'automassage bien-être (mains après clavier, trapèzes, mâchoire, pieds) en 3 gestes simples par zone, avec minuteur doux et précautions de confort." },
+        { n:3038, aff:38, u:"b", g:304, t:"Mini-Séance Renforcement Doux Sans Matériel",
+          q:"Comment entretenir son tonus musculaire 7 minutes à la maison sans se blesser ?",
+          i:"niveau en 1 tap (Débutant doux / Intermédiaire) + option sans saut (silencieux en appart)", o:"circuit simple de 5 mouvements avec temps d'effort et vrais temps de repos",
+          p:"Crée un minuteur de renforcement doux respectueux des articulations et des voisins (option 100 % sans impact), avec échauffement express de 60s, variantes facilitées affichées clairement et historique local." },
+        { n:3039, aff:39, u:"b", g:304, t:"Ergonomie de mon Poste de Travail",
+          q:"Ma chaise, mon écran et mon clavier sont-ils réglés à la bonne hauteur ?",
+          i:"taille de l'utilisateur + type d'écran (PC portable / Écran fixe)", o:"hauteurs idéales calculées (bureau, siège, haut d'écran) + 3 réglages gratuits avec ce qu'on a",
+          p:"Crée un calculateur ergonomique concret : calcule les hauteurs recommandées selon la taille de la personne, propose des astuces simples sans achat (pile de livres sous l'écran portable, coussin lombaire) et une check-list visuelle." },
+        { n:3040, aff:40, u:"b", g:304, t:"Récupération Douce Après le Sport",
+          q:"Quels 4 gestes faire juste après une séance de course, vélo ou natation ?",
+          i:"sport pratiqué en 1 tap + intensité", o:"retour au calme guidé de 5 minutes (respiration, hydratation, mobilité ciblée)",
+          p:"Crée un protocole de retour au calme post-effort adapté à l'activité (course, vélo, randonnée, natation, pétanque/loisir) : abaisse progressivement le rythme, cible les groupes musculaires sollicités et rappelle hydratation et collation simple." },
+
+        // ── Bien-être · groupe 5 ──
+        { n:3041, aff:41, u:"b", g:305, t:"Écoute de la Faim & Satiété",
+          q:"Est-ce que j'ai vraiment faim, soif ou juste envie d'une pause ?",
+          i:"1 tap sur l'échelle simple de faim avant/après le repas", o:"prise de conscience douce en 15 secondes sans aucun chiffre de calories",
+          p:"Crée un outil d'alimentation intuitive bienveillant (zéro calorie affichée, zéro culpabilité) : aide à reconnaître ses signaux de faim et de rassasiement avec une échelle visuelle simple et un micro-check de 10 secondes avant de grignoter." },
+        { n:3042, aff:42, u:"b", g:305, t:"Repas en Pleine Conscience (Sans Écran)",
+          q:"Comment savourer un repas calmement au lieu de l'avaler en 5 minutes devant un écran ?",
+          i:"1 tap « Je passe à table »", o:"1 micro-invitation sensorielle avant de commencer + écran posé silencieux de 15 min",
+          p:"Crée un compagnon de repas apaisé qui affiche une seule invitation discrète (odeur, texture, poser la fourchette une fois), met l'écran en veille visuelle sobre pendant le repas et encourage une mastication calme." },
+        { n:3043, aff:43, u:"b", g:305, t:"Idée de Collation Vraiment Ressourçante",
+          q:"Quoi manger à 16h pour tenir jusqu'au dîner sans coup de barre sucré ?",
+          i:"envie en 1 tap (Sucré, Salé, Croquant, Chaud)", o:"1 idée simple équilibrée (fibres + bons lipides/protéines) prête en 2 minutes",
+          p:"Crée un sélecteur de goûters et encas sains sans dogme : propose des associations simples du placard (pomme + amandes, yaourt + noix, houmous + carottes, pain complet + fromage) selon l'envie sensorielle du moment. Mistral + base locale de 60 idées." },
+        { n:3044, aff:44, u:"b", g:305, t:"Carnet Digestif & Confort Alimentaire",
+          q:"Quels aliments me réussissent le mieux ou me pèsent parfois sur l'estomac ?",
+          i:"2 taps après un repas (Repas simple + Confort digestif)", o:"journal privé lisible sur 2 semaines pour repérer des pistes à partager avec son médecin",
+          p:"Crée un carnet de confort digestif 100 % local et neutre (jamais d'exclusion alimentaire sauvage) : aide à noter tranquillement contexte (repas rapide, stress, type d'aliment) et ressenti pour y voir plus clair et imprimer une synthèse médicale." },
+        { n:3045, aff:45, u:"b", g:305, t:"Bar à Tisanes & Infusions du Moment",
+          q:"Quelle infusion chaude ou glacée correspond à mon besoin de maintenant ?",
+          i:"moment/besoin en 1 tap (Digestion, Soir calme, Coup de froid, Fraîcheur, Sans théine)", o:"1 mélange de plantes classique + température d'eau + temps d'infusion exact avec minuteur",
+          p:"Crée un guide d'infusions et tisanes avec minuteur intégré (verveine, camomille, menthe poivrée, thym-citron, rooibos, hibiscus, tilleul) indiquant la température d'eau idéale, la durée d'infusion exacte et les précautions usuelles simples." },
+        { n:3046, aff:46, u:"b", g:305, t:"Petit-Déjeuner Qui Tient Jusqu'à Midi",
+          q:"Que manger le matin pour éviter la fringale de 10h30 ?",
+          i:"temps dispo (2 min / 10 min) + préférence (Salé / Sucré)", o:"1 idée équilibrée et gourmande avec des ingrédients simples",
+          p:"Crée un générateur de petits-déjeuners stables en énergie (protéines + glucides complexes + fruit) qui sort des tartines-confiture seules sans devenir compliqué, avec liste de 4 ingrédients maximum. Mistral + base locale variée." },
+        { n:3047, aff:47, u:"b", g:305, t:"Pause Boisson Chaude Sans Sucre Ajouté",
+          q:"Comment réduire doucement le sucre dans mes boissons sans frustration ?",
+          i:"boisson habituelle + niveau de sucre actuel", o:"plan progressif sur 3 semaines + 1 épice naturelle (cannelle, vanille, cardamome, citron)",
+          p:"Crée un petit compagnon d'adaptation du palais en douceur : accompagne sur 21 jours une baisse très graduelle du sucre dans le café/thé/yaourt en proposant des alternatives aromatiques naturelles et un suivi sans pression." },
+        { n:3048, aff:48, u:"b", g:305, t:"Assiette Équilibrée en 1 Coup d'Œil",
+          q:"Comment composer une assiette complète et colorée sans rien peser ?",
+          i:"1 photo de son assiette ou 3 ingrédients choisis", o:"repère visuel simple (Légumes / Féculents / Protéines / Bon gras) + 1 petit ajout malin",
+          p:"Crée un repère visuel bienveillant basé sur les proportions simples de la main (zéro balance, zéro calorie) : suggère 1 seul ajout facile (poignée de graines, crudité, filet d'huile de colza/olive) pour rendre un repas express plus nourrissant. Mistral Vision + guide visuel local." },
+        { n:3049, aff:49, u:"b", g:305, t:"Cuisine Réconfort Rapide (Soirs de Fatigue)",
+          q:"Quoi cuisiner de chaud et bon en 10 minutes quand je n'ai aucune énergie ?",
+          i:"1 tap « Zéro énergie ce soir » + base dispo (Œufs, Pâtes, Riz, Pain, Boîte)", o:"1 seul plat chaud réconfortant, 1 casserole, zéro vaisselle inutile",
+          p:"Crée un recueil anti-épuisement pour les soirs où la tentation est de sauter le repas ou commander cher : 1 seule recette ultra-simple en 10 minutes chrono, lecture vocale possible et ingrédients du placard." },
+        { n:3050, aff:50, u:"b", g:305, t:"Eau Aromatisée & Hydratation Plaisir",
+          q:"Comment boire plus d'eau avec plaisir quand je trouve l'eau plate ennuyeuse ?",
+          i:"saison + ce qu'on a sous la main (Citron, Menthe, Concombre, Fruits rouges, Gingembre)", o:"1 recette de carafe parfumée maison zéro sucre + repère de 6 verres visuels",
+          p:"Crée un générateur de carafes infusées maison (eau fraîche + fruits/herbes de saison) couplé à un tracker d'hydratation visuel sobre et calme en `localStorage`." },
+
+        // ── Bien-être · groupe 6 ──
+        { n:3051, aff:51, u:"b", g:306, t:"Minute de Silence Guidée",
+          q:"Et si je m'offrais simplement 60 secondes sans rien faire, ni produire, ni lire ?",
+          i:"1 tap (1, 3 ou 5 minutes)", o:"gong doux d'entrée, écran paisible presque vide, gong doux de fin",
+          p:"Crée un minuteur de méditation silencieuse ultra-épuré : son de bol tibétain/cloche synthétisé proprement en Web Audio API au début et à la fin, aucune voix intrusive, zéro pub, zéro compte." },
+        { n:3052, aff:52, u:"b", g:306, t:"Marche Sensorielle de 10 Minutes",
+          q:"Comment transformer un trajet banal en vraie pause mentale ?",
+          i:"1 tap « Je pars marcher 10 min »", o:"3 petites attentions sensorielles distillées doucement (un son, une couleur, la sensation des pas)",
+          p:"Crée un compagnon de marche en pleine conscience : propose une seule thématique légère par balade (les nuances de vert, les bruits lointains, le vent sur le visage) sans jamais demander de regarder l'écran en marchant." },
+        { n:3053, aff:53, u:"b", g:306, t:"Un Seul Son à Écouter Vraiment",
+          q:"Comment calmer mon mental en prêtant attention aux sons qui m'entourent ?",
+          i:"1 tap « Écoute de 90 secondes »", o:"exercice audio bref guidant l'attention du bruit le plus proche au bruit le plus lointain",
+          p:"Crée un rituel d'écoute ouverte de 90 secondes : invite à fermer les yeux et repérer 3 couches sonores autour de soi (proche, moyenne, lointaine) pour interrompre instantanément la rumination mentale." },
+        { n:3054, aff:54, u:"b", g:306, t:"Regarder le Ciel 2 Minutes",
+          q:"Et si lever les yeux vers la fenêtre suffisait à agrandir mon horizon ?",
+          i:"1 tap « Pause fenêtre »", o:"invitation douce de 2 minutes à observer nuages, lumière ou horizon + 1 phrase contemplative",
+          p:"Crée un micro-rituel contre l'effet tunnel des écrans : encourage à s'éloigner du bureau, regarder le ciel ou l'horizon pendant 120 secondes avec un compte à rebours sonore discret et une citation apaisante tirée d'une bibliothèque locale." },
+        { n:3055, aff:55, u:"b", g:306, t:"Pause Café ou Thé en Conscience",
+          q:"Comment transformer ma pause tasse en vraie coupure régénérante de 3 minutes ?",
+          i:"1 tap « Ma tasse du moment »", o:"3 repères sensoriels lents (chaleur sur les mains, parfum, première gorgée sans téléphone)",
+          p:"Crée un rituel de 3 minutes autour d'une boisson chaude : affiche une seule phrase poétique et sobre par minute, puis un gong doux quand la pause est terminée." },
+        { n:3056, aff:56, u:"b", g:306, t:"Contemplation d'une Image Calme",
+          q:"Comment reposer mon cerveau 60 secondes devant une géométrie ou une lumière apaisante ?",
+          i:"1 tap (Vagues lentes, Horizon, Feuillage, Géométrie douce)", o:"scène visuelle SVG très lente (ou image fixe en Mode calme) synchronisée sur un souffle lent",
+          p:"Crée un espace visuel contemplatif 100 % SVG/CSS léger qui respecte scrupuleusement le Mode calme (version fixe apaisante si activé) et sert de point d'appui visuel pendant 1 à 3 minutes de pause." },
+        { n:3057, aff:57, u:"b", g:306, t:"Retrouver le Goût du Calme (Micro-Défis 5 Sens)",
+          q:"Quelle petite expérience sensorielle simple faire aujourd'hui pour me sentir vivant(e) ?",
+          i:"1 tap « Sens du jour »", o:"1 micro-expérience concrète (toucher une écorce, sentir la pluie, écouter un morceau entier yeux fermés)",
+          p:"Crée un tirage quotidien d'une seule micro-expérience sensorielle ancrée dans le réel (bibliothèque locale de 100 idées gratuites et accessibles + personnalisation Mistral selon la saison)." },
+        { n:3058, aff:58, u:"b", g:306, t:"Cloche de Pleine Conscience Douce",
+          q:"Et si un tintement discret toutes les heures m'invitait juste à prendre une vraie respiration ?",
+          i:"intervalle choisi (30, 45 ou 60 min) pendant une session de travail", o:"tintement de cloche très doux (Web Audio) rappelant 1 seule grande respiration consciente",
+          p:"Crée une cloche de pleine conscience (inspirée de la tradition de Plum Village) : un son cristallin et doux retentit à l'intervalle choisi tant que l'onglet est ouvert, invitant à s'arrêter 5 secondes pour inspirer et expirer en paix." },
+        { n:3059, aff:59, u:"b", g:306, t:"Écrire 100 Mots Sans S'Arrêter (Déblocage)",
+          q:"Comment éclaircir mes pensées floues en écrivant librement pendant 3 minutes ?",
+          i:"page blanche apaisée + chrono 3 minutes", o:"texte libre privé (sauvegardable ou effaçable d'un clic façon papier jeté au feu)",
+          p:"Crée un espace d'écriture libre minimaliste en `localStorage` avec deux boutons en fin de chrono : « Garder dans mon carnet » ou « Laisser partir (effacer définitivement) » pour un vrai sentiment de légèreté." },
+        { n:3060, aff:60, u:"b", g:306, t:"L'Instant Présent en 1 Photo",
+          q:"Quel petit détail beau ou apaisant ai-je croisé aujourd'hui ?",
+          i:"1 photo par jour (lumière sur un mur, fleur, tasse, ciel) + 5 mots max", o:"galerie personnelle sereine de tes « petits instants » en local",
+          p:"Crée un album intime de contemplation quotidienne (zéro partage social obligatoire, zéro like) qui entraîne l'œil à repérer chaque jour une chose simple qui fait du bien, avec mosaïque mensuelle imprimable." },
+
+        // ── Bien-être · groupe 7 ──
+        { n:3061, aff:61, u:"b", g:307, t:"Dose de Lumière Naturelle du Matin",
+          q:"Combien de minutes dehors ce matin pour bien caler mon horloge biologique ?",
+          i:"position GPS (météo nuageuse vs plein soleil automatique)", o:"durée idéale conseillée (10 min soleil / 20 min couvert) + chrono simple",
+          p:"Crée un guide de lumière matinale connecté à Open-Meteo (sans clé) : ajuste le temps conseillé dehors selon la couverture nuageuse réelle du matin et valide la routine quotidienne en 1 tap." },
+        { n:3062, aff:62, u:"b", g:307, t:"Coucher de Soleil & Heure Calme du Jour",
+          q:"À quelle heure le soleil se lève et se couche exactement chez moi aujourd'hui ?",
+          i:"position GPS ou ville", o:"horaires précis (aube, lever, zénith, coucher, crépuscule) + durée du jour et évolution",
+          p:"Crée un éphéméride solaire poétique et 100 % local (calculs astronomiques embarqués sans API) affichant clairement les minutes de lumière gagnées ou perdues aujourd'hui et l'heure idéale pour une promenade au coucher du soleil." },
+        { n:3063, aff:63, u:"b", g:307, t:"Micro-Bain de Nature (20 Minutes)",
+          q:"Où m'offrir 20 minutes de verdure près d'ici pour faire baisser mon cortisol ?",
+          i:"position GPS", o:"parc, jardin, bois ou bord d'eau le plus proche (OSM) + 1 suggestion d'observation calme",
+          p:"Crée un repère de « bouffées de verdure » locales utilisant OpenStreetMap pour pointer le coin de nature le plus accessible autour de soi, accompagné d'une invitation simple à observer le vivant pendant 20 minutes." },
+        { n:3064, aff:64, u:"b", g:307, t:"Vivre au Rythme de la Saison",
+          q:"Comment adapter mon rythme, mes repos et mes envies à cette période de l'année ?",
+          i:"date actuelle automatique", o:"carte saisonnière bienveillante (énergie du moment, lumière, alimentation douce, rythme de repos)",
+          p:"Crée un almanach de bien-être saisonnier (Printemps, Été, Automne, Hiver + intersaisons) qui déculpabilise le besoin de ralentir en hiver et accompagne le regain d'énergie du printemps, avec idées concrètes gratuites." },
+        { n:3065, aff:65, u:"b", g:307, t:"Indice UV & Pause Soleil Sûre",
+          q:"Est-ce le bon moment pour profiter du soleil 15 minutes ou faut-il me mettre à l'ombre ?",
+          i:"position GPS + heure actuelle", o:"indice UV réel + conseil clair (Profiter / Chapeau & crème / Ombre recommandée)",
+          p:"Crée un repère solaire simple (API Open-Meteo UV sans clé + repli horaire saisonnier) qui aide à profiter des bienfaits du soleil sans brûler, avec conseil lisible en 1 coup d'œil." },
+        { n:3066, aff:66, u:"b", g:307, t:"Fenêtre d'Aération & Fraîcheur Intérieure",
+          q:"Quand ouvrir grand mes fenêtres aujourd'hui (canicule ou hiver) pour renouveler l'air ?",
+          i:"position GPS (température & qualité de l'air auto)", o:"créneau optimal du jour + durée conseillée (5–10 min hiver / nuit fraîche été)",
+          p:"Crée un assistant d'air sain à la maison : croise la courbe de température locale et la qualité de l'air pour indiquer les meilleures heures pour aérer ou fermer les volets en été." },
+        { n:3067, aff:67, u:"b", g:307, t:"Mon Journal d'Énergie Biologique",
+          q:"À quelles heures de la journée suis-je naturellement au top ou en creux ?",
+          i:"3 taps par jour pendant 5 jours (Matin, Début d'après-midi, Fin de journée : Haut / Moyen / Bas)", o:"ta courbe naturelle d'énergie + où placer tes tâches exigeantes et tes pauses",
+          p:"Crée un découvreur de chronotype personnel 100 % local : sur 5 jours, trace ton vrai rythme naturel (alouette, hibou ou intermédiaire) et te conseille les meilleurs créneaux pour créer, te reposer ou faire l'administratif." },
+        { n:3068, aff:68, u:"b", g:307, t:"Pause Pieds Nus & Contact Naturel",
+          q:"Comment me reconnecter physiquement à mon environnement en 5 minutes ?",
+          i:"lieu en 1 tap (Jardin/Herbe, Plage, Parc, Balcon, Intérieur)", o:"1 petit rituel d'ancrage corporel adapté au lieu exact",
+          p:"Crée un guide de petites pauses sensorielles en plein air (ou sur balcon/fenêtre en ville) : 1 exercice simple de 5 minutes pour détendre le corps, respirer l'air extérieur et relâcher les tensions accumulées." },
+        { n:3069, aff:69, u:"b", g:307, t:"Carnet des Signes de la Saison",
+          q:"Quels petits changements de la nature observer autour de chez moi ce mois-ci ?",
+          i:"mois actuel automatique", o:"5 repères discrets à guetter dehors (floraisons, oiseaux, lumières, odeurs) à cocher en balade",
+          p:"Crée un bingo poétique de la nature au fil des 12 mois (zéro compétition, pur émerveillement) qui redonne une raison joyeuse de lever le nez lors de ses trajets quotidiens." },
+        { n:3070, aff:70, u:"b", g:307, t:"Pluie, Vent & Jours Gris (Moral Météo)",
+          q:"Comment garder le moral et l'énergie quand il pleut depuis quatre jours ?",
+          i:"1 tap « Journée grise »", o:"kit anti-grisaille instantané (lumière chaude, 1 mouvement court, 1 musique solaire, 1 petit plaisir)",
+          p:"Crée un compagnon chaleureux des jours de pluie ou d'hiver sombre : propose 1 mini-programme cocooning mais vivant (pour éviter l'apathie devant les écrans) adapté au temps libre disponible." },
+
+        // ── Bien-être · groupe 8 ──
+        { n:3071, aff:71, u:"b", g:308, t:"Baromètre de Charge & Signaux d'Épuisement",
+          q:"Suis-je juste fatigué(e) cette semaine ou en train de tirer dangereusement sur la corde ?",
+          i:"5 curseurs simples (Sommeil, Irritabilité, Plaisir, Récupération, Surcharge)", o:"jauge lucide (Équilibre / Zone orange / Besoin urgent de lever le pied) + 2 actions concrètes",
+          p:"Crée un auto-check hebdomadaire de prévention de l'épuisement 100 % privé (`localStorage`, jamais partagé à quiconque) qui aide à repérer tôt la dérive de fatigue, propose 2 mesures immédiates de protection et invite à consulter son médecin si la zone rouge dure." },
+        { n:3072, aff:72, u:"b", g:308, t:"Règle des 3 Priorités Réalistes",
+          q:"Quelles sont les SEULES 3 choses qui feraient de ma journée une réussite sereine ?",
+          i:"saisie ou dictée de 3 tâches maximum (impossible d'en ajouter une 4e !)", o:"feuille de journée ultra-sobre avec validation douce et zéro backlog anxiogène",
+          p:"Crée un outil anti-liste infinie : plafonne volontairement la journée à 1 priorité majeure + 2 petites choses, masque tout le reste et célèbre sobrement la fin de journée même si tout n'est pas coché." },
+        { n:3073, aff:73, u:"b", g:308, t:"Démarrer la Tâche qui Fait Peur (Règle des 5 Minutes)",
+          q:"Comment lancer enfin ce dossier ou cette démarche que je repousse depuis 10 jours ?",
+          i:"nom de la tâche redoutée en 1 phrase", o:"le plus petit premier geste ridicule de 2 minutes + chrono doux de 5 minutes sans obligation de continuer",
+          p:"Crée un briseur de procrastination bienveillant : transforme une tâche intimidante en une toute première micro-action (ex. « Ouvrir le fichier et écrire le titre ») et lance 5 minutes de chrono, sachant que le droit d'arrêter après 5 min est garanti. Mistral BYOK + découpeur local." },
+        { n:3074, aff:74, u:"b", g:308, t:"Bilan d'Énergie : Ce Qui Me Remplit vs Ce Qui Me Vide",
+          q:"Quelles activités de ma semaine me donnent de l'élan et lesquelles m'aspirent ?",
+          i:"5 à 10 moments de la semaine classés en 1 tap (+ Énergie / Neutre / - Énergie)", o:"carte visuelle claire + 1 ajustement simple pour la semaine prochaine",
+          p:"Crée un audit d'énergie hebdomadaire 100 % local : aide à visualiser objectivement ce qui recharge réellement ses batteries vs ce qui épuise inutilement, et invite à protéger un créneau ressourçant dès la semaine suivante." },
+        { n:3075, aff:75, u:"b", g:308, t:"Matrice de Décision Calme (Sans Tournis)",
+          q:"Comment trancher sereinement entre deux options quand j'hésite depuis des semaines ?",
+          i:"Option A vs Option B + 3 critères qui comptent vraiment pour toi (Sérénité, Liberté, Sens...)", o:"synthèse claire (tête + intuition) pour décider sans regret",
+          p:"Crée une aide à la décision humaine qui combine 3 critères pondérés simples ET le test de l'intuition (« Si une pièce tombait sur A, ressentirais-tu du soulagement ou de la déception ? ») pour débloquer l'indécision." },
+        { n:3076, aff:76, u:"b", g:308, t:"Mon Budget Temps Réaliste de la Semaine",
+          q:"Est-ce que j'essaie de faire rentrer 60 heures de projets dans une semaine qui n'en a que 35 ?",
+          i:"blocs simples ajoutés visuellement (Sommeil, Travail, Quotidien, Repos, Projets)", o:"visualisation honnête des 168 heures de la semaine montrant l'espace réel de respiration",
+          p:"Crée un simulateur visuel des 168 heures d'une semaine : rend immédiatement visible la surcharge invisible avant de dire « oui » à un nouveau projet, en sanctuarisant d'abord sommeil et temps libre." },
+        { n:3077, aff:77, u:"b", g:308, t:"Mon Filtre Anti-Perfectionnisme (Assez Bien)",
+          q:"Où puis-je m'arrêter à 80 % de qualité pour sauver 80 % de mon énergie ?",
+          i:"tâche en cours + enjeu réel en 1 tap (Vital / Utile / Secondaire)", o:"définition claire du « Fini et très bien comme ça » pour clore et passer à autre chose",
+          p:"Crée un antidote au perfectionnisme épuisant : aide à calibrer l'effort juste selon l'enjeu réel d'une tâche, fixe un critère d'arrêt concret et propose un bouton libérateur « C'est suffisamment bien, je livre / je passe »." },
+        { n:3078, aff:78, u:"b", g:308, t:"Pause Créative de 5 Minutes (Sans Enjeu)",
+          q:"Comment relancer un cerveau saturé quand je bloque sur un problème ?",
+          i:"1 tap « Débloquer mon esprit »", o:"1 micro-coupure cognitive (gribouillage libre, marche sans téléphone, changement d'angle)",
+          p:"Crée un bouton de déblocage mental fondé sur le mode diffus du cerveau : propose une seule coupure courte éloignée du problème en cours (avec chrono 5 min) pour laisser les idées se réorganiser toutes seules." },
+        { n:3079, aff:79, u:"b", g:308, t:"Revue de Fin de Semaine en 5 Minutes",
+          q:"Comment clôturer ma semaine avec fierté au lieu de ne voir que ce qui reste à faire ?",
+          i:"3 réponses courtes (1 victoire, 1 chose apprise, 1 chose que je lâche)", o:"fiche bilan apaisée archivée en local + tête légère pour le week-end",
+          p:"Crée un rituel du vendredi soir de 5 minutes : met en lumière les avancées souvent oubliées, relègue ce qui n'est pas fini à lundi sans culpabilité et archive le bilan dans un carnet annuel privé." },
+        { n:3080, aff:80, u:"b", g:308, t:"Carte de Mes Signaux d'Alerte Personnels",
+          q:"Quels petits signes chez moi annoncent que je dois absolument ralentir ?",
+          i:"sélection de ses propres signaux (oubli de clés, soupirs, sommeil haché, écran tardif, cynisme)", o:"fiche personnelle « Mon feu orange » + mes 2 gestes immédiats de freinage",
+          p:"Crée une boussole personnelle de vigilance anti-burn-out stockée en local : aide à reconnaître ses signaux précoces propres et associe à chacun une réponse préparée d'avance." },
+
+        // ── Bien-être · groupe 9 ──
+        { n:3081, aff:81, u:"b", g:309, t:"Compteur d'Info Calme (Anti-Doomscrolling)",
+          q:"Comment rester informé(e) en 10 minutes par jour sans me laisser aspirer par l'anxiété continue ?",
+          i:"1 tap « Ma fenêtre d'actu 10 min »", o:"minuteur doux de lecture d'actualité + rappel apaisant à la fin pour refermer les onglets",
+          p:"Crée un cadre de consommation d'information choisie : fixe 1 ou 2 fenêtres courtes par jour (zéro flux anxiogène intégré), lance un chrono calme de 10 minutes et propose une phrase de sortie pour reprendre sa vraie journée." },
+        { n:3082, aff:82, u:"b", g:309, t:"Audit Doux de Mes Notifications",
+          q:"Quelles notifications me volent mon calme toute la journée sans être vraiment urgentes ?",
+          i:"check-list guidée par catégorie (Messageries, Actus, Réseaux, Promos, Jeux, Mail)", o:"plan de silence en 5 minutes (garder uniquement les vrais humains urgents)",
+          p:"Crée un atelier d'apaisement du smartphone : trie en 3 minutes quelles applis méritent vraiment de vibrer, montre comment activer les modes Ne pas déranger / Repos et calcule le nombre d'interruptions économisées par semaine." },
+        { n:3083, aff:83, u:"b", g:309, t:"Boîte à Idées Hors-Écran (Quand j'ai 10 min)",
+          q:"Que faire d'agréable pendant 10 minutes à la place d'ouvrir un fil infini par réflexe ?",
+          i:"temps dispo (5, 15 ou 30 min) + lieu (Maison / Dehors / Transports)", o:"1 seule idée concrète, plaisante et 100 % hors-écran",
+          p:"Crée un remplaçant de réflexe de scroll : en 1 tap, tire une seule vraie micro-activité plaisante adaptée au lieu et à la durée (regarder par la fenêtre, faire un croquis, appeler un ami, arroser une plante, lire 4 pages), personnalisable avec ses propres idées locales." },
+        { n:3084, aff:84, u:"b", g:309, t:"Dimanche ou Soirée Sans Écran",
+          q:"Comment réussir une demi-journée déconnectée sans m'ennuyer ni stresser de rater un appel ?",
+          i:"durée choisie (2h, Soirée, Demi-journée)", o:"mini-préparatif en 3 gestes (prévenir 1 proche, sortir un livre/jeu, mode avion) + message d'absence prêt",
+          p:"Crée un préparateur de « bulle hors-ligne » : enlève la peur de rater une urgence (astuce favoris autorisés en mode Ne pas déranger), génère un court message poli si besoin et lance un compteur de liberté numérique en local." },
+        { n:3085, aff:85, u:"b", g:309, t:"Ralentir Avant d'Ouvrir une Appli Chronophage",
+          q:"Et si une pause de 6 secondes suffisait à casser l'ouverture automatique des réseaux ?",
+          i:"1 tap « Je vérifie mon intention »", o:"1 respiration lente de 6 secondes + question unique (« Est-ce que j'y vais par choix ou par ennui ? »)",
+          p:"Crée un sas de respiration consciente avant de plonger sur un écran distrayant : une grande animation lente de 6 secondes suivie d'un choix libre (« J'y vais 10 min » avec chrono / « Finalement non, je fais autre chose ») avec compteur local des pauses gagnées." },
+        { n:3086, aff:86, u:"b", g:309, t:"Désencombrer son Écran d'Accueil",
+          q:"Comment transformer mon téléphone en outil calme plutôt qu'en casino plein de pastilles rouges ?",
+          i:"Android ou iPhone en 1 tap", o:"guide visuel en 4 étapes (niveau de gris le soir, page 1 vide de réseaux, dossier « Plus tard », zéro pastille rouge)",
+          p:"Crée un atelier guidé de minimalisme mobile : coche pas à pas 4 réglages concrets qui rendent le téléphone immédiatement moins addictif sans rien désinstaller d'utile." },
+        { n:3087, aff:87, u:"b", g:309, t:"Mon Contrat d'Écrans Doux en Famille",
+          q:"Comment poser des règles d'écrans apaisées à la maison (pour les enfants ET les adultes) ?",
+          i:"choix communs en quelques taps (Pas à table, Chargeurs hors chambre, Temps choisi)", o:"charte familiale positive et équitable prête à imprimer et signer ensemble",
+          p:"Crée un générateur de charte numérique familiale bienveillante (où les parents s'engagent autant que les enfants) : met l'accent sur ce qu'on gagne ensemble plutôt que sur la punition, imprimable en A4 illustré." },
+        { n:3088, aff:88, u:"b", g:309, t:"Détox des Onglets & Bruit Numérique",
+          q:"Comment refermer mes 45 onglets ouverts sans peur d'oublier quelque chose d'important ?",
+          i:"les 3 seuls liens vraiment utiles copiés dans le « Panier lecture du week-end »", o:"liste de lecture calme limitée à 5 liens maximum + autorisation mentale de tout fermer",
+          p:"Crée un sas anti-accumulation d'onglets 100 % local : stocke au maximum 5 articles ou vidéos à vraiment savourer plus tard (pour en ajouter un 6e, on en archive un), permettant de fermer tous ses onglets l'esprit léger." },
+        { n:3089, aff:89, u:"b", g:309, t:"Pause Sonore Sans Casque (Repos Auditif)",
+          q:"Comment reposer mes oreilles après des heures d'écouteurs, podcasts ou visios ?",
+          i:"durée d'écoute quotidienne estimée en 1 tap", o:"rappel doux d'hygiène auditive (règle 60/60) + minuteur de 15 min de vrai silence ou son naturel",
+          p:"Crée un petit compagnon de confort auditif : sensibilise sans alarmer à la fatigue des écouteurs intra-auriculaires et propose des bulles de repos sonore entre deux sessions audio." },
+        { n:3090, aff:90, u:"b", g:309, t:"Bilan Honnête de Mon Temps Libre",
+          q:"Combien d'heures par semaine aimerais-je récupérer sur mon téléphone pour mes vraies envies ?",
+          i:"temps d'écran moyen saisi manuellement + 1 envie mise de côté (lire, dessiner, marcher, guitare)", o:"calcul concret de ce que représentent 30 min récupérées/jour sur un an (182 heures !) + premier pas",
+          p:"Crée un calculateur de temps retrouvé positif et concret : traduit 20 ou 30 minutes de scroll évité par jour en nombre de livres lus, balades ou projets créatifs réalisés sur l'année, et propose un tout premier créneau cette semaine." },
+
+        // ── Bien-être · groupe 10 ──
+        { n:3091, aff:91, u:"b", g:310, t:"Bocal des Petites Victoires",
+          q:"Comment ne plus oublier tout ce que j'ai réussi quand je doute de moi ?",
+          i:"1 petite victoire du jour dictée ou tapée en 1 ligne", o:"un bocal privé local qui se remplit visuellement + bouton « Piocher une preuve de ma force »",
+          p:"Crée un bocal à réussites 100 % local (`localStorage`, exportable en JSON/imprimable) où l'on dépose les petits pas fiers du quotidien et où l'on peut piocher un souvenir encourageant les jours de doute." },
+        { n:3092, aff:92, u:"b", g:310, t:"Parler à Soi Comme à un Ami",
+          q:"Comment adoucir ma petite voix intérieure quand elle est trop dure avec moi ?",
+          i:"critique intérieure tapée ou dictée en 1 phrase (« J'ai encore tout raté »)", o:"reformulation lucide et bienveillante comme tu le dirais à ton meilleur ami",
+          p:"Crée un atelier d'auto-compassion concrète : confronte une auto-critique sévère à la question « Que dirais-je à un ami proche dans cette situation ? » et propose une reformulation réaliste et soutenante (Mistral BYOK + guide local en 3 étapes)." },
+        { n:3093, aff:93, u:"b", g:310, t:"Carnet de Valeurs & Boussole Personnelle",
+          q:"Quelles sont les 5 valeurs qui comptent le plus pour moi aujourd'hui ?",
+          i:"tri rapide par élimination douce sur 25 cartes valeurs (Liberté, Humour, Création, Loyauté, Calme...)", o:"ta boussole personnelle en 5 valeurs + 1 façon simple de les honorer cette semaine",
+          p:"Crée un exercice interactif de clarification des valeurs en 3 minutes (par choix binaires simples, zéro long texte), aboutissant à une carte boussole imprimable et privée à relire avant les choix importants." },
+        { n:3094, aff:94, u:"b", g:310, t:"Journal de 3 Lignes le Soir",
+          q:"Comment tenir un vrai journal intime qui ne prenne jamais plus de 90 secondes ?",
+          i:"3 mini-lignes (Un moment bien / Une pensée / Une envie pour demain) au clavier ou à la voix", o:"journal chronologique local sobre, consultable par mois ou « Il y a 1 an »",
+          p:"Crée un journal intime minimaliste 100 % local avec option verrouillage/export chiffré local (`SubtleCrypto` ou JSON simple), mode dictée vocale rapide et vue souvenir apaisante." },
+        { n:3095, aff:95, u:"b", g:310, t:"Mes Forces Oubliées",
+          q:"Qu'est-ce que je fais naturellement bien sans même m'en rendre compte ?",
+          i:"3 petits souvenirs où tu t'es senti(e) utile ou vivant(e)", o:"portrait synthétique de tes 4 forces concrètes + idées pour les utiliser davantage",
+          p:"Crée un révélateur de forces personnelles : à partir de 3 situations vécues racontées librement, identifie des qualités concrètes (écoute, débrouillardise, sens visuel, humour, constance) sans clichés creux. Mistral BYOK + grille d'auto-découverte locale." },
+        { n:3096, aff:96, u:"b", g:310, t:"Accueillir un Échec Sans S'Écrouler",
+          q:"Comment digérer une déception ou une erreur sans tout remettre en question ?",
+          i:"ce qui s'est passé raconté en 2 phrases", o:"3 étapes calmes (Fait brut sans drame / Ce que ça m'apprend / Prochain petit pas)",
+          p:"Crée un débriefing bienveillant après un raté : sépare l'événement de la valeur personnelle, aide à extraire 1 seul apprentissage utile et referme la page proprement. Mistral BYOK + trame locale guidée." },
+        { n:3097, aff:97, u:"b", g:310, t:"Lettre à Moi-Même dans 6 Mois",
+          q:"Qu'est-ce que j'aimerais me rappeler et me souhaiter dans six mois ?",
+          i:"lettre écrite ou dictée en toute sincérité", o:"fichier souvenir autonome daté + rappel calendrier `.ics` pour l'ouvrir dans 6 mois",
+          p:"Crée un atelier de lettre au futur soi 100 % souverain : génère un beau fichier HTML autonome à conserver chez soi et un fichier `.ics` à importer dans son agenda à la date choisie (3 mois, 6 mois, 1 an)." },
+        { n:3098, aff:98, u:"b", g:310, t:"Dépasser le Syndrome de l'Imposteur",
+          q:"Pourquoi ai-je l'impression de ne pas mériter ma place alors que j'ai bossé dur ?",
+          i:"situation qui déclenche le doute en 1 phrase", o:"mise au point factuelle (preuves objectives + rappel de la courbe d'apprentissage normale)",
+          p:"Crée une carte de recadrage réaliste contre le doute illégitime : invite à lister 3 faits concrets déjà accomplis (stockés dans son « dossier preuves » local) pour répondre au doute par le réel." },
+        { n:3099, aff:99, u:"b", g:310, t:"Mon Dictionnaire des Petits Bonheurs",
+          q:"Quelles sont les 20 choses minuscules qui me font instantanément du bien ?",
+          i:"ajout au fil de l'eau (odeur du pain chaud, pluie sur les vitres, partie de pétanque, café au soleil)", o:"recueil illustré personnel + bouton « Pioche un petit bonheur accessible aujourd'hui »",
+          p:"Crée un herbier personnel de petits plaisirs simples et gratuits, 100 % local, avec bouton de tirage doux pour injecter 5 minutes de joie dans une journée banale." },
+        { n:3100, aff:100, u:"b", g:310, t:"Carte de Mes Progrès sur l'Année",
+          q:"En quoi ai-je grandi ou évolué cette année, même discrètement ?",
+          i:"5 réponses courtes (1 épreuve traversée, 1 lien renforcé, 1 découverte, 1 fierté, 1 souhait)", o:"belle page rétrospective personnelle à garder ou imprimer en fin d'année",
+          p:"Crée un bilan personnel annuel doux et lucide (loin des résolutions rigides) : assemble tes réponses en une feuille de bilan élégante imprimable A4 et archivée en local." },
+
+        // ── Bien-être · groupe 11 ──
+        { n:3101, aff:101, u:"b", g:311, t:"Apprendre à Dire Non avec Douceur",
+          q:"Comment refuser une demande sans me justifier pendant dix minutes ni blesser l'autre ?",
+          i:"contexte en 1 tap (Travail, Famille, Amis, Invitations) + niveau de fermeté", o:"1 formulation claire, respectueuse et sans culpabilité prête à dire ou envoyer",
+          p:"Crée un assistant de limites saines : propose des formulations simples, chaleureuses et nettes pour décliner sans inventer d'excuse compliquée, avec curseur 3 crans (Chaleureux / Neutre / Ferme). Mistral BYOK + 40 formulations locales classées." },
+        { n:3102, aff:102, u:"b", g:311, t:"Formuler un Besoin Sans Accuser (CNV Simple)",
+          q:"Comment dire que quelque chose m'a blessé sans déclencher une dispute immédiate ?",
+          i:"ce qui m'agace dicté brut en 1 phrase", o:"formulation apaisée en 4 étapes simples (Fait observé / Ressenti / Besoin / Demande claire)",
+          p:"Crée un traducteur de communication non violente (CNV) très naturel et sans ton artificiel : transforme une réaction à chaud en message clair en « Je » qui ouvre le dialogue. Mistral BYOK + guide local pas à pas." },
+        { n:3103, aff:103, u:"b", g:311, t:"Pause Avant de Répondre à Chaud",
+          q:"Je viens de recevoir un message qui m'énerve : comment éviter d'envoyer une réponse que je vais regretter ?",
+          i:"réponse impulsive écrite dans la zone défouloir (jamais envoyée)", o:"chrono calme de 3 minutes + proposition de version apaisée une fois la pression retombée",
+          p:"Crée un sas anti-regret pour messages tendus : permet de vider sa colère en toute sécurité dans un brouillon protégé, propose 60s de respiration puis aide à réécrire uniquement ce qui sert vraiment la situation (ou à ne pas répondre tout de suite)." },
+        { n:3104, aff:104, u:"b", g:311, t:"Préparer une Vraie Excuse Sincère",
+          q:"Comment reconnaître mon tort proprement sans me rabaisser ni minimiser ?",
+          i:"ce qui s'est passé dit en 2 phrases", o:"1 message sincère (Reconnaissance claire sans « mais », Empathie, Réparation proposée)",
+          p:"Crée un guide d'excuses authentiques qui aide à formuler une réparation juste et digne, sans faux « désolé si tu l'as mal pris », prêt à dire de vive voix ou envoyer. Mistral BYOK + trame locale." },
+        { n:3105, aff:105, u:"b", g:311, t:"Écouter Vraiment un Proche en Difficulté",
+          q:"Que dire (et ne pas dire) à un ami qui traverse un deuil, une rupture ou une épreuve ?",
+          i:"situation en 1 tap (Deuil, Maladie, Rupture, Burn-out, Coup dur)", o:"3 phrases vraiment soutenantes + 3 maladresses à éviter + 1 geste concret utile",
+          p:"Crée un repère de présence bienveillante pour savoir soutenir un proche sans tomber dans les clichés maladroits, en proposant des gestes concrets simples (apporter un plat, proposer une balade silencieuse)." },
+        { n:3106, aff:106, u:"b", g:311, t:"Check-up de Ma Solitude Choisie vs Subie",
+          q:"Ai-je besoin de me retrouver seul(e) pour souffler ou au contraire de voir du monde ?",
+          i:"2 taps sur son ressenti actuel", o:"1 petite action toute douce adaptée (soit bulle solo ressourçante, soit micro-contact humain sans pression)",
+          p:"Crée une boussole sociale bienveillante : distingue le besoin sain de calme solitaire de l'isolement qui pèse, et propose un tout petit pas sans pression (un vocal court à un ami, un café au comptoir, ou une soirée solo assumée)." },
+        { n:3107, aff:107, u:"b", g:311, t:"Débrief de Couple Mensuel Apaisé",
+          q:"Comment faire le point à deux sur notre vie quotidienne avant que les petits agacements ne s'accumulent ?",
+          i:"1 tap « Lancer notre point de 20 minutes »", o:"5 questions douces et constructives à parcourir à deux autour d'un café (ce qui marche, un merci, 1 ajustement)",
+          p:"Crée un petit rituel d'entretien relationnel bienveillant pour couples (ou colocataires/amis proches) : 5 cartes courtes structurant une discussion calme, positive et concrète sans procès d'intention." },
+        { n:3108, aff:108, u:"b", g:311, t:"Désamorcer un Conflit Familial",
+          q:"Comment rester serein(e) pendant un repas de famille où certains sujets partent vite en vrille ?",
+          i:"1 tap « Mode Repas de Famille »", o:"5 phrases-ponts élégantes pour changer de sujet + 1 micro-respiration discrète",
+          p:"Crée un kit de sérénité pour réunions familiales : fournit des pirouettes chaleureuses pour sortir des débats stériles, des sujets positifs qui rassemblent toutes les générations et une astuce pause-air-frais." },
+        { n:3109, aff:109, u:"b", g:311, t:"Mes Limites Saines (Carte Personnelle)",
+          q:"Qu'est-ce qui est vraiment acceptable ou non pour préserver mon équilibre ?",
+          i:"3 domaines (Travail, Temps personnel, Famille/Amis)", o:"synthèse claire de tes 3 limites essentielles à garder en tête en privé",
+          p:"Crée un carnet privé de clarification de ses limites personnelles : aide à formuler des règles simples et réalistes (horaires, disponibilité, respect de l'espace) pour les tenir avec calme." },
+        { n:3110, aff:110, u:"b", g:311, t:"Envoyer un Compliment Gratuit Aujourd'hui",
+          q:"Et si je faisais du bien à quelqu'un (et à moi-même) en 30 secondes aujourd'hui ?",
+          i:"1 tap « Choisir une intention » (Un ami, Un collègue, Un proche, Un commerçant)", o:"1 impulsion simple et sincère pour dire quelque chose de vrai et positif aujourd'hui",
+          p:"Crée un petit générateur de gestes de bienveillance gratuits et authentiques (sans mièvrerie) : rappelle que le lien humain sincère est un puissant moteur de bien-être, avec carnet discret des sourires partagés en local." },
+
+        // ── Bien-être · groupe 12 ──
+        { n:3111, aff:111, u:"b", g:312, t:"Gribouillage Apaisant & Mandalas Libres",
+          q:"Comment poser mon esprit en dessinant librement 5 minutes sans savoir dessiner ?",
+          i:"doigt ou souris sur toile symétrique apaisante (mode miroir/kaléidoscope doux)", o:"motif zen créé sans effort, enregistrable en PNG local",
+          p:"Crée un carnet de dessin symétrique relaxant sur Canvas HTML5 (symétrie 4, 6 ou 8 axes, traits doux, palette de couleurs apaisantes dérivée de `accent`, bouton Annuler et export PNG local), sans pub ni compte." },
+        { n:3112, aff:112, u:"b", g:312, t:"Carillon & Piano Zen du Bout des Doigts",
+          q:"Comment jouer 2 minutes de notes toujours harmonieuses pour me détendre sans connaître le solfège ?",
+          i:"touches tactiles sur une gamme pentatonique (impossible de faire une fausse note !)", o:"sons doux de kalimba/marimba/piano synthétisés en Web Audio API",
+          p:"Crée un instrument de relaxation tactile 100 % Web Audio API utilisant une gamme pentatonique apaisante où chaque touche sonne juste avec la suivante, choix de 3 timbres doux (Kalimba, Cloche douce, Nappe chaude) et mode écho léger." },
+        { n:3113, aff:113, u:"b", g:312, t:"Haïku Express de ma Journée",
+          q:"Et si je résumais mon instant présent en un petit poème japonais de 3 lignes ?",
+          i:"1 sensation, lieu ou moment dit en quelques mots", o:"atelier guidé 5-7-5 syllabes (ou proposition poétique sobre) mis en page façon estampe minimaliste",
+          p:"Crée un atelier de haïku apaisant : compte approximativement les syllabes en français pour jouer soi-même (ou suggère une ébauche douce avec Mistral BYOK + banque locale), puis présente le poème sur une carte imprimable épurée." },
+        { n:3114, aff:114, u:"b", g:312, t:"Playlist d'Humeur en 1 Coup d'Œil",
+          q:"Quelle ambiance musicale choisir pour accompagner ce que je ressens sans l'alourdir ?",
+          i:"humeur actuelle + humeur souhaitée (ex. Tendu → Apaisé, Fatigué → Doucement porté)", o:"progression musicale en 4 morceaux (principe d'iso-principe musical) avec liens d'écoute directe",
+          p:"Crée un compositeur de transitions musicales inspiré de la musicothérapie douce (part de l'émotion actuelle puis glisse en 4 titres vers l'état recherché), avec liens YouTube/Spotify sans verrou et sauvegarde locale de ses séquences favorites." },
+        { n:3115, aff:115, u:"b", g:312, t:"Mon Dimanche Idéal (Anti-Blues du Dimanche Soir)",
+          q:"Comment transformer le coup de blues du dimanche 17h en moment que j'aime vraiment ?",
+          i:"énergie du dimanche (Cocooning / Sortie / Créatif)", o:"1 micro-rituel réconfortant de fin d'après-midi + 1 petite chose chouette calée pour lundi matin",
+          p:"Crée un antidote chaleureux au blues du dimanche soir : propose 1 rituel agréable de fin de week-end (bain/douche chaude, bon plat simple, film doux, balade) et aide à placer un micro-plaisir dès lundi matin pour alléger la reprise." },
+        { n:3116, aff:116, u:"b", g:312, t:"Défi Photo Douce (1 Couleur ou 1 Lumière)",
+          q:"Quel petit thème photo simple peut m'inviter à sortir marcher avec un œil neuf ?",
+          i:"1 tap « Thème de balade du jour »", o:"1 thème contemplatif (ex. « Les reflets », « Le jaune », « Les ombres longues ») + mini-galerie locale de 3 clichés",
+          p:"Crée un compagnon de photo-thérapie douce : propose un seul thème poétique par sortie pour marcher en observant le monde autrement, et assemble les 3 photos prises en un triptyque local imprimable." },
+        { n:3117, aff:117, u:"b", g:312, t:"Micro-Pause Humour & Légèreté",
+          q:"Comment relâcher un peu de sérieux quand la journée devient trop lourde ?",
+          i:"1 tap « Besoin de sourire »", o:"1 anecdote insolite, mot d'esprit fin ou jeu de mots léger (zéro buzz toxique)",
+          p:"Crée une boîte à légèreté élégante (esprit Desproges, citations fines, faits insolites vrais et amusants stockés en local + variations Mistral) pour s'offrir 30 secondes de vrai sourire sans tomber dans les réseaux sociaux." },
+        { n:3118, aff:118, u:"b", g:312, t:"Carnet de Mes Envies Simples (Liste de Joie)",
+          q:"Qu'est-ce que j'ai vraiment envie de vivre cette saison, même tout près de chez moi ?",
+          i:"10 envies simples (voir un lever de soleil, cuisiner un gâteau, revoir un ami, visiter un village)", o:"carte de saison interactive à cocher sans pression + bouton « En faire une ce week-end »",
+          p:"Crée une « bucket list » réaliste et à hauteur d'humain (zéro voyage hors de prix obligatoire) centrée sur la saison en cours, sauvegardée en local et imprimable pour la garder sous les yeux." },
+        { n:3119, aff:119, u:"b", g:312, t:"Boîte à Souvenirs Qui Réchauffent",
+          q:"Où garder mes 10 meilleurs souvenirs (photos, mots, chansons) pour les jours de pluie ?",
+          i:"ajout local d'une photo, d'un mot reçu ou d'un titre de chanson précieux", o:"coffret privé hors-ligne consultable en mode diaporama doux dès qu'on a besoin de réconfort",
+          p:"Crée un coffret à souvenirs réconfortants 100 % local (`localStorage` + export sauvegarde JSON) : réunit en un endroit sûr et sans pub les messages gentils reçus, quelques photos heureuses et souvenirs clés pour se recharger le cœur." },
+        { n:3120, aff:120, u:"b", g:312, t:"Mon Rituel de Fin de Mois (Faire Place Nette)",
+          q:"Comment entrer dans le mois prochain plus léger, dedans et dehors ?",
+          i:"1 tap « Clôturer le mois (15 min) »", o:"check-list douce en 5 gestes (1 coin rangé, 1 merci envoyé, 1 dépense vérifiée, 1 fierté notée, 1 envie choisie)",
+          p:"Crée un rituel mensuel de renouveau en 5 étapes apaisantes qui relie ordre matériel, lien humain et clarté intérieure, avec archive locale de son intention pour chaque mois de l'année." },
       ];
 
       GROUPES.forEach((g) => { g.u = g.u || "d"; g.aff = g.aff || g.id; });
@@ -1872,7 +2397,7 @@
       let actif = "d";
       const sautsEl = document.getElementById("sauts");
       const groupesEl = document.getElementById("groupes");
-      const UNIV = ["d", "q", "i"];
+      const UNIV = ["d", "q", "i", "b"];
 
       for (const g of GROUPES) {
         const section = document.createElement("section");
@@ -1930,7 +2455,7 @@
           a.setAttribute("aria-label", "Famille " + g.aff + " : " + g.titre);
           sautsEl.appendChild(a);
         }
-        if (majHash) history.replaceState(null, "", u === "q" ? "#quotidien" : u === "i" ? "#informatique" : "#devinent");
+        if (majHash) history.replaceState(null, "", u === "q" ? "#quotidien" : u === "i" ? "#informatique" : u === "b" ? "#bien-etre" : "#devinent");
       }
       for (const k of UNIV) {
         const t = document.getElementById("onglet-" + k);
@@ -1983,7 +2508,7 @@
       (function () {
         const h = location.hash.replace("#", "");
         const m = /^g(\d+)$/.exec(h);
-        const u = h === "quotidien" ? "q" : h === "informatique" ? "i" : m ? (GROUPES.find((g) => g.id === Number(m[1])) || { u: "d" }).u : "d";
+        const u = h === "quotidien" ? "q" : h === "informatique" ? "i" : h === "bien-etre" ? "b" : m ? (GROUPES.find((g) => g.id === Number(m[1])) || { u: "d" }).u : "d";
         ouvrirOnglet(u, false);
         if (m) { const el = document.getElementById(h); if (el) setTimeout(() => el.scrollIntoView(), 50); }
       })();
@@ -2009,7 +2534,11 @@
             : "PRINCIPE DIRECTEUR : zéro effort. L'utilisateur ne décrit rien et ne cherche rien.\n" +
               "Il donne un signal déjà présent (photo, voix, geste, position, historique)\n" +
               "et l'application lui rend une réponse unique, prête à l'emploi.\n" +
-              "Jamais de formulaire, jamais de liste de 40 résultats.\n\n");
+              "Jamais de formulaire, jamais de liste de 40 résultats.\n\n") +
+          (choisies.some((c) => c.u === "b")
+            ? "ÉTHIQUE BIEN-ÊTRE (idées de la catégorie Bien-être) : ton bienveillant et non culpabilisant, données 100 % privées\n" +
+              "(localStorage), et rappel sobre qu'un outil de bien-être ne remplace pas un suivi médical ou psychologique professionnel si besoin.\n\n"
+            : "");
         const contraintes =
           "CONTRAINTES ALPHABETTE\n" +
           "- Générer avec bun run new:app <slug> \"Nom\" \"Sous-titre\" ; ne jamais recoder les barres (double barre = base commune @alphabette/shell)\n" +
