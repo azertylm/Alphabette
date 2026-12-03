@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>960 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
-    <meta name="description" content="720 idées d'applications utiles : 120 qui devinent, 120 pour le quotidien, 120 informatique, 120 bien-être, 120 bricolage, 120 sport, 120 création et arts, 120 famille et école au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
+    <title>1080 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
+    <meta name="description" content="1080 idées d'applications utiles : 120 qui devinent, 120 pour le quotidien, 120 informatique, 120 bien-être, 120 bricolage, 120 sport, 120 création et arts, 120 famille et école, 120 jeux et soirées au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
     <link rel="canonical" href="https://alphabette.fr/50-idees-logiciels-decouverte.html" />
     <style>
       :root {
@@ -56,7 +56,7 @@
       [hidden] { display: none !important; }
       .sous-u { margin: -.4rem 0 1rem; font-weight: 800; color: var(--sang); font-size: 1.05rem; }
       .onglets { display: grid; grid-template-columns: repeat(12, 1fr); gap: .6rem; margin: 0 0 1.4rem; }
-      .onglets .onglet { grid-column: span 3; }
+      .onglets .onglet { grid-column: span 4; }
       .onglet {
         font: inherit; text-align: left; cursor: pointer; min-height: 64px; padding: .7rem .9rem;
         display: flex; flex-direction: column; gap: .2rem; border-radius: 14px;
@@ -194,14 +194,14 @@
     </style>
   </head>
   <body>
-    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="960 idées" data-accent="#7a2e22"></script>
+    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="1080 idées" data-accent="#7a2e22"></script>
     <div class="page">
       <div class="marque"><span>◉</span> ALPHABETTE · atelier d'idées</div>
-      <h1>960 idées d'applications <em>utiles</em></h1>
-      <p class="sous-u">120 qui devinent · 120 quotidien · 120 informatique · 120 bien-être · 120 bricolage · 120 sport · 120 création &amp; arts · 120 famille &amp; école</p>
+      <h1>1080 idées d'applications <em>utiles</em></h1>
+      <p class="sous-u">120 qui devinent · 120 quotidien · 120 informatique · 120 bien-être · 120 bricolage · 120 sport · 120 création &amp; arts · 120 famille &amp; école · 120 jeux &amp; soirées</p>
       <p class="sous">
         Chaque carte est une question : cliquez sur celles qui vous parlent. Vous pouvez changer d'onglet sans perdre
-        votre sélection, et mélanger les huit univers. Le prompt de projet se construit tout seul, en bas.
+        votre sélection, et mélanger les neuf univers. Le prompt de projet se construit tout seul, en bas.
       </p>
 
       <div class="onglets" role="tablist" aria-label="Choisir l'univers d'idées">
@@ -236,6 +236,10 @@
         <button type="button" class="onglet" role="tab" id="onglet-f" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Famille, enfants &amp; école</span>
           <span class="onglet-meta">120 idées · 12 familles <b id="cpt-f"></b></span>
+        </button>
+        <button type="button" class="onglet" role="tab" id="onglet-j" aria-controls="panneau" aria-selected="false" tabindex="-1">
+          <span class="onglet-nom">Jeux, soirées &amp; fêtes entre amis</span>
+          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-j"></b></span>
         </button>
       </div>
 
@@ -275,6 +279,11 @@
         <div><strong>On comprend, on ne copie pas</strong> L'outil guide vers la méthode plutôt que de donner la réponse.</div>
         <div><strong>Tout reste dans la famille</strong> Les données restent sur l'appareil, sans compte.</div>
       </div>
+      <div class="principe" id="intro-j" hidden>
+        <div><strong>Un téléphone suffit</strong> Posé au milieu de la table, sans matériel à acheter.</div>
+        <div><strong>Tout le monde joue</strong> Des règles courtes, lisibles de 7 à 87 ans.</div>
+        <div><strong>Zéro compte, zéro pub</strong> Les parties et les souvenirs restent sur l'appareil.</div>
+      </div>
       <div class="principe" id="intro-q" hidden>
         <div><strong>Utile tout de suite</strong> Un geste du quotidien, une réponse claire et pratique.</div>
         <div><strong>Chez vous, sans compte</strong> Les données restent sur l'appareil, sans cloud imposé.</div>
@@ -287,7 +296,7 @@
       </div>
 
       <p class="rien">
-        <span id="resume">960 idées, 8 univers, 96 familles.</span> Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
+        <span id="resume">1080 idées, 9 univers, 108 familles.</span> Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
         Aperçu de la base commune : <a href="http://localhost:3000/base">localhost:3000/base</a>
       </p>
     </div>
@@ -455,6 +464,18 @@
         { id: 710, aff: 10, u: "f", titre: "Grands-parents & liens intergénérationnels", desc: "Créer des ponts joyeux entre générations, transmettre l'histoire familiale et partager du vrai temps." },
         { id: 711, aff: 11, u: "f", titre: "Émotions des enfants, ados & parentalité apaisée", desc: "Mieux communiquer en famille, traverser les tempêtes avec calme et grandir ensemble." },
         { id: 712, aff: 12, u: "f", titre: "Accessibilité scolaire, besoins particuliers & inclusion", desc: "Adapter le texte, le temps et les repères pour que chaque enfant trouve sa façon d'apprendre." },
+        { id: 801, aff: 1, u: "j", titre: "Marqueurs de jeux de cartes classiques & modernes", desc: "Compter les points sans erreur, sans papier ni calcul mental laborieux, pour toutes les tables." },
+        { id: 802, aff: 2, u: "j", titre: "Compagnons de jeux de société & accessoires de table", desc: "Remplacer les pions perdus, accélérer les tours et sublimer n'importe quelle boîte de jeu." },
+        { id: 803, aff: 3, u: "j", titre: "Jeux d'apéro & d'ambiance sans aucun matériel", desc: "Un seul téléphone posé au milieu de la table suffit pour lancer des fous rires instantanés." },
+        { id: 804, aff: 4, u: "j", titre: "Quiz, culture pop & blind-tests musicaux", desc: "Faire vibrer le salon avec de la musique, du cinéma et des quiz sur mesure pour tout le monde." },
+        { id: 805, aff: 5, u: "j", titre: "Jeux de mots, énigmes & réflexion à plusieurs", desc: "Faire chauffer les méninges en duo ou en groupe dans la bonne humeur." },
+        { id: 806, aff: 6, u: "j", titre: "Escape games maison, chasses au trésor & murder parties", desc: "Transformer son salon, son jardin ou son quartier en grande aventure mémorable sans acheter de coffret." },
+        { id: 807, aff: 7, u: "j", titre: "Jeux de rôle (JDR), récits & soirées imaginaires", desc: "S'initier au jeu de rôle en 10 minutes ou épauler un maître de jeu sans encombrer la table." },
+        { id: 808, aff: 8, u: "j", titre: "Soirées à thème, dégustations & convivialité", desc: "Calculer les bonnes quantités, organiser une dégustation mémorable et régaler sans gaspiller." },
+        { id: 809, aff: 9, u: "j", titre: "Anniversaires, surprises & cadeaux mémorables", desc: "Préparer un anniversaire inoubliable, un discours juste ou un tirage de cadeaux sans galère." },
+        { id: 810, aff: 10, u: "j", titre: "Mariages, EVJF/EVG, baptêmes & grandes fêtes", desc: "Organiser un grand jour avec calme et clarté, sans tableur illisible ni abonnement mariage hors de prix." },
+        { id: 811, aff: 11, u: "j", titre: "Cousinades, fêtes de famille & intergénérationnel", desc: "Réunir 3 ou 4 générations dans la joie, raviver les histoires communes et partager l'organisation." },
+        { id: 812, aff: 12, u: "j", titre: "Boîte à outils de l'hôte & fins de soirée sereines", desc: "Recevoir l'esprit léger, bien doser les quantités et veiller à ce que tout le monde rentre en sécurité." },
       ];
 
       const IDEES = [
@@ -4489,6 +4510,510 @@
           q:"Comment aider un parent qui maîtrise mal le français à comprendre vite un mot du carnet de liaison ?",
           i:"photo du mot de l'école ou du mail ENT + langue souhaitée (Français très simple, Anglais, Espagnol, Arabe, Portugais, Ukrainien, etc.)", o:"résumé ultra-clair (Quoi / Quand / Quoi apporter / Faut-il signer ?) traduit proprement + modèle de réponse courte en français",
           p:"Crée un pont inclusif école-famille 100 % respectueux de la vie privée : scanne un mot du carnet de liaison (Mistral Vision ou texte collé), extrait immédiatement date, lieu, objet et signature attendue, le traduit clairement dans la langue de la famille et prépare une courte réponse polie en français à recopier dans le cahier." },
+
+        // ── Jeux · groupe 1 ──
+        { n:8001, aff:1, u:"j", g:801, t:"Marqueur Tarot Officiel (3, 4 ou 5 Joueurs)",
+          q:"Combien de points exactement avec 2 bouts, une Garde sans, un Petit au bout et une Poignée ?",
+          i:"preneur (+ appelé à 5), contrat, nombre de bouts, points faits et primes cochées en 1 tap", o:"calcul exact automatique (somme toujours égale à 0), historique des donnes et courbe de la partie",
+          p:"Crée un marqueur de Tarot français complet 100 % local (3, 4 et 5 joueurs avec appelé/seul contre 4) gérant contrats (Petite, Garde, Garde sans, Garde contre), 0 à 3 bouts, Petit au bout, Poignées, Misère optionnelle et Chelem, avec vérification mathématique automatique et graphique d'évolution." },
+        { n:8002, aff:2, u:"j", g:801, t:"Marqueur Belote, Belote Coinchée & Contrée",
+          q:"On a fait 102 avec la Belote-Rebelote sur un contrat à 100 : qui marque combien ?",
+          i:"mode (Belote classique / Coinche / Contrée), contrat, annonce, score d'une équipe (l'autre se calcule seul)", o:"cumul des manches, indicateur du donneur automatique et alerte fin de partie (1 000 / 1 500 / 2 000 pts)",
+          p:"Crée un marqueur Belote / Coinche / Contrée ultra-lisible autour d'une table : calcule automatiquement le complément à 162, gère Belote-Rebelote (+20), Capot, Coinche (×2), Surcoinche (×4), annonces tierce/carré optionnelles et rappelle qui distribue la prochaine donne." },
+        { n:8003, aff:3, u:"j", g:801, t:"Feuille de Score Skyjo & Golf",
+          q:"Qui vient de doubler son score pour avoir fini sans avoir le plus petit total de la manche ?",
+          i:"prénoms des joueurs (2 à 8) + points de fin de manche (+ 1 tap sur celui qui a retourné sa dernière carte)", o:"application auto de la règle du doublement si non-strictement inférieur, totaux cumulés et classement inversé (le plus bas gagne)",
+          p:"Crée un marqueur Skyjo 100 % hors-ligne ultra-rapide : applique automatiquement le doublement en cas d'égalité ou score supérieur du finisseur, alerte dès qu'un joueur atteint 100 points et garde l'historique des manches en `localStorage`." },
+        { n:8004, aff:4, u:"j", g:801, t:"Feuille de Yam's / Yahtzee Interactive",
+          q:"Ai-je atteint les 63 points du haut pour décrocher la prime de +35 au Yam's ?",
+          i:"1 à 6 joueurs + scores saisis dans les cases (avec validation des figures exactes)", o:"calcul en direct de la prime du haut (écart affiché en vert/rouge), sous-totaux et podium final",
+          p:"Crée une grille de Yam's/Yahtzee multi-joueurs remplaçant les blocs papier épuisés : propose boutons rapides pour les figures fixes (Full 25, Petite suite 30, Grande suite 40, Yam's 50), montre combien il manque pour le bonus des 63 et gère aussi la variante « Yam's sec / descendant-montant »." },
+        { n:8005, aff:5, u:"j", g:801, t:"Marqueur Uno, Uno Flip & 8 Américain",
+          q:"Combien valent toutes les cartes qui restent dans la main des perdants à la fin de la manche ?",
+          i:"taps rapides sur les cartes restantes (Chiffres, +2/+4/Joker = 20/50 pts)", o:"addition éclair sans erreur + cumul des manches jusqu'à 500 points + mémo des variantes maison",
+          p:"Crée un calculateur de mains Uno / 8 Américain qui permet aussi de figer ses propres « règles maison » avant de commencer (cumul des +2 autorisé ou non, 0 qui fait tourner les mains, suite) pour éviter les débats en milieu de partie." },
+        { n:8006, aff:6, u:"j", g:801, t:"Marqueur Rami, Canasta & Phase 10",
+          q:"À quelle phase en est chacun et combien de points restent en main après ce rami sec ?",
+          i:"joueurs + phase validée en 1 tap + points restants en main", o:"tableau clair de progression des contrats/phases et totaux cumulés sauvegardés en local",
+          p:"Crée un tableau de bord pour jeux de combinaisons (Rami, Gin Rami, Canasta, Phase 10, Yaniv) mémorisant automatiquement les contrats de chaque tour et les parties en cours si on reprend le lendemain." },
+        { n:8007, aff:7, u:"j", g:801, t:"Horloge & Structure de Tournoi Poker Maison",
+          q:"Quand augmentent les blinds, quelle valeur donner à chaque couleur de jetons et combien de jetons distribuer ?",
+          i:"nombre de joueurs, durée souhaitée (1h30, 3h, soirée) et couleurs de jetons de sa mallette", o:"répartition exacte de la cave de départ + horloge plein écran des paliers de blinds avec gong Web Audio",
+          p:"Crée un directeur de tournoi Poker convivial (zéro argent réel en ligne) : calcule automatiquement les piles de jetons optimales selon la mallette possédée, affiche les blinds actuelles/suivantes et la moyenne des tapis en plein écran lisible de toute la table." },
+        { n:8008, aff:8, u:"j", g:801, t:"Marqueur Dame de Pique, Barbu & Roi Rouge",
+          q:"Quel contrat du Barbu reste à jouer par chaque joueur et qui vient de réussir le Grand Chelem ?",
+          i:"4 joueurs + contrat choisi + plis/cartes prises en 1 tap", o:"grille des contrats restants par joueur + scores automatiques (incluant inversion Grand Chelem)",
+          p:"Crée un marqueur dédié aux jeux de levées à contrats (Dame de Pique, Barbu, Ascenseur/Oh Hell, Papayoo) vérifiant que la somme des plis ou points de la manche est cohérente avant validation." },
+        { n:8009, aff:9, u:"j", g:801, t:"Compteur Multi-Jeux de Cartes (Skull King, 6 qui prend, Wizard, Dutch)",
+          q:"Comment noter facilement les paris de plis de Skull King/Wizard ou les têtes de bœuf du 6 qui prend ?",
+          i:"préréglage du jeu en 1 tap (6 qui prend, Skull King, Wizard, Flip 7, Dutch, Cabo, Trio)", o:"feuille de score dédiée avec formules exactes (paris réussis/ratés, bonus sirènes/pirates, manches croissantes)",
+          p:"Crée un marqueur spécialisé pour les grands hits modernes de jeux de cartes (6 qui prend, Skull King, Wizard, Dutch, Cabo) avec saisie en 1 tap, annulation facile et sauvegarde automatique en local." },
+        { n:8010, aff:10, u:"j", g:801, t:"Règles Express des 30 Grands Jeux de 54 Cartes",
+          q:"On a juste un paquet de 54 cartes dans le gîte : à quoi jouer à 3, 4 ou 6 et quelles sont les règles exactes ?",
+          i:"nombre de joueurs en 1 tap (2 à 8)", o:"sélection de jeux classiques (Président, Kem's, Pouilleux, Bataille Corse, Scopa, Shithead, Palier, 1000 Bornes...) + règles en 5 lignes claires",
+          p:"Crée une encyclopédie de poche 100 % hors-ligne des meilleurs jeux faisables avec un simple paquet de 32 ou 54 cartes, filtrables par nombre de joueurs et âge, avec marqueur rapide intégré." },
+
+        // ── Jeux · groupe 2 ──
+        { n:8011, aff:11, u:"j", g:802, t:"Qui Commence ? (Sélecteur Tactile Multi-Doigts)",
+          q:"Comment décider en 2 secondes et sans débat qui joue le premier tour ?",
+          i:"chaque joueur pose 1 doigt sur l'écran (ou tap liste de prénoms)", o:"tirage aléatoire net après 2 secondes mettant en lumière le premier joueur (et option ordre du tour / équipes)",
+          p:"Crée un sélecteur de premier joueur tactile (multi-touch sur smartphone/tablette + mode liste accessible pour clavier/seniors), avec tirage cryptographique équitable, option formation de 2 équipes et respect du Mode calme." },
+        { n:8012, aff:12, u:"j", g:802, t:"Lanceur de Dés Universel (D4 à D100 & Dés Spéciaux)",
+          q:"On a perdu les dés ou la table est trop petite : comment lancer 3D6 ou 1D20 proprement ?",
+          i:"1 tap sur le dé (D4, D6, D8, D10, D12, D20, D100, Dé Oui/Non, Dé Direction) + modificateur", o:"tirage cryptographique clair, total calculé automatiquement et historique des 10 derniers lancers",
+          p:"Crée un plateau de dés virtuels 100 % local (`crypto.getRandomValues`) avec préréglages rapides (2D6, 5D6 Yam's avec verrouillage individuel des dés gardés, 1D20 avantage/désavantage) et son discret de dés Web Audio." },
+        { n:8013, aff:13, u:"j", g:802, t:"Horloge de Tour Multi-Joueurs (Anti-Paralysie)",
+          q:"Comment rythmer une partie de jeu de plateau ou d'échecs/Scrabble sans qu'un tour dure 10 minutes ?",
+          i:"2 à 8 joueurs + mode (Temps par tour 45s/60s, Pendule d'échecs avec incrément Fischer, Sablier global)", o:"gros bouton central de passage de tour + temps cumulé par joueur + bip doux de fin de temps",
+          p:"Crée une pendule universelle de jeux de société (2 à 8 joueurs autour de la table) supportant la pendule d'échecs classique, le chrono par tour et les statistiques ludiques « Qui a réfléchi le plus longtemps ce soir ? »." },
+        { n:8014, aff:14, u:"j", g:802, t:"Marqueur Universel de Points de Victoire (7 Wonders, Wingspan, Agricola...)",
+          q:"Comment calculer facilement le décompte final en 6 catégories d'un gros jeu de société sans se tromper ?",
+          i:"gabarit choisi (7 Wonders, Wingspan, Azul, Aventuriers du Rail, Carcassonne, Catane, Libre) + lignes par catégorie", o:"addition automatique par catégorie, podium clair et photo souvenir de la fin de partie",
+          p:"Crée un calculateur de fin de partie modulaire pour jeux de société modernes avec templates prêts pour les classiques et éditeur libre de catégories (Militaire, Science, Cartes, Bonus, Malus), sauvegardé dans l'historique local." },
+        { n:8015, aff:15, u:"j", g:802, t:"Maître du Jeu Loup-Garou & Rôles Secrets (1 Seul Téléphone)",
+          q:"Comment distribuer les rôles secrets et animer la nuit au Loup-Garou sans cartes ni oublier la Sorcière ?",
+          i:"nombre de joueurs (6 à 18) + rôles activés en 1 tap", o:"distribution secrète « Passe le téléphone à X » + conducteur vocal/texte de chaque phase de la nuit et du jour",
+          p:"Crée un assistant de meneur de jeu pour Loup-Garou / Mafia 100 % hors-ligne : gère la distribution secrète, rappelle au meneur l'ordre exact d'appel chaque nuit (Cupidon, Voyante, Loups, Sorcière, Chasseur) et suit qui est vivant ou éliminé." },
+        { n:8016, aff:16, u:"j", g:802, t:"Compteur Points de Vie, Mana & Jetons (Magic, Lorcana, Star Realms)",
+          q:"Comment suivre proprement nos points de vie (20, 40 Commander, 50) face à face sur le même téléphone ?",
+          i:"2 à 4 zones orientées vers chaque joueur (texte retourné face à chaque côté de la table)", o:"gros boutons +1/-1/+5/-5, compteur poison/dégâts commandant/encre et historique des variations",
+          p:"Crée un compteur de table orientable pour jeux de cartes à collectionner et deckbuilding (Magic, Commander 4 joueurs, Lorcana, Hero/Star Realms) avec écran anti-veille (`Wake Lock`), dés intégrés et couleurs dérivées contrastées." },
+        { n:8017, aff:17, u:"j", g:802, t:"Générateur de Plateaux Équilibrés (Type Catane / Hexagones)",
+          q:"Comment générer une mise en place aléatoire mais juste (sans 6 et 8 collés) pour notre partie ?",
+          i:"taille du plateau (Standard 3–4 joueurs / Extension 5–6 joueurs) + règle d'équilibrage cochée", o:"schéma visuel clair de la carte à reproduire sur la table en 30 secondes",
+          p:"Crée un générateur algorithmique de cartes hexagonales équilibrées (interdit les numéros rouges 6 et 8 adjacents, équilibre la répartition des ressources et des ports) avec bouton « Regénérer » en 1 tap." },
+        { n:8018, aff:18, u:"j", g:802, t:"Arbitre Règles & FAQ Express de Mes Jeux",
+          q:"Peut-on poser deux cartes identiques au Monopoly, ou comment fonctionne le roque aux échecs ou l'échange au Scrabble ?",
+          i:"nom du jeu + question posée à la voix (ou photo d'une page de règle)", o:"1 réponse nette qui tranche le litige sans lire 24 pages de livret",
+          p:"Crée un arbitre de table rapide combinant une base locale des 50 points de règles les plus souvent mal joués (Monopoly, Scrabble, Uno, Échecs, Risk, Catane, 7 Wonders, Codenames) et un assistant Mistral BYOK (texte ou photo de notice) pour trancher toute question précise." },
+        { n:8019, aff:19, u:"j", g:802, t:"Ma Ludothèque & Carnet de Parties Jouées",
+          q:"À quel jeu n'avons-nous pas joué depuis 1 an et qui gagne le plus souvent chez nous ?",
+          i:"liste de ses boîtes (nom, joueurs min/max, durée, complexité) + enregistrement éclair d'une partie", o:"catalogue local filtrable + stats conviviales (jeux les plus sortis, boîte « poussiéreuse » à ressortir)",
+          p:"Crée un gestionnaire de ludothèque familiale 100 % local (`localStorage` + export CSV/JSON) avec filtre immédiat par nombre de joueurs et temps disponible, plus carnet souvenir des scores." },
+        { n:8020, aff:20, u:"j", g:802, t:"« On Sort Quelle Boîte Ce Soir ? » (Sélecteur Express)",
+          q:"On est 5, on a 45 minutes et deux débutants : quel jeu de notre étagère sort-on sans hésiter ?",
+          i:"nombre de joueurs + durée max + niveau d'énergie (Léger / Malin / Costaud)", o:"1 seul jeu choisi dans ta propre ludothèque (ou 1 grand classique suggéré) + rappel de mise en place",
+          p:"Crée un décideur de jeu de société anti-hésitation : filtre ta ludothèque locale (ou une liste de grands classiques pré-remplie) selon le contexte exact de la soirée et tranche sur UNE seule boîte à sortir tout de suite." },
+
+        // ── Jeux · groupe 3 ──
+        { n:8021, aff:21, u:"j", g:803, t:"Time's Up Maison (3 Manches sur 1 Téléphone)",
+          q:"Comment lancer une vraie partie de Décrire → Un Seul Mot → Mime en 10 secondes sans découper 40 papiers ?",
+          i:"nombre d'équipes + paquet de mots/personnalités (Thèmes inclus ou mots saisis vite par chaque joueur)", o:"3 manches chronométrées (30s/45s), défilement 1 tap (Trouvé / Passer) et score cumulé automatique",
+          p:"Crée un jeu d'ambiance en 3 manches 100 % local avec 300+ personnalités/expressions/objets intégrés (tout public, culture pop, histoire, films) ET un mode « Chacun entre 4 mots secrets en passant le téléphone » pour des parties sur mesure." },
+        { n:8022, aff:22, u:"j", g:803, t:"L'Imposteur / Undercover de Table (1 Téléphone)",
+          q:"Comment jouer à démasquer l'infiltré autour de la table sans que personne ne connaisse son rôle ?",
+          i:"4 à 12 prénoms (les civils ont ex. « Croissant », l'imposteur a « Pain au chocolat », M. White n'a rien)", o:"distribution secrète par prénom en 1 tap, tours d'indices, vote d'élimination et révélation finale",
+          p:"Crée un jeu complet de mots proches / infiltré jouable hors-ligne sur un seul appareil avec 120+ paires de mots malines en français (+ génération illimitée via Mistral BYOK) et gestion automatique des tours de vote." },
+        { n:8023, aff:23, u:"j", g:803, t:"Petit Bac Éclair (Anti-Triche & Lettres Justes)",
+          q:"Comment faire un Petit Bac rythmé où personne ne triche sur la lettre ni sur le chrono ?",
+          i:"choix des 6 catégories (Classique, Drôle, Ciné/Musique, Cuisine, Voyage) + durée (60s/90s)", o:"tirage d'une lettre jouable (sans répéter les déjà tirées), chrono visuel géant et grille de points rapide",
+          p:"Crée un animateur de Petit Bac 100 % hors-ligne : gère les catégories variées, exclut les lettres déjà sorties, propose une minuterie sonore et un compteur de points (2 pts seul, 1 pt doublon) pour 2 à 10 joueurs." },
+        { n:8024, aff:24, u:"j", g:803, t:"Mots Interdits (Style Taboo Express)",
+          q:"Comment faire deviner un mot à mon équipe sans prononcer les 5 mots interdits sur la carte ?",
+          i:"2 équipes + chrono 60s", o:"grandes cartes très lisibles (1 mot à faire deviner + 5 mots tabous) + gros buzzer « Faute ! » pour l'équipe adverse",
+          p:"Crée un jeu de mots interdits convivial avec 200+ cartes locales soignées en français (+ packs sur mesure via Mistral BYOK), bouton Buzzer Web Audio pour l'adversaire qui surveille et score automatique." },
+        { n:8025, aff:25, u:"j", g:803, t:"Le Mot sur le Front (Mode Paysage)",
+          q:"Comment jouer au jeu du post-it sur le front sans papier collant ni stylo ?",
+          i:"thème en 1 tap (Animaux, Films, Métiers, Stars, Objets, Chansons) + téléphone tenu face aux amis", o:"mot géant en mode paysage + inclinaison ou gros tap gauche/droite (Trouvé / Passer) + résumé de fin de manche",
+          p:"Crée un jeu de devinettes frontales plein écran accessible (supporte inclinaison capteur OU deux grandes zones tactiles gauche/droite pour éviter les bugs de gyroscope), avec 250+ cartes locales et chrono 60s." },
+        { n:8026, aff:26, u:"j", g:803, t:"Qui de Nous Deux ? (Spécial Amis & Famille)",
+          q:"Qui dans le groupe survivrait le moins longtemps sur une île déserte ou oublierait son passeport ?",
+          i:"prénoms du groupe + ambiance (Doux Famille / Amis Taquins / Voyage)", o:"cartes situations drôles et bienveillantes + vote en chœur au « 3-2-1 » et palmarès de la soirée",
+          p:"Crée un jeu d'ambiance taquin mais toujours bienveillant (150+ situations locales + mode personnalisé avec les prénoms/anecdotes via Mistral) qui crée des fous rires immédiats sans jamais mettre personne mal à l'aise." },
+        { n:8027, aff:27, u:"j", g:803, t:"L'Avocat du Diable (Débat Absurde 60 Secondes)",
+          q:"Saurais-tu défendre avec le plus grand sérieux que les chaussettes dans les sandales sont le sommet de l'élégance ?",
+          i:"2 joueurs (Pour vs Contre) + 1 tap « Tirer un débat absurde »", o:"thèse loufoque tirée au sort, 45 secondes de plaidoirie chacun et vote à main levée du jury",
+          p:"Crée un jeu d'éloquence décalée avec 120+ sujets légers et créatifs (ex. « Les pigeons gouvernent secrètement la ville », « La pizza à l'ananas devrait être au patrimoine ») et un chrono de tribunal avec coup de marteau Web Audio." },
+        { n:8028, aff:28, u:"j", g:803, t:"Dessinez C'est Gagné ! (Ardoise Tactile + Cartes)",
+          q:"Comment lancer un Pictionary autour de la table sans tableau blanc ni feutres secs ?",
+          i:"thème + niveau de difficulté (Facile / Moyen / Impossible)", o:"mot secret affiché 3 secondes → toile tactile fluide plein écran avec chrono 60s et score d'équipes",
+          p:"Crée un jeu de dessin rapide sur Canvas HTML5 (doigt/stylet, 4 couleurs + gomme + effacer), 250+ mots et expressions françaises en local, chrono 60s et comptage des points entre équipes." },
+        { n:8029, aff:29, u:"j", g:803, t:"Vrai ou Bluff ? (Faits Insolites & Anecdotes)",
+          q:"Cette histoire complètement folle est-elle 100 % vraie ou inventée de toutes pièces ?",
+          i:"mode Solo, Duo ou Équipes", o:"1 affirmation stupéfiante à la fois → vote Vrai/Bluff → explication courte et amusante",
+          p:"Crée un jeu de faits incroyables mais vrais (et de faux crédibles) 100 % local avec plus de 150 anecdotes vérifiées (sciences, histoire, animaux, records, géographie) et un mode « Chacun écrit 1 vrai + 1 faux sur soi » pour découvrir ses amis." },
+        { n:8030, aff:30, u:"j", g:803, t:"Cadavre Exquis & Histoires à Rebondissements",
+          q:"Quelle histoire délirante allons-nous inventer ensemble en passant le téléphone autour de la table ?",
+          i:"prénoms des participants + 1 phrase chacun (en ne voyant que les 4 derniers mots du joueur précédent !)", o:"révélation théâtrale finale du récit complet + lecture vocale dramatique et export carte souvenir",
+          p:"Crée un jeu de Cadavre Exquis littéraire sur un seul appareil : masque automatiquement tout sauf la fin de la phrase précédente, guide chaque joueur tour à tour et lit le chef-d'œuvre absurde final à voix haute (`speechSynthesis`)." },
+
+        // ── Jeux · groupe 4 ──
+        { n:8031, aff:31, u:"j", g:804, t:"Animateur de Blind-Test Maison & Buzzers",
+          q:"Comment animer un vrai blind-test musical entre amis avec buzzers, scores et indices sans galérer ?",
+          i:"équipes + thèmes/décennies choisis (ou sa propre liste de titres) + liens d'écoute directe", o:"écran maître de jeu (titre, artiste, année, point bonus, liens recherche YouTube/Spotify) + mode buzzer multi-équipes",
+          p:"Crée un régisseur de blind-test ultra-efficace : génère des manches thématiques (Chanson française, Années 80/90/2000, Musiques de films, Rap FR, Rock/Beatles, Dessins animés), fournit les liens directs d'écoute rapide pour l'animateur, gère points Artiste (+1) / Titre (+1) et buzzers sonores Web Audio." },
+        { n:8032, aff:32, u:"j", g:804, t:"Devine la Chanson aux Paroles Parlées",
+          q:"Reconnaîtrais-tu ce tube culte si un robot le lisait sur un ton parfaitement neutre sans la musique ?",
+          i:"époque/genre en 1 tap", o:"lecture vocale neutre (`speechSynthesis`) d'un court extrait emblématique ou d'indice rythmé + révélation et score",
+          p:"Crée un jeu musical 100 % autonome (zéro problème de droits audio) où la synthèse vocale récite des indices ou paroles célèbres de façon pince-sans-rire ou traduits mot à mot, avec buzzer d'équipe et révélation du morceau." },
+        { n:8033, aff:33, u:"j", g:804, t:"Quiz Cinéma, Répliques Cultes & Synopsis Décalés",
+          q:"Quel film célèbre se cache derrière ce résumé ultra-littéral ou cette réplique culte ?",
+          i:"mode (Répliques cultes / Mauvais résumé drôle / Année & Réalisateur) + équipes", o:"10 questions rythmées avec indices progressifs (3 pts, 2 pts, 1 pt) et anecdote cinéma",
+          p:"Crée un jeu cinéma convivial (150+ films incontournables français et internationaux en local + génération infinie par Mistral BYOK) incluant le mode très drôle « Explique un grand film très mal en 1 phrase »." },
+        { n:8034, aff:34, u:"j", g:804, t:"La Frise Chronologique (Timeline de Table)",
+          q:"Le premier pas sur la Lune a-t-il eu lieu avant ou après l'invention du micro-ondes ou de Woodstock ?",
+          i:"1 carte événement tirée au sort à placer avant, entre ou après les cartes déjà posées sur la frise", o:"validation immédiate avec la vraie année exacte et score de série en solo ou équipes",
+          p:"Crée un jeu de frise historique et pop-culture 100 % local (200+ événements datés : inventions, histoire, musique, sport, cinéma) jouable en 1 tap entre deux cartes déjà posées." },
+        { n:8035, aff:35, u:"j", g:804, t:"Quiz Multi-Générations (Pour Que Tout le Monde Gagne)",
+          q:"Comment faire un quiz où grands-parents, parents et ados brillent chacun sur leur terrain ?",
+          i:"générations présentes autour de la table cochées en 1 tap (Années 60–70, 80–90, 2000–2010, Aujourd'hui)", o:"partie équilibrée qui alterne exactement les questions de chaque époque pour mélanger les équipes",
+          p:"Crée un quiz familial intergénérationnel qui mélange équitablement souvenirs de chaque décennie (télé, tubes, expressions, objets d'époque, actualité culturelle) pour créer des binômes grands-parents/petits-enfants complices." },
+        { n:8036, aff:36, u:"j", g:804, t:"Créateur de Quiz « Spécial Notre Groupe d'Amis »",
+          q:"Comment fabriquer en 5 minutes un quiz hilarant sur les anecdotes de notre bande ou de la personne fêtée ?",
+          i:"8 à 15 questions rapides (saisies ou générées à partir d'anecdotes dictées)", o:"vrai mode présentation TV plein écran (avec jingle Web Audio, chrono, 4 choix A/B/C/D et classement final) exportable en fichier local",
+          p:"Crée un éditeur + lecteur de quiz personnalisé 100 % local (`localStorage` + export/import JSON) pour animer un anniversaire, un départ ou une soirée entre amis avec une vraie ambiance jeu télévisé." },
+        { n:8037, aff:37, u:"j", g:804, t:"Le Juste Ordre & Le Juste Chiffre",
+          q:"Quel pays est le plus peuplé ? Quelle tour est la plus haute ? Combien de km entre Lille et Montpellier ?",
+          i:"estimation chiffrée ou classement de 4 cartes par ordre croissant", o:"révélation visuelle de la vraie mesure + point au joueur le plus proche sans dépasser (ou le plus proche absolu)",
+          p:"Crée un jeu d'estimations et de classements bluffants 100 % local (distances, populations, âges, records, prix historiques, durées) qui met tout le monde sur un pied d'égalité par le bon sens plutôt que le par cœur." },
+        { n:8038, aff:38, u:"j", g:804, t:"Quiz Géographie, Drapeaux & Spécialités Régionales",
+          q:"De quel département vient ce fromage, quel est ce drapeau ou quelle ville est la plus au nord ?",
+          i:"thème (France & Régions, Capitales, Drapeaux, Gastronomie, Monuments)", o:"manches éclair de 10 questions avec drapeaux SVG propres et anecdotes locales",
+          p:"Crée un quiz géographique vivant 100 % hors-ligne mettant aussi à l'honneur les régions, départements, spécialités culinaires et accents de France autant que le monde entier." },
+        { n:8039, aff:39, u:"j", g:804, t:"Quiz Séries, Dessins Animés & Jeux Vidéo",
+          q:"Qui se souvient encore des génériques des années 90, des mondes de Mario, GTA ou des séries cultes ?",
+          i:"univers cochés (Dessins animés, Séries TV, Jeux vidéo, BD/Manga)", o:"partie rapide en équipes avec 3 niveaux de difficulté et anecdotes nostalgiques",
+          p:"Crée un quiz pop-culture geek et nostalgie 100 % local (150+ questions locales + pack sur mesure via Mistral BYOK) avec mode buzzer et scores en direct." },
+        { n:8040, aff:40, u:"j", g:804, t:"Tournoi Quiz avec Jokers (50/50, Doubler, Voler)",
+          q:"Comment transformer un simple quiz en vrai jeu de plateau tendu avec des retournements de situation ?",
+          i:"2 à 6 équipes + choix des 3 jokers par équipe (50/50, Double Mise, Passe à l'adversaire)", o:"régie de quiz complète qui gère jokers utilisés, séries de bonnes réponses et finale à suspense",
+          p:"Crée un moteur de quiz façon prime-time télé 100 % local, combinant banque de questions multi-thèmes, gestion stratégique des jokers par équipe et sons d'ambiance Web Audio désactivables en Mode calme." },
+
+        // ── Jeux · groupe 5 ──
+        { n:8041, aff:41, u:"j", g:805, t:"Mot du Jour & Duel Motus / Sutom à Deux",
+          q:"Sauras-tu trouver en 6 essais le mot secret français de 6, 7 ou 8 lettres que je viens de choisir pour toi ?",
+          i:"mode Solo (dictionnaire français intégré) ou mode Duel (le joueur 1 tape son mot secret, passe le téléphone)", o:"grille haute lisibilité (WCAG AAA + symboles géométriques en plus des couleurs pour daltoniens)",
+          p:"Crée un jeu type Motus/Sutom 100 % hors-ligne avec vrai dictionnaire français intégré, mode « Défie ton voisin avec ton propre mot » et codage couleur + forme (carré/cercle) parfaitement accessible." },
+        { n:8042, aff:42, u:"j", g:805, t:"Le Compte Est Bon & Lettres Express",
+          q:"Comment atteindre 743 avec 25, 8, 7, 4, 2 et 1 en 45 secondes autour de la table ?",
+          i:"1 tap « Nouveau tirage » (Chiffres ou 10 Lettres)", o:"tirage officiel + chrono 45s + solveur local qui affiche en fin de manche LA solution exacte (ou le mot le plus long)",
+          p:"Crée un compagnon « Des Chiffres et des Lettres » 100 % hors-ligne incluant un vrai solveur algorithmique local pour Le Compte Est Bon et une vérification sur dictionnaire français, parfait en famille et avec les seniors." },
+        { n:8043, aff:43, u:"j", g:805, t:"Énigmes Policières « Oui / Non » (Histoires Mystérieuses)",
+          q:"Pourquoi cet homme entre-t-il dans un bar, demande un verre d'eau, voit le barman sortir un pistolet et lui dit merci ?",
+          i:"1 meneur lit l'énigme à voix haute et voit la solution cachée (touche « Maintenir pour voir »)", o:"les autres posent uniquement des questions fermées (Oui/Non) jusqu'à élucider le mystère (3 niveaux d'indices disponibles)",
+          p:"Crée un recueil interactif de 60+ énigmes de pensée latérale (mystères malins, zéro gore gratuit) avec bouton sécurisé pour le meneur, indices progressifs et générateur d'énigmes originales via Mistral BYOK." },
+        { n:8044, aff:44, u:"j", g:805, t:"Qui Est-Ce ? Personnalisé (Amis, Famille ou Personnages)",
+          q:"Comment jouer à Qui Est-Ce ? avec 20 personnages célèbres ou les prénoms de notre propre bande ?",
+          i:"grille de 16 ou 20 cartes (Personnages illustrés SVG, Métiers, Animaux ou prénoms de la famille saisis)", o:"plateau interactif où chaque joueur abat ses cartes en 1 tap pour deviner le personnage secret de l'autre",
+          p:"Crée un jeu de déduction « Qui Est-Ce ? » sur écran partagé ou 2 appareils côte à côte, avec mode personnalisable (prénoms + caractéristiques de son groupe d'amis) sauvegardé en local." },
+        { n:8045, aff:45, u:"j", g:805, t:"Pyramide / Association de Mots en Duo",
+          q:"Combien d'indices en un seul mot te faut-il pour faire deviner \"Boulangerie\" ou \"Éclipse\" à ton partenaire ?",
+          i:"2 équipes + chrono 90s + pari du nombre d'indices (ex. « En 3 briques ! »)", o:"liste de mots secrets calibrés par niveau + compteur de briques utilisées et score par équipe",
+          p:"Crée un jeu d'association d'idées inspiré de Pyramide et Password avec 300+ mots français locaux, jauge de pari d'indices et arbitrage simple des mots dérivés interdits." },
+        { n:8046, aff:46, u:"j", g:805, t:"Mastermind Duel Tactile (Code Secret)",
+          q:"En combien d'essais peux-tu casser ma combinaison secrète de 4 couleurs/symboles ?",
+          i:"mode Solo contre l'app ou mode Duel (le joueur 1 crée le code secret, le joueur 2 le déchiffre)", o:"plateau clair avec jetons forme + couleur (accessible daltoniens), pions bien/mal placés et score en nombre de coups",
+          p:"Crée un Mastermind moderne 100 % local avec 3 niveaux (4 pions / 6 symboles jusqu'à 5 pions / 8 symboles avec doublons) et double encodage couleur + icône géométrique WCAG AAA." },
+        { n:8047, aff:47, u:"j", g:805, t:"Pendu Duel & Expressions Françaises",
+          q:"Saurez-vous retrouver ce proverbe ou ce mot tordu avant la fin des 7 essais ?",
+          i:"mode Solo (mots rares, proverbes, films) ou Duel à deux", o:"clavier géant lisible, illustration douce non morbide (fleur qui perd ses pétales ou fusée qui décolle) et score",
+          p:"Crée un jeu de lettres revisité et convivial (version illustrée douce adaptée aux enfants et seniors) avec 200+ expressions françaises expliquées une fois trouvées." },
+        { n:8048, aff:48, u:"j", g:805, t:"La Chaîne des Mots (Marabout / Dernière Syllabe Chrono)",
+          q:"Combien de mots de suite notre table peut-elle enchaîner sans hésiter plus de 5 secondes ?",
+          i:"règle en 1 tap (Dernière syllabe « Marabout-Bout de ficelle », Même lettre, Thème imposé)", o:"mot de départ + chrono dynamique de 5s ou 8s par joueur + bip de tension douce + record collectif",
+          p:"Crée un jeu oral ultra-rythmé où l'on tape l'écran à chaque mot valide pour relancer le sablier du joueur suivant, avec mode coopératif (battre le record du groupe) ou élimination drôle." },
+        { n:8049, aff:49, u:"j", g:805, t:"Anagrammes & Mots Cachés Chrono",
+          q:"Quel mot français de 8 lettres se cache derrière ces lettres mélangées ?",
+          i:"difficulté (6, 7 ou 8 lettres) + bouton « Mélanger les lettres »", o:"tirage instantané, indices progressifs (première lettre / définition) et défi 2 minutes à plusieurs",
+          p:"Crée un atelier d'anagrammes 100 % local avec vrai lexique français, possibilité de jouer en duel sur le même écran ou en équipe autour de la table." },
+        { n:8050, aff:50, u:"j", g:805, t:"Défi Mémoire Visuelle de Table (Kim & Paires)",
+          q:"Qui autour de la table se souvient encore des 12 objets affichés pendant 20 secondes ?",
+          i:"niveau (8, 12 ou 16 objets illustrés) + temps d'observation (15s ou 30s)", o:"grille d'objets montrée puis masquée (ou 1 objet mystérieusement retiré/échangé à identifier en premier !)",
+          p:"Crée une version moderne du célèbre jeu de Kim et de mémoire visuelle en groupe : affiche une table d'icônes SVG nettes pendant 20 secondes, puis enlève ou déplace 1 à 3 éléments à repérer au plus vite." },
+
+        // ── Jeux · groupe 6 ──
+        { n:8051, aff:51, u:"j", g:806, t:"Maître du Temps Escape Game Maison",
+          q:"Comment mettre une vraie ambiance d'escape game dans le salon avec chrono géant de 60 minutes et indices à la demande ?",
+          i:"durée (30, 45 ou 60 min) + tes propres indices saisis pour les 5 étapes de ton jeu", o:"écran plein format cinéma (compte à rebours géant, musique de tension Web Audio optionnelle, envoi d'indices progressifs)",
+          p:"Crée une console de Game Master maison : affiche le décompte en géant sur tablette/TV, débloque des indices progressifs par étape (avec pénalité de temps optionnelle) et joue un gong de victoire ou fin de temps." },
+        { n:8052, aff:52, u:"j", g:806, t:"Cadenas & Coffres-Forts Virtuels (Code, Lettres, Directions)",
+          q:"Comment valider les codes secrets de mon escape game maison sans acheter 6 vrais cadenas ?",
+          i:"créateur configure 1 à 8 cadenas (4 chiffres, mot de 5 lettres, 4 directions fléchées, séquence couleurs) + récompense/indice débloqué", o:"interface de cadenas tactile réaliste qui s'ouvre avec un déclic sonore quand le bon code est entré",
+          p:"Crée un simulateur de serrures et coffres-forts pour escape games maison 100 % local : le créateur configure ses énigmes protégées par un code PIN d'édition, puis laisse les joueurs tester leurs codes en autonomie sur tablette/téléphone." },
+        { n:8053, aff:53, u:"j", g:806, t:"Créateur de Chasse au Trésor Maison & Jardin (Enfants / Famille)",
+          q:"Comment préparer une chasse au trésor de 8 étapes dans ma maison en 5 minutes avant l'anniversaire ?",
+          i:"âge des joueurs + 6 à 10 cachettes réelles cochées (Frigo, Chaussure, Canapé, Arbre, Boîte aux lettres, Four...) + thème (Pirates, Détectives, Espace, Fées)", o:"8 indices rimés/devinettes prêts à imprimer, découper et cacher + feuille de route pour l'organisateur",
+          p:"Crée un générateur de chasses au trésor prêt-à-imprimer (`@media print`) : génère des devinettes adaptées à l'âge pointant vers les vraies cachettes du foyer (banque locale riche + personnalisation Mistral BYOK) avec ordre exact de pose pour ne jamais se tromper de cachette." },
+        { n:8054, aff:54, u:"j", g:806, t:"Générateur de Messages Codés & Énigmes Imprimables",
+          q:"Comment coder facilement un indice secret en Morse, code César, rébus, miroir ou grille de coordonnées ?",
+          i:"message secret à cacher (ex. « REGARDE SOUS LE TAPIS ») + type de cryptage choisi en 1 tap", o:"message chiffré propre + roue ou tableau de décodage prêt à imprimer pour les joueurs",
+          p:"Crée une fabrique d'énigmes cryptographiques 100 % locale : chiffre instantanément en code César (avec roue de décodage SVG imprimable), Morse, Pigpen (code des Templiers), coordonnées A1–E5, texte miroir et Braille visuel pédagogique." },
+        { n:8055, aff:55, u:"j", g:806, t:"Kit Murder Party / Soirée Enquête Maison (6 à 10 Amis)",
+          q:"Comment organiser une soirée enquête policière entre amis sans passer 15 heures à tout écrire ?",
+          i:"nombre de joueurs (6 à 10) + décor en 1 tap (Manoir, Train de nuit, Croisière, Festival, Village)", o:"fiches personnages individuelles (alibi, secret, objectif) + indices chronologiques + solution complète imprimables",
+          p:"Crée un générateur/lecteur de soirées enquête 100 % local embarquant 3 scénarios complets jouables hors-ligne (chacun avec ses fiches secrets, mobile, indices et révélation) + mode création de scénario original via Mistral BYOK." },
+        { n:8056, aff:56, u:"j", g:806, t:"Rallye Photo de Quartier ou de Vacances",
+          q:"Comment lancer un rallye photo fun de 1h30 entre équipes dans notre ville ou sur notre lieu de vacances ?",
+          i:"contexte (Ville, Bord de mer, Montagne, Fête/Mariage) + 12 défis photo sélectionnés/édités", o:"feuille de mission imprimable ou mobile par équipe + galerie de vote et podium final sur le même appareil",
+          p:"Crée un animateur de rallye photo convivial : propose 60+ défis créatifs et respectueux (ex. « Un reflet insolite », « Toute l'équipe qui saute en l'air », « Un détail bleu caché »), gère un chrono de retour et attribue les points créativité/rapidité." },
+        { n:8057, aff:57, u:"j", g:806, t:"Enquête Policière Express d'Apéro (30 Minutes)",
+          q:"Peut-on résoudre une mini-enquête coopérative en 30 minutes autour de la table juste en discutant ?",
+          i:"1 tap « Ouvrir le dossier du soir »", o:"rapport initial, 5 témoignages contradictoires, 3 pièces à conviction à recouper et validation du coupable + mobile",
+          p:"Crée une boîte d'enquêtes coopératives courtes (10 enquêtes logiques complètes embarquées en local + nouvelles affaires via Mistral BYOK) sans aucun meneur requis : toute la table joue ensemble contre le chronomètre." },
+        { n:8058, aff:58, u:"j", g:806, t:"Carte au Trésor & Parchemin Imprimable",
+          q:"Comment fabriquer une belle carte vieillie avec croix rouge et parcours pour mon jardin ou mon parc ?",
+          i:"tracé simple au doigt/icônes (arbres, maison, pont, fontaine, rocher, croix du trésor)", o:"carte style parchemin illustré SVG/Canvas prête à imprimer en A4 (même en noir & blanc sobre)",
+          p:"Crée un éditeur simple de cartes au trésor sur Canvas : pose des tampons illustrés (maison, arbre, boussole, sentier pointillé, croix X), ajoute le titre de l'aventure et imprime une superbe carte en 2 minutes." },
+        { n:8059, aff:59, u:"j", g:806, t:"Générateur de Billets, Passeports & Accessoires de Jeu",
+          q:"Comment imprimer vite de faux billets de banque, passeports de mission ou tickets d'or pour notre fête ?",
+          i:"type d'accessoire (Billet de fête à l'effigie/nom, Ticket d'or, Badge détective, Passeport épreuves)", o:"planche A4 optimisée prête à imprimer et découper aux ciseaux",
+          p:"Crée une petite imprimerie ludique 100 % locale générant des accessoires festifs personnalisés avec les prénoms de la fête, traits de coupe propres et styles clairs économiques en encre." },
+        { n:8060, aff:60, u:"j", g:806, t:"Ambiances Sonores & Effets d'Escape Game (Web Audio)",
+          q:"Comment sonoriser un escape game maison ou une histoire qui fait frissonner sans coupure pub ?",
+          i:"1 tap sur un décor (Manoir orageux, Sous-marin sonar, Laboratoire, Horloge tic-tac, Jungle) + boutons effets (Clé, Porte qui grince, Alarme, Victoire)", o:"fond sonore continu synthétisé localement en Web Audio + table d'effets déclenchables au doigt",
+          p:"Crée une table de mixage d'ambiances ludiques 100 % Web Audio API (zéro fichier externe, zéro latence, zéro pub) permettant de superposer un fond d'atmosphère et de déclencher des effets sonores au bon moment." },
+
+        // ── Jeux · groupe 7 ──
+        { n:8061, aff:61, u:"j", g:807, t:"Mon Premier JDR en 15 Minutes (Kit Débutant)",
+          q:"Comment faire découvrir le jeu de rôle à des amis ce soir sans lire un manuel de 300 pages ?",
+          i:"univers en 1 tap (Médiéval-Fantastique, Enquête 1920, Espace, Pirates) + 3 à 5 joueurs", o:"règles en 4 lignes (1D6 suffit !), personnages pré-tirés drôles et mini-scénario d'1 heure clé en main",
+          p:"Crée un kit d'initiation au jeu de rôle ultra-accessible 100 % hors-ligne : 4 univers complets prêts à jouer en 5 minutes avec système simple (1D6 intégré), fiches personnages synthétiques et trame de scène pour le meneur." },
+        { n:8062, aff:62, u:"j", g:807, t:"Générateur Rapide de Personnages & PNJ Vivants",
+          q:"Les joueurs viennent de parler au forgeron ou à la barmaid que je n'avais pas prévus : qui est cette personne ?",
+          i:"univers en 1 tap (Fantasy, Contemporain, Sci-Fi, Western, Historique)", o:"1 PNJ instantané marquant (Prénom, Métier, 1 détail physique mémorable, 1 tic de parole, 1 secret)",
+          p:"Crée un générateur instantané de personnages non-joueurs 100 % local (milliers de combinaisons vivantes sans clichés + enrichissement Mistral BYOK) avec bouton « Sauvegarder dans mon carnet de campagne »." },
+        { n:8063, aff:63, u:"j", g:807, t:"Table de Noms, Lieux, Tavernes & Rencontres",
+          q:"Comment baptiser vite un village, une auberge, un vaisseau spatial ou un objet mystérieux ?",
+          i:"catégorie + ambiance en 2 taps", o:"5 noms évocateurs + 1 détail sensoriel de décor (odeur, rumeur locale, particularité)",
+          p:"Crée un écran de maître de jeu de poche 100 % local : tables aléatoires de noms, tavernes avec spécialité du chef, rumeurs de marché, météo dramatique et rencontres imprévues." },
+        { n:8064, aff:64, u:"j", g:807, t:"Suivi d'Initiative & Points de Vie (Combat Fluide)",
+          q:"C'est au tour de qui, combien de tours dure cet effet et combien de PV restent au gobelin n°3 ?",
+          i:"participants + scores d'initiative saisis ou lancés automatiquement", o:"liste triée du tour en cours, passage au suivant en 1 tap, compteurs PV/états et numéro de round",
+          p:"Crée un gestionnaire de tours JDR sobre et ultra-rapide qui fluidifie les scènes d'action sans sortir de l'histoire, avec sauvegarde automatique en `localStorage`." },
+        { n:8065, aff:65, u:"j", g:807, t:"Feuille de Personnage Universelle & Locale",
+          q:"Où garder la fiche de mon personnage (caractéristiques, inventaire, notes, jets de dés) sur mon téléphone ?",
+          i:"modèle générique (ou personnalisé 4 à 6 stats) + équipement et compétences", o:"fiche claire sur 1 écran avec lancer de dé direct au clic sur chaque compétence + export PDF/JSON",
+          p:"Crée une feuille de personnage JDR minimaliste et adaptable à tous les systèmes (D20, D100, 2D6, narratif), stockée localement avec gestion multi-personnages et export imprimable." },
+        { n:8066, aff:66, u:"j", g:807, t:"Générateur de Scénario One-Shot en 5 Blocs",
+          q:"Quelle aventure complète faire jouer en 2 heures ce vendredi soir ?",
+          i:"thème + ton (Épique / Enquête / Humour / Frisson) + 3 ingrédients aléatoires", o:"structure claire en 5 scènes (Accroche, Exploration, Rebondissement, Climax, Épilogue) imprimable",
+          p:"Crée un architecte de scénarios JDR courts : combine des amorces, obstacles et rebondissements cohérents (matrices locales riches + développement sur mesure via Mistral BYOK)." },
+        { n:8067, aff:67, u:"j", g:807, t:"Cartographe Express de Donjon & Village sur Grille",
+          q:"Comment esquisser en 2 minutes le plan d'une maison, d'une taverne ou d'un souterrain pour mes joueurs ?",
+          i:"dessin au doigt sur grille carrée ou hexagonale (murs, portes, eau, arbres, mobilier, marqueurs)", o:"carte propre lisible avec option « Brouillard de guerre » (révéler salle par salle) + export PNG",
+          p:"Crée un éditeur de cartes tactiques minimaliste sur Canvas avec pinceau salle/couloir/porte/escalier et un mode « Révélation progressive » pour partager uniquement ce que les joueurs voient." },
+        { n:8068, aff:68, u:"j", g:807, t:"Oracle JDR Solo & Coopératif Sans Meneur",
+          q:"Comment jouer une aventure de jeu de rôle à 2 (ou seul) sans que personne ne doive préparer le scénario ?",
+          i:"question posée à l'Oracle (« La porte est-elle gardée ? ») + probabilité en 1 tap", o:"verdict nuancé (Oui et… / Oui / Oui mais… / Non mais… / Non / Non et…) + 2 mots d'inspiration si événement imprévu",
+          p:"Crée un oracle narratif inspiré des meilleurs systèmes solo/coopératifs (Mythic/Ironsworn simplifié) couplé à un journal d'aventure local et des tables d'inspiration d'actions/thèmes." },
+        { n:8069, aff:69, u:"j", g:807, t:"Journal de Campagne & « Précédemment dans… »",
+          q:"Que s'était-il passé il y a 3 semaines à la fin de notre dernière séance de JDR ?",
+          i:"30 secondes de résumé dicté en fin de séance (+ noms des PNJ rencontrés et quêtes en cours)", o:"résumé façon « Précédemment dans notre série… » prêt à lire à voix haute au début de la prochaine partie",
+          p:"Crée un chroniqueur de campagne JDR 100 % local qui archive lieux visités, promesses faites aux PNJ et résumés d'épisodes (mise en forme dramatique optionnelle via Mistral BYOK)." },
+        { n:8070, aff:70, u:"j", g:807, t:"Boîte à Défis d'Interprétation & Traits de Caractère",
+          q:"Quel petit défaut attachant ou objectif secret donner à chaque personnage pour pimenter la soirée ?",
+          i:"1 tap « Distribuer 1 secret par joueur »", o:"1 trait amusant ou micro-objectif discret à glisser pendant la partie (ex. « Ne jamais dire le mot non », « Collectionner les cuillères »)",
+          p:"Crée un distributeur d'objectifs secrets ludiques et bienveillants utilisables aussi bien en JDR qu'en soirée entre amis pour ajouter une couche de comédie discrète." },
+
+        // ── Jeux · groupe 8 ──
+        { n:8071, aff:71, u:"j", g:808, t:"Feuille de Dégustation à l'Aveugle (Vins, Bières, Jus, Cafés)",
+          q:"Comment organiser une dégustation ludique à l'aveugle entre amis et révéler le grand gagnant à la fin ?",
+          i:"4 à 6 bouteilles numérotées (1 à 6, noms cachés) + prénoms des goûteurs", o:"fiche simple par numéro (Note /10, 3 arômes cliquables, prix deviné) → révélation théâtrale du podium qualité/prix",
+          p:"Crée un animateur de dégustation conviviale (compatible vins, bières artisanales, thés, cafés ou jus de fruits sans alcool) avec révélation finale comparant le classement goût au vrai prix de chaque bouteille. (Rappel sobre de modération si alcool.)" },
+        { n:8072, aff:72, u:"j", g:808, t:"Calculateur Exact Raclette, Fondue, Crêpes & Couscous",
+          q:"Combien de grammes de fromage, pommes de terre et charcuterie acheter pour 9 adultes et 3 enfants sans gâcher ?",
+          i:"plat convivial choisi + nombre de petits/moyens/grands appétits (et végétariens !)", o:"liste de courses exacte au gramme près + astuce anti-gaspi pour les restes",
+          p:"Crée un calculateur de grands repas conviviaux (Raclette, Fondue savoyarde, Tartiflette, Crêpes party, Fajitas, Pierrade, Chili, Paella) qui gère proprement la part végétarienne et génère la liste de courses par rayon." },
+        { n:8073, aff:73, u:"j", g:808, t:"Bar à Cocktails & Mocktails avec ce qu'on a Déjà",
+          q:"Quels 3 cocktails ou super mocktails sans alcool préparer ce soir avec mes 5 bouteilles et fruits du frigo ?",
+          i:"ingrédients disponibles cochés en quelques taps + filtre « Avec / Sans alcool »", o:"1 à 3 recettes exactes en cl (ou cuillères si pas de doseur) réalisables tout de suite",
+          p:"Crée un barman de maison 100 % local (avec une vraie place valorisée pour les mocktails créatifs sans alcool) filtrant uniquement les recettes faisables avec les ingrédients présents, et adaptant automatiquement les quantités pour un pichet de 6 personnes." },
+        { n:8074, aff:74, u:"j", g:808, t:"Organisateur de Barbecue Sans Stress",
+          q:"À quelle heure allumer les braises et dans quel ordre lancer légumes, saucisses et pièces épaisses ?",
+          i:"heure souhaitée à table + nombre de convives + ce qui passe sur la grille (viandes, poissons, légumes, halloumi)", o:"quantités exactes + rétroplanning de cuisson minute par minute pour que tout arrive chaud en même temps",
+          p:"Crée un copilote de barbecue anti-attente : calcule les quantités justes, rappelle d'allumer le charbon 45 min avant et propose des chronos parallèles simples pour les cuissons courtes et longues." },
+        { n:8075, aff:75, u:"j", g:808, t:"Régie Karaoké de Salon (File d'Attente & Duos)",
+          q:"Comment gérer l'ordre de passage au karaoké dans le salon pour que tout le monde chante sans monopoliser le micro ?",
+          i:"prénom + titre choisi (ou tirage surprise d'un classique !)", o:"file d'attente équitable automatique, mode « Duo surprise tiré au sort » et lien rapide version karaoké",
+          p:"Crée un gestionnaire de soirée karaoké entre amis 100 % local qui alterne équitablement les chanteurs, propose une « Roue des Classiques Impossibles à Rater » et permet de voter gentiment pour la performance la plus enflammée." },
+        { n:8076, aff:76, u:"j", g:808, t:"Plateau de Fromages & Pains Parfait",
+          q:"Quels 5 fromages associer pour un vrai plateau équilibré et dans quel ordre les déguster ?",
+          i:"nombre d'invités + saison + budget", o:"composition idéale (du plus doux au plus corsé, chèvre/brebis/vache, pâte molle/pressée/persillée) + pains et accompagnements",
+          p:"Crée un maître fromager de poche 100 % local calculant le poids exact par personne (apéro vs fin de repas vs repas fromage), suggérant l'ordre de dégustation dans le sens des aiguilles d'une montre et imprimant des petites étiquettes à planter." },
+        { n:8077, aff:77, u:"j", g:808, t:"Soirée Cinéma Maison (Vote Rapide + Billet Imprimable)",
+          q:"Comment départager 4 films proposés par les amis en 30 secondes et créer une vraie ambiance ciné ?",
+          i:"3 à 5 films proposés + vote par approbation (chacun coche les films qu'il valide)", o:"le film qui rassemble le plus de monde + faux ticket de cinéma souvenir personnalisable + recette pop-corn maison",
+          p:"Crée un organisateur de ciné-club à la maison qui utilise le vote par approbation (bien plus consensuel que le vote unique), tranche les égalités et édite un joli billet de séance souvenir." },
+        { n:8078, aff:78, u:"j", g:808, t:"Générateur d'Idées de Soirées à Thème Simples (Zéro Dépense)",
+          q:"Quelle idée originale de soirée lancer ce samedi sans obliger personne à acheter un déguisement ?",
+          i:"nombre de personnes + budget zéro/mini + humeur (Calme, Créatif, Gourmand, Fête)", o:"1 concept clé en main (ex. Soirée 1 couleur, Concours de mini-tartines, Ciné muet doublé en direct, Tour du monde en 4 entrées)",
+          p:"Crée une boîte à idées de soirées mémorables et accessibles (50+ concepts originaux en local + idées sur mesure via Mistral BYOK) accompagnées chacune de sa mini check-list de 4 points." },
+        { n:8079, aff:79, u:"j", g:808, t:"Atelier Dégustation Chocolat, Thé ou Café",
+          q:"Comment faire découvrir 4 chocolats ou cafés différents en s'amusant autour de la table ?",
+          i:"produit choisi (Chocolat noir/lait, Thés, Cafés, Miels, Huiles d'olive)", o:"roue simple des saveurs accessible + cartes de notation ludiques imprimables",
+          p:"Crée un kit de dégustation sensorielle sans alcool et sans snobisme : aide à comparer croquant, acidité, longueur en bouche et notes aromatiques en 4 critères simples pour animer un goûter ou une fin de dîner." },
+        { n:8080, aff:80, u:"j", g:808, t:"Apéro Express en 10 Minutes (Avec le Placard)",
+          q:"Des amis débarquent à l'improviste dans 20 minutes : quels 3 trucs malins improviser tout de suite ?",
+          i:"4 ingrédients du frigo/placard cochés en 1 tap (Œufs, Pain, Thon, Fromage frais, Pois chiches, Carottes, Pâte feuilletée...)", o:"3 idées de bouchées prêtes en 10 minutes chrono qui font vraiment maison",
+          p:"Crée un sauveteur d'apéro improvisé 100 % local (60+ recettes express en 3 ingrédients + créativité Mistral BYOK) qui évite le sempiternel paquet de chips seul." },
+
+        // ── Jeux · groupe 9 ──
+        { n:8081, aff:81, u:"j", g:809, t:"Organisateur d'Anniversaire Surprise (Tableau de Bord Secret)",
+          q:"Comment coordonner 25 complices, le prétexte de couverture, le gâteau et l'heure d'arrivée sans rien gâcher ?",
+          i:"prénom fêté, date, lieu, complice principal et heure réelle vs heure annoncée aux invités (-30 min)", o:"check-list secrète complète + message d'invitation discret « Attention surprise ! » prêt à copier",
+          p:"Crée un quartier général d'anniversaire surprise 100 % local (`localStorage`) qui sépare l'heure d'arrivée des complices de l'heure d'arrivée de la star, suit qui apporte quoi et vérifie le scénario de couverture." },
+        { n:8082, aff:82, u:"j", g:809, t:"Tirage au Sort Secret Santa / Père Noël Secret (Sans Compte ni Mail)",
+          q:"Comment tirer au sort qui offre à qui (sans que les couples ne se piochent entre eux) sur place ou par SMS ?",
+          i:"prénoms + exclusions éventuelles (ex. « Marie ne pioche pas Paul ») + budget max", o:"tirage garanti sans boucle impossible + mode « Passe le téléphone » OU liens/messages individuels chiffrés à envoyer",
+          p:"Crée un générateur de Secret Santa respectueux de la vie privée (zéro collecte d'emails !): résout proprement les contraintes d'exclusion, permet de découvrir son bénéficiaire en passant l'écran ou en envoyant un petit lien/code déchiffrable localement." },
+        { n:8083, aff:83, u:"j", g:809, t:"Rédacteur de Discours & Toast Sincère (90 Secondes)",
+          q:"Comment écrire un petit discours drôle et émouvant pour les 30, 40, 50 ans d'un proche sans lire un roman ?",
+          i:"3 souvenirs/qualités/blagues dictés en vrac + ton (Émouvant, Drôle, Sobre)", o:"discours calibré à 180–220 mots (1 min 30 exactes), avec repères de pause et mode prompteur gros caractères",
+          p:"Crée un coach de toast festif (anniversaire, pot de départ, mariage) qui structure un discours naturel et vivant en 3 temps (accroche, anecdote vraie, vœu final) et l'affiche en gros caractères anti-trac. Mistral BYOK + trames locales." },
+        { n:8084, aff:84, u:"j", g:809, t:"Quiz « Connais-tu Vraiment la Star du Jour ? »",
+          q:"Qui dans la salle connaît vraiment le plat préféré, la pire honte de jeunesse et le rêve secret de la personne fêtée ?",
+          i:"10 réponses remplies en 3 minutes avec un proche complice (modèle guidé de 20 idées de questions)", o:"quiz clé en main prêt à animer pendant l'apéro ou le dessert avec podium des « vrais meilleurs amis »",
+          p:"Crée un générateur de quiz d'anniversaire/EVJF/pot de départ en 10 questions guidées, avec mode présentation grand écran, score par équipe et impression possible sur papier." },
+        { n:8085, aff:85, u:"j", g:809, t:"Calculateur de Taille de Gâteau, Bougies & Budget Fête",
+          q:"Quel diamètre de moule ou combien de parts commander pour 22 invités sans manquer ni tout jeter ?",
+          i:"nombre d'adultes et d'enfants + forme de gâteau (Rond, Rectangulaire, Pièce montée)", o:"dimensions exactes en cm, schéma visuel de découpe nette en parts égales et estimation budget par personne",
+          p:"Crée un calculateur pâtissier de fête 100 % local avec schéma visuel de découpe intelligente d'un grand gâteau rond (méthode cercle concentrique) pour faire 24 vraies parts propres sans écraser la génoise." },
+        { n:8086, aff:86, u:"j", g:809, t:"Frise « L'Année de Ta Naissance à Aujourd'hui » Imprimable",
+          q:"Comment offrir une grande affiche retraçant avec humour son parcours depuis son année de naissance ?",
+          i:"année de naissance + 6 à 10 dates clés perso (rencontre, permis, voyage, enfant, délire mémorable)", o:"affiche chronologique illustrée mêlant repères d'époque et souvenirs personnels, prête à imprimer en A4/A3",
+          p:"Crée un éditeur d'affiche-souvenir chronologique 100 % local (`@media print`) combinant dates culturelles marquantes et jalons intimes pour un cadeau personnalisé qui touche à coup sûr." },
+        { n:8087, aff:87, u:"j", g:809, t:"Carte d'Anniversaire Pliée A4 Imprimable en 2 Minutes",
+          q:"Comment fabriquer tout de suite une jolie carte d'anniversaire pliée en 4 à imprimer chez moi ?",
+          i:"prénom, âge optionnel, petit message + 1 style graphique (Sobre, Festif, Rétro, Poétique) ou photo", o:"feuille A4 mise en page automatiquement (couverture + intérieur dans le bon sens de pliage !) prête à imprimer",
+          p:"Crée un atelier de cartes pliées 100 % local qui gère l'orientation inversée du pliage en 4 (« pliage français » sur une seule feuille A4 recto) pour obtenir une vraie carte double impeccable en 30 secondes." },
+        { n:8088, aff:88, u:"j", g:809, t:"Jeu des « 12 Bons pour l'Année » (Cadeau Immatériel)",
+          q:"Comment offrir 12 attentions concrètes (un dîner maison, un baby-sitting, une rando, un ciné) joliment présentées ?",
+          i:"choix ou personnalisation de 12 petits bons (1 par mois)", o:"carnet de 12 coupons détachables élégants prêt à imprimer, découper et agrafer",
+          p:"Crée un générateur de carnets de « Bons Cadeaux Maison » (cadeau zéro déchet et ultra-personnel) avec 40 idées concrètes d'attentions, mise en page soignée et traits de découpe propres." },
+        { n:8089, aff:89, u:"j", g:809, t:"Coordinateur de Vidéo-Souvenir Collective",
+          q:"Comment réunir facilement 15 petites vidéos de 15 secondes de tous ses amis sans qu'ils se répètent tous ?",
+          i:"prénoms des participants + répartition automatique d'1 petite question/consigne unique par personne", o:"tableau de suivi (Relancé / Reçu) + message d'instructions clair (téléphone horizontal, 15s max, date limite) prêt à copier",
+          p:"Crée un chef d'orchestre de cadeau vidéo collectif 100 % local : attribue à chaque ami un angle différent (1 qualité, 1 anecdote, 1 mot, 1 chanson) pour obtenir un montage varié et rythmé, avec suivi des relances." },
+        { n:8090, aff:90, u:"j", g:809, t:"Boîte à Idées Cadeaux selon le Budget & le Lien",
+          q:"Qu'offrir pour 25 € ou 60 € à un collègue, un parrain ou une amie qui a déjà tout ?",
+          i:"budget exact en 1 tap + lien + 2 centres d'intérêt", o:"3 idées originales et accessibles (1 objet utile, 1 expérience locale, 1 cadeau artisanal/fait main) sans liens sponsorisés",
+          p:"Crée un conseiller cadeaux éthique et anti-gadgets (zéro lien affilié caché) mêlant base locale d'idées durables/expériences et créativité Mistral BYOK." },
+
+        // ── Jeux · groupe 10 ──
+        { n:8091, aff:91, u:"j", g:810, t:"Plan de Table Interactif Sans Prise de Tête",
+          q:"Comment placer 70 invités autour de 8 tables rondes ou rectangulaires sans tout refaire sur des post-it ?",
+          i:"liste des invités (+ affinités / enfants / ne pas coller) + formes et capacités des tables", o:"plan visuel interactif où l'on déplace chaque invité en 2 taps, comptage auto des places libres et liste imprimable pour l'entrée",
+          p:"Crée un outil de plan de table 100 % local (`localStorage` + export JSON/PDF imprimable) gérant tables rondes, rectangulaires et table d'honneur, comptage automatique adultes/enfants/régimes par table et avertissement visuel en cas de table trop pleine." },
+        { n:8092, aff:92, u:"j", g:810, t:"Suivi Invités, RSVP, Régimes & Allergies (Local)",
+          q:"Combien avons-nous exactement de confirmés, d'enfants, de végétariens et d'allergies pour le traiteur ?",
+          i:"noms, statut (En attente / Oui / Non), présence (Vin d'honneur / Repas / Brunch) et régime spécial", o:"tableau de bord chiffré clair prêt à envoyer tel quel au traiteur (export CSV/PDF)",
+          p:"Crée un gestionnaire d'invités 100 % privé sans compte cloud : synthétise instantanément les totaux exacts pour le traiteur (adultes, menus enfants, végétariens, sans gluten, sans porc, allergies graves) et filtre les personnes à relancer." },
+        { n:8093, aff:93, u:"j", g:810, t:"Calculateur de Quantités Boissons, Buffet & Traiteur",
+          q:"Combien de caisses de vin, bouteilles d'eau, jus, bulles et petits fours prévoir pour 80 personnes ?",
+          i:"nombre d'adultes/enfants, durée de la fête, saison (canicule = plus d'eau !) et format (Cocktail / Repas assis)", o:"estimation réaliste bouteille par bouteille (eau plate/gazeuse, softs, bulles, vins) et budget estimatif",
+          p:"Crée un calculateur de réception pragmatique évitant autant la pénurie que 40 caisses en trop : intègre la météo estivale, la proportion de conducteurs/sans alcool et exporte la liste de commande." },
+        { n:8094, aff:94, u:"j", g:810, t:"Conducteur du Jour J Minute par Minute (Pour Témoins & Prestataires)",
+          q:"À quelle heure arrive le photographe, quand lance-t-on les discours et qui a les clés de la salle ?",
+          i:"horaires clés, responsables et numéros utiles saisis en local", o:"feuille de route chronologique ultra-lisible imprimable en 1 page A4 à donner à chaque témoin et prestataire",
+          p:"Crée un conducteur de grand événement clair et anti-panique : détecte les chevauchements d'horaires, attribue 1 responsable par étape (pour que les mariés/hôtes n'aient rien à gérer le jour J) et s'imprime proprement." },
+        { n:8095, aff:95, u:"j", g:810, t:"Générateur de Menus, Noms de Tables & Marque-Places Imprimables",
+          q:"Comment imprimer des menus de table et des marque-places pliés élégants sans payer 300 € de papeterie ?",
+          i:"texte du menu ou liste des prénoms + 1 typographie/cadre sobre + couleur accent", o:"planches A4 calibrées (marque-places pliables avec trait de pliage, menus A5) prêtes à imprimer sur beau papier",
+          p:"Crée une papeterie de fête 100 % locale sur `@media print` générant en série tous les marque-places depuis la liste d'invités, avec repères de coupe et de pliage nets." },
+        { n:8096, aff:96, u:"j", g:810, t:"Budget de Grande Fête & Suivi d'Acomptes",
+          q:"Combien avons-nous déjà versé d'acomptes et combien reste-t-il vraiment à payer avant le jour J ?",
+          i:"postes (Salle, Traiteur, Musique, Photo, Tenues, Déco, Fleurs) + prévu / devis / acompte versé", o:"reste à payer exact, calendrier des soldes à régler et part restante du budget global en local",
+          p:"Crée un tableau de bord budgétaire de mariage/baptême/grande fête 100 % privé en local, avec alerte douce dès qu'un poste dépasse son enveloppe et export CSV." },
+        { n:8097, aff:97, u:"j", g:810, t:"Boîte à Animations de Table (Sans Malaise)",
+          q:"Quels 3 jeux élégants et drôles lancer entre les plats pour briser la glace entre les tables sans tomber dans le lourd ?",
+          i:"style de la fête (Chic, Champêtre, Familial, Décalé) + durée souhaitée", o:"3 animations clés en main (Jeu des points communs, Quiz des mariés/hôtes, Défi photo par table, Jeu des 12 mois) avec fiches animateur",
+          p:"Crée un répertoire d'animations de réception bienveillantes et testées, avec fiches de règles courtes imprimables pour les témoins et générateur de questions personnalisées." },
+        { n:8098, aff:98, u:"j", g:810, t:"Organisateur d'EVJF / EVG Bienveillant & Équilibré",
+          q:"Comment organiser un super week-end d'enterrement de vie de célibataire respectueux du budget de tout le monde ?",
+          i:"budget max anonyme des participants + 3 goûts de la personne fêtée + durée (Journée / Week-end)", o:"programme équilibré (1 activité phare, 1 moment détente, 1 surprise), répartition des coûts et check-list témoins",
+          p:"Crée un planificateur d'EVJF/EVG sans stress ni dépassement de budget : calcule immédiatement le coût réel par participant (incluant la part offerte à la star du jour) et génère le récapitulatif transparent pour le groupe." },
+        { n:8099, aff:99, u:"j", g:810, t:"Guide Musical de Soirée (De l'Accueil au Dernier Slow)",
+          q:"Comment construire la progression musicale de la soirée sans coupure de rythme ni piste vide ?",
+          i:"horaires des moments (Accueil/Apéro, Repas, Gâteau, Ouverture de bal, Pic dansant, Fin de nuit)", o:"trame de playlists par créneau avec nombre de titres exacts requis (ex. 1h = ~18 titres) et gestion des incontournables/interdits",
+          p:"Crée un architecte de bande-son de fête 100 % local : calcule exactement combien de morceaux préparer pour chaque moment, centralise les chansons « obligatoires » et « interdites » des hôtes, et aide à varier les générations." },
+        { n:8100, aff:100, u:"j", g:810, t:"Suivi des Cadeaux Reçus & Remerciements Post-Fête",
+          q:"Qui nous a offert quoi pour ne pas faire d'impair sur nos cartes de remerciement ?",
+          i:"nom de l'invité/famille, cadeau ou attention reçue, statut remerciement (À écrire / Envoyé)", o:"liste propre en local + aide à rédiger un petit mot personnalisé différent pour chacun",
+          p:"Crée un carnet de gratitude post-événement (mariage, naissance, baptême, anniversaire marquant) qui garde la trace précise des présents et aide à personnaliser les mots de remerciement sans répétition mécanique." },
+
+        // ── Jeux · groupe 11 ──
+        { n:8101, aff:101, u:"j", g:811, t:"Organisateur de Cousinade & Week-End Familial",
+          q:"Comment coordonner 35 personnes de 4 branches familiales (couchages, arrivées, repas, budget commun) ?",
+          i:"familles participantes (adultes/enfants), chambres/lits disponibles et nombre de repas", o:"plan d'attribution des couchages, répartition des repas par branche et calcul équitable du budget gîte",
+          p:"Crée un poste de commandement de cousinade 100 % local : gère la répartition juste par foyer (ex. part adulte / demi-part ado / gratuit petits), attribue les chambres sans oubli et exporte une feuille de route familiale imprimable." },
+        { n:8102, aff:102, u:"j", g:811, t:"Badges & Petit Arbre « Qui Est le Cousin de Qui ? »",
+          q:"Comment aider les conjoints et les plus jeunes à situer tout le monde facilement lors d'une grande réunion de famille ?",
+          i:"prénoms + branche familiale (couleur par branche) + 1 petit mot sympa (« Fait les meilleures crêpes »)", o:"planche A4 de badges prénoms colorés par branche + mini-arbre simplifié imprimable",
+          p:"Crée un brise-glace familial génial pour les grandes réunions : associe chaque branche à une couleur douce, génère des badges prénoms à découper et un petit trombinoscope/arbre lisible pour que personne n'ait honte de redemander un prénom." },
+        { n:8103, aff:103, u:"j", g:811, t:"Loto / Bingo Familial Personnalisé Imprimable",
+          q:"Comment créer un vrai loto avec des grilles toutes différentes (chiffres ou mots de notre famille) en 1 minute ?",
+          i:"mode (Chiffres 1–90 classique ou Bingo 24 expressions/anecdotes familiales) + nombre de cartons (6 à 40)", o:"cartons uniques garantis sans doublon prêts à imprimer + boulier/tireur géant sur l'écran avec annonce vocale",
+          p:"Crée un générateur complet de Loto / Bingo familial 100 % local (`@media print`) incluant le boulier virtuel géant avec lecture vocale des numéros tirés et vérification instantanée de quine/carton plein." },
+        { n:8104, aff:104, u:"j", g:811, t:"Jeux Intergénérationnels (7 à 87 Ans Ensemble)",
+          q:"À quoi jouer après le repas pour que grand-mère, tonton et les enfants de 8 ans s'amusent vraiment ensemble ?",
+          i:"effectif + lieu (À table / Dans le jardin / Salon) + mobilité (Assis / Debout doux)", o:"1 jeu inclusif expliqué en 4 lignes avec variantes de handicap bienveillantes pour équilibrer les âges",
+          p:"Crée un guide et animateur de jeux familiaux multi-âges (40+ jeux sans écran ou assistés d'un seul écran géant) conçus pour que la rapidité pure ne prive jamais les aînés ou les plus jeunes du plaisir de gagner." },
+        { n:8105, aff:105, u:"j", g:811, t:"Grand Quiz « Mémoire de Notre Famille »",
+          q:"Qui se souvient de la couleur de la première voiture de Papy ou de la recette secrète de la tarte de Mamie ?",
+          i:"12 questions récoltées auprès des aînés et des plus jeunes avant la réunion", o:"jeu familial émouvant et drôle en grand format + version livret imprimable à garder en souvenir",
+          p:"Crée un créateur de quiz patrimonial familial : propose 30 modèles de questions douces à remplir (lieux d'enfance, métiers, voyages, expressions familiales), anime la partie en grand format et imprime les réponses comme archive de famille." },
+        { n:8106, aff:106, u:"j", g:811, t:"Répartiteur de Repas & Tâches « Zéro Corvée pour les Mêmes »",
+          q:"Comment éviter que ce soient toujours les deux mêmes personnes qui cuisinent et débarrassent tout le week-end ?",
+          i:"prénoms des participants (hors tout-petits) + créneaux (Petit-déj, Repas midi/soir, Vaisselle/Rangement)", o:"tableau équitable en binômes mélangés (ex. 1 cousin + 1 oncle) affiché sur le frigo",
+          p:"Crée un générateur de tours de service conviviaux en binômes tirés au sort équitablement : personne ne passe deux fois à la vaisselle, les générations se mélangent dans la bonne humeur et la grille s'imprime en A4." },
+        { n:8107, aff:107, u:"j", g:811, t:"Planificateur de Noël & Réveillon Sans Surcharge",
+          q:"Comment orchestrer menu, four, cadeaux, courses et horaires du 24/25 décembre sans finir épuisé(e) ?",
+          i:"nombre de convives, plats prévus (qui apporte quoi) et budget cadeaux par proche", o:"rétroplanning cuisson/four (pour ne pas avoir 3 plats à 3 températures à 20h !), suivi cadeaux et liste de courses consolidée",
+          p:"Crée un copilote de fêtes de fin d'année 100 % local qui inclut un « résolveur de conflits de four » (ordonne les cuissons et réchauffages) et un suivi privé des cadeaux achetés/emballés." },
+        { n:8108, aff:108, u:"j", g:811, t:"Carnet de Chansons à Chanter Ensemble (Gros Caractères)",
+          q:"Comment afficher les paroles et refrains en gros caractères lisibles par tous à la fin du repas ?",
+          i:"ses chansons ajoutées en local (paroles + accords optionnels) + taille de police `BIG`", o:"livret de veillée imprimable A5 ou mode écran partagé géant très contrasté",
+          p:"Crée un carnet de chants collectif 100 % local pensé pour les veillées, feux de camp et fins de repas familiaux : mise en page gros caractères WCAG AAA, table des matières automatique et impression en petit livret plié." },
+        { n:8109, aff:109, u:"j", g:811, t:"Concours Amical de Pâtisserie / Plats Familiaux",
+          q:"Comment organiser un mini \"Meilleur Pâtissier\" entre cousins lors de notre fête d'été ?",
+          i:"numéros des créations (anonyme !) + 3 critères simples (Goût, Présentation, Originalité)", o:"bulletins de vote rapides sur 1 écran ou papier + podium bon enfant (avec un prix sympa pour chaque participant !)",
+          p:"Crée un animateur de concours culinaire familial bienveillant : gère le vote à l'aveugle, attribue un prix spécial plein d'humour à chaque plat (ex. « Prix du plus fondant », « Prix audace ») et édite les diplômes." },
+        { n:8110, aff:110, u:"j", g:811, t:"Gazette Express du Week-End Familial",
+          q:"Comment envoyer dès le lundi un petit journal souvenir de 2 pages de notre réunion de famille ?",
+          i:"4 photos choisies, 3 phrases cultes entendues pendant le week-end et 1 mot de remerciement", o:"gazette de 2 pages élégante prête à imprimer ou envoyer en PDF à toute la famille (y compris aux grands-parents sur papier)",
+          p:"Crée un éditeur de mini-journal souvenir post-événement 100 % local (`@media print`) qui met en page photos, perles entendues et podium des jeux en 5 minutes chrono." },
+
+        // ── Jeux · groupe 12 ──
+        { n:8111, aff:111, u:"j", g:812, t:"Check-List de l'Hôte Sans Oubli (J-2 à H-10 min)",
+          q:"Quels petits détails font qu'on reçoit détendu au lieu de courir en sueur quand le premier invité sonne ?",
+          i:"type d'événement (Apéro, Dîner, Soirée dansante, Brunch)", o:"check-list chronologique maline (glaçons la veille, serviette propre salle de bain, musique lancée, vestiaire libre, boissons au frais)",
+          p:"Crée un conducteur d'accueil zen pour hôtes, personnalisable et réinitialisable en 1 tap pour chaque soirée en local, avec minuteur des tâches de dernière minute." },
+        { n:8112, aff:112, u:"j", g:812, t:"Calculateur Glaçons, Verres & Quantités Apéro",
+          q:"Combien de kilos de glaçons, de litres de softs et de bouchées apéro prévoir pour 18 amis pendant 4 heures ?",
+          i:"nombre d'invités, durée, température (Été / Hiver) et type (Apéro léger vs Apéro dînatoire)", o:"quantités exactes (bouchées/personne, kg de glaçons, eau, jus, pain) sans manquer ni crouler sous les restes",
+          p:"Crée un calculateur de réception apéro 100 % local qui rappelle les oublis classiques (serviettes papier, tire-bouchon, glaçons suffisants l'été, options sans alcool variées)." },
+        { n:8113, aff:113, u:"j", g:812, t:"Calculateur de Partage de Frais de Soirée (Multi-Payeurs)",
+          q:"Paul a payé les courses, Léa le gâteau, Sam les boissons : qui rembourse qui simplement ?",
+          i:"dépenses saisies par prénom (+ exclusion facile si quelqu'un ne participe pas à un poste, ex. alcool)", o:"bilan transparent au centime près en un nombre minimal de virements + message prêt à copier",
+          p:"Crée un répartiteur de frais de fête 100 % local gérant finement les dépenses partielles (ex. sous-groupe sans alcool ou présence 1 jour sur 2) et générant un résumé limpide sans aucun compte utilisateur." },
+        { n:8114, aff:114, u:"j", g:812, t:"Capitaine de Soirée & Retours Sereins",
+          q:"Qui ramène qui ce soir, quel est le dernier tram/bus et qui dort sur place ?",
+          i:"prénoms des invités + mode de retour (Capitaine de soirée, À pied, Transports, Dort ici)", o:"tableau clair des voitures/retours + rappel de sécurité sobre + bouton message « Bien rentré(e) ? »",
+          p:"Crée un organisateur de retours de soirée bienveillant 100 % local pour veiller les uns sur les autres sans lourdeur : associe passagers et conducteurs sobres désignés, note l'heure du dernier transport et prépare les couchages d'appoint." },
+        { n:8115, aff:115, u:"j", g:812, t:"Plan des Couchages & Petit-Déjeuner du Lendemain",
+          q:"Qui dort dans le canapé, qui apporte son duvet et combien de croissants prévoir demain matin ?",
+          i:"lits/matelas dispo + invités qui restent dormir + boisson chaude du matin", o:"répartition claire des couchages/draps + petite liste boulangerie du lendemain matin",
+          p:"Crée un mémo « Après-fête & Nuit sur place » qui évite de chercher des draps à 2h du matin et prépare automatiquement la commande matinale café/thé/viennoiseries." },
+        { n:8116, aff:116, u:"j", g:812, t:"Mot Gentil aux Voisins Avant la Fête",
+          q:"Comment prévenir mes voisins d'immeuble avec humour et politesse que je fête mon anniversaire samedi ?",
+          i:"date, étage/appartement, heure de baisse de la musique et contact optionnel", o:"affichette de hall chaleureuse et élégante prête à imprimer en A5/A4 (avec invitation optionnelle à passer prendre un verre !)",
+          p:"Crée un générateur d'affichettes de bon voisinage pour soirées : 4 tons sympathiques (Chaleureux, Humour léger, Sobre, Fête de famille), mise en page propre imprimable en 30 secondes." },
+        { n:8117, aff:117, u:"j", g:812, t:"Tirage au Sort Drôle des Petites Missions (Vaisselle, DJ, Poubelles)",
+          q:"Comment désigner en rigolant qui choisit la prochaine chanson, qui sert ou qui aide à débarrasser ?",
+          i:"prénoms présents + mission du moment", o:"roue/tirage visuel fun (respectant le Mode calme) désignant 1 ou 2 volontaires d'office dans la bonne humeur",
+          p:"Crée un distributeur ludique de petits coups de main de soirée (avec option « Immunité pour l'hôte / la star du jour ») pour transformer les rangements en moment collectif sympa." },
+        { n:8118, aff:118, u:"j", g:812, t:"Registre des Objets Oubliés Après la Fête",
+          q:"À qui appartient cette veste noire, ce plat à tarte et ce chargeur restés dans le salon dimanche matin ?",
+          i:"photo rapide de chaque objet oublié + 1 ligne de description", o:"planche photo légendée « Objets trouvés de la soirée » prête à envoyer en 1 seule image dans le groupe d'amis",
+          p:"Crée un assembleur d'image « Objets trouvés » sur Canvas : combine 2 à 6 photos d'objets oubliés numérotés (1, 2, 3...) sur une seule belle planche facile à poster dans le groupe WhatsApp/SMS le lendemain." },
+        { n:8119, aff:119, u:"j", g:812, t:"Minuteur Doux de Baisse de Volume & Fin de Soirée",
+          q:"Comment ne pas oublier de baisser les basses à 22h30 pour respecter les voisins sans casser l'ambiance ?",
+          i:"heure limite choisie (ex. 22h30 / minuit)", o:"rappel visuel discret pour l'hôte + check-list fermeture fenêtres / passage en musique plus douce",
+          p:"Crée un petit gardien discret de sérénité de soirée qui alerte doucement l'hôte aux heures clés (fermer les fenêtres, baisser les basses, sortir un plateau d'eau/tisane) pour profiter jusqu'au bout sans conflit de voisinage." },
+        { n:8120, aff:120, u:"j", g:812, t:"Carnet de Mes Soirées Réussies (Pour Ne Plus Refaire le Même Menu aux Mêmes Amis)",
+          q:"Qu'avais-je déjà cuisiné la dernière fois que Julie et Marc sont venus dîner ?",
+          i:"date, invités, menu servi, jeu/musique qui a cartonné et allergies notées", o:"journal privé d'hôte consultable par prénom d'invité en 1 seconde en local",
+          p:"Crée un livre de bord de réception 100 % local (`localStorage` + export JSON) : en tapant le prénom d'un ami, affiche instantanément ses préférences/allergies et les derniers plats qu'il a déjà mangés chez toi." },
       ];
 
       GROUPES.forEach((g) => { g.u = g.u || "d"; g.aff = g.aff || g.id; });
@@ -4498,7 +5023,7 @@
       let actif = "d";
       const sautsEl = document.getElementById("sauts");
       const groupesEl = document.getElementById("groupes");
-      const UNIV = ["d", "q", "i", "b", "r", "s", "c", "f"];
+      const UNIV = ["d", "q", "i", "b", "r", "s", "c", "f", "j"];
 
       for (const g of GROUPES) {
         const section = document.createElement("section");
@@ -4556,7 +5081,7 @@
           a.setAttribute("aria-label", "Famille " + g.aff + " : " + g.titre);
           sautsEl.appendChild(a);
         }
-        if (majHash) history.replaceState(null, "", u === "q" ? "#quotidien" : u === "i" ? "#informatique" : u === "b" ? "#bien-etre" : u === "r" ? "#bricolage" : u === "s" ? "#sport" : u === "c" ? "#creation" : u === "f" ? "#famille" : "#devinent");
+        if (majHash) history.replaceState(null, "", u === "q" ? "#quotidien" : u === "i" ? "#informatique" : u === "b" ? "#bien-etre" : u === "r" ? "#bricolage" : u === "s" ? "#sport" : u === "c" ? "#creation" : u === "f" ? "#famille" : u === "j" ? "#jeux" : "#devinent");
       }
       for (const k of UNIV) {
         const t = document.getElementById("onglet-" + k);
@@ -4609,7 +5134,7 @@
       (function () {
         const h = location.hash.replace("#", "");
         const m = /^g(\d+)$/.exec(h);
-        const u = h === "quotidien" ? "q" : h === "informatique" ? "i" : h === "bien-etre" ? "b" : h === "bricolage" ? "r" : h === "sport" ? "s" : h === "creation" ? "c" : h === "famille" ? "f" : m ? (GROUPES.find((g) => g.id === Number(m[1])) || { u: "d" }).u : "d";
+        const u = h === "quotidien" ? "q" : h === "informatique" ? "i" : h === "bien-etre" ? "b" : h === "bricolage" ? "r" : h === "sport" ? "s" : h === "creation" ? "c" : h === "famille" ? "f" : h === "jeux" ? "j" : m ? (GROUPES.find((g) => g.id === Number(m[1])) || { u: "d" }).u : "d";
         ouvrirOnglet(u, false);
         if (m) { const el = document.getElementById(h); if (el) setTimeout(() => el.scrollIntoView(), 50); }
       })();
