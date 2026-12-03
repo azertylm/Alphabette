@@ -4,8 +4,8 @@
     <script src="/labo/capteur.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>1080 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
-    <meta name="description" content="1080 idées d'applications utiles : 120 qui devinent, 120 pour le quotidien, 120 informatique, 120 bien-être, 120 bricolage, 120 sport, 120 création et arts, 120 famille et école, 120 jeux et soirées au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
+    <title>1200 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
+    <meta name="description" content="1200 idées d'applications utiles : 120 qui devinent, 120 pour le quotidien, 120 informatique, 120 bien-être, 120 bricolage, 120 sport, 120 création et arts, 120 famille et école, 120 jeux et soirées, 120 voyages et vacances au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
     <link rel="canonical" href="https://alphabette.fr/50-idees-logiciels-decouverte.html" />
     <style>
       :root {
@@ -56,8 +56,8 @@
       h1 em { color: var(--sang); font-style: normal; }
       [hidden] { display: none !important; }
       .sous-u { margin: -.4rem 0 1rem; font-weight: 800; color: var(--sang); font-size: 1.05rem; }
-      .onglets { display: grid; grid-template-columns: repeat(12, 1fr); gap: .6rem; margin: 0 0 1.4rem; }
-      .onglets .onglet { grid-column: span 4; }
+      .onglets { display: grid; grid-template-columns: repeat(10, 1fr); gap: .6rem; margin: 0 0 1.4rem; }
+      .onglets .onglet { grid-column: span 2; }
       .onglet {
         font: inherit; text-align: left; cursor: pointer; min-height: 64px; padding: .7rem .9rem;
         display: flex; flex-direction: column; gap: .2rem; border-radius: 14px;
@@ -195,14 +195,14 @@
     </style>
   </head>
   <body>
-    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="1080 idées" data-accent="#7a2e22"></script>
+    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="1200 idées" data-accent="#7a2e22"></script>
     <div class="page">
       <div class="marque"><span>◉</span> ALPHABETTE · atelier d'idées</div>
-      <h1>1080 idées d'applications <em>utiles</em></h1>
-      <p class="sous-u">120 qui devinent · 120 quotidien · 120 informatique · 120 bien-être · 120 bricolage · 120 sport · 120 création &amp; arts · 120 famille &amp; école · 120 jeux &amp; soirées</p>
+      <h1>1200 idées d'applications <em>utiles</em></h1>
+      <p class="sous-u">120 qui devinent · 120 quotidien · 120 informatique · 120 bien-être · 120 bricolage · 120 sport · 120 création &amp; arts · 120 famille &amp; école · 120 jeux &amp; soirées · 120 voyages &amp; vacances</p>
       <p class="sous">
         Chaque carte est une question : cliquez sur celles qui vous parlent. Vous pouvez changer d'onglet sans perdre
-        votre sélection, et mélanger les neuf univers. Le prompt de projet se construit tout seul, en bas.
+        votre sélection, et mélanger les dix univers. Le prompt de projet se construit tout seul, en bas.
       </p>
 
       <div class="onglets" role="tablist" aria-label="Choisir l'univers d'idées">
@@ -241,6 +241,10 @@
         <button type="button" class="onglet" role="tab" id="onglet-j" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Jeux, soirées &amp; fêtes entre amis</span>
           <span class="onglet-meta">120 idées · 12 familles <b id="cpt-j"></b></span>
+        </button>
+        <button type="button" class="onglet" role="tab" id="onglet-v" aria-controls="panneau" aria-selected="false" tabindex="-1">
+          <span class="onglet-nom">Voyages, vacances &amp; road-trips</span>
+          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-v"></b></span>
         </button>
       </div>
 
@@ -285,6 +289,11 @@
         <div><strong>Tout le monde joue</strong> Des règles courtes, lisibles de 7 à 87 ans.</div>
         <div><strong>Zéro compte, zéro pub</strong> Les parties et les souvenirs restent sur l'appareil.</div>
       </div>
+      <div class="principe" id="intro-v" hidden>
+        <div><strong>Utile sans réseau</strong> Les repères essentiels restent lisibles en mode avion.</div>
+        <div><strong>Vos documents restent chez vous</strong> Aucun numéro d'identité envoyé, tout reste sur l'appareil.</div>
+        <div><strong>Voyager l'esprit léger</strong> Des listes courtes, des réponses nettes, zéro pub.</div>
+      </div>
       <div class="principe" id="intro-q" hidden>
         <div><strong>Utile tout de suite</strong> Un geste du quotidien, une réponse claire et pratique.</div>
         <div><strong>Chez vous, sans compte</strong> Les données restent sur l'appareil, sans cloud imposé.</div>
@@ -297,7 +306,7 @@
       </div>
 
       <p class="rien">
-        <span id="resume">1080 idées, 9 univers, 108 familles.</span> Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
+        <span id="resume">1200 idées, 10 univers, 120 familles.</span> Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
         Aperçu de la base commune : <a href="http://localhost:3000/base">localhost:3000/base</a>
       </p>
     </div>
@@ -477,6 +486,18 @@
         { id: 810, aff: 10, u: "j", titre: "Mariages, EVJF/EVG, baptêmes & grandes fêtes", desc: "Organiser un grand jour avec calme et clarté, sans tableur illisible ni abonnement mariage hors de prix." },
         { id: 811, aff: 11, u: "j", titre: "Cousinades, fêtes de famille & intergénérationnel", desc: "Réunir 3 ou 4 générations dans la joie, raviver les histoires communes et partager l'organisation." },
         { id: 812, aff: 12, u: "j", titre: "Boîte à outils de l'hôte & fins de soirée sereines", desc: "Recevoir l'esprit léger, bien doser les quantités et veiller à ce que tout le monde rentre en sécurité." },
+        { id: 901, aff: 1, u: "v", titre: "Préparation, bagages & départ sans stress", desc: "Tout vérifier avant de fermer la porte à clé, voyager léger et éviter les mauvaises surprises à l'embarquement." },
+        { id: 902, aff: 2, u: "v", titre: "Road-trips, itinéraires voiture & vie sur la route", desc: "Rouler à son rythme, maîtriser son budget route et transformer les kilomètres en vrai plaisir." },
+        { id: 903, aff: 3, u: "v", titre: "Vanlife, camping-car & camping nature", desc: "Gérer son autonomie, bivouaquer dans le respect des lieux et savourer la liberté en plein air." },
+        { id: 904, aff: 4, u: "v", titre: "Voyages en train, bus & slow travel", desc: "Redécouvrir le plaisir du rail, voyager bas carbone et savourer le trajet autant que l'arrivée." },
+        { id: 905, aff: 5, u: "v", titre: "Survie linguistique & codes culturels locaux", desc: "Se faire comprendre avec le sourire partout dans le monde, même sans réseau mobile." },
+        { id: 906, aff: 6, u: "v", titre: "Budgets vacances, devises & frais partagés", desc: "Maîtriser son budget en toute sérénité, déjouer les pièges bancaires et partager les frais sans friction." },
+        { id: 907, aff: 7, u: "v", titre: "Patrimoine local, visites & découvertes authentiques", desc: "Comprendre ce qu'on regarde, sortir des pièges à touristes et savourer l'âme d'un territoire." },
+        { id: 908, aff: 8, u: "v", titre: "Météo de séjour, saisons & choix de destination", desc: "Partir au bon endroit au bon moment, éviter les foules et avoir toujours un plan B prêt." },
+        { id: 909, aff: 9, u: "v", titre: "Carnets de voyage, photos & souvenirs imprimables", desc: "Garder une trace vivante, personnelle et tangible de ses voyages sans dépendre d'un réseau social." },
+        { id: 910, aff: 10, u: "v", titre: "Imprévus, sécurité & SOS sur la route", desc: "Garder la tête froide quand un vol saute, qu'un bagage se perd ou qu'un souci survient loin de chez soi." },
+        { id: 911, aff: 11, u: "v", titre: "Vacances en famille, solos, seniors & accessibilité", desc: "Adapter le rythme, les besoins et les plaisirs à chaque façon de voyager." },
+        { id: 912, aff: 12, u: "v", titre: "Hébergement, mer, montagne & micro-aventures", desc: "Éviter les galères de location, réussir ses micro-aventures et voyager léger même sans smartphone." },
       ];
 
       const IDEES = [
@@ -5015,6 +5036,510 @@
           q:"Qu'avais-je déjà cuisiné la dernière fois que Julie et Marc sont venus dîner ?",
           i:"date, invités, menu servi, jeu/musique qui a cartonné et allergies notées", o:"journal privé d'hôte consultable par prénom d'invité en 1 seconde en local",
           p:"Crée un livre de bord de réception 100 % local (`localStorage` + export JSON) : en tapant le prénom d'un ami, affiche instantanément ses préférences/allergies et les derniers plats qu'il a déjà mangés chez toi." },
+
+        // ── Voyages · groupe 1 ──
+        { n:9001, aff:1, u:"v", g:901, t:"Vérificateur Passeport, Validité & Formalités",
+          q:"Mon passeport est-il encore valable assez longtemps (règle des 6 mois) pour ma destination ?",
+          i:"pays de destination + date de retour + date d'expiration du passeport/CNI", o:"feu vert/rouge immédiat, alerte délai renouvellement mairie et rappel carte européenne d'assurance maladie (CEAM)",
+          p:"Crée un vérificateur pré-départ 100 % local (aucun numéro d'identité stocké) qui contrôle la règle des 3/6 mois après retour, distingue CNI UE/Schengen et passeport hors UE, et affiche les liens officiels (France Diplomatie, Ameli CEAM)." },
+        { n:9002, aff:2, u:"v", g:901, t:"Vérificateur Taille Bagage Cabine (Par Compagnie)",
+          q:"Mon sac à dos ou ma valise passe-t-il vraiment en cabine gratuite sur cette compagnie sans supplément de 60 € ?",
+          i:"dimensions de son bagage (H × L × P cm) + poids + compagnie choisie en 1 tap", o:"verdict clair (Sous le siège / Coffre cabine / Soute obligatoire) et comparaison visuelle sur 25 compagnies",
+          p:"Crée un comparateur de gabarits bagages 100 % hors-ligne embarquant les dimensions officielles des principales compagnies aériennes et ferroviaires, mémorisant les dimensions de ses propres valises en `localStorage`." },
+        { n:9003, aff:3, u:"v", g:901, t:"Check-List « Fermer la Maison Avant de Partir »",
+          q:"Ai-je coupé l'eau, vidé le frigo, arrosé les plantes et sorti les poubelles avant de partir 10 jours ?",
+          i:"durée d'absence + type de logement (Appart / Maison avec jardin)", o:"liste éclair en 12 gestes essentiels à cocher 30 minutes avant de fermer la porte",
+          p:"Crée un rituel de départ domestique réinitialisable en 1 tap pour chaque voyage : eau/gaz, appareils en veille, denrées périssables, volets, clés de secours confiées, courrier et plantes." },
+        { n:9004, aff:4, u:"v", g:901, t:"Guide Prises Électriques, Voltage & Adaptateurs",
+          q:"Ai-je besoin d'un adaptateur électrique au Japon, en Suisse, au Royaume-Uni ou au Maroc ?",
+          i:"pays de destination choisi en 1 tap", o:"schéma SVG exact de la prise locale, voltage/fréquence (110V vs 230V) et verdict « Compatible direct / Adaptateur requis »",
+          p:"Crée un guide mondial des prises électriques (types A à N) 100 % hors-ligne avec schémas SVG ultra-clairs comparés à la prise française (E/F) et rappel pour sèche-cheveux/appareils non bi-voltage." },
+        { n:9005, aff:5, u:"v", g:901, t:"Trousse Pharmacie de Voyage Adaptée",
+          q:"Quels essentiels emporter dans ma trousse santé sans trimbaler toute l'armoire à pharmacie ?",
+          i:"zone (Europe, Soleil/Mer, Montagne, Tropiques) + voyageurs (Adultes / Enfants)", o:"trousse minimaliste ciblée + rappel ordonnance en DCI (nom international) pour les traitements en cours",
+          p:"Crée un préparateur de trousse de premiers secours voyage 100 % local (pansements ampoules, désinfectant, antalgique, répulsif, crème solaire, sérum phy) avec rappel sobre de consulter son médecin ou centre de vaccinations internationales avant un départ lointain." },
+        { n:9006, aff:6, u:"v", g:901, t:"Valise Multi-Climats & Voyage Léger (Méthode 5-4-3-2-1)",
+          q:"Comment faire tenir 12 jours de voyage avec soleil ET pluie dans un seul sac cabine ?",
+          i:"durée, accès machine à laver (Oui/Non) et écart de températures prévu", o:"garde-robe capsule optimisée (tenues combinables par couches) cochable et pesée estimée",
+          p:"Crée un planificateur de valise minimaliste basé sur le principe des couches combinables : réduit automatiquement les doublons dès qu'une lessive est possible en cours de route et sauvegarde ses listes types en local." },
+        { n:9007, aff:7, u:"v", g:901, t:"Rétroplanning de Départ (J-30 à Jour J)",
+          q:"Qu'est-ce que je dois faire un mois avant, une semaine avant et la veille pour partir détendu ?",
+          i:"date exacte de départ + type (France / Étranger / Avion / Voiture)", o:"calendrier daté automatiquement étape par étape (enregistrement en ligne, téléchargement cartes hors-ligne, itinérance mobile)",
+          p:"Crée un conducteur de préparation de voyage daté automatiquement à partir du jour de départ, incluant les oublis numériques clés (cartes hors-ligne, billets PDF téléchargés, plafond carte bancaire vérifié)." },
+        { n:9008, aff:8, u:"v", g:901, t:"Préparateur Départ Éclair (48 Heures)",
+          q:"On part sur un coup de tête après-demain : quels sont les 10 trucs vraiment indispensables ?",
+          i:"1 tap sur la destination type (Mer, Montagne, Ville, Campagne)", o:"check-list ultra-courte en 10 points essentiels pour boucler son sac en 15 minutes",
+          p:"Crée un mode « Départ spontané » anti-panique : 1 seul écran de 10 cases géantes couvrant papiers, chargeurs, météo, médicaments et paiement, avec réinitialisation instantanée." },
+        { n:9009, aff:9, u:"v", g:901, t:"Vérificateur Itinérance Mobile & Hors-Forfait",
+          q:"Mon forfait français fonctionne-t-il gratuitement en Suisse, à Andorre, au Royaume-Uni ou au Canada ?",
+          i:"pays visité (alerte spéciale zones pièges frontalières : Suisse, Andorre, Monaco, ferries en mer !)", o:"statut roaming UE/hors-UE + les 3 réglages téléphone à activer avant la frontière pour éviter 100 € de hors-forfait",
+          p:"Crée un garde-fou anti-hors-forfait 100 % hors-ligne qui signale les pièges méconnus (réseau satellite sur les ferries, antennes suisses près de la frontière, Andorre) et rappelle comment basculer les données itinérance." },
+        { n:9010, aff:10, u:"v", g:901, t:"Dossier Voyage 100 % Hors-Ligne (Vue Unique)",
+          q:"Comment retrouver instantanément mon numéro de réservation, l'adresse de l'hôtel et le code boîte à clés sans 4G ?",
+          i:"saisie rapide ou copier-coller des infos clés du séjour (stockées uniquement dans l'appareil)", o:"fiche récapitulative chronologique hors-ligne + version imprimable de secours sur 1 page A4",
+          p:"Crée un porte-documents de voyage minimaliste stocké exclusivement en `localStorage` (export/effacement en 1 tap) réunissant horaires, adresses, codes d'accès et contacts d'hébergement, lisible instantanément en mode avion." },
+
+        // ── Voyages · groupe 2 ──
+        { n:9011, aff:11, u:"v", g:902, t:"Calculateur Budget Road-Trip (Carburant, Électricité & Péages)",
+          q:"Combien va vraiment nous coûter cet aller-retour de 1 400 km par personne, péages compris ?",
+          i:"distance totale, conso (L/100 ou kWh/100), prix carburant/borne, péages estimés et nombre de passagers", o:"coût total exact, part par personne et comparaison autoroute vs route nationale gratuite",
+          p:"Crée un simulateur de coût de trajet routier 100 % local : compare itinéraire rapide payant vs route touristique sans péage (écart de temps vs euros économisés) et calcule la part juste de chaque occupant." },
+        { n:9012, aff:12, u:"v", g:902, t:"Découpeur d'Étapes Anti-Fatigue",
+          q:"Comment découper 2 000 km sur 8 jours pour profiter des lieux au lieu de passer ses vacances sur le bitume ?",
+          i:"distance totale, nombre de jours et limite confortable de route/jour (ex. 3h max)", o:"rythme d'étapes équilibré (alternance jours de route et jours posés) + plan de pauses toutes les 2 heures",
+          p:"Crée un planificateur de road-trip réaliste qui plafonne les temps de conduite, réserve de vrais jours sans voiture pour souffler et génère une feuille de route claire jour par jour." },
+        { n:9013, aff:13, u:"v", g:902, t:"Planificateur de Recharge Voiture Électrique Simple",
+          q:"À quelle distance planifier mes pauses recharge sur autoroute avec ma batterie réelle (et le vent/froid) ?",
+          i:"capacité utile batterie (kWh), conso autoroute (kWh/100), marge de sécurité (ex. 15 % à 80 %) et saison", o:"distance réelle entre deux recharges, durée moyenne d'arrêt (borne rapide 100–250 kW) et check-list badges",
+          p:"Crée un calculateur d'étapes VE pragmatique 100 % local (tient compte de l'effet autoroute 130 vs 110 km/h et du froid hivernal) pour rouler en électrique l'esprit serein sans angoisse d'autonomie." },
+        { n:9014, aff:14, u:"v", g:902, t:"Règles de Conduite & Vignettes à l'Étranger",
+          q:"Faut-il une vignette autoroute en Suisse ou en Autriche, des péages sans barrière au Portugal ou une zone ZFE en Italie ?",
+          i:"pays traversés en 1 tap", o:"mémo express par pays (vignette obligatoire, ZTL/ZFE, limitations, équipements obligatoires dans le coffre, taux alcool)",
+          p:"Crée un guide routier européen 100 % hors-ligne couvrant les pièges coûteux des road-trips (ZTL italiennes, vignettes Suisse/Autriche/Slovénie, péages flux libre, kit sécurité obligatoire par pays)." },
+        { n:9015, aff:15, u:"v", g:902, t:"État des Lieux Photo de Voiture de Location",
+          q:"Comment prouver facilement à la restitution que cette rayure sur le pare-chocs y était déjà au départ ?",
+          i:"6 photos guidées (4 angles, pare-brise/toit, tableau de bord km + niveau carburant)", o:"planche horodatée complète exportée en 1 image/PDF local prêt à montrer au loueur",
+          p:"Crée un assistant de prise en charge de véhicule de location 100 % local (Canvas) : guide les 8 points critiques à photographier (jantes, bas de caisse, niveau essence, compteur) et incruste proprement date/heure sur une fiche récapitulative." },
+        { n:9016, aff:16, u:"v", g:902, t:"Relais de Conduite & Alerte Pause 2 Heures",
+          q:"C'est au tour de qui de conduire et depuis combien de temps roule-t-on sans vraie pause ?",
+          i:"prénoms des conducteurs + 1 tap « Départ »", o:"chronomètre de conduite calme + rappel doux toutes les 2h (15 min de pause) + tour du conducteur suivant",
+          p:"Crée un copilote de sécurité routière minimaliste à poser sur support (zéro manipulation en conduisant, mode vocal/passager) qui cadence les pauses toutes les deux heures et répartit équitablement le volant." },
+        { n:9017, aff:17, u:"v", g:902, t:"Jeux de Voiture Sans Écran (Pour Tout l'Habitacle)",
+          q:"Comment occuper joyeusement toute la voiture pendant 4 heures de route sans donner mal au cœur ?",
+          i:"âge des passagers (Enfants / Ados / Adultes)", o:"1 jeu oral ou d'observation par la fenêtre (Bingo de la route, Plaques d'immatriculation, Ni oui ni non, Devinettes musicales)",
+          p:"Crée une boîte à jeux de trajet 100 % audio/oral (conçue pour le passager avant afin d'éviter le mal des transports) avec 30 jeux de route, quiz départements français et défis d'observation." },
+        { n:9018, aff:18, u:"v", g:902, t:"Décodeur de Panneaux & Parkings Étrangers",
+          q:"Est-ce que j'ai le droit de me garer sur ces lignes bleues, jaunes ou blanches dans ce pays ?",
+          i:"photo du panneau de stationnement/circulation étranger (ou choix du pays)", o:"traduction claire + règle exacte (gratuit, payant, résidents uniquement, disque bleu requis)",
+          p:"Crée un traducteur de signalisation routière et stationnement combinant Mistral Vision sur photo de panneau et mémo hors-ligne des codes couleurs de parking en Europe." },
+        { n:9019, aff:19, u:"v", g:902, t:"Carnet des Belles Routes & Détours Panoramiques",
+          q:"Quel joli détour de 20 minutes par une petite route vaut vraiment le coup sur mon axe ?",
+          i:"départ + arrivée + envie (Côte, Cols, Villages, Points de vue)", o:"1 suggestion d'itinéraire bis pittoresque avec 3 haltes courtes (café, panorama, pique-nique)",
+          p:"Crée un inspirateur de routes secondaires qui réhabilite le plaisir des départementales et routes panoramiques (Mistral BYOK + sélection locale de grands axes touristiques français)." },
+        { n:9020, aff:20, u:"v", g:902, t:"Préparateur de Coffre & Rangement Sécurisé",
+          q:"Dans quel ordre charger le coffre pour tout faire rentrer sans cacher la lunette arrière ni écraser la glacière ?",
+          i:"type de séjour + objets volumineux cochés (Valises, Glacière, Poussette, Tente, Pétanque, Vélos)", o:"ordre de chargement logique (lourd au fond bas, gilets/trousse/pique-nique à portée de main) + rappel pression pneus chargés",
+          p:"Crée un guide de chargement malin rappelant les 3 vérifications vitales avant un départ chargé (pression pneus « pleine charge », réglage hauteur des phares, gilets jaunes accessibles dans l'habitacle et non sous les valises)." },
+
+        // ── Voyages · groupe 3 ──
+        { n:9021, aff:21, u:"v", g:903, t:"Niveau à Bulle de Calage Van & Camping-Car",
+          q:"Sous quelle roue exactement glisser une cale pour dormir bien à plat ce soir ?",
+          i:"téléphone posé à plat sur la table ou le plancher du véhicule (capteurs `DeviceOrientation`)", o:"niveau à bulle 2 axes (avant/arrière + gauche/droite) indiquant la roue précise et les centimètres approximatifs à relever",
+          p:"Crée un assistant de mise à niveau de van/camping-car 100 % hors-ligne utilisant les capteurs d'inclinaison du smartphone (avec étalonnage zéro 1 tap) pour indiquer visuellement quelles roues caler." },
+        { n:9022, aff:22, u:"v", g:903, t:"Calculateur d'Autonomie Eau, Batterie & Solaire",
+          q:"Combien de jours pouvons-nous tenir en autonomie complète avant de devoir refaire le plein d'eau ou de courant ?",
+          i:"réservoir d'eau (L), batterie cellule (Ah/Wh), panneau solaire (W), nombre de personnes et météo", o:"autonomie réaliste en jours pour l'eau et l'électricité + 2 astuces pour gagner 24h d'autonomie",
+          p:"Crée un simulateur d'autonomie vanlife 100 % local qui additionne les consommations réelles (frigo compression, lumières LED, recharge PC/téléphones, chauffage gasoil) face à la production solaire selon la saison." },
+        { n:9023, aff:23, u:"v", g:903, t:"Check-List Départ Van / Camping-Car (Anti-Casse)",
+          q:"Ai-je bien fermé les lanterneaux, rentré le marchepied, débranché le 220V et verrouillé tous les tiroirs ?",
+          i:"1 tap « Tour du véhicule avant de démarrer »", o:"10 points critiques à valider en 60 secondes pour éviter d'arracher un store ou casser la vaisselle au premier rond-point",
+          p:"Crée une check-list « Cockpit Vanlife » réinitialisable à chaque étape (gaz fermé, frigo verrouillé, lanterneaux, marchepied, câble secteur, cales ramassées, porte-vélos vérifié) personnalisable en local." },
+        { n:9024, aff:24, u:"v", g:903, t:"Guide du Bivouac Respectueux & Réglementation",
+          q:"Quelle est la différence exacte entre bivouac et camping sauvage, et où a-t-on le droit de poser sa tente en France ?",
+          i:"lieu en 1 tap (Parc National, Parc Régional, Littoral, Forêt, Montagne, Bord de route)", o:"règles claires (horaires 19h–9h, distance des routes/sites classés, interdiction feu) + charte Leave No Trace",
+          p:"Crée un mémento réglementaire du bivouac et stationnement van en France/Europe 100 % hors-ligne rappelant les principes de discrétion, respect de la faune et distinction entre stationner et camper (pas de store ni table dehors)." },
+        { n:9025, aff:25, u:"v", g:903, t:"Cuisine 1 Réchaud (Recettes Van & Camping Sans Frigo)",
+          q:"Quel bon plat chaud cuisiner ce soir avec un seul brûleur, une casserole et zéro frigo ?",
+          i:"bases embarquées (Pâtes, Semoule, Lentilles, Œufs, Conserves, Légumes frais)", o:"1 recette savoureuse en une seule casserole (économie de gaz et d'eau de vaisselle !)",
+          p:"Crée un livre de recettes nomades 100 % hors-ligne (50+ plats malins à cuisson courte et vaisselle minimale + créativité Mistral BYOK) adapté à la vie en tente ou en fourgon." },
+        { n:9026, aff:26, u:"v", g:903, t:"Boussole Soleil : Panneau Solaire & Ombre du Matin",
+          q:"Dans quel sens garer mon van ou orienter ma tente pour éviter la fournaise à 7h30 du matin ?",
+          i:"position GPS + date actuelle", o:"azimut exact du lever et du coucher du soleil sur un schéma de véhicule/tente pour choisir le bon placement en 5 secondes",
+          p:"Crée un outil d'orientation campement 100 % local (calcul solaire embarqué) qui indique où sera le soleil au petit matin (pour garder la tente au frais ou au contraire charger le panneau solaire tôt)." },
+        { n:9027, aff:27, u:"v", g:903, t:"Inventaire Matériel de Camping & État du Kit",
+          q:"Est-ce que j'ai bien les sardines, le maillet, les cartouches de gaz pleines et la lampe frontale avant de partir ?",
+          i:"type de campement (Tente rando léger, Camping voiture, Van)", o:"check-list complète avec case « À racheter / Réparer » mémorisée pour le prochain séjour",
+          p:"Crée un gestionnaire de matériel outdoor/camping stocké en `localStorage` qui note les manques constatés au retour pour ne pas les oublier au départ suivant." },
+        { n:9028, aff:28, u:"v", g:903, t:"Guide Confort Nuit Fraîche en Tente",
+          q:"Comment rester bien au chaud sous la tente par 4 °C avec mon duvet actuel ?",
+          i:"température nocturne prévue + température confort du duvet", o:"verdict clair (OK / Limite / Trop froid) + 5 astuces terrain éprouvées (R-value tapis, bouillotte gourde, bonnet, vêtements secs)",
+          p:"Crée un conseiller thermique de bivouac 100 % hors-ligne expliquant simplement la différence entre température confort/limite/extrême et le rôle crucial de l'isolation au sol (R-value)." },
+        { n:9029, aff:29, u:"v", g:903, t:"SOS Petites Réparations de Campement",
+          q:"Un arceau de tente a fendu, le matelas gonflable fuit ou une fermeture éclair coince : comment réparer sur place ?",
+          i:"panne en 1 tap", o:"méthode de dépannage terrain en 3 étapes avec un mini-kit (manchon, rustine, paracorde, ruban adhésif toilé)",
+          p:"Crée un manuel de dépannage de camping hors-ligne illustré en étapes simples pour sauver une nuit en plein air sans tout racheter." },
+        { n:9030, aff:30, u:"v", g:903, t:"Carnet Privé de Mes Meilleurs Spots Nature",
+          q:"Où était déjà cette petite crique calme ou ce pré avec vue magnifique où nous avons dormi l'été dernier ?",
+          i:"position GPS actuelle + 1 photo + 3 icônes (Calme, Ombre, Réseau, Eau)", o:"carnet secret 100 % local (jamais publié sur un réseau pour ne pas surfréquenter les lieux !) exportable en GPX/JSON",
+          p:"Crée un carnet de spots confidentiel respectueux de la nature (zéro partage public massif) : conserve coordonnées exactes, notes de saison et bouton Itinéraire pour y retourner un jour." },
+
+        // ── Voyages · groupe 4 ──
+        { n:9031, aff:31, u:"v", g:904, t:"Planificateur de Voyage en Train (Correspondances Sereines)",
+          q:"Combien de marge prévoir entre deux trains (ou un changement de gare à Paris/Milan) pour ne pas courir ?",
+          i:"étapes du trajet (gares, horaires)", o:"analyse réaliste de chaque correspondance (Sûr / Serré / Risqué) + temps de transfert inter-gares intégré",
+          p:"Crée un vérificateur de correspondances ferroviaires 100 % local incluant les temps réalistes de traversée des grandes gares européennes (notamment Paris Nord/Lyon/Montparnasse/Austerlitz) et un plan B si retard." },
+        { n:9032, aff:32, u:"v", g:904, t:"Guide Train de Nuit & Couchette Parfait",
+          q:"Qu'est-ce qu'il faut mettre dans son petit sac d'accès rapide pour passer une vraie bonne nuit en train-couchette ?",
+          i:"type de place (Siège inclinable, Couchette 6/4, Voiture-lit)", o:"kit nuit malin (bouchons, masque, gourde, tenue souple, batterie, cadenas léger) + astuces réveil serein",
+          p:"Crée un compagnon dédié aux trains de nuit européens (Intercités de nuit, Nightjet, etc.) listant exactement quoi garder près de l'oreiller sans ouvrir sa grosse valise dans le noir." },
+        { n:9033, aff:33, u:"v", g:904, t:"Comparateur « Porte à Porte » Train vs Avion vs Voiture",
+          q:"En comptant l'accès à l'aéroport, les 2h d'avance et l'attente bagages, est-ce que le train n'est pas en fait plus rapide et reposant ?",
+          i:"trajet (distance/durées) + coûts estimés + nombre de voyageurs", o:"comparaison honnête temps réel porte à porte, temps « utile » (où on peut lire/dormir/marcher), prix total et CO₂",
+          p:"Crée un comparateur lucide de modes de transport qui additionne tous les temps cachés (navette aéroport, sécurité, embarquement, embouteillages) pour choisir objectivement le meilleur trajet." },
+        { n:9034, aff:34, u:"v", g:904, t:"Optimiseur de Pass Train & Cartes de Réduction",
+          q:"Est-ce que la carte Avantage SNCF ou un pass Interrail 4/7 jours est vraiment rentable sur mon itinéraire ?",
+          i:"trajets prévus et prix des billets individuels + âge", o:"seuil de rentabilité exact au centime près (incluant suppléments réservations obligatoires TGV/Eurostar)",
+          p:"Crée un calculateur de rentabilité ferroviaire 100 % local qui intègre les frais cachés souvent oubliés (réservations de sièges obligatoires sur certains trains rapides avec Interrail) pour décider en 1 minute." },
+        { n:9035, aff:35, u:"v", g:904, t:"Voyager avec son Vélo dans le Train",
+          q:"Mon vélo doit-il être réservé, démonté dans une housse ou accepté tel quel dans ce TER, Intercités ou TGV ?",
+          i:"type de train (TER, TGV INOUI, OUIGO, Intercités, Eurostar/Europe) + vélo (Classique, Pliant, Cargo)", o:"règles exactes, dimensions housse (130×90 cm) et check-list d'embarquement rapide sur le quai",
+          p:"Crée un guide pratique vélo + train 100 % hors-ligne clarifiant les règles par réseau et proposant une check-list express de quai (enlever les sacoches avant de monter, repérer le pictogramme vélo sur le quai)." },
+        { n:9036, aff:36, u:"v", g:904, t:"Kit Anti-Ennui pour Longs Trajets Hors-Ligne",
+          q:"Quoi télécharger ou préparer la veille pour savourer 6 heures de train sans Wi-Fi qui saute ?",
+          i:"durée du trajet + voyageurs (Solo / Duo / Famille)", o:"check-list téléchargements la veille (cartes, livres, podcasts, films) + 3 activités calmes intégrées (quiz, écriture, observation paysage)",
+          p:"Crée un préparateur de long trajet ferroviaire combinant pense-bête hors-ligne de la veille et petits passe-temps créatifs intégrés à l'app." },
+        { n:9037, aff:37, u:"v", g:904, t:"Slow Travel : 3 Jours dans 1 Ville Sans Courir",
+          q:"Comment découvrir une ville tranquillement à pied sans cocher 18 monuments au pas de course ?",
+          i:"ville + nombre de jours (2 à 5) + rythme (Très tranquille / Curieux)", o:"programme aéré à 1 quartier par demi-journée, vraies pauses café/parc incluses et zéro trajet inutile",
+          p:"Crée un planificateur de séjour lent (Mistral BYOK + trame méthodologique locale) qui interdit les journées surchargées, regroupe les lieux géographiquement et laisse toujours une plage « flânerie libre »." },
+        { n:9038, aff:38, u:"v", g:904, t:"Guide des Consignes & Quartiers Autour de la Gare",
+          q:"J'ai 3 heures d'escale entre deux trains : où poser mon sac et que voir à 10 minutes à pied de la gare ?",
+          i:"gare ou position GPS + temps d'escale disponible", o:"timing de sécurité retour quai + 1 idée de balade courte ou café agréable dans un rayon de 800 m",
+          p:"Crée un optimiseur d'escales ferroviaires qui retranche automatiquement 25 minutes de marge sécurité quai et propose une seule micro-escapade faisable à pied autour de la gare." },
+        { n:9039, aff:39, u:"v", g:904, t:"Calculateur d'Empreinte Carbone du Voyage (Pédagogique)",
+          q:"Quel est l'impact réel de mes vacances (transport + hébergement) et comment le réduire facilement la prochaine fois ?",
+          i:"distances par mode de transport + nuits sur place", o:"bilan transparent en kg CO₂e basé sur les facteurs ADEME (embarqués en local) + alternatives concrètes inspirantes",
+          p:"Crée un calculateur d'empreinte voyage basé sur les ordres de grandeur publics ADEME 100 % local, sobre et sans morale culpabilisante, mettant en lumière les leviers qui comptent vraiment (train, durée de séjour plus longue)." },
+        { n:9040, aff:40, u:"v", g:904, t:"Carnet d'Itinérance Multi-Étapes (Train + Ferry + Bus)",
+          q:"Comment garder sous les yeux tout mon itinéraire multi-transports de 15 jours sur une seule timeline lisible ?",
+          i:"étapes ajoutées simplement (Date, Départ → Arrivée, Quai/Compagnie, Logement du soir)", o:"frise visuelle verticale complète du voyage fonctionnant hors-ligne + impression de poche A5",
+          p:"Crée un itinéraire-maître de voyage itinérant stocké en `localStorage` qui met toujours l'étape en cours et la suivante en haut de l'écran, avec affichage grand format accessible." },
+
+        // ── Voyages · groupe 5 ──
+        { n:9041, aff:41, u:"v", g:905, t:"30 Phrases Vitales & Audio Hors-Ligne (20 Langues)",
+          q:"Comment dire poliment bonjour, merci, l'addition, où sont les toilettes et au secours dans la langue locale ?",
+          i:"langue choisie en 1 tap (Espagnol, Italien, Portugais, Allemand, Anglais, Grec, Japonais, Arabe, Turc, Thaï, Polonais...)", o:"30 phrases essentielles avec prononciation phonétique française, mode « Montrer en géant à l'écran » et lecture audio native",
+          p:"Crée un guide de survie linguistique 100 % hors-ligne couvrant 15–20 langues très voyagées : 30 phrases triées par situation (Politesse, Restaurant, Transports, Prix, Urgence), affichage plein écran à tendre à son interlocuteur et audio `speechSynthesis`." },
+        { n:9042, aff:42, u:"v", g:905, t:"Cartes Allergies & Régimes à Montrer au Restaurant",
+          q:"Comment expliquer sans risque d'erreur au serveur étranger que je suis allergique aux arachides, au gluten ou végétarien ?",
+          i:"profil alimentaire coché (Arachides, Fruits à coque, Gluten, Lactose, Crustacés, Œufs, Végétarien, Végan, Sans porc) + langue cible", o:"grande carte claire bilingue (français + langue locale + pictogrammes universels) prête à montrer ou imprimer",
+          p:"Crée un traducteur vital d'allergies et régimes alimentaires 100 % local (traductions vérifiées embarquées pour 12+ langues + extension Mistral BYOK) avec affichage plein écran très contrasté et pictogrammes sans ambiguïté." },
+        { n:9043, aff:43, u:"v", g:905, t:"Décodeur de Menus Étrangers (Photo)",
+          q:"Qu'est-ce qu'il y a vraiment dans ce plat écrit en grec, en japonais ou en catalan sur la carte ?",
+          i:"1 photo du menu du restaurant", o:"traduction claire des plats avec ingrédients principaux, niveau épicé/végé et la spécialité locale à goûter",
+          p:"Crée un lecteur de cartes de restaurants étrangers combinant Mistral Vision (Pixtral) pour traduire et expliquer les spécialités sans mot-à-mot absurde, et un lexique culinaire hors-ligne de 15 pays en repli." },
+        { n:9044, aff:44, u:"v", g:905, t:"Guide des Pourboires & Usages par Pays",
+          q:"Combien laisse-t-on de pourboire aux États-Unis, au Japon (où c'est mal vu !), en Italie ou au Maroc ?",
+          i:"pays choisi + montant de l'addition", o:"règle culturelle exacte (restaurant, taxi, hôtel) + calcul instantané du pourboire et partage par personne",
+          p:"Crée un guide des usages financiers et pourboires dans 50+ pays 100 % hors-ligne couplé à un mini-calculateur d'addition locale pour éviter tout malaise au moment de payer." },
+        { n:9045, aff:45, u:"v", g:905, t:"Compter, Négocier & Lire les Prix à l'Étranger",
+          q:"Comment comprendre les chiffres, lire une étiquette et marchander poliment sur un marché ?",
+          i:"langue choisie + prix affiché", o:"chiffres 1 à 1 000 prononcés en phonétique + audio + 6 phrases courtoises de marché + conversion euro instantanée",
+          p:"Crée un compagnon de marché et achats à l'étranger combinant table des nombres avec audio, formules polies de négociation et mini-calculatrice en devise locale." },
+        { n:9046, aff:46, u:"v", g:905, t:"Fiche Santé & Pharmacie Bilingue d'Urgence",
+          q:"Comment expliquer en pharmacie à l'étranger que j'ai de la fièvre, une piqûre, mal à la gorge ou besoin de sérum ?",
+          i:"symptôme pointé sur icône/silhouette + langue du pays", o:"phrase médicale simple traduite en gros caractères + lecture audio + noms génériques internationaux des molécules de base",
+          p:"Crée un traducteur de symptômes simples pour pharmacie/médecin à l'étranger fonctionnant 100 % hors-ligne (pictogrammes + traductions vérifiées dans les grandes langues), permettant d'être compris en 5 secondes même malade." },
+        { n:9047, aff:47, u:"v", g:905, t:"Codes Culturels & Faux Pas à Éviter",
+          q:"Quelles petites habitudes locales (chaussures, pourboires, photos, horaires de repas, gestes) connaître avant d'arriver ?",
+          i:"pays choisi en 1 tap", o:"5 codes culturels bienveillants (« À faire pour faire plaisir » / « À éviter ») lisibles en 1 minute dans l'avion",
+          p:"Crée un guide de savoir-vivre voyageur 100 % local (40+ destinations + complément Mistral BYOK) centré sur le respect concret des habitants et des lieux." },
+        { n:9048, aff:48, u:"v", g:905, t:"Décodeur Express d'Alphabets (Grec, Cyrillique, Hiragana/Katakana)",
+          q:"Comment arriver à déchiffrer les noms de stations de métro et panneaux de rue en Grèce, Bulgarie ou Japon ?",
+          i:"alphabet choisi", o:"tableau visuel des lettres/sons avec moyen mnémotechnique simple + mini-jeu de lecture de vrais noms de villes (ex. « ΑΘΗΝΑ »)",
+          p:"Crée un mini-atelier ludique de 10 minutes pour apprendre à lire les panneaux d'un autre alphabet avant ou pendant le voyage, 100 % hors-ligne." },
+        { n:9049, aff:49, u:"v", g:905, t:"Lexique Voyageur Utile (Gare, Hôtel, Panne, Location)",
+          q:"Comment demander une couverture supplémentaire, un départ tardif ou signaler une fuite dans la chambre ?",
+          i:"situation (Hôtel, Train/Aéroport, Voiture, Restaurant) + langue", o:"10 phrases prêtes à lire ou faire écouter directement dans la langue locale",
+          p:"Crée un kit de phrases pratiques au-delà du simple « Bonjour » pour gérer les vraies situations courantes d'un séjour, fonctionnant hors-ligne avec synthèse vocale." },
+        { n:9050, aff:50, u:"v", g:905, t:"Mon Carnet de Mots Rencontrés en Voyage",
+          q:"Quels jolis mots ou expressions locales ai-je appris sur place pendant ces vacances ?",
+          i:"mot local, prononciation, traduction et anecdote de rencontre", o:"petit dictionnaire souvenir personnel du séjour stocké en local et imprimable",
+          p:"Crée un herbier linguistique de voyage 100 % local qui transforme chaque mot glané au café ou au marché en souvenir vivant du pays visité." },
+
+        // ── Voyages · groupe 6 ──
+        { n:9051, aff:51, u:"v", g:906, t:"Convertisseur de Devises Hors-Ligne + Carte de Poche",
+          q:"Combien font 450 couronnes, 2 800 yens ou 180 dirhams en euros sans avoir besoin de réseau ?",
+          i:"devise choisie (taux mis à jour au dernier accès en ligne et mémorisé en local, ou éditable manuellement)", o:"calculette ultra-rapide + tableau repère fixe (1, 5, 10, 20, 50, 100, 500) lisible en 1 seconde en boutique",
+          p:"Crée un convertisseur de devises pensé pour le mode avion : garde en cache local les taux récents (avec date affichée et ajustement manuel possible), propose des boutons de montants rapides et une carte de conversion imprimable." },
+        { n:9052, aff:52, u:"v", g:906, t:"Enveloppe Quotidienne de Vacances",
+          q:"Combien puis-je dépenser aujourd'hui pour profiter à fond sans exploser mon budget global du séjour ?",
+          i:"budget total sur place + nombre de jours + dépenses saisies en 3 secondes", o:"1 seul chiffre clair : « Ton reste à dépenser par jour pour la fin du séjour » (qui s'ajuste automatiquement)",
+          p:"Crée un gestionnaire de budget de vacances 100 % local qui recalcule dynamiquement le budget quotidien restant après chaque dépense (si tu dépenses moins lundi, tu as plus pour le super resto de mercredi)." },
+        { n:9053, aff:53, u:"v", g:906, t:"Partage de Frais de Vacances Multi-Devises (Entre Amis)",
+          q:"Comment partager nos dépenses de voyage payées tantôt en euros, tantôt en livres ou en dollars sans appli payante ?",
+          i:"participants + dépenses (montant, devise, qui a payé, pour qui)", o:"conversion automatique en euros et bilan minimal des remboursements prêt à copier dans le groupe",
+          p:"Crée un équivalent souverain de Tricount spécial voyage multi-devises 100 % local (`localStorage` + export JSON/texte), gérant les dépenses partielles (ex. excursion à 3 sur 5) et zéro inscription." },
+        { n:9054, aff:54, u:"v", g:906, t:"Alerte Piège Conversion Bancaire (DCC : Devise Locale vs Euro)",
+          q:"Le terminal CB ou le distributeur me propose de payer en euros ou en devise locale : que choisir ?",
+          i:"montant en devise locale vs montant proposé en euros par le terminal", o:"calcul exact de la marge cachée (souvent +5 à +12 % !) et règle d'or : toujours choisir la devise locale",
+          p:"Crée un détecteur de frais cachés de conversion dynamique (DCC) utilisable en 3 secondes devant un distributeur ou terminal de paiement étranger, chiffrant en direct combien d'euros on économise en refusant la conversion du terminal." },
+        { n:9055, aff:55, u:"v", g:906, t:"Partage Juste d'une Villa ou d'un Gîte (Au Prorata des Nuits)",
+          q:"Marie reste 7 nuits, Paul 4 nuits, et un couple prend la grande suite : combien chacun paie-t-il équitablement ?",
+          i:"prix total du gîte + prénoms + nombre de nuits de chacun (+ coefficient optionnel chambre simple/suite/canapé)", o:"part exacte au centime près vérifiée (somme = 100 % du loyer) + récapitulatif transparent prêt à partager",
+          p:"Crée un répartiteur équitable de locations de vacances 100 % local résolvant le casse-tête des arrivées/départs décalés et des tailles de chambres différentes sans prise de tête mathématique." },
+        { n:9056, aff:56, u:"v", g:906, t:"Estimateur de Budget Avant de Choisir une Destination",
+          q:"Combien coûte vraiment une semaine au Portugal, en Écosse, en Bretagne ou au Japon pour 2 personnes ?",
+          i:"destination + durée + style (Camping/Auberge, Confort, Plaisir) + nombre de voyageurs", o:"fourchette budgétaire transparente poste par poste (Transport, Logement, Repas, Activités, Imprévus +10 %)",
+          p:"Crée un simulateur budgétaire comparatif permettant de mettre 2 destinations côte à côte avant de réserver, combinant repères réalistes embarqués et affinage Mistral BYOK." },
+        { n:9057, aff:57, u:"v", g:906, t:"Comparateur « Vrai Prix Final » d'Hébergements",
+          q:"Cet appartement à 85 €/nuit + 70 € de ménage + frais est-il vraiment moins cher que l'hôtel à 115 € avec petit-déj ?",
+          i:"2 ou 3 options (prix nuit, nuits, frais ménage/service, taxe de séjour, petit-déjeuner, coût transport centre-ville)", o:"vrai coût total tout compris et prix réel par nuit + gagnant clair",
+          p:"Crée un comparateur lucide d'hébergements 100 % local qui révèle les frais annexes cachés (ménage, parking, petit-déjeuner, trajet jusqu'au centre) pour comparer des pommes avec des pommes." },
+        { n:9058, aff:58, u:"v", g:906, t:"Coffre Local des Billets, Confirmations & Reçus",
+          q:"Combien avons-nous déjà payé d'avance (billets, acomptes) et combien reste-t-il à régler à l'arrivée ?",
+          i:"réservations ajoutées (Hôtel, Train, Voiture, Activité) avec statut Payé / À régler sur place", o:"vue claire du « déjà payé » vs « reste à payer sur place » (utile pour le plafond carte bancaire !)",
+          p:"Crée un tableau de suivi des paiements de voyage 100 % local évitant le choc d'un solde d'hôtel ou d'une caution voiture qui bloque la carte bancaire au milieu des vacances." },
+        { n:9059, aff:59, u:"v", g:906, t:"Guide Douanes & Franchises de Retour",
+          q:"Combien de bouteilles, souvenirs ou valeur d'achats ai-je le droit de ramener dans ma valise sans taxe ?",
+          i:"provenance (Union Européenne vs Hors UE, dont Suisse/UK/Andorre) + mode (Avion/Bateau vs Voiture/Train)", o:"seuils officiels clairs (valeur marchandise, alcool, tabac, produits alimentaires interdits) + rappel détaxe",
+          p:"Crée un mémento douanier français/européen 100 % hors-ligne évitant les confiscations bêtes au retour (produits animaux/végétaux hors UE, seuils Andorre/Suisse) avec rappel des règles officielles douane.gouv.fr." },
+        { n:9060, aff:60, u:"v", g:906, t:"Cagnotte & Épargne Vacances Visuelle",
+          q:"Combien mettre de côté chaque mois d'ici juillet pour financer nos vacances sereinement ?",
+          i:"budget cible + date de départ + montant déjà réuni", o:"versement mensuel exact + barre de progression thématique par palier (« Transports financés ! », « Logement financé ! »)",
+          p:"Crée un planificateur d'épargne vacances motivant 100 % local (`localStorage`), découpant l'objectif en jalons concrets plutôt qu'un gros chiffre intimidant." },
+
+        // ── Voyages · groupe 7 ──
+        { n:9061, aff:61, u:"v", g:907, t:"Décodeur de Chiffres Romains, Dates & Inscriptions Anciennes",
+          q:"Quelle année exacte correspond à `MDCCCLXXXIX` gravé sur le fronton de cette église ou de ce pont ?",
+          i:"chiffres romains saisis (ou photo d'inscription ancienne)", o:"année exacte instantanée + repère historique de ce qui se passait en France/Europe à cette époque",
+          p:"Crée un convertisseur instantané de chiffres romains et abréviations lapidaires (AD, RF, IHS, SPQR) 100 % hors-ligne (complété par Mistral Vision sur photo) qui situe immédiatement le monument dans l'histoire." },
+        { n:9062, aff:62, u:"v", g:907, t:"Visite de Musée Sans Saturation (Règle des 5 Œuvres)",
+          q:"Comment profiter d'un grand musée en 1 heure sans finir lessivé au bout de 40 salles ?",
+          i:"nom du musée (ou style aimé) + temps dispo (45 min / 90 min)", o:"parcours concentré sur 5 œuvres incontournables ou insolites + 1 détail précis à observer sur chacune",
+          p:"Crée un guide anti-fatigue muséale : privilégie le plaisir de regarder vraiment 5 œuvres plutôt que courir devant 300, avec minuteur de pause banc intégré et carnet local de son œuvre préférée. Mistral BYOK + 15 grands musées en local." },
+        { n:9063, aff:63, u:"v", g:907, t:"Décrypteur d'Architecture & Styles (Roman, Gothique, Art Déco…)",
+          q:"Comment reconnaître au premier coup d'œil une église romane d'une gothique, ou une façade Haussmannienne d'Art Nouveau ?",
+          i:"1 photo de façade/voûte ou clé visuelle en 3 clics (forme d'arc, fenêtres, matériaux)", o:"époque, style architectural exact et les 3 indices visibles sur place qui le prouvent",
+          p:"Crée un guide d'architecture de poche fonctionnant hors-ligne par clé visuelle SVG (arc en plein cintre, arc brisé, colombages, Art Déco, béton moderne) ET par photo via Mistral Vision." },
+        { n:9064, aff:64, u:"v", g:907, t:"Guide des Marchés & Spécialités Régionales de France",
+          q:"Quelle vraie spécialité locale, quel fromage ou pâtisserie goûter absolument dans cette région ?",
+          i:"région / département (ou GPS)", o:"5 spécialités authentiques du terroir (salé, sucré, fromage, boisson) + ce qui distingue la vraie recette de la version attrape-touriste",
+          p:"Crée un atlas gourmand des terroirs français 100 % hors-ligne (tous les départements et régions métropole + Outre-mer) avec carnet local des spécialités goûtées." },
+        { n:9065, aff:65, u:"v", g:907, t:"Balade Photo Urbaine en 90 Minutes",
+          q:"Comment explorer une ville inconnue avec un regard curieux plutôt que les yeux rivés sur un GPS ?",
+          i:"ville ou quartier + 1 angle de regard (Passages cachés, Portes & détails, Lumière & reflets, Vie de marché)", o:"6 petites missions d'observation pédestre + assemblage final d'une planche souvenir de 6 clichés",
+          p:"Crée un compagnon de flânerie urbaine qui transforme n'importe quelle ville en terrain d'exploration visuelle, sans parcours rigide, et monte automatiquement tes 6 clichés en carte souvenir locale." },
+        { n:9066, aff:66, u:"v", g:907, t:"D'où Vient le Nom de ce Village ou de Cette Rue ?",
+          q:"Que raconte le nom insolite de ce village, ce lieu-dit ou cette place où je viens de m'arrêter ?",
+          i:"nom du lieu dit à la voix ou saisi (+ GPS optionnel)", o:"explication toponymique et historique courte (racines latines, occitanes, bretonnes, flamandes, alsaciennes...)",
+          p:"Crée un révélateur d'histoire locale par les noms de lieux : embarque un lexique toponymique français hors-ligne (`-ac`, `-ville`, `-court`, `puy`, `plou`, `berg`, `bastide`, `mas`...) enrichi par Mistral BYOK sur chaque commune précise." },
+        { n:9067, aff:67, u:"v", g:907, t:"Guide du Respect des Lieux Sacrés & Sites Fragiles",
+          q:"Quelle tenue, attitude ou règle photo respecter avant d'entrer dans ce temple, cette mosquée, cette abbaye ou cette réserve ?",
+          i:"type de lieu en 1 tap", o:"4 repères simples et respectueux (épaules/genoux, chaussures, silence, flash/photos autorisés ou non)",
+          p:"Crée un mémo de visite respectueuse 100 % hors-ligne évitant les maladresses involontaires dans les lieux de culte, mémoriaux et sites naturels sensibles." },
+        { n:9068, aff:68, u:"v", g:907, t:"Chasse aux Détails Insolites d'une Ville",
+          q:"Comment faire aimer une balade historique en ville aux enfants ou aux ados ?",
+          i:"type de ville (Médiévale, Bord de mer, Grande ville, Village)", o:"grille bingo visuelle de 12 détails réels à repérer dans les rues (cadran solaire, gargouille, vieille enseigne, fontaine, date gravée, heurtoir)",
+          p:"Crée un jeu d'observation patrimoniale universel fonctionnant dans n'importe quelle ville ou village sans connexion, avec coches tactiles et prise de photo optionnelle pour chaque trouvaille." },
+        { n:9069, aff:69, u:"v", g:907, t:"Quel Souvenir Local Vraiment Utile Rapporter ?",
+          q:"Quoi rapporter d'authentique et durable de cette région/pays au lieu d'un magnet fabriqué à l'autre bout du monde ?",
+          i:"destination + destinataire (Soi, Famille, Collègues)", o:"3 idées de souvenirs vivants (artisanat local, épicerie sèche qui voyage bien, librairie/objet utile)",
+          p:"Crée un conseiller anti-souvenirs-gadgets mettant en valeur savoir-faire locaux, épices/produits secs faciles en bagage cabine et créateurs locaux (base locale + Mistral BYOK)." },
+        { n:9070, aff:70, u:"v", g:907, t:"Mon Atlas Personnel des Lieux Visités",
+          q:"Quels départements français et pays ai-je déjà explorés, et quels coins tout près n'ai-je jamais vus ?",
+          i:"taps sur une carte SVG propre (France par départements / Europe / Monde)", o:"carte colorée personnelle en local + suggestion de 3 pépites méconnues juste à côté des zones déjà visitées",
+          p:"Crée une carte interactive 100 % locale et privée (SVG vectoriel léger) permettant de colorier ses voyages avec 3 statuts (Visité / Habité / Envie d'y aller) et d'exporter une belle image souvenir." },
+
+        // ── Voyages · groupe 8 ──
+        { n:9071, aff:71, u:"v", g:908, t:"« Où Partir Ce Mois-Ci ? » (Climat Doux & Hors Foule)",
+          q:"Quelle destination en France ou en Europe offre une météo agréable en avril, octobre ou novembre sans surtourisme ?",
+          i:"mois choisi + envie (Mer douce, Ville/Culture, Nature, Soleil d'hiver) + budget", o:"3 propositions calibrées sur les vraies normales climatiques saisonnières (température, pluie, affluence)",
+          p:"Crée un conseiller saisonnier de voyage 100 % local (table climatique mensuelle de 80+ destinations France/Europe/Monde) valorisant les ailes de saison (mai-juin, septembre-octobre) et les alternatives moins bondées." },
+        { n:9072, aff:72, u:"v", g:908, t:"Comparateur Météo de 3 Destinations sur Mes Dates",
+          q:"Pour mon pont de 4 jours, vaut-il mieux aller vers la Côte Basque, la Provence ou la Bretagne ?",
+          i:"2 ou 3 villes/destinations saisies", o:"tableau comparatif clair sur 7 jours (soleil, pluie, vent, température max/min via Open-Meteo gratuit) + recommandation nette",
+          p:"Crée un comparateur météo décisionnel branché sur Open-Meteo (zéro clé API, zéro pub) affichant 3 destinations côte à côte pour trancher un week-end de dernière minute en 10 secondes." },
+        { n:9073, aff:73, u:"v", g:908, t:"Calendrier des Vacances Scolaires & Ponts (Anti-Bouchons)",
+          q:"Est-ce que la zone A, B, C ou les pays voisins (Allemagne, Pays-Bas, Espagne) sont en vacances en même temps que moi ?",
+          i:"mois/semaine visée", o:"vue claire des zones françaises et grands pics européens + conseils jours de départ les plus fluides",
+          p:"Crée un calendrier de planification hors-foule 100 % local visualisant zones scolaires, jours fériés et grands chassés-croisés pour réserver plus malin et rouler au calme." },
+        { n:9074, aff:74, u:"v", g:908, t:"Plan B Instantané « Pluie ou Canicule en Vacances »",
+          q:"Il pleut des cordes (ou il fait 39 °C) sur notre lieu de vacances aujourd'hui : on fait quoi ?",
+          i:"ville/GPS + météo du jour (Pluie / Forte chaleur / Grand vent) + groupe (Solo, Couple, Famille)", o:"3 vraies idées locales abritées ou fraîches (musée insolite, marché couvert, grotte, ciné, café-jeux, balade fraîcheur)",
+          p:"Crée un sauveur de journée météo gâchée : adapte instantanément le programme à la pluie ou la canicule (Mistral BYOK + générateur local d'idées abritées/fraîches avec liens carte directs)." },
+        { n:9075, aff:75, u:"v", g:908, t:"Plan Anti-Jetlag Doux (Décalage Horaire)",
+          q:"Comment digérer 6 ou 9 heures de décalage horaire vers l'est ou l'ouest sans gâcher les 3 premiers jours ?",
+          i:"fuseau départ → fuseau arrivée + heure d'atterrissage", o:"plan chronobiologique simple sur 4 jours (quand prendre le soleil, quand mettre des lunettes de soleil, caféine et heure de coucher)",
+          p:"Crée un calculateur chronobiologique anti-jetlag 100 % local distinguant clairement voyage vers l'Est (plus difficile) et vers l'Ouest, avec repères lumineux concrets dès le vol." },
+        { n:9076, aff:76, u:"v", g:908, t:"Lumière & Durée du Jour sur Mon Lieu de Vacances",
+          q:"À quelle heure fait-il nuit en Islande en juin, au Maroc en décembre ou en Écosse en novembre ?",
+          i:"destination + dates du séjour", o:"lever/coucher du soleil exacts, durée du jour en heures et impact concret sur l'organisation des visites",
+          p:"Crée un calculateur astronomique de voyage 100 % local évitant le choc d'arriver en hiver nordique avec la nuit à 15h30 ou d'oublier un masque de nuit en été scandinave." },
+        { n:9077, aff:77, u:"v", g:908, t:"Guide Pratique Saisons Naturelles (Moustiques, Méduses, Fleurs, Neige)",
+          q:"Y a-t-il des moustiques en Camargue en juillet, des midges en Écosse en août ou des cerisiers en avril ?",
+          i:"région/pays + mois", o:"repères nature saisonniers concrets + 2 protections utiles à glisser dans le sac",
+          p:"Crée un almanach naturel du voyageur 100 % local (enrichi Mistral BYOK) signalant autant les merveilles saisonnières (lavande, floraisons, migrations, aurores boréales) que les petits désagréments à anticiper." },
+        { n:9078, aff:78, u:"v", g:908, t:"Simulateur de Tenue pour 7 Jours (Selon Météo Réelle)",
+          q:"Est-ce que je prends le gros pull, le K-Way ou les sandales pour ma semaine à Lisbonne ou Annecy ?",
+          i:"ville de destination (Open-Meteo 7–14 jours)", o:"synthèse ultra-lisible « Amplitudes matin/après-midi + jours de pluie » et les 5 pièces textiles exactes à embarquer",
+          p:"Crée un traducteur de prévisions météo en valise concrète (attire notamment l'attention sur les fortes amplitudes thermiques matin froid / après-midi doux)." },
+        { n:9079, aff:79, u:"v", g:908, t:"Idées Week-Ends à Moins de 2 Heures de Chez Moi",
+          q:"Où s'évader samedi et dimanche sans passer le week-end dans les transports ni dépenser une fortune ?",
+          i:"ville de départ / GPS + mode (Train / Voiture) + envie (Mer, Montagne, Village, Thermes/Calme)", o:"3 idées d'escapades accessibles en moins de 2h avec 1 point fort chacune",
+          p:"Crée un découvreur de proximité valorisant les micro-vacances proches de chez soi (Mistral BYOK + sélection régionale française en local)." },
+        { n:9080, aff:80, u:"v", g:908, t:"Météo & Confort des Îles et Côtes (Vent & Température de l'Eau)",
+          q:"Quelle plage est abritée du mistral ou de la tramontane aujourd'hui et à combien est l'eau ?",
+          i:"zone côtière / GPS (Open-Meteo Marine + Vent)", o:"direction exacte du vent sur boussole (pour choisir la crique/plage abritée dos au vent) + température de la mer",
+          p:"Crée un guide plage intelligent 100 % gratuit utilisant la direction réelle du vent pour conseiller de quel côté d'une île ou d'une baie poser sa serviette au calme." },
+
+        // ── Voyages · groupe 9 ──
+        { n:9081, aff:81, u:"v", g:909, t:"Carnet de Bord « 3 Minutes Chaque Soir »",
+          q:"Comment tenir un vrai carnet de voyage tous les soirs sans jamais procrastiner ni écrire 4 pages ?",
+          i:"1 photo du jour + 1 lieu + 3 petites cases (Meilleur moment / Plat goûté / Une phrase entendue)", o:"journal illustré chronologique en local, imprimable en beau carnet A5 au retour",
+          p:"Crée un journal de voyage ultra-rapide pensé pour être rempli en 3 minutes le soir en mode hors-ligne (`localStorage` + export JSON + mise en page `@media print` façon livre de voyage)." },
+        { n:9082, aff:82, u:"v", g:909, t:"Traceur de Carte Souvenir du Périple (SVG Imprimable)",
+          q:"Comment créer une belle carte minimaliste reliant toutes les étapes de notre road-trip à encadrer ?",
+          i:"liste ordonnée des étapes (villes + dates + km approximatifs) + titre du voyage", o:"affiche carte stylisée vectorielle (tracé pointillé, étapes numérotées, résumé km/jours) prête à imprimer en A4/A3",
+          p:"Crée un studio d'affiche-itinéraire sur SVG/Canvas 100 % local avec 4 palettes éditoriales sobres (Clarté papier, Onyx nuit, Océan, Terracotta) et export PNG/impression sans filigrane." },
+        { n:9083, aff:83, u:"v", g:909, t:"Gazette de Vacances Imprimable (Pour les Grands-Parents)",
+          q:"Comment envoyer un petit journal papier de 4 pages de nos vacances à ceux qui n'ont pas Instagram ?",
+          i:"6 à 8 photos + 4 mini-récits dictés ou tapés", o:"gazette éditoriale A4 recto-verso prête à imprimer ou envoyer en PDF par la poste ou mail",
+          p:"Crée un éditeur de gazette de voyage familiale 100 % local (`@media print`) avec gros caractères lisibles, légendes sous chaque photo et espace « Petit mot écrit à la main » sur la dernière page." },
+        { n:9084, aff:84, u:"v", g:909, t:"Journal Vocal de Voyage (Dicté sur la Route)",
+          q:"Comment capturer à chaud mes impressions en marchant ou en train sans taper sur un petit clavier ?",
+          i:"30 secondes parlées au micro chaque jour (Web Speech API)", o:"récit de voyage continu mis au propre et chapitré par étape au retour",
+          p:"Crée un carnet vocal nomade qui sauvegarde les transcriptions hors-ligne jour après jour, puis propose un lissage éditorial fidèle à la voix de l'auteur (Mistral BYOK + mise en forme locale)." },
+        { n:9085, aff:85, u:"v", g:909, t:"Tri Express « Le Top 20 du Retour »",
+          q:"Comment choisir vite mes 20 meilleures photos sur 400 clichés pendant le train ou l'avion du retour ?",
+          i:"lot de photos locales parcourues en plein écran (3 gros boutons : Garder / Peut-être / Passer)", o:"sélection resserrée des 20 clichés marquants + export en dossier/ZIP ou planche souvenir",
+          p:"Crée un trieur photo ultra-fluide hors-ligne inspiré des tables lumineuses de photographes pour ne plus jamais rentrer avec 600 photos jamais regardées." },
+        { n:9086, aff:86, u:"v", g:909, t:"Carnet Gastronomique du Voyage",
+          q:"Comment s'appelait ce plat délicieux et cette petite taverne découverts le troisième soir ?",
+          i:"photo de l'assiette + nom du plat/lieu + note cœur (1 à 5) + 1 saveur clé", o:"album gourmand local du voyage avec export des meilleures adresses à partager aux amis",
+          p:"Crée un passeport culinaire de voyage 100 % privé qui archive adresses, plats découverts et recettes locales à refaire à la maison." },
+        { n:9087, aff:87, u:"v", g:909, t:"Générateur d'Étiquettes de Bagages Imprimables",
+          q:"Comment fabriquer en 1 minute de jolies étiquettes de valise lisibles (avec contact masquable) avant le départ ?",
+          i:"prénom/nom, téléphone (+33), e-mail et couleur repère", o:"planche A4 de 4 étiquettes pliables (nom protégé à l'intérieur pour la discrétion) prêtes à imprimer et glisser dans un porte-étiquette",
+          p:"Crée un générateur d'étiquettes de bagages malines sur `@media print` avec icône de couleur vive pour repérer sa valise noire de loin sur le tapis roulant." },
+        { n:9088, aff:88, u:"v", g:909, t:"Passeport Tampons & Souvenirs des Enfants",
+          q:"Comment donner aux enfants un petit carnet-passeport à tamponner ou dessiner à chaque étape du voyage ?",
+          i:"prénom de l'enfant + liste des étapes/villes visitées", o:"livret A5 imprimable avec pages tampons, cases « Ce que j'ai vu aujourd'hui » et espace dessin",
+          p:"Crée un éditeur de faux passeport ludique de voyage pour enfants (format livret plié A4 → A5) prêt à imprimer avant le départ pour les impliquer joyeusement à chaque étape." },
+        { n:9089, aff:89, u:"v", g:909, t:"Kit « Mes Bonnes Adresses à Transmettre à un Ami »",
+          q:"Un ami part exactement là où je suis allé l'an dernier : comment lui envoyer mon top 10 propre en 2 minutes ?",
+          i:"tes 5 à 10 adresses/conseils sauvegardés en local (manger, dormir, voir, truc à savoir)", o:"belle fiche-guide personnalisée (HTML autonome, texte propre ou PDF A4) signée de ton prénom",
+          p:"Crée un éditeur de mini-guide d'ami à ami : transforme ses notes personnelles de voyage en une jolie feuille de recommandations claires sans pub ni liens affiliés." },
+        { n:9090, aff:90, u:"v", g:909, t:"Statistiques & Rétrospective de Mes Voyages (Privé)",
+          q:"Combien de régions, pays, nuits sous la tente ou kilomètres en train ai-je accumulés ?",
+          i:"liste de ses voyages passés stockée uniquement en local", o:"infographie personnelle sobre (km par mode, saisons préférées, carte, top souvenirs) exportable en image",
+          p:"Crée un tableau de bord souvenir de voyageur 100 % privé (`localStorage` + sauvegarde JSON) célébrant aussi bien les petits week-ends proches que les grands périples." },
+
+        // ── Voyages · groupe 10 ──
+        { n:9091, aff:91, u:"v", g:910, t:"Fiche d'Urgence du Pays (100 % Hors-Ligne)",
+          q:"Quel est le numéro d'urgence local (112, 911, 999, 110/119) et comment joindre l'ambassade de France ?",
+          i:"pays visité sélectionné avant le départ", o:"carte d'urgence géante hors-ligne (police, ambulance, pompiers, consulat, opposition cartes bancaires FR)",
+          p:"Crée une fiche de sécurité voyageur 100 % hors-ligne couvrant 100+ pays avec numéros d'urgence locaux vérifiés, numéros d'opposition cartes bancaires depuis l'étranger et espace pour saisir son numéro d'assurance assistance." },
+        { n:9092, aff:92, u:"v", g:910, t:"Protocole « Passeport ou Portefeuille Volé / Perdu »",
+          q:"On vient de me voler mon sac à l'étranger : quelles démarches faire exactement dans l'ordre ?",
+          i:"objets perdus cochés (Passeport, CNI, CB, Téléphone, Permis)", o:"plan d'action numéroté anti-panique (opposition CB, déclaration police locale, laissez-passer consulaire, blocage SIM/IMEI)",
+          p:"Crée un kit de crise voyage hors-ligne qui évite les erreurs coûteuses dans la panique (rappeler de demander un récépissé officiel à la police, contacter son assurance dans les délais, procédure consulaire)." },
+        { n:9093, aff:93, u:"v", g:910, t:"Guide Bagage Perdu ou Retardé à l'Aéroport (PIR)",
+          q:"Ma valise n'est pas arrivée sur le tapis : quels justificatifs exiger AVANT de sortir de l'aéroport ?",
+          i:"situation (Retardé / Abîmé / Perdu) + date du vol", o:"marche à suivre immédiate (formulaire PIR obligatoire, photos, achats de première nécessité remboursables, délais 7j / 21j Convention de Montréal) + modèle de réclamation",
+          p:"Crée un assistant droits bagages hors-ligne rappelant les délais stricts (7 jours bagage abîmé, 21 jours retard), les justificatifs à conserver (étiquette bagage, factures) et générant le courrier de réclamation prêt à envoyer." },
+        { n:9094, aff:94, u:"v", g:910, t:"Check-Up Assurance Carte Bancaire Avant de Payer",
+          q:"Est-ce que ma Visa/Mastercard couvre l'annulation, le rapatriement et la franchise voiture de location ?",
+          i:"type de carte (Classic / Premier-Gold / Platinum-Infinite) + pays + durée (< 90 jours ?)", o:"mémo clair des garanties habituelles, pièges d'exclusion classiques (ex. payer le voyage avec la carte, limite 90 jours) et questions à vérifier sur sa notice",
+          p:"Crée un décodeur pédagogique d'assurances voyage bancaires qui rappelle les conditions indispensables (paiement avec la carte, attestation d'assistance à télécharger avant le départ, franchises location auto)." },
+        { n:9095, aff:95, u:"v", g:910, t:"Gestionnaire de Correspondance Ratée, Grève ou Annulation",
+          q:"Mon vol ou mon train vient d'être annulé : ai-je droit à un hôtel, un repas et un réacheminement gratuit ?",
+          i:"mode (Avion UE / Train SNCF-UE) + motif + durée d'attente", o:"droits immédiats d'assistance (prise en charge repas/nuit/transfert obligatoire même en cas de météo !) + check-list preuves à garder",
+          p:"Crée un bouclier juridique de poche pour voyageurs bloqués en gare ou aéroport : distingue clairement droit à l'assistance immédiate (toujours dû) et indemnisation financière, et liste les 4 preuves à capturer sur place." },
+        { n:9096, aff:96, u:"v", g:910, t:"Guide Constat & Accrochage Voiture à l'Étranger",
+          q:"Comment remplir un constat amiable européen quand l'autre conducteur ne parle pas ma langue ?",
+          i:"langue de l'autre conducteur", o:"correspondance numérotée case par case du constat européen (les cases 1 à 17 sont identiques dans toute l'Europe !) + liste des 6 photos indispensables",
+          p:"Crée un traducteur numéroté du Constat Amiable Européen 100 % hors-ligne (chaque numéro correspond à la même case dans chaque langue) afin de ne jamais signer un texte incompris." },
+        { n:9097, aff:97, u:"v", g:910, t:"Ma Position & Mon Adresse d'Hôtel en Géant (Pour Taxi / Secours)",
+          q:"Comment montrer clairement au chauffeur de taxi où me ramener quand je ne sais pas prononcer l'adresse ?",
+          i:"adresse enregistrée dans l'alphabet local (ou GPS actuel)", o:"affichage plein écran géant ultra-contrasté (adresse + téléphone de l'hébergement + coordonnées GPS exactes)",
+          p:"Crée une carte « Ramenez-moi ici » utilisable en 1 tap hors-ligne, idéale dans les pays à alphabet différent ou en cas d'urgence médicale/sécurité." },
+        { n:9098, aff:98, u:"v", g:910, t:"Bobologie de Voyage (Insolation, Ampoules, Piqûres, Mal des Transports)",
+          q:"Quels premiers gestes simples adopter en cas de coup de soleil, méduse, tourista ou ampoule en voyage ?",
+          i:"souci en 1 tap", o:"4 gestes validés + 2 fausses bonnes idées à éviter absolument (ex. ne jamais rincer une piqûre de méduse à l'eau douce !) + signes qui imposent un médecin",
+          p:"Crée un guide de premiers réflexes santé en voyage 100 % hors-ligne, clair, prudent et accessible, rappelant toujours les drapeaux rouges nécessitant une consultation médicale rapide." },
+        { n:9099, aff:99, u:"v", g:910, t:"Plan Anti-Panne de Batterie & Mode Survie Téléphone",
+          q:"Il me reste 12 % de batterie et encore 4 heures de trajet avec mon billet sur le téléphone : comment tenir ?",
+          i:"1 tap « Mode Survie Batterie »", o:"5 réglages éclair classés par efficacité réelle (luminosité, mode avion hors besoin, couper 5G/GPS/Bluetooth, capture d'écran du billet en fond d'écran)",
+          p:"Crée un pense-bête d'urgence batterie en mode Onyx (fond noir pur OLED pour consommer le moins possible) avec astuce immédiate de capture d'écran du QR code de billet." },
+        { n:9100, aff:100, u:"v", g:910, t:"Check-List Sécurité Logement & Objets de Valeur",
+          q:"Quels 5 réflexes rapides adopter en arrivant dans un nouvel hôtel ou une nouvelle ville ?",
+          i:"1 tap « Arrivée sur place »", o:"5 habitudes simples sans paranoïa (repérer issue de secours, ne jamais tout mettre dans la même poche, copie papier de secours, serrure)",
+          p:"Crée un rappel de bons réflexes voyageurs serein et pragmatique pour voyager l'esprit tranquille partout." },
+
+        // ── Voyages · groupe 11 ──
+        { n:9101, aff:101, u:"v", g:911, t:"Planificateur de Vacances au Rythme des Enfants",
+          q:"Comment équilibrer visites pour les parents et vrais temps de jeu/sieste pour que personne ne craque à 16h ?",
+          i:"âges des enfants + destination", o:"trame de journée réaliste (1 visite courte le matin, pause parc/glace, après-midi libre) + check-list sac à dos parents",
+          p:"Crée un organisateur familial anti-crise : cale les visites sur les moments de meilleure humeur des enfants, rappelle les indispensables du sac de journée et propose des idées de pauses ludiques gratuites." },
+        { n:9102, aff:102, u:"v", g:911, t:"Carnet de Jeux de Voyage Imprimable (Enfants)",
+          q:"Comment occuper les enfants pendant 2 heures au restaurant ou dans le train sans leur coller une tablette ?",
+          i:"âge (4–6 ans / 7–10 ans) + destination (Mer, Montagne, Ville, Train)", o:"livret de 4 pages A5 imprimable avant de partir (chercher-trouver, morpion, labyrinthe simple, bingo voyage, dessins à compléter)",
+          p:"Crée un générateur de cahiers d'activités papier personnalisés au prénom de l'enfant (`@media print`) prêt en 1 minute avant de boucler les valises." },
+        { n:9103, aff:103, u:"v", g:911, t:"Compagnon de Voyage Solo Serein",
+          q:"Comment préparer mon premier voyage seul(e) en toute confiance et profiter même des dîners au restaurant ?",
+          i:"profil (Première fois / Habitué) + destination", o:"guide concret d'astuces solo (choisir sa table au comptoir, activités où on rencontre facilement, routine rassurante du soir, sécurité simple)",
+          p:"Crée un compagnon bienveillant pour voyageurs solo combinant check-list sécurité sereine, idées d'activités conviviales (visites guidées à pied, cafés-librairies, ateliers locaux) et journal de bord personnel." },
+        { n:9104, aff:104, u:"v", g:911, t:"Préparateur de Voyage Seniors & Confort",
+          q:"Comment préparer un beau voyage sans marches interminables, sans stress de correspondance ni oubli de santé ?",
+          i:"durée + mode de transport", o:"check-list confort (assistance gratuite en gare/aéroport « Assist'enGare », ordonnance en bagage cabine, assurance, rythme doux)",
+          p:"Crée un assistant voyage seniors WCAG AAA (gros caractères, lecture vocale) mettant en avant les services d'aide méconnus (accompagnement gratuit SNCF/aéroports, tarifs réduits) et une organisation fluide." },
+        { n:9105, aff:105, u:"v", g:911, t:"Check-List Accessibilité & Mobilité Réduite (PMR)",
+          q:"Quelles 8 questions précises poser par téléphone à un hôtel ou gîte avant de réserver pour éviter une mauvaise surprise ?",
+          i:"besoin spécifique (Fauteuil, Marches limitées, Douche plain-pied, Ascenseur, Parking proche)", o:"fiche de vérification exacte (largeur porte cm, hauteur lit, pente accès) + mail de demande pré-rédigé prêt à envoyer",
+          p:"Crée un vérificateur d'accessibilité concrète qui évite les mentions floues « accessible » en donnant les cotes exactes à faire confirmer par écrit avant tout acompte." },
+        { n:9106, aff:106, u:"v", g:911, t:"Voyager avec son Chien ou Chat à l'Étranger",
+          q:"Quels vaccins (rage), passeport européen et traitements antiparasitaires obligatoires selon le pays visité ?",
+          i:"pays de destination + date de départ", o:"calendrier rétroactif exact (ex. vaccin rage 21 jours avant, vermifuge spécifique 24–120h avant pour UK/Irlande/Finlande/Norvège)",
+          p:"Crée un calculateur de conformité sanitaire animale pour voyager en Europe sans se faire refouler à la frontière, avec rappel systématique de validation auprès du vétérinaire." },
+        { n:9107, aff:107, u:"v", g:911, t:"Organisateur de Vacances Multi-Familles (Sans Frictions)",
+          q:"Comment réussir une semaine de vacances entre 2 ou 3 familles avec enfants sans tensions sur les horaires ni les courses ?",
+          i:"familles présentes + préférences (lève-tôt/tard, budget sorties, repas communs)", o:"petite charte conviviale de séjour (un soir de cuisine par famille, droit à une journée séparée sans vexer personne, caisse commune)",
+          p:"Crée un facilitateur de vacances collectives qui pose avec humour et bienveillance les 5 petites règles d'or (temps libres, tours de repas, budget) pour rester meilleurs amis au retour." },
+        { n:9108, aff:108, u:"v", g:911, t:"Guide des Sorties Gratuites en Vacances",
+          q:"Comment passer de super journées de vacances avec un petit budget sans payer 4 entrées à 25 € par jour ?",
+          i:"lieu (Bord de mer, Montagne, Grande ville, Campagne) + groupe", o:"10 idées de vrais bons moments gratuits (musées gratuits 1er dimanche, marchés, couchers de soleil, balades, médiathèques, points de vue)",
+          p:"Crée un inspirateur de vacances à petit budget prouvant que les meilleurs souvenirs coûtent souvent zéro euro (base locale riche + pistes géolocalisées Mistral BYOK)." },
+        { n:9109, aff:109, u:"v", g:911, t:"Kit Premier Grand Voyage (Étudiant / Jeune Adulte)",
+          q:"Je pars pour la première fois à l'étranger entre amis ou en Erasmus : qu'est-ce que personne ne m'a expliqué ?",
+          i:"durée (1 semaine / 1 mois / Semestre)", o:"guide pratique clair et concret (carte sans frais à l'étranger, CEAM, auberges de jeunesse, cadenas, photocopie passeport, budget secours)",
+          p:"Crée un manuel d'autonomie voyageur pour jeunes adultes, sans ton moralisateur, couvrant tous les détails pratiques de la première vraie escapade indépendante." },
+        { n:9110, aff:110, u:"v", g:911, t:"Rituel « Atterrissage de Retour de Vacances »",
+          q:"Comment rentrer de vacances tranquillement pour ne pas perdre tout le bénéfice du repos dès le lundi à 9h ?",
+          i:"1 tap « Je rentre demain »", o:"mini-plan en 4 gestes malins (prévoir 1 repas simple au retour, lancer 1 lessive, garder 1 petite habitude des vacances, trier 10 photos)",
+          p:"Crée un sas de retour de vacances bienveillant qui adoucit la reprise et aide à rapporter dans son quotidien une habitude plaisante vécue en voyage." },
+
+        // ── Voyages · groupe 12 ──
+        { n:9111, aff:111, u:"v", g:912, t:"État des Lieux Photo de Location de Vacances (Entrée / Sortie)",
+          q:"Comment garder une preuve propre et datée de l'état de l'appartement ou du gîte à l'arrivée et au départ ?",
+          i:"photos rapides (pièces, plaques, frigo, défauts existants, compteurs) à l'arrivée puis au départ", o:"dossier comparatif horodaté local prêt à envoyer en cas de retenue abusive de caution",
+          p:"Crée un outil d'état des lieux de location saisonnière 100 % local (Canvas + export PDF/image) qui guide les 6 points à vérifier dès les 10 premières minutes après remise des clés." },
+        { n:9112, aff:112, u:"v", g:912, t:"Check-List Départ d'Hôtel ou de Gîte (Zéro Objet Oublié)",
+          q:"Ai-je bien repris le chargeur derrière la table de nuit, le doudou sous les draps et le passeport dans le coffre ?",
+          i:"1 tap « Je rends les clés dans 10 minutes »", o:"balayage visuel pièce par pièce en 8 points chauds où l'on oublie 90 % des affaires",
+          p:"Crée un scan anti-oubli de fin de séjour ultra-rapide (prises murales, coffre-fort, salle de bain/crèmes, dessous du lit, frigo, tiroirs, balcon/maillots qui sèchent, clés/badges)." },
+        { n:9113, aff:113, u:"v", g:912, t:"Générateur de Micro-Aventure 24h Autour de Chez Soi",
+          q:"Comment vivre un vrai sentiment d'aventure et de dépaysement entre samedi 10h et dimanche 16h sans prendre l'avion ?",
+          i:"départ (ville/GPS) + moyen (À pied, Vélo, Train TER) + nuit (Tente, Refuge, Petit hôtel)", o:"1 concept complet de micro-aventure de 24h (trajet aller, défi léger, bivouac/nuit, retour) + mini-liste de sac",
+          p:"Crée un déclencheur de micro-aventures locales (inspiré des escapades 24h en train/vélo) prouvant que le dépaysement commence à 30 km de chez soi (Mistral BYOK + 30 trames locales adaptables)." },
+        { n:9114, aff:114, u:"v", g:912, t:"Sélecteur de Quartier où Dormir (Avant de Réserver)",
+          q:"Est-ce que cet hôtel moins cher en périphérie ne va pas me coûter 1h30 de métro et 20 € par jour ?",
+          i:"2 options d'hébergement (prix + temps jusqu'au centre + coût transport/jour + ambiance voulue)", o:"arbitrage clair coût + temps de transport sur tout le séjour + 5 critères silencieux à vérifier sur la carte (rue bruyante, gare, commerces)",
+          p:"Crée un outil de choix d'emplacement de logement qui additionne prix de la nuit, tickets de métro/parking et temps perdu sur l'ensemble du séjour pour prendre la meilleure décision." },
+        { n:9115, aff:115, u:"v", g:912, t:"Compagnon Ferry, Bateau & Mal des Transports",
+          q:"Où me placer sur le bateau, le bus ou l'avion et quels gestes simples évitent le mal de mer ou des transports ?",
+          i:"transport choisi (Ferry, Voile, Voiture montagne, Bus, Avion)", o:"meilleur emplacement physique (centre de gravité bas, horizon, sens de la marche) + 5 réflexes doux anti-nausée + chrono d'embarquement",
+          p:"Crée un mémo pratique pour trajets qui tanguent ou tournent, incluant check-list d'embarquement ferry (sac cabine séparé pour la traversée car garage fermé en mer !) et astuces confort naturelles." },
+        { n:9116, aff:116, u:"v", g:912, t:"Guide Refuges de Montagne & Nuits en Dortoir",
+          q:"Que faut-il savoir avant ma toute première nuit en refuge de montagne gardé ou non gardé ?",
+          i:"type de refuge (Gardé / Non gardé)", o:"sac spécifique refuge (drap de sac obligatoire, espèces car pas toujours de CB/réseau, bouchons, frontale) + codes de vie sympas en dortoir",
+          p:"Crée un petit guide chaleureux de la vie en refuge pour débutants en itinérance montagne, évitant les oublis classiques (espèces, sac à viande, chaussons prêtés sur place, heure du dîner unique)." },
+        { n:9117, aff:117, u:"v", g:912, t:"Calculateur de Fenêtre Marée & Îles Accessibles à Pied",
+          q:"À quelle heure exactement traverser vers une île ou un passage submersible sans risquer de se faire piéger par la marée ?",
+          i:"heures locales de basse mer / haute mer + durée de visite souhaitée", o:"application de la règle des douzièmes + fenêtre sûre aller/retour avec alerte heure limite de retour absolue",
+          p:"Crée un outil pédagogique de sécurité littorale (règle des douzièmes + compte à rebours strict de retour avant la marée montante) avec rappel de consulter impérativement les horaires officiels SHOM locaux." },
+        { n:9118, aff:118, u:"v", g:912, t:"Préparateur de Voyage Photo & Nature en Autonomie",
+          q:"Comment organiser cartes SD, batteries, sauvegardes quotidiennes et créneaux lumière sur un voyage de 10 jours ?",
+          i:"durée du voyage + boîtier/cartes possédées", o:"routine de sauvegarde terrain (ne jamais formater avant double copie), calcul d'espace SD nécessaire et planning lever/coucher soleil",
+          p:"Crée un conducteur technique de voyage photo/vidéo 100 % local pour rentrer avec 100 % de ses images en sécurité, même loin de tout ordinateur puissant." },
+        { n:9119, aff:119, u:"v", g:912, t:"Feuille de Route Papier « Mode Sans Smartphone »",
+          q:"Comment imprimer sur une seule feuille pliée dans la poche tout ce qu'il me faut pour visiter sans sortir mon téléphone ?",
+          i:"adresses clés, horaires trains/retour, 4 lieux à voir, numéros d'urgence et 5 mots locaux", o:"feuille A4 pliée en 8 (format mini-carnet de poche) propre, contrastée et prête à imprimer",
+          p:"Crée un générateur de « passeport de journée papier » plié en 8 (`@media print`) permettant de laisser son téléphone dans le sac tout en gardant ses repères vitaux dans la poche." },
+        { n:9120, aff:120, u:"v", g:912, t:"Liste d'Envies & Projets de Voyages (Cartographie Douce)",
+          q:"Où garder toutes ces idées de villages, trains mythiques et coins rêvés entendus chez des amis pour les prochains congés ?",
+          i:"lieu noté en 5 secondes + saison idéale + durée requise (Week-end / 1 semaine / Grand voyage) + budget estimé", o:"boîte à rêves filtrable en 1 tap dès que 3 jours se libèrent dans l'agenda",
+          p:"Crée un carnet d'envies de voyage 100 % local (`localStorage` + export JSON) qui répond instantanément à « J'ai 4 jours en octobre et un petit budget : quelle idée déjà notée colle parfaitement ? »." },
       ];
 
       GROUPES.forEach((g) => { g.u = g.u || "d"; g.aff = g.aff || g.id; });
@@ -5024,7 +5549,7 @@
       let actif = "d";
       const sautsEl = document.getElementById("sauts");
       const groupesEl = document.getElementById("groupes");
-      const UNIV = ["d", "q", "i", "b", "r", "s", "c", "f", "j"];
+      const UNIV = ["d", "q", "i", "b", "r", "s", "c", "f", "j", "v"];
 
       for (const g of GROUPES) {
         const section = document.createElement("section");
@@ -5082,7 +5607,7 @@
           a.setAttribute("aria-label", "Famille " + g.aff + " : " + g.titre);
           sautsEl.appendChild(a);
         }
-        if (majHash) history.replaceState(null, "", u === "q" ? "#quotidien" : u === "i" ? "#informatique" : u === "b" ? "#bien-etre" : u === "r" ? "#bricolage" : u === "s" ? "#sport" : u === "c" ? "#creation" : u === "f" ? "#famille" : u === "j" ? "#jeux" : "#devinent");
+        if (majHash) history.replaceState(null, "", u === "q" ? "#quotidien" : u === "i" ? "#informatique" : u === "b" ? "#bien-etre" : u === "r" ? "#bricolage" : u === "s" ? "#sport" : u === "c" ? "#creation" : u === "f" ? "#famille" : u === "j" ? "#jeux" : u === "v" ? "#voyages" : "#devinent");
       }
       for (const k of UNIV) {
         const t = document.getElementById("onglet-" + k);
@@ -5135,7 +5660,7 @@
       (function () {
         const h = location.hash.replace("#", "");
         const m = /^g(\d+)$/.exec(h);
-        const u = h === "quotidien" ? "q" : h === "informatique" ? "i" : h === "bien-etre" ? "b" : h === "bricolage" ? "r" : h === "sport" ? "s" : h === "creation" ? "c" : h === "famille" ? "f" : h === "jeux" ? "j" : m ? (GROUPES.find((g) => g.id === Number(m[1])) || { u: "d" }).u : "d";
+        const u = h === "quotidien" ? "q" : h === "informatique" ? "i" : h === "bien-etre" ? "b" : h === "bricolage" ? "r" : h === "sport" ? "s" : h === "creation" ? "c" : h === "famille" ? "f" : h === "jeux" ? "j" : h === "voyages" ? "v" : m ? (GROUPES.find((g) => g.id === Number(m[1])) || { u: "d" }).u : "d";
         ouvrirOnglet(u, false);
         if (m) { const el = document.getElementById(h); if (el) setTimeout(() => el.scrollIntoView(), 50); }
       })();
