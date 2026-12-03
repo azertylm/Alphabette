@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-03T12:23:28.036Z",
-  "empreinte_page_sha256": "cceabee78f5c6d5e47030f779b2e3747f77e1ee1bf5fc4aa86bba6c26d6ec642",
+  "audite_le": "2026-12-03T12:43:49.198Z",
+  "empreinte_page_sha256": "e321fa1ba531260ffbcca02422419f891203b28d7c0debab618030be7a99c3bd",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,8 +63,8 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 889,
-      "bloquees": 889,
+      "requetes": 1056,
+      "bloquees": 1056,
       "types": [
         "image",
         "fetch"
@@ -73,8 +73,8 @@
     {
       "hote": "i.f1g.fr",
       "classe": "tierce",
-      "requetes": 6,
-      "bloquees": 6,
+      "requetes": 5,
+      "bloquees": 5,
       "types": [
         "image"
       ]
@@ -114,6 +114,15 @@
       "types": [
         "image"
       ]
+    },
+    {
+      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "classe": "tierce",
+      "requetes": 1,
+      "bloquees": 1,
+      "types": [
+        "image"
+      ]
     }
   ],
   "resultat": {
@@ -127,9 +136,10 @@
       "www.franceinfo.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
-      "www.google.com"
+      "www.google.com",
+      "io-fsly-bfmtv.cdn.nextradiotv.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "900a65515a52aceafa1c5bd7bbcee05296ddfd49e06b27476cccb2afe1398786"
+  "empreinte_certificat_sha256": "06f965e08152d141c9259ddb1abc3f017aebc775ca9674c1cd84538f804958eb"
 }
