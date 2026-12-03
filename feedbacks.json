@@ -101,6 +101,103 @@
         "proposed_fix": "Dans public/info.html, ne plus afficher de date pour les articles d exemple : dans allArticles(), ajouter exemple:true aux objets du mode démo (le tri sur a.date reste inchangé), ajouter une petite fonction dateAff(a) qui renvoie « Exemple » si a.exemple, sinon formatDate(a.date), et l utiliser aux 4 endroits d affichage (renderFeed l.628, openArticle rSub l.648, copie texte l.1091, impression l.1109). Ne pas toucher aux dates des flux importés (l.955-960). Contrôle qa-verifier : sans flux, plus aucune date de septembre visible (liste, lecture, copie, impression) ; avec un flux importé, dates réelles inchangées ; 360 px et 280 px en BIG très grande taille, aucune erreur console, aucun nouvel appel réseau."
       },
       "changelog_public_message": "Les articles d'exemple n'affichent plus de fausse date de septembre"
+    },
+    {
+      "id": "fb_1796213832_862b",
+      "app_id": "omnistat",
+      "version_tested": "main",
+      "rating": 3,
+      "category": "Autre",
+      "comment": "Ça serait sympa qui il y est les stats de tous les joueurs.",
+      "upvotes": 1,
+      "timestamp": "2026-12-02T12:17:12Z",
+      "source": "formulaire",
+      "declencheur": null,
+      "urgence": null,
+      "pseudo": "Tintoon",
+      "tags": [],
+      "classement": null,
+      "incident_api": null,
+      "telemetry": {
+        "viewport": "406x816 (dpr: 3)",
+        "platform": "Android / Chrome",
+        "console_errors": [],
+        "stockage_cles": [
+          "ab-coffre:c-tranche-vite",
+          "ab_podcasts",
+          "ab_podcasts_sel",
+          "alphabette.prefs",
+          "debate_show_audience_vote",
+          "debate_show_radar",
+          "debate_show_sidebar_v2",
+          "debate_show_theme_config",
+          "debate_show_tone_settings",
+          "iadebat_config_solo",
+          "labo_erreurs_v1",
+          "labo_limites_v1",
+          "labo_pseudo",
+          "labo_sondages_v1"
+        ]
+      },
+      "status": "pending",
+      "ai_analysis": {
+        "relevance_score": null,
+        "intervention_level": null,
+        "reasoning": null,
+        "proposed_fix": null
+      },
+      "changelog_public_message": null
+    },
+    {
+      "id": "fb_1796232261_3e9d",
+      "app_id": "omnistat",
+      "version_tested": "main",
+      "rating": 4,
+      "category": "Idée",
+      "comment": "[💡 Idée d’ajout] Il serait intéressant qu'il y ait la même chose mais pour les joueurs",
+      "upvotes": 1,
+      "timestamp": "2026-12-02T17:24:21Z",
+      "source": "formulaire",
+      "declencheur": null,
+      "urgence": null,
+      "pseudo": "Tintoon",
+      "tags": [
+        "idee"
+      ],
+      "classement": null,
+      "incident_api": null,
+      "telemetry": {
+        "viewport": "406x816 (dpr: 3)",
+        "platform": "Android / Chrome",
+        "console_errors": [
+          "Promesse rejetée : Transition was aborted because of invalid state. ViewTransition opt-in disabled"
+        ],
+        "stockage_cles": [
+          "ab-coffre:c-tranche-vite",
+          "ab_podcasts",
+          "ab_podcasts_sel",
+          "alphabette.prefs",
+          "debate_show_audience_vote",
+          "debate_show_radar",
+          "debate_show_sidebar_v2",
+          "debate_show_theme_config",
+          "debate_show_tone_settings",
+          "iadebat_config_solo",
+          "labo_avis_heure",
+          "labo_erreurs_v1",
+          "labo_limites_v1",
+          "labo_pseudo",
+          "labo_sondages_v1"
+        ]
+      },
+      "status": "pending",
+      "ai_analysis": {
+        "relevance_score": null,
+        "intervention_level": null,
+        "reasoning": null,
+        "proposed_fix": null
+      },
+      "changelog_public_message": null
     }
   ],
   "ab": [],
