@@ -197,6 +197,17 @@ html[data-ab-theme='nuit'] .labo__message--erreur { color: #fca5a5; }
 /* ===================== Collectif Alphabette (alphabette.eu) ===================== */
 .collectif-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0.5rem; }
 .collectif-actions .labo__bouton { width: auto; flex: 1 1 15rem; }
+.atelier-une {
+  display: flex; align-items: center; gap: 0.9rem; min-height: 48px; margin: 0.6rem 0 0.9rem; padding: 0.85rem 1rem;
+  border: 2px solid #f5b301; border-radius: 14px; background: #0a1226; color: #f1f5f9; text-decoration: none;
+}
+.atelier-une:hover { background: #101c3a; }
+.atelier-une:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.atelier-une__icone { font-size: 1.8rem; line-height: 1; }
+.atelier-une__texte { display: flex; flex-direction: column; gap: 0.15rem; flex: 1; min-width: 0; text-align: left; }
+.atelier-une__texte strong { color: #fbbf24; font-size: 1.05rem; }
+.atelier-une__texte span { color: #dbe4f0; font-size: 0.95rem; }
+.atelier-une__fleche { color: #fbbf24; font-size: 1.4rem; font-weight: 800; }
 .collectif-filtres { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: -0.25rem 0 1rem; }
 .collectif-fiche { display: flex; flex-direction: column; gap: 0.5rem; padding: 0 1rem 0.75rem; }
 .collectif-fiche__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; font-size: 0.9rem; color: var(--acc-doux); }
