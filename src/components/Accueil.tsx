@@ -184,6 +184,16 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
 
   return (
     <div className="accueil">
+      {!MODE_LABO && (
+        <a className="atelier-une atelier-une--bandeau" href="https://alphabette.eu/50-idees-logiciels-decouverte.html">
+          <span className="atelier-une__icone" aria-hidden="true">💡</span>
+          <span className="atelier-une__texte">
+            <strong>Atelier d'idées : 120 logiciels qui devinent</strong>
+            <span>À découvrir sur alphabette.eu</span>
+          </span>
+          <span className="atelier-une__fleche" aria-hidden="true">→</span>
+        </a>
+      )}
       <section className="accueil__haut pop-halo">
         {/* La Météo du Labo vit désormais dans la double barre (pastille, @alphabette/shell) : plus de bandeau séparé ici. */}
         {MODE_LABO ? (
