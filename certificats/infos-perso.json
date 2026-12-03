@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-03T11:20:24.005Z",
-  "empreinte_page_sha256": "c13c44c85516bc56411c72fbcba8120dc8f1c4802407a5bc95e3febcd05fabee",
+  "audite_le": "2026-12-03T11:25:18.706Z",
+  "empreinte_page_sha256": "d0d4b6b3918e05a354f7a7b681f018fc1ed5162e241d5c7b590fed30e2e96c47",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,8 +63,8 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 960,
-      "bloquees": 960,
+      "requetes": 904,
+      "bloquees": 904,
       "types": [
         "image",
         "fetch"
@@ -73,8 +73,17 @@
     {
       "hote": "www.franceinfo.fr",
       "classe": "tierce",
-      "requetes": 5,
-      "bloquees": 5,
+      "requetes": 4,
+      "bloquees": 4,
+      "types": [
+        "image"
+      ]
+    },
+    {
+      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "classe": "tierce",
+      "requetes": 2,
+      "bloquees": 2,
       "types": [
         "image"
       ]
@@ -82,8 +91,8 @@
     {
       "hote": "i.f1g.fr",
       "classe": "tierce",
-      "requetes": 3,
-      "bloquees": 3,
+      "requetes": 2,
+      "bloquees": 2,
       "types": [
         "image"
       ]
@@ -133,6 +142,7 @@
     "tiers_contactes": [
       "images.unsplash.com",
       "www.franceinfo.fr",
+      "io-fsly-bfmtv.cdn.nextradiotv.com",
       "i.f1g.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
@@ -141,5 +151,5 @@
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "0f7c06e2190e7c4463321e4b1c3840cea5747d25d18bba264541ae2e5553ac36"
+  "empreinte_certificat_sha256": "ffcf222e923fc5567093892909f4cb0fc3e18f30185613dc8fb2410b8f20e373"
 }
