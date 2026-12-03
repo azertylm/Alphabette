@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>600 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
-    <meta name="description" content="600 idées d'applications utiles : 120 qui devinent, 120 pour le quotidien, 120 informatique, 120 bien-être, 120 bricolage au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
+    <title>720 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
+    <meta name="description" content="720 idées d'applications utiles : 120 qui devinent, 120 pour le quotidien, 120 informatique, 120 bien-être, 120 bricolage, 120 sport au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
     <link rel="canonical" href="https://alphabette.fr/50-idees-logiciels-decouverte.html" />
     <style>
       :root {
@@ -57,7 +57,6 @@
       .sous-u { margin: -.4rem 0 1rem; font-weight: 800; color: var(--sang); font-size: 1.05rem; }
       .onglets { display: grid; grid-template-columns: repeat(6, 1fr); gap: .6rem; margin: 0 0 1.4rem; }
       .onglets .onglet { grid-column: span 2; }
-      .onglets .onglet:nth-child(n+4) { grid-column: span 3; }
       .onglet {
         font: inherit; text-align: left; cursor: pointer; min-height: 64px; padding: .7rem .9rem;
         display: flex; flex-direction: column; gap: .2rem; border-radius: 14px;
@@ -71,7 +70,7 @@
       .onglet-meta b { font-weight: 800; }
       @media (max-width: 700px) {
         .onglets { grid-template-columns: 1fr; gap: .4rem; }
-        .onglets .onglet, .onglets .onglet:nth-child(n+4) { grid-column: auto; }
+        .onglets .onglet { grid-column: auto; }
         .onglet { min-height: 56px; padding: .45rem .8rem; flex-direction: row; align-items: center; justify-content: space-between; gap: .6rem; }
         .onglet-nom { font-size: .9rem; }
         .onglet-meta { font-size: .72rem; text-align: right; flex-shrink: 0; }
@@ -195,14 +194,14 @@
     </style>
   </head>
   <body>
-    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="600 idées" data-accent="#7a2e22"></script>
+    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="720 idées" data-accent="#7a2e22"></script>
     <div class="page">
       <div class="marque"><span>◉</span> ALPHABETTE · atelier d'idées</div>
-      <h1>600 idées d'applications <em>utiles</em></h1>
-      <p class="sous-u">120 qui devinent · 120 quotidien · 120 informatique · 120 bien-être · 120 bricolage</p>
+      <h1>720 idées d'applications <em>utiles</em></h1>
+      <p class="sous-u">120 qui devinent · 120 quotidien · 120 informatique · 120 bien-être · 120 bricolage · 120 sport</p>
       <p class="sous">
         Chaque carte est une question : cliquez sur celles qui vous parlent. Vous pouvez changer d'onglet sans perdre
-        votre sélection, et mélanger les cinq univers. Le prompt de projet se construit tout seul, en bas.
+        votre sélection, et mélanger les six univers. Le prompt de projet se construit tout seul, en bas.
       </p>
 
       <div class="onglets" role="tablist" aria-label="Choisir l'univers d'idées">
@@ -225,6 +224,10 @@
         <button type="button" class="onglet" role="tab" id="onglet-r" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Bricolage, travaux &amp; réparation</span>
           <span class="onglet-meta">120 idées · 12 familles <b id="cpt-r"></b></span>
+        </button>
+        <button type="button" class="onglet" role="tab" id="onglet-s" aria-controls="panneau" aria-selected="false" tabindex="-1">
+          <span class="onglet-nom">Sport, mouvement &amp; plaisir du jeu</span>
+          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-s"></b></span>
         </button>
       </div>
 
@@ -249,6 +252,11 @@
         <div><strong>La sécurité d'abord</strong> Courant coupé, eau fermée, protections : toujours rappelés.</div>
         <div><strong>Sans pub, sans compte</strong> Tout reste sur l'appareil, utilisable les mains sales.</div>
       </div>
+      <div class="principe" id="intro-s" hidden>
+        <div><strong>Lisible en plein soleil</strong> Gros chiffres, contraste maximal, boutons faciles à toucher en mouvement.</div>
+        <div><strong>Pour le plaisir</strong> Aucun classement imposé, aucune pression de performance.</div>
+        <div><strong>Privé, sans pub</strong> Vos séances et vos scores restent sur l'appareil.</div>
+      </div>
       <div class="principe" id="intro-q" hidden>
         <div><strong>Utile tout de suite</strong> Un geste du quotidien, une réponse claire et pratique.</div>
         <div><strong>Chez vous, sans compte</strong> Les données restent sur l'appareil, sans cloud imposé.</div>
@@ -261,7 +269,7 @@
       </div>
 
       <p class="rien">
-        <span id="resume">600 idées, 5 univers, 60 familles.</span> Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
+        <span id="resume">720 idées, 6 univers, 72 familles.</span> Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
         Aperçu de la base commune : <a href="http://localhost:3000/base">localhost:3000/base</a>
       </p>
     </div>
@@ -393,6 +401,18 @@
         { id: 410, aff: 10, u: "r", titre: "Réparation d'objets, couture, vélo & anti-obsolescence", desc: "Réparer soi-même ce qui peut durer encore dix ans au lieu de racheter neuf." },
         { id: 411, aff: 11, u: "r", titre: "Outillage, atelier & sécurité (EPI)", desc: "S'équiper malin sans dépenser inutilement, entretenir ses outils et travailler en sécurité." },
         { id: 412, aff: 12, u: "r", titre: "Gestion de chantier, devis & rénovation", desc: "Planifier ses travaux dans le bon ordre, tenir son budget et dialoguer sereinement avec les artisans." },
+        { id: 501, aff: 1, u: "s", titre: "Course à pied, trail & marche active", desc: "Courir plus intelligemment, gérer son allure et progresser sans se blesser ni payer un abonnement." },
+        { id: 502, aff: 2, u: "s", titre: "Vélo, VTT & mobilités sportives", desc: "Régler son vélo, entretenir sa transmission et rouler plus loin avec plaisir." },
+        { id: 503, aff: 3, u: "s", titre: "Musculation, poids du corps & préparation physique", desc: "S'entraîner efficacement chez soi ou en salle, avec des progressions claires et sans frime." },
+        { id: 504, aff: 4, u: "s", titre: "Sports collectifs (foot, basket, rugby, volley, hand)", desc: "Organiser un match entre amis, composer des équipes justes et coacher simplement." },
+        { id: 505, aff: 5, u: "s", titre: "Sports de raquette & de précision (pétanque, tennis, padel, billard, fléchettes, ping-pong)", desc: "Compter les points, organiser des parties mémorables et affûter sa précision entre amis." },
+        { id: 506, aff: 6, u: "s", titre: "Eau, glisse, natation & bord de mer", desc: "Profiter de la piscine, de l'océan et du vent avec des outils clairs et utiles." },
+        { id: 507, aff: 7, u: "s", titre: "Montagne, ski, escalade & sports outdoor", desc: "Préparer ses sorties en altitude, grimper plus juste et respecter la montagne." },
+        { id: 508, aff: 8, u: "s", titre: "Tournois entre amis, clubs & arbitrage facile", desc: "Organiser un tournoi réussi en 30 secondes, sans papier froissé ni tableur cassé." },
+        { id: 509, aff: 9, u: "s", titre: "Sport doux, reprise, seniors & prévention des blessures", desc: "Bouger à tout âge, reprendre après une pause et durer longtemps sans casser la machine." },
+        { id: 510, aff: 10, u: "s", titre: "Nutrition sportive, hydratation & récupération", desc: "Bien s'alimenter autour de l'effort, boire juste et récupérer efficacement avec des produits simples." },
+        { id: 511, aff: 11, u: "s", titre: "Culture sport, supporters & compréhension des règles", desc: "Mieux comprendre ses sports préférés, vibrer devant les grands matchs et partager sa passion." },
+        { id: 512, aff: 12, u: "s", titre: "Chronos, compteurs, scores & boîte à outils du sportif", desc: "Des utilitaires ultra-fiables, lisibles en plein soleil et prêts en 1 seconde sur n'importe quel terrain." },
       ];
 
       const IDEES = [
@@ -2915,6 +2935,510 @@
           q:"Qu'a-t-on refait dans cette maison depuis 5 ans (factures, dates, peintures, artisans) ?",
           i:"ajout daté de chaque chantier avec matériaux utilisés et références de teintes", o:"dossier complet de valorisation du logement (super utile en cas de revente ou d'entretien futur) imprimable/exportable",
           p:"Crée un carnet de vie du bâtiment 100 % local (`localStorage` + export HTML/PDF/JSON) regroupant par pièce l'historique des travaux, garanties décennales, références exactes de peintures/carrelages et contacts d'artisans fiables." },
+
+        // ── Sport · groupe 1 ──
+        { n:5001, aff:1, u:"s", g:501, t:"Calculateur d'Allures & Temps de Passage",
+          q:"À quelle vitesse exactement dois-je courir chaque kilomètre pour finir mon 10 km ou semi dans mon objectif ?",
+          i:"distance (5 km, 10 km, Semi, Marathon) + temps visé (ou VMA)", o:"allure min/km, vitesse km/h + bracelet imprimable des temps de passage kilomètre par kilomètre",
+          p:"Crée un calculateur d'allures course à pied 100 % local : convertit instantanément min/km ↔ km/h, calcule les temps de passage (option allure régulière ou negative split) et génère un bracelet de poignet ultra-lisible prêt à imprimer (`@media print`)." },
+        { n:5002, aff:2, u:"s", g:501, t:"Plan 0 à 5 km Sans Souffrir",
+          q:"Comment commencer à courir en alternant marche et footing sans finir essoufflé au bout de 3 minutes ?",
+          i:"1 tap « Débuter semaine 1 » (3 sorties courtes par semaine)", o:"séance audio guidée du jour (« Marchez 2 min / Trottinez 1 min ») avec bips doux",
+          p:"Crée un coach progressif de 8 semaines (0 à 30 min de course continue) fonctionnant 100 % hors-ligne : guidage vocal `speechSynthesis` + bips Web Audio pour les transitions marche/course et validation des séances en `localStorage`." },
+        { n:5003, aff:3, u:"s", g:501, t:"Chrono Fractionné Audio (30/30, Seuil, Pyramide)",
+          q:"Comment faire ma séance de fractionné sans garder les yeux collés sur ma montre ?",
+          i:"1 tap sur un modèle (30/30, 1 min/1 min, Pyramide, Libre) + nombre de répétitions", o:"coach vocal + signaux sonores distincts (Échauffement, Effort, Récup, Retour au calme)",
+          p:"Crée un minuteur de fractionné course/trail ultra-lisible en plein soleil (contraste WCAG AAA) avec bips Web Audio différenciés, annonces vocales du numéro de série et sauvegarde de ses séances favorites en local." },
+        { n:5004, aff:4, u:"s", g:501, t:"Usure de Mes Chaussures de Course",
+          q:"Combien de kilomètres ont vraiment mes baskets avant que l'amorti ne me blesse ?",
+          i:"paire ajoutée + kilomètres ajoutés en 1 tap après chaque sortie", o:"jauge d'usure visuelle sur 600–800 km + alerte douce de rotation",
+          p:"Crée un gestionnaire de rotation de chaussures de running/trail 100 % local (`localStorage`) permettant de suivre plusieurs paires (route, trail, fractionné), leur kilométrage cumulé et leur date d'achat." },
+        { n:5005, aff:5, u:"s", g:501, t:"Tenue Exacte Selon la Météo du Jour",
+          q:"Est-ce que je sors en tee-shirt, manches longues ou coupe-vent par 9 °C avec du vent ?",
+          i:"position GPS (température, vent, pluie via Open-Meteo) + sensation perso (Frileux / Normal / Chaud)", o:"1 tenue complète recommandée (haut, bas, accessoires) tenant compte du réchauffement après 10 min",
+          p:"Crée un conseiller vestimentaire course/marche qui interroge Open-Meteo (sans clé, repli manuel si hors-ligne), applique la règle réelle du « +8 à +10 °C ressentis en courant » et recommande une tenue exacte en un écran." },
+        { n:5006, aff:6, u:"s", g:501, t:"Calculateur de Temps de Trail & Dénivelé",
+          q:"Combien de temps va réellement durer ce trail de 22 km avec 1 100 m de D+ ?",
+          i:"distance, dénivelé positif (D+), technicité du terrain et niveau habituel", o:"estimation réaliste en heures/minutes + plan d'hydratation et ravitaillement",
+          p:"Crée un estimateur de course nature basé sur la règle effort-kilomètre (100 m D+ ≈ 1 km plat modulé selon la technicité) qui génère une feuille de route claire des barrières horaires et prises d'eau/glucides." },
+        { n:5007, aff:7, u:"s", g:501, t:"Métronome de Cadence de Foulée",
+          q:"Comment stabiliser ma cadence autour de 170–180 pas/minute pour courir plus léger ?",
+          i:"BPM cible choisi en 1 tap (165, 170, 175, 180)", o:"pulsation sonore discrète (Web Audio API) réglable en volume, utilisable en marchant ou courant",
+          p:"Crée un métronome de foulée minimaliste 100 % Web Audio API avec 3 sons discrets (clic doux, bois, basse légère), mode 1 bip toutes les 2 ou 4 foulées et affichage géant contrasté." },
+        { n:5008, aff:8, u:"s", g:501, t:"Carnet d'Entraînement Course 100 % Privé",
+          q:"Comment suivre mes progrès de la semaine sans partager ma carte GPS au monde entier ?",
+          i:"distance, durée, sensation (1 à 5) + note courte (ou import GPX local)", o:"volume hebdomadaire, allure moyenne, courbe de progression et export CSV/JSON",
+          p:"Crée un journal de course souverain (zéro réseau social, zéro traceur) qui lit optionnellement un fichier `.gpx` en local pour extraire distance/D+/allure, surveille la règle de progression douce (+10 % max/semaine) et archive tout en `localStorage`." },
+        { n:5009, aff:9, u:"s", g:501, t:"Échauffement Dynamique Pré-Course (5 Minutes)",
+          q:"Quels 5 mouvements rapides faire avant de démarrer pour protéger mes mollets et genoux ?",
+          i:"1 tap sur le type de sortie (Footing cool / Fractionné / Compétition)", o:"séquence guidée de 5 minutes (chevilles, genoux, hanches, gammes légères)",
+          p:"Crée un échauffement dynamique audio-guidé de 5 minutes avant de courir, sans étirements statiques à froid, adapté au temps frais ou à l'intensité de la séance prévue." },
+        { n:5010, aff:10, u:"s", g:501, t:"Check-List Sac de Course & Trail",
+          q:"Ai-je bien tout le matériel obligatoire avant le départ de ma course dimanche ?",
+          i:"format choisi (10 km / Semi / Marathon / Trail court / Ultra)", o:"check-list matérielle complète (épingles, dossard, couverture de survie, sifflet, eau, frontale)",
+          p:"Crée un préparateur de sac de compétition cochable en local, séparant la veille au soir, le matin du départ et le matériel obligatoire trail réglementaire, avec sauvegarde de ses propres ajouts." },
+
+        // ── Sport · groupe 2 ──
+        { n:5011, aff:11, u:"s", g:502, t:"Calculateur de Pression des Pneus Vélo",
+          q:"À combien de bars exactement gonfler mes pneus route, gravel ou VTT selon mon poids ?",
+          i:"poids cycliste + vélo, largeur de pneu (25 à 60 mm), montage (Chambre / Tubeless) et surface", o:"pression exacte Avant et Arrière en bars et PSI + rappel confort/rendement",
+          p:"Crée un calculateur de pression cycliste précis (100 % local) qui différencie roue avant et roue arrière selon la répartition du poids, la largeur du pneu, la pluie et le type de terrain (bitume, gravier, boue)." },
+        { n:5012, aff:12, u:"s", g:502, t:"Carnet d'Entretien Vélo & Chaîne",
+          q:"Quand dois-je graisser ma chaîne, vérifier mes plaquettes ou changer mes pneus ?",
+          i:"type de vélo (Route, VTT, Gravel, VAE, Ville) + km roulés", o:"suivi d'usure des consommables (chaîne, cassette, plaquettes, liquide préventif) + rappels",
+          p:"Crée un atelier d'entretien vélo 100 % local pour plusieurs vélos : suit les kilomètres de chaque pièce d'usure, conserve les dimensions exactes (taille pneus, type plaquettes, maillons chaîne) et alerte avant d'user la cassette." },
+        { n:5013, aff:13, u:"s", g:502, t:"Calculateur de Braquets & Développements",
+          q:"Est-ce que mon vélo est assez souple pour monter un col à 9 % sans exploser les genoux ?",
+          i:"plateaux avant (ex. 50/34) + cassette arrière (ex. 11–32) + taille roues", o:"tableau clair des développements en mètres/tour et vitesse selon la cadence (70 à 95 tr/min)",
+          p:"Crée un comparateur de transmissions vélo interactif : compare visuellement deux cassettes ou plateaux, met en évidence les croisements de chaîne à éviter et indique la pente grimpable confortablement." },
+        { n:5014, aff:14, u:"s", g:502, t:"Réglage de Hauteur de Selle & Poste de Pilotage",
+          q:"Pourquoi j'ai mal aux genoux ou aux mains après 40 minutes de vélo ?",
+          i:"mesure d'entrejambe en cm + zone de gêne optionnelle", o:"hauteur de selle de départ recommandée (formule LeMond/Hamley) + 3 réglages à tester",
+          p:"Crée un guide de positionnement vélo accessible : calcule une base saine de hauteur de selle et recul, puis aide à ajuster millimètre par millimètre selon le symptôme (avant du genou = selle souvent trop basse, arrière = trop haute)." },
+        { n:5015, aff:15, u:"s", g:502, t:"SOS Crevaison & Réglage Dérailleur (Hors-Ligne)",
+          q:"Ma chaîne saute ou j'ai crevé au bord de la route : quelles étapes dans le bon ordre ?",
+          i:"1 tap sur la panne (Crevaison arrière, Dérailleur qui saute, Frein qui frotte, Chaîne cassée)", o:"fiche visuelle pas à pas ultra-claire utilisable les mains sales sans réseau",
+          p:"Crée un mécano de poche 100 % hors-ligne : 6 dépannages vitaux illustrés en étapes courtes et très lisibles (comment passer sur le petit pignon avant d'enlever la roue arrière, vérifier l'épine dans le pneu, régler la tension de câble)." },
+        { n:5016, aff:16, u:"s", g:502, t:"Simulateur d'Autonomie Vélo Électrique (VAE)",
+          q:"Est-ce que ma batterie va tenir sur cette boucle de 55 km avec 600 m de dénivelé ?",
+          i:"capacité batterie (Wh), niveau d'assistance, poids total, dénivelé et vent", o:"autonomie réaliste estimée en km + niveau d'assistance conseillé pour rentrer sans panne sèche",
+          p:"Crée un calculateur d'autonomie VAE réaliste (loin des promesses marketing) prenant en compte Wh, D+, température froide et niveau d'assistance (Eco/Tour/Sport/Turbo) pour planifier ses balades sereinement." },
+        { n:5017, aff:17, u:"s", g:502, t:"Compteur Vélo & Vitesse Plein Écran (GPS)",
+          q:"Comment transformer mon téléphone sur le guidon en compteur vélo géant, sobre et lisible au soleil ?",
+          i:"1 tap « Rouler » (GPS navigateur + Wake Lock API)", o:"vitesse instantanée géante, distance, durée, vitesse moyenne en mode haut contraste AAA",
+          p:"Crée un compteur cycliste épuré plein écran (`navigator.geolocation` + `Wake Lock`), contraste extrême lisible en plein soleil, gros boutons tactiles utilisables avec des gants fins et export GPX local en fin de sortie." },
+        { n:5018, aff:18, u:"s", g:502, t:"Ravitaillement & Hydratation Sortie Longue Vélo",
+          q:"Combien de bidons et de barres emporter pour ma sortie de 3 heures sans fringale ?",
+          i:"durée prévue + température extérieure + intensité", o:"nombre exact de bidons/heure, glucides simples (banane, pâte de fruits, pain d'épices) et rappel toutes les 20 min",
+          p:"Crée un calculateur anti-fringale cycliste : chiffre l'eau et les glucides horaires adaptés à la chaleur, propose des aliments simples du quotidien (sans pousser aux gels chers) et intègre un rappel discret de boisson." },
+        { n:5019, aff:19, u:"s", g:502, t:"Défi Vélotaf : Économies, Santé & CO₂",
+          q:"Combien j'ai économisé d'essence et de km en allant travailler à vélo cette année ?",
+          i:"distance trajet aller-retour + validation en 1 tap chaque jour roulé", o:"euros économisés, kg de CO₂ évités, kilomètres cumulés et séances de sport gagnées",
+          p:"Crée un compteur vélotaf motivant 100 % local : en 1 tap par trajet, cumule kilomètres, carburant/parking économisés (calcul sur ton coût réel), temps d'activité physique et bilan mensuel partageable." },
+        { n:5020, aff:20, u:"s", g:502, t:"Préparateur de Voyage Bikepacking / Cyclotourisme",
+          q:"Comment répartir mes sacoches et ne rien oublier pour 4 jours à vélo ?",
+          i:"durée + hébergement (Hôtel/Gîte ou Bivouac) + saison", o:"liste légère optimisée par sacoche (guidon, cadre, selle) + poids total estimé",
+          p:"Crée un organisateur de voyage à vélo anti-surcharge : répartit intelligemment vêtements, outillage et couchage entre les sacoches pour garder un vélo équilibré, avec check-list cochable et pesée virtuelle en local." },
+
+        // ── Sport · groupe 3 ──
+        { n:5021, aff:21, u:"s", g:503, t:"Générateur de Séance Poids du Corps (Selon le Temps)",
+          q:"Quelle séance complète faire chez moi en 15 minutes sans aucun matériel ?",
+          i:"temps dispo (10, 20, 30 min) + zone (Corps entier, Haut, Bas, Gainage) + niveau", o:"1 séance structurée (échauffement, circuit guidé avec chrono, retour au calme)",
+          p:"Crée un coach maison 100 % autonome : génère une séance équilibrée pousser/tirer/jambes/gainage sans matériel (avec option silencieuse sans sauts), chronomètre intégré, variantes faciles/difficiles pour chaque mouvement et historique local." },
+        { n:5022, aff:22, u:"s", g:503, t:"Carnet de Musculation Ultra-Rapide",
+          q:"Quelle charge et combien de répétitions j'ai faites la semaine dernière sur cet exercice ?",
+          i:"sélection de l'exercice + séries (poids × reps) validées en 1 tap", o:"rappel immédiat de ta dernière séance + chrono de repos automatique + courbe de progression",
+          p:"Crée un carnet de musculation sobre, zéro pub et ultra-rapide entre deux séries : affiche automatiquement les chiffres de la séance précédente pour viser une surcharge progressive douce, lance le chrono de repos dès qu'une série est cochée et exporte les données en CSV/JSON." },
+        { n:5023, aff:23, u:"s", g:503, t:"Minuteur Tabata, HIIT, EMOM & AMRAP",
+          q:"Comment lancer un vrai chrono d'entraînement lisible à 3 mètres de mon téléphone ?",
+          i:"mode (Tabata 20/10, EMOM, AMRAP, Circuit libre)", o:"affichage géant plein écran avec couleurs d'état (Travail / Repos) et bips clairs Web Audio",
+          p:"Crée un minuteur de salle/maison façon horloge murale LED : chiffres géants haute lisibilité AAA visibles de loin, décompte sonore 3-2-1 distinct, mode paysage optimisé et mémorisation des 5 circuits favoris." },
+        { n:5024, aff:24, u:"s", g:503, t:"Calculateur de 1RM & Zones de Charges",
+          q:"Quel poids mettre sur la barre pour travailler en force, hypertrophie ou endurance ?",
+          i:"charge soulevée + nombre de répétitions réussies proprement (entre 2 et 12)", o:"estimation 1RM (formules Epley/Brzycki) + tableau des charges de 60 % à 95 % + disques à charger",
+          p:"Crée un calculateur de charges intelligent 100 % local incluant un « chargeur de barre visuel » (indique exactement quels disques de 20, 10, 5, 2.5 et 1.25 kg mettre de chaque côté pour atteindre le poids voulu)." },
+        { n:5025, aff:25, u:"s", g:503, t:"Programme Gainage & Dos Solide (5 Minutes)",
+          q:"Comment renforcer ma sangle abdominale et mon dos sans faire 100 crunchs qui abîment la nuque ?",
+          i:"niveau en 1 tap (Débutant, Intermédiaire, Avancé)", o:"circuit varié de 5 minutes (planche, gainage latéral, bird-dog, pont fessier) guidé à la voix",
+          p:"Crée une routine gainage fonctionnelle et respectueuse du dos et du périnée : 5 exercices variés chronométrés avec consignes vocales d'alignement (respirer, ne pas creuser les lombaires) et suivi régulier en local." },
+        { n:5026, aff:26, u:"s", g:503, t:"Séance Élastiques & Haltères Maison",
+          q:"Quels exercices efficaces faire avec une simple paire d'haltères ou un élastique ?",
+          i:"matériel possédé coché une fois (Élastiques, Haltères, Kettlebell, Barre de traction)", o:"séance ciblée exploitant uniquement ton matériel réel, avec temps de repos intégrés",
+          p:"Crée un générateur de séances « Home Gym minimaliste » qui ne propose jamais un exercice nécessitant une machine absente : base locale riche par matériel + adaptation Mistral BYOK selon ton niveau et tes objectifs." },
+        { n:5027, aff:27, u:"s", g:503, t:"Progression Pompes, Tractions & Squats",
+          q:"Comment réussir enfin ma première traction ou passer de 5 à 25 pompes propres ?",
+          i:"mouvement choisi + maximum actuel en 1 chiffre", o:"plan progressif sur 6 semaines avec exercices tremplins (excentriques, inclinés, élastiques)",
+          p:"Crée un programme de maîtrise des mouvements fondamentaux au poids du corps : propose les étapes intermédiaires réalistes (pompes surélevées, négatives contrôlées, australian pull-ups) et suit la progression séance après séance." },
+        { n:5028, aff:28, u:"s", g:503, t:"Équilibre Musculaire & Prévention des Déséquilibres",
+          q:"Est-ce que j'entraîne trop les mêmes muscles au risque de créer des douleurs d'épaule ou de genou ?",
+          i:"exercices de sa semaine cochés rapidement", o:"bilan visuel des grands mouvements (Pousser / Tirer / Genoux / Hanches / Gainage) + 1 exercice correctif",
+          p:"Crée un auditeur d'équilibre d'entraînement simple qui repère les grands oublis fréquents (ex. beaucoup de développé/pompes mais peu de tirage dos, ou oubli des ischio-jambiers) et suggère 1 mouvement compensateur précis." },
+        { n:5029, aff:29, u:"s", g:503, t:"Guide de Technique & Erreurs à Éviter",
+          q:"Comment bien placer mon dos sur un squat, un soulevé de terre ou une fente ?",
+          i:"mouvement choisi (ou photo de posture optionnelle)", o:"3 repères simples de placement + 2 erreurs classiques à corriger immédiatement",
+          p:"Crée une encyclopédie de gestes justes (sans jargon anatomique indigeste) : 3 repères clairs avant de démarrer le mouvement, respiration exacte et variante plus douce si manque de mobilité. Base locale + analyse Mistral Vision en option." },
+        { n:5030, aff:30, u:"s", g:503, t:"Planificateur de Semaine Sportive Réaliste",
+          q:"Comment caser 3 vraies séances dans mon emploi du temps sans m'épuiser ?",
+          i:"jours disponibles + sports pratiqués (ex. foot mardi, muscu, footing)", o:"répartition équilibrée évitant les jours lourds collés + vrais jours de récupération",
+          p:"Crée un organisateur de semaine hybride qui place intelligemment séances intenses, sorties douces et jours de repos pour progresser durablement sans surentraînement, imprimable ou exportable en `.ics`." },
+
+        // ── Sport · groupe 4 ──
+        { n:5031, aff:31, u:"s", g:504, t:"Équilibreur d'Équipes Automatique (Foot / Basket / Five)",
+          q:"Comment faire deux équipes vraiment équilibrées en 10 secondes sur le terrain ?",
+          i:"liste des présents (mémorisée en local) + niveau rapide optionnel (ou tirage pur)", o:"2 ou 3 équipes équilibrées en 1 tap + bouton « Remélanger » et partage WhatsApp/SMS",
+          p:"Crée un générateur d'équipes ultra-rapide pour matchs entre amis (foot à 5, 7, 11, basket 3×3 ou 5×5, volley) : garde son groupe habituel en `localStorage`, coche les présents du soir, équilibre automatiquement selon niveau/poste et copie les compos prêtes à envoyer." },
+        { n:5032, aff:32, u:"s", g:504, t:"Tableau Tactique & Schémas de Jeu",
+          q:"Comment expliquer vite un placement ou une combinaison à mon équipe au bord du terrain ?",
+          i:"choix du terrain (Foot, Basket, Handball, Volley, Rugby) + pions déplacés au doigt + flèches", o:"tableau tactique interactif plein écran exportable en image PNG",
+          p:"Crée une ardoise tactique tactile multi-sports sur Canvas/SVG : terrains aux vraies proportions, pions numérotés déplaçables au doigt, dessin de courses/passes en flèches et sauvegarde de ses 10 combinaisons favorites en local." },
+        { n:5033, aff:33, u:"s", g:504, t:"Gestionnaire de Remplacements & Temps de Jeu Équitable",
+          q:"Comment m'assurer que tous les enfants ou coéquipiers jouent exactement le même temps ?",
+          i:"joueurs présents + nombre sur le terrain + durée des mi-temps/quart-temps", o:"chronomètre individuel + alerte rotation équitable en 1 tap à chaque changement",
+          p:"Crée un outil indispensable pour éducateurs bénévoles et capitaines d'équipes loisirs : suit le temps de jeu réel de chaque joueur sur le terrain et suggère automatiquement la prochaine rotation pour garantir l'équité." },
+        { n:5034, aff:34, u:"s", g:504, t:"Feuille de Stats Basket Live (Points, Rebonds, Passes)",
+          q:"Comment noter facilement les stats d'un match de basket depuis le banc sans s'y perdre ?",
+          i:"1 tap joueur + 1 tap action (+1, +2, +3, Tir raté, Rebond, Passe, Interception, Faute)", o:"box score complète en direct, pourcentages au tir et résumé du match exportable",
+          p:"Crée un marqueur de statistiques basket (3×3 et 5×5) optimisé mobile/tablette : saisie en 2 taps ultra-rapide, alerte 5 fautes, calcul automatique %FG / %3PT / %LF et évaluation, avec export CSV/image du box score." },
+        { n:5035, aff:35, u:"s", g:504, t:"Coaching Foot Amateurs & Jeunes (Séances Clés en Main)",
+          q:"Quel entraînement ludique et structuré proposer ce soir avec 12 joueurs et 10 plots ?",
+          i:"catégorie (U9 à Seniors), nombre de joueurs, matériel et thème (Passes, Finition, Jeu réduit)", o:"séance complète d'1h15 en 4 blocs (échauffement jeu, exercice, situation, match) + schémas",
+          p:"Crée un assistant d'entraînement pour éducateurs bénévoles : propose des ateliers concrets sans file d'attente interminable, adaptés à l'effectif réel du soir, avec fiche imprimable. Base locale structurée + créativité Mistral BYOK." },
+        { n:5036, aff:36, u:"s", g:504, t:"Organisateur de Foot à 5 / Basket Hebdomadaire",
+          q:"Comment gérer les présents, les remplaçants et le partage du terrain chaque jeudi ?",
+          i:"groupe de joueurs + prix total du terrain", o:"liste claire des titulaires/réservistes + part exacte par joueur + message de rappel prêt à copier",
+          p:"Crée un gestionnaire de créneau sportif hebdomadaire 100 % local : coche qui vient, gère la liste d'attente, divise automatiquement la location du terrain au centime près et prépare le message récapitulatif pour le groupe de discussion." },
+        { n:5037, aff:37, u:"s", g:504, t:"Feuille de Match & Buteurs de l'Équipe",
+          q:"Qui a marqué combien de buts ou fait le plus de passes décisives cette saison dans notre équipe ?",
+          i:"score du match + buteurs/passeurs saisis en 20 secondes après le coup de sifflet", o:"classement interne de la saison (buts, passes, matchs joués, bilan V/N/D)",
+          p:"Crée un carnet de saison convivial pour équipes loisirs ou clubs amateurs stocké en local : suit résultats, séries en cours, meilleurs buteurs/passeurs et génère une belle carte résumé après chaque match." },
+        { n:5038, aff:38, u:"s", g:504, t:"Échauffement Collectif Anti-Blessure (Type FIFA 11+)",
+          q:"Quel échauffement rapide faire ensemble avant le match pour éviter claquages et entorses ?",
+          i:"sport collectif + durée (10 ou 15 min)", o:"déroulé chronométré en 3 phases (cardio progressif, mobilité/appuis, accélérations courtes)",
+          p:"Crée un conducteur d'échauffement collectif inspiré des protocoles de prévention reconnus (FIFA 11+ / préparation genoux-chevilles) avec chrono vocal pour que le capitaine n'ait qu'à lancer et guider le groupe." },
+        { n:5039, aff:39, u:"s", g:504, t:"Règles Express des Sports Co (Pour Arbitrer Sans Disputer)",
+          q:"Est-ce qu'il y a hors-jeu sur une touche ? Combien de secondes dans la raquette au basket ?",
+          i:"sport en 1 tap + situation douteuse", o:"réponse réglementaire officielle en 2 lignes claires pour trancher immédiatement",
+          p:"Crée un mémento d'arbitrage de terrain hors-ligne couvrant les 80 situations litigieuses les plus fréquentes en football, basket 5×5 & 3×3, volley, handball et rugby, avec moteur de recherche instantané." },
+        { n:5040, aff:40, u:"s", g:504, t:"Carnet d'Entraînement Tir au Basket (Shoot Tracker)",
+          q:"De quel spot du terrain je rentre vraiment mes tirs à 2 et 3 points ?",
+          i:"taps sur une demi-raquette interactive (Réussi / Raté sur 5 zones clés)", o:"carte de chaleur de ton adresse réelle + défi progression sur ton point faible",
+          p:"Crée un tracker de shoot basket visuel sur demi-terrain SVG : on clique la zone + réussi/raté, la carte de chaleur se colore en temps réel (pourcentage par spot), avec suivi des séries et historique local." },
+
+        // ── Sport · groupe 5 ──
+        { n:5041, aff:41, u:"s", g:505, t:"Compagnon Pétanque : Score, Mènes & Concours Mêlée",
+          q:"Comment gérer facilement nos parties en 13 points ou un mini-concours à la mêlée tournante ?",
+          i:"joueurs présents + mode (Tête-à-tête, Doublette, Triplette, Mêlée tournante)", o:"tableau de score géant lisible au soleil + tirage automatique des équipes et terrains",
+          p:"Crée l'application compagnon ultime pour la pétanque entre amis ou en club : compteur géant 0–13 avec historique des mènes et compteur de « fanny », tirage équitable en mêlée tournante (chacun change de partenaire à chaque tour) et classement final en local." },
+        { n:5042, aff:42, u:"s", g:505, t:"Mesureur Visuel de Boules (Aide Pétanque)",
+          q:"Quelle boule est la plus proche du cochonnet quand on n'a pas de mètre sur soi ?",
+          i:"1 photo prise bien à la verticale au-dessus du cochonnet", o:"cercles concentriques précis tracés autour du but sur la photo pour comparer à l'œil en 2 secondes",
+          p:"Crée un comparateur optique de distance sur photo (100 % local Canvas) : l'utilisateur pointe le centre du cochonnet et l'app trace des cercles concentriques extensibles au pixel près pour voir immédiatement quelle boule mord le cercle le plus court (avec rappel d'être bien à la verticale pour éviter la parallaxe)." },
+        { n:5043, aff:43, u:"s", g:505, t:"Compteur Tennis & Padel (Avec Point en Or & Tie-Break)",
+          q:"Quel était le score exact, qui sert et de quel côté on change en padel ou tennis ?",
+          i:"mode (Tennis / Padel, Punto de Oro ou Avantage, Super Tie-Break) + 1 tap par point", o:"score géant, indicateur de serveur/côté, annulation 1 tap et stats simples (jeux de service, breaks)",
+          p:"Crée un arbitre-marqueur Tennis & Padel lisible de loin sur banc ou clôture : gère automatiquement 15/30/40, point décisif padel, tie-break 7 ou 10 points, changements de côté et statistiques de match locales." },
+        { n:5044, aff:44, u:"s", g:505, t:"Marqueur de Fléchettes (501, 301, Cricket) + Finitions",
+          q:"Combien il me reste au 501 et quelle combinaison viser pour finir en double ?",
+          i:"points marqués à la volée (clavier rapide ou cible tactile)", o:"score restant en géant + checkout idéal affiché dès 170 points + moyenne par volée",
+          p:"Crée un marqueur de fléchettes 100 % hors-ligne gérant 501/301 (Double Out ou Simple Out), Cricket et Tour de l'horloge, avec table complète des checkouts optimaux intégrée et statistiques par joueur." },
+        { n:5045, aff:45, u:"s", g:505, t:"Compagnon Billard (8-Pool, Américain, Carambole)",
+          q:"Quelle est la règle exacte sur cette faute au 8-Pool et qui mène la soirée ?",
+          i:"variante choisie + validation des manches en 1 tap", o:"score de la session + mémento express des fautes (bille noire, casse, 2 visites)",
+          p:"Crée un marqueur de parties de billard (8-Pool anglais, Américain 8/9, Français 3 bandes) avec suivi des manches entre amis, rappel visuel des règles de casse et fautes en 3 lignes pour trancher vite autour du tapis." },
+        { n:5046, aff:46, u:"s", g:505, t:"Compteur Ping-Pong & Badminton + Rotation des Services",
+          q:"C'est à qui de servir en tennis de table (tous les 2 points) ou en badminton ?",
+          i:"sport (Ping-Pong 11 pts / Badminton 21 pts) + 1 tap par point (ou commande vocale)", o:"score plein écran géant + flèche serveur automatique + gestion prolongations (2 pts d'écart)",
+          p:"Crée un tableau de score ultra-lisible pour ping-pong et badminton gérant automatiquement les changements de service (tous les 2 points, puis tous les 1 point à 10–10 en ping-pong) et le mode « Tournante » entre amis." },
+        { n:5047, aff:47, u:"s", g:505, t:"Carnet de Cordage & Raquette",
+          q:"Quel cordage et à quelle tension j'avais fait poser la dernière fois sur ma raquette ?",
+          i:"modèle raquette, cordage, tension (kg), date et heures jouées", o:"historique des sensations + alerte perte de tension avant la casse",
+          p:"Crée un mémo technique pour joueurs de tennis, badminton et squash stocké en local : garde tension montants/travers, grip, sensations de jeu et heures cumulées pour retrouver exactement ce qui fonctionne." },
+        { n:5048, aff:48, u:"s", g:505, t:"Guide Tactique Padel & Double (Placement)",
+          q:"Où me placer avec mon partenaire au padel ou en double pour arrêter de laisser un trou au milieu ?",
+          i:"situation de jeu en 1 tap (Service, Retour, Filet, Défense vitre, Lob)", o:"schéma clair du placement « essuie-glace » à deux + 1 consigne simple à appliquer au prochain point",
+          p:"Crée un guide tactique visuel pour débutants et intermédiaires en padel et tennis en double : schémas SVG animés (ou étapes fixes en Mode calme) expliquant les déplacements synchronisés, le lob et la gestion des vitres." },
+        { n:5049, aff:49, u:"s", g:505, t:"Carnet de Tir à l'Arc / Tir Sportif",
+          q:"Comment noter mes volées sur cible et suivre mon groupement d'une séance à l'autre ?",
+          i:"impacts pointés au doigt sur une cible blason interactive", o:"score exact de la volée, total séance et centre moyen de groupement (aide au réglage viseur)",
+          p:"Crée une feuille de marque interactive de tir sur cible (10 zones) 100 % locale : calcule automatiquement le score par volée, visualise le barycentre des impacts pour aider à ajuster son réglage et suit les records personnels." },
+        { n:5050, aff:50, u:"s", g:505, t:"Mini-Tournoi Padel / Ping-Pong « Americano »",
+          q:"Comment faire jouer 8 ou 12 joueurs en double en changeant de partenaire à chaque manche ?",
+          i:"prénoms des joueurs (4 à 16) + points par manche (ex. 16 ou 24 pts)", o:"planning automatique complet des terrains, saisie des scores et classement individuel en direct",
+          p:"Crée un générateur de tournoi Americano / Mexicano (très populaire en padel, badminton et pétanque) 100 % local : génère les rotations équitables, calcule automatiquement le classement individuel et fonctionne sans connexion internet." },
+
+        // ── Sport · groupe 6 ──
+        { n:5051, aff:51, u:"s", g:506, t:"Générateur de Séance Natation (Lignes d'Eau)",
+          q:"Quelle séance de 1 500 m ou 2 000 m nager ce midi pour ne pas faire 60 longueurs monotones ?",
+          i:"bassin (25 m ou 50 m) + durée/distance + matériel (Planche, Pull-buoy, Palmes)", o:"séance variée (échauffement, éducatifs, corps de séance, récup) en gros caractères lisible au bord du bassin",
+          p:"Crée un générateur de séances de natation clair et imprimable (format fiche plastique bord de bassin) : équilibre crawl, dos, brasse et éducatifs techniques selon le niveau et le matériel disponible. Base locale + variantes Mistral BYOK." },
+        { n:5052, aff:52, u:"s", g:506, t:"Compteur de Longueurs & Temps au 100 m",
+          q:"À quelle allure je nage au 100 m et combien de longueurs j'ai faites cette semaine ?",
+          i:"taille du bassin + nombre de longueurs + temps total", o:"distance exacte, allure au 100 m, progression mensuelle et carnet natation local",
+          p:"Crée un carnet de natation simple et rapide : calcule instantanément la distance et le temps au 100 m (25 m, 50 m ou eau libre), visualise la régularité mensuelle et suit ses objectifs personnels sans montre connectée obligatoire." },
+        { n:5053, aff:53, u:"s", g:506, t:"Bulletin Surf, Paddle & Bodyboard Simple",
+          q:"Est-ce que les vagues et le vent sont propres sur mon spot aujourd'hui ?",
+          i:"spot côtier / position GPS", o:"hauteur de houle, période en secondes, direction du vent (offshore/onshore) et verdict lisible",
+          p:"Crée un lecteur de conditions de glisse marine clair (API Open-Meteo Marine gratuite sans clé) qui traduit la houle, la période et le vent en un indicateur compréhensible immédiatement (Idéal / Agité / Plat / Prudence) + orientation du spot mémorisable en local." },
+        { n:5054, aff:54, u:"s", g:506, t:"Sécurité Baïnes, Drapeaux & Eau Libre",
+          q:"Comment reconnaître une baïne et réagir sans paniquer si un courant m'entraîne au large ?",
+          i:"1 tap sur la situation (Baïnes, Drapeaux plage, Nage en mer, Eau froide)", o:"schémas visuels ultra-clairs des réflexes qui sauvent la vie + check-list bouée de nage",
+          p:"Crée un guide de sécurité aquatique et littorale 100 % hors-ligne : explique visuellement le courant de baïne (ne jamais nager contre, se laisser porter puis revenir en biais), les nouveaux drapeaux de plage français et les précautions en eau libre." },
+        { n:5055, aff:55, u:"s", g:506, t:"Fenêtre Vent pour Voile, Kitesurf & Wingfoil",
+          q:"Combien de nœuds souffle le vent aujourd'hui et quelle taille d'aile/voile prévoir ?",
+          i:"spot / GPS + son propre quiver (tailles d'ailes/voiles mémorisées en local)", o:"vent moyen et rafales en nœuds + recommandation de surface adaptée à ton poids",
+          p:"Crée un compagnon sports de vent branché sur Open-Meteo (conversion auto km/h ↔ nœuds ↔ Beaufort) qui croise les prévisions horaires avec son propre matériel enregistré en local pour choisir vite la bonne voile ou aile." },
+        { n:5056, aff:56, u:"s", g:506, t:"Entraînement Apnée Douce & Relaxation (Tables CO₂ / O₂)",
+          q:"Comment progresser en apnée statique sèche en toute sécurité sur mon canapé ?",
+          i:"temps max confortable (saisi une fois) + choix table douce", o:"minuteur vocal de table d'apnée sèche (UNIQUEMENT hors de l'eau, jamais seul dans l'eau)",
+          p:"Crée un minuteur de tables d'apnée sèche (CO₂/O₂ à intensité modérée) avec avertissement de sécurité incontournable affiché au lancement : pratique strictement hors de l'eau (allongé au sec) et jamais seul dans l'eau, guidage vocal et bips doux." },
+        { n:5057, aff:57, u:"s", g:506, t:"Planche de Nœuds Marins & Nautiques",
+          q:"Comment refaire vite un nœud de chaise, un nœud de taquet ou un tour mort sans réseau au port ?",
+          i:"1 tap sur l'usage (Amarrer, Attacher une boucle sûre, Relier deux bouts, Pare-battage)", o:"pas à pas visuel clair étape par étape, 100 % hors-ligne",
+          p:"Crée un mémento illustré des 12 nœuds essentiels (voile, kayak, camping, escalade basique) classés par besoin réel plutôt que par nom technique, avec schémas SVG étape par étape et fonctionnement garanti hors-ligne." },
+        { n:5058, aff:58, u:"s", g:506, t:"Check-List Mise à l'Eau (Kayak, Paddle, Bateau)",
+          q:"Ai-je bien tout l'armement de sécurité et les affaires étanches avant d'embarquer ?",
+          i:"embarcation en 1 tap (Paddle, Kayak, Dériveur, Côtier) + distance de la côte", o:"liste réglementaire (leash, gilet, moyen de repérage, pochette téléphone, eau) cochable en local",
+          p:"Crée un contrôle pré-embarquement nautique conforme aux repères Division 240 (plage des 300 m vs 2 milles) pour partir sur l'eau léger mais équipé." },
+        { n:5059, aff:59, u:"s", g:506, t:"Carnet de Plongée & Snorkeling Local",
+          q:"Quels spots, profondeurs, températures d'eau et espèces j'ai croisés lors de mes sorties ?",
+          i:"lieu, durée, profondeur/visibilité, température, espèces observées + photo", o:"journal de bord marin personnel 100 % local avec export imprimable",
+          p:"Crée un carnet de plongée bouteille, apnée ou PMT (palmes-masque-tuba) entièrement privé : note conditions, lestage utilisé (hyper pratique pour ne pas oublier la fois suivante), espèces vues et bilan saisonnier." },
+        { n:5060, aff:60, u:"s", g:506, t:"Préparateur de Sac Piscine & Plage Zéro Oubli",
+          q:"J'ai pris mes lunettes, le bonnet, le jeton de casier et la serviette ?",
+          i:"1 tap (Piscine municipale / Eau libre / Plage sport)", o:"check-list éclair de 8 items personnalisable en local",
+          p:"Crée un pense-bête express de sac nautique (bonnet obligatoire, lunettes, anti-buée, pièce/jeton casier, gel douche, sandales, gourde) réinitialisable en 1 tap avant chaque départ." },
+
+        // ── Sport · groupe 7 ──
+        { n:5061, aff:61, u:"s", g:507, t:"Check-List Ski & Snowboard (Journée ou Semaine)",
+          q:"Qu'est-ce qu'il ne faut surtout pas oublier avant de partir au ski sans surcharger le coffre ?",
+          i:"durée (Journée / Semaine) + profil (Solo / Famille)", o:"liste organisée par zones (Tenue 3 couches, Matériel, Sécurité, Voiture/Chaînes, Après-ski)",
+          p:"Crée un préparateur de séjour ski et sports d'hiver 100 % local : rappelle les indispensables oubliés (masque double écran, crème solaire altitude, baume lèvres, forfait mains libres, gants de rechange, chaînes/chaussettes) avec coches sauvegardées." },
+        { n:5062, aff:62, u:"s", g:507, t:"Préparation Physique Ski en 4 Semaines",
+          q:"Comment préparer mes cuisses et mes genoux 1 mois avant le ski pour ne pas être cassé dès le 2e jour ?",
+          i:"niveau actuel + 10 minutes par séance (3 fois/semaine)", o:"circuit ciblé cuisses, équilibre et gainage (chaise, fentes, proprioception) avec chrono intégré",
+          p:"Crée un programme de préparation ski à la maison sans matériel sur 4 semaines : renforce quadriceps, fessiers et stabilité des genoux en séances courtes de 10 à 15 minutes chronométrées, avec progression douce." },
+        { n:5063, aff:63, u:"s", g:507, t:"Comprendre le Bulletin Neige & Risque Avalanche (BERA)",
+          q:"Que signifie concrètement un risque avalanche niveau 3/5 sur l'échelle européenne ?",
+          i:"niveau choisi (1 à 5) + activité (Piste, Raquettes, Hors-piste/Rando)", o:"signification claire de chaque niveau, réflexes de prudence et lien direct vers le bulletin Météo-France",
+          p:"Crée un guide pédagogique de sécurité neige/montagne qui explique clairement les 5 degrés de risque avalanche, la règle du trio DVA-Pelle-Sonde en hors-piste et les numéros de secours montagne (PGHM / 112)." },
+        { n:5064, aff:64, u:"s", g:507, t:"Carnet d'Escalade (Bloc & Voies)",
+          q:"Comment suivre ma progression de cotations (5a → 6b) et mes styles préférés en salle ou falaise ?",
+          i:"cotation en 1 tap + style (Dalle, Dévers, Réglettes, Dynamique) + réussi à vue / après travail", o:"pyramide de cotations visuelle + repérage de ton style fort et de ton axe de progrès",
+          p:"Crée un carnet de croix escalade 100 % privé et ultra-rapide entre deux blocs : convertit les systèmes de cotation (FR, Fontainebleau, V-scale, YDS), trace ta pyramide de réussite et suit le volume de la séance." },
+        { n:5065, aff:65, u:"s", g:507, t:"Échauffement Doigts & Épaules Escalade",
+          q:"Comment bien réveiller mes poulies de doigts et mes épaules avant de tirer sur des prises ?",
+          i:"1 tap « Échauffement 8 min »", o:"routine progressive (cardio léger, mobilité poignets/épaules, montée douce en charge des doigts)",
+          p:"Crée un rituel anti-blessure pour grimpeurs (prévention poulies et tendinites) : 8 minutes chronométrées et guidées avant d'attaquer les voies ou blocs durs." },
+        { n:5066, aff:66, u:"s", g:507, t:"Calculateur de Temps & Dénivelé Montagne",
+          q:"À quelle heure dois-je partir pour redescendre du sommet bien avant la nuit et l'orage ?",
+          i:"dénivelé positif, distance, vitesse ascensionnelle (m/h) et heure de coucher du soleil", o:"durée montée + descente + heure limite de demi-tour impérative",
+          p:"Crée un planificateur horaire de randonnée alpine (règle Munter / 300–400 m D+ par heure selon niveau) qui met en avant l'heure de demi-tour de sécurité et la marge météo d'après-midi." },
+        { n:5067, aff:67, u:"s", g:507, t:"Système des 3 Couches en Montagne",
+          q:"Comment m'habiller pour ne pas geler au sommet ni tremper de sueur à la montée ?",
+          i:"altitude visée + température en vallée + vent/précipitations", o:"température estimée au sommet (-0,65 °C / 100 m) + combinaison exacte des 3 couches",
+          p:"Crée un calculateur de température en altitude et de refroidissement éolien (wind chill) traduisant immédiatement les conditions en recommandation concrète de couches techniques (respirante, isolante, protectrice)." },
+        { n:5068, aff:68, u:"s", g:507, t:"Règle de Poids du Sac de Rando / Bivouac",
+          q:"Mon sac à dos est-il trop lourd pour mon dos et où puis-je gagner 2 kilos facilement ?",
+          i:"items cochés dans son sac avec poids indicatifs éditables", o:"poids total + répartition par catégorie + alerte si > 15–20 % du poids corporel",
+          p:"Crée un optimiseur de sac de trek/bivouac 100 % local (dans l'esprit LighterPack simplifié) : additionne les grammes par catégorie, identifie les 3 objets les plus lourds et propose des pistes simples d'allègement." },
+        { n:5069, aff:69, u:"s", g:507, t:"Réglage Rapide de Bâtons de Randonnée & Marche Nordique",
+          q:"À quelle hauteur régler mes bâtons sur le plat, en montée raide et en descente ?",
+          i:"taille de la personne en cm + pratique (Rando / Trail / Marche nordique)", o:"longueur exacte en cm (plat, +5/-5 cm pente) + schéma de passage des dragonnes",
+          p:"Crée un petit utilitaire montagne ultra-pratique calculant immédiatement la bonne hauteur de bâtons (coefficient 0,68 marche nordique vs coude à 90° rando) et montrant comment bien passer la main par le bas dans la dragonne." },
+        { n:5070, aff:70, u:"s", g:507, t:"Premiers Réflexes Secours Outdoor (Hors-Ligne)",
+          q:"Que faire tout de suite face à une entorse, un coup de chaleur, une hypothermie ou un orage ?",
+          i:"1 tap sur l'incident (Orage, Entorse, Ampoule, Coup de chaud, Froid, Tique)", o:"conduite à tenir claire en 4 points + affichage géant de sa position GPS + bouton 112 / 114",
+          p:"Crée une fiche de sécurité plein air 100 % hors-ligne : affiche instantanément les gestes de bon sens face aux imprévus nature, donne les coordonnées GPS exactes (degrés décimaux et DMS) pour les secours et rappelle les numéros d'urgence européens." },
+
+        // ── Sport · groupe 8 ──
+        { n:5071, aff:71, u:"s", g:508, t:"Générateur de Tournoi Complet (Poules + Tableau Final)",
+          q:"Comment organiser un tournoi de 6, 8, 12 ou 16 joueurs/équipes sans me tromper dans les matchs ?",
+          i:"noms des participants + format (Championnat aller-retour, Poules + Finale, Élimination directe)", o:"calendrier complet des matchs, classement auto (points, goal-average) et arbre final visuel",
+          p:"Crée un organisateur de tournois multi-sports 100 % local (`localStorage` + export imprimable A4) gérant poules, championnats et arbres à élimination directe avec calcul automatique des classements et partage du tableau final." },
+        { n:5072, aff:72, u:"s", g:508, t:"Olympiades & Défis Multi-Sports entre Amis",
+          q:"Comment animer un après-midi d'olympiades (pétanque, molkky, fléchettes, quiz, relais) à 15 personnes ?",
+          i:"noms des équipes + 4 à 8 épreuves choisies", o:"tableau général des points en direct, podium final animé et diplômes imprimables",
+          p:"Crée un maître de cérémonie pour journées sportives familiales ou entre amis : répartit les équipes, enregistre le classement de chaque épreuve, cumule le classement général en temps réel et génère des diplômes amusants à imprimer." },
+        { n:5073, aff:73, u:"s", g:508, t:"Feuille de Score Mölkky & Jeux d'Extérieur",
+          q:"Qui retombe à 25 points après avoir dépassé 50 au Mölkky et combien de coups ratés d'affilée ?",
+          i:"joueurs + quilles tombées en 1 tap", o:"score exact avec gestion auto des règles officielles (retour à 25, élimination après 3 zéros)",
+          p:"Crée un marqueur dédié aux jeux d'extérieur conviviaux (Mölkky, Kubb, Palet breton, Cornhole) avec règles officielles intégrées, alertes visuelles (ex. « Attention : 2 zéros de suite ! ») et historique des parties." },
+        { n:5074, aff:74, u:"s", g:508, t:"Sifflet & Cartons d'Arbitre d'Appoint",
+          q:"Comment arbitrer proprement un match improvisé quand on n'a ni sifflet ni cartons sur soi ?",
+          i:"1 tap plein écran (Sifflet fort Web Audio, Carton Jaune, Carton Rouge, Fin de mi-temps)", o:"chrono match + score + sifflet net + affichage carton plein écran",
+          p:"Crée une trousse d'arbitrage de secours sur smartphone : chronomètre mi-temps/temps additionnel, score rapide, signal sonore sifflet Web Audio net et affichage carton jaune/rouge plein écran." },
+        { n:5075, aff:75, u:"s", g:508, t:"Covoiturage & Maillots d'une Équipe Amateur",
+          q:"Qui lave les maillots cette semaine et qui prend sa voiture pour le déplacement de dimanche ?",
+          i:"liste des joueurs/parents + calendrier des matchs", o:"roulement équitable automatique (maillots, goûter, voitures) prêt à copier dans le groupe",
+          p:"Crée un outil de logistique d'équipe associative 100 % local qui répartit équitablement les tours de lavage de maillots, goûters d'après-match et places de voiture pour les déplacements, évitant que ce soient toujours les mêmes volontaires." },
+        { n:5076, aff:76, u:"s", g:508, t:"Classement « Pyramide / Défi » Permanent entre Amis",
+          q:"Comment tenir un classement amical permanent où l'on peut défier le joueur juste au-dessus ?",
+          i:"joueurs + résultat d'un défi saisi en 1 tap", o:"pyramide interactive mise à jour automatiquement + historique des duels",
+          p:"Crée un système de classement pyramidal (parfait pour squash, ping-pong, pétanque, padel, échecs/sport en club ou entre collègues) : un joueur peut défier un rang supérieur et lui prendre sa place en cas de victoire, stocké en local et exportable." },
+        { n:5077, aff:77, u:"s", g:508, t:"Planificateur de Terrains & Créneaux d'un Petit Club",
+          q:"Comment éviter que deux équipes réservent le même gymnase ou terrain en même temps ?",
+          i:"terrains disponibles + créneaux des équipes", o:"planning hebdomadaire visuel sans conflit, imprimable en A4 pour le tableau du club",
+          p:"Crée un planning visuel de créneaux sportifs par terrain/salle avec détection instantanée des chevauchements et export imprimable grand format pour l'affichage au club-house." },
+        { n:5078, aff:78, u:"s", g:508, t:"Générateur de Diplômes & Certificats de Tournoi",
+          q:"Comment remettre un joli diplôme aux enfants ou aux gagnants juste après le tournoi ?",
+          i:"nom de l'événement, catégorie, prénoms des participants et prix (Vainqueur, Fair-play, Meilleur sourire)", o:"diplômes élégants mis en page et prêts à imprimer en série (`@media print`)",
+          p:"Crée un studio de diplômes sportifs associatifs 100 % local : 4 modèles sobres et joyeux, remplissage rapide d'une liste de prénoms pour imprimer tous les diplômes d'un coup." },
+        { n:5079, aff:79, u:"s", g:508, t:"Tirage au Sort Équitable (Terrains, Adversaires, Ordre de Passage)",
+          q:"Comment tirer au sort publiquement et sans contestation l'ordre de passage ou les matchs ?",
+          i:"liste des participants + mode (Paires / Ordre / Roue visible)", o:"tirage cryptographique clair (`crypto.getRandomValues`) visible par tous en grand format",
+          p:"Crée un outil de tirage au sort sportif transparent (respectant le Mode calme) idéal devant un groupe : associe les équipes, attribue les terrains ou l'ordre de passage en 1 tap avec historique horodaté." },
+        { n:5080, aff:80, u:"s", g:508, t:"Budget & Cotisations d'une Petite Asso Sportive",
+          q:"Qui a payé sa cotisation, fourni son attestation santé et commandé son maillot ?",
+          i:"liste des adhérents gérée en local (export CSV/JSON)", o:"tableau clair à cocher (Cotisation, Attestation, Taille maillot) + résumé des manques",
+          p:"Crée un tableau de suivi de rentrée pour trésoriers et dirigeants bénévoles d'associations sportives, 100 % privé en local, avec filtres rapides « Dossiers incomplets » et export tableur propre." },
+
+        // ── Sport · groupe 9 ──
+        { n:5081, aff:81, u:"s", g:509, t:"Reprise du Sport Après une Longue Pause (30 Jours Doux)",
+          q:"Comment reprendre le sport après 6 mois ou 3 ans d'arrêt sans abandonner au bout de 4 jours ?",
+          i:"niveau de départ (Très doux / Modéré) + 15 min disponibles", o:"calendrier progressif sur 4 semaines alternant marche, mobilité et renforcement très léger",
+          p:"Crée un programme de remise en mouvement anti-courbatures extrêmes : séances courtes de 10 à 15 minutes qui montent très graduellement en intensité, avec droit au repos sans casser de série." },
+        { n:5082, aff:82, u:"s", g:509, t:"Renforcement Équilibre & Chevilles (Anti-Chutes / Anti-Entorses)",
+          q:"Quels 4 exercices simples renforcent mes chevilles, mes genoux et mon équilibre ?",
+          i:"niveau (Avec appui chaise / Sans appui / Dynamique sportif)", o:"routine proprioception de 5 minutes chronométrée gauche/droite",
+          p:"Crée un atelier d'équilibre et de proprioception adapté aussi bien aux seniors (prévention des chutes) qu'aux coureurs/basketteurs (prévention des entorses de cheville), guidé vocalement et sécuritaire." },
+        { n:5083, aff:83, u:"s", g:509, t:"Journal d'Écoute des Douleurs & Surcharges",
+          q:"Cette gêne au genou ou au tendon d'Achille diminue-t-elle ou s'aggrave-t-elle au fil des sorties ?",
+          i:"zone touchée sur silhouette + niveau de gêne (0 à 10) pendant et le lendemain matin", o:"suivi visuel clair + règle feu tricolore de prudence (continuer doux / alléger / consulter kiné-médecin)",
+          p:"Crée un journal de vigilance articulaire/tendineuse 100 % local qui aide à distinguer courbature normale et début de surcharge (suivi de la raideur du lendemain matin), avec fiche synthétique imprimable pour un kinésithérapeute ou médecin du sport." },
+        { n:5084, aff:84, u:"s", g:509, t:"Échauffement Express Selon Mon Sport (3 Minutes)",
+          q:"Comment m'échauffer intelligemment en 3 minutes juste avant ma partie ?",
+          i:"sport choisi en 1 tap (Pétanque, Tennis/Padel, Foot, Basket, Vélo, Course, Ski, Natation)", o:"4 gestes ciblés sur les articulations vraiment sollicitées par ce sport",
+          p:"Crée un sélecteur d'échauffement spécifique par discipline : cible exactement ce qui risque de coincer (épaules/poignets en raquette, bas du dos/genoux en pétanque, adducteurs en foot, hanches en course) avec chrono 3 minutes." },
+        { n:5085, aff:85, u:"s", g:509, t:"Calculateur de Fréquence Cardiaque & Zones d'Effort",
+          q:"À quel pouls dois-je rester pour travailler en endurance fondamentale (Zone 2) sans m'asphyxier ?",
+          i:"âge + fréquence cardiaque au repos (optionnelle pour formule de Karvonen plus juste)", o:"tes 5 zones d'effort claires + repère simple « Test de la parole » sans cardiofréquencemètre",
+          p:"Crée un calculateur de zones cardiaques pédagogique (formules Tanaka + Karvonen) qui traduit chaque zone en ressenti concret de respiration (« Tu peux tenir une conversation complète = Zone 2 ») pour ceux qui s'entraînent sans montre." },
+        { n:5086, aff:86, u:"s", g:509, t:"Sport Adapté aux Articulations Sensibles (Zéro Impact)",
+          q:"Quels mouvements faire pour garder la forme quand j'ai les genoux ou le dos fragiles ?",
+          i:"zone à ménager en 1 tap (Genoux, Lombaires, Épaules, Poignets)", o:"séance de 10 minutes garantie sans impact ni contrainte sur la zone protégée",
+          p:"Crée un générateur de séances protectrices qui exclut automatiquement les mouvements risqués pour la zone choisie et privilégie mobilité douce, renforcement isométrique et cardio doux, avec rappel médical sobre si douleur aiguë." },
+        { n:5087, aff:87, u:"s", g:509, t:"Test de Forme Doux à la Maison (Évolution)",
+          q:"Comment mesurer concrètement mes progrès en forme physique tous les 2 mois sans labo ?",
+          i:"4 mini-tests simples (lever de chaise 30s, équilibre un pied, souplesse douce, marche 6 min)", o:"bilan personnel comparé uniquement à toi-même d'un trimestre à l'autre en local",
+          p:"Crée un auto-bilan de condition physique fonctionnelle (inspiré des tests standardisés validés en sport-santé) centré sur l'évolution personnelle plutôt que la comparaison aux autres, archivé en `localStorage`." },
+        { n:5088, aff:88, u:"s", g:509, t:"Gym Douce Senior « Force & Autonomie »",
+          q:"Quels 5 mouvements simples m'aident à porter mes courses et monter les escaliers avec aisance ?",
+          i:"1 tap « Séance du jour (10 min) » avec chaise ou petites bouteilles d'eau", o:"enchaînement fonctionnel très lisible en grand format et guidé à la voix",
+          p:"Crée un programme sport-santé seniors WCAG AAA (polices géantes, voix calme, rythme lent, pauses généreuses) axé sur les gestes utiles de la vie quotidienne : se lever, porter, atteindre en hauteur et garder son équilibre." },
+        { n:5089, aff:89, u:"s", g:509, t:"Étirements Ciblés Après Chaque Sport",
+          q:"Quels 3 étirements doux faire après le vélo, la course ou le tennis pour récupérer plus vite ?",
+          i:"sport terminé en 1 tap", o:"3 postures calmes de 40 secondes par côté, guidées avec respiration lente",
+          p:"Crée un guide de retour au calme post-sport personnalisé par discipline : minuteur vocal gauche/droite automatique, consigne de ne jamais aller jusqu'à la douleur et mise en valeur du relâchement respiratoire." },
+        { n:5090, aff:90, u:"s", g:509, t:"Suivi de Rééducation Kiné à la Maison",
+          q:"Comment ne pas oublier les 4 exercices prescrits par mon kiné entre deux séances ?",
+          i:"ses propres exercices saisis ou dictés (nom, séries, reps, temps de maintien)", o:"liste quotidienne claire avec chrono de maintien (ex. 10s × 10) et suivi d'assiduité pour le kiné",
+          p:"Crée un carnet de suivi d'exercices prescrits 100 % personnalisable en local : on entre exactement les exercices donnés par son kinésithérapeute, on lance le minuteur intégré pour les temps de maintien/repos et on imprime la feuille d'assiduité." },
+
+        // ── Sport · groupe 10 ──
+        { n:5091, aff:91, u:"s", g:510, t:"Boisson Isotonique Maison (Recette Exacte)",
+          q:"Comment préparer un vrai bidon d'effort maison pour 30 centimes au lieu de poudres hors de prix ?",
+          i:"volume du bidon (500 ml / 750 ml / 1 L) + température extérieure (Frais / Chaud)", o:"dosage exact en grammes/cuillères (eau, jus de raisin/pomme ou miel/sirop, pincée de sel, citron)",
+          p:"Crée un calculateur de boisson isotonique maison ajustant automatiquement la concentration en glucides (plus diluée par forte chaleur) et sodium selon le volume exact de la gourde, 100 % local." },
+        { n:5092, aff:92, u:"s", g:510, t:"Quoi Manger Avant ma Séance ? (Selon le Délai)",
+          q:"Je pars faire du sport dans 45 minutes ou dans 3 heures : qu'est-ce que je peux manger sans mal de ventre ?",
+          i:"délai avant l'effort (30 min, 1h30, 3h) + intensité", o:"1 collation ou repas exact facile à digérer + aliments à éviter juste avant",
+          p:"Crée un conseiller pré-effort pragmatique qui adapte fibres, lipides et glucides au temps exact restant avant de bouger (ex. banane mûre à H-30 min vs vrai repas digeste à H-3h) pour éviter tout inconfort digestif." },
+        { n:5093, aff:93, u:"s", g:510, t:"Assiette de Récupération Post-Effort",
+          q:"Quoi manger dans l'heure qui suit une grosse sortie pour bien recharger mes muscles ?",
+          i:"durée + intensité de la séance + moment (Matin / Midi / Soir)", o:"1 idée de collation ou repas simple combinant eau, glucides et protéines accessibles",
+          p:"Crée un guide de récupération alimentaire sans compléments obligatoires : propose des assiettes simples du quotidien (œufs, fromage blanc, légumineuses, riz, banane, compote, eau bicarbonatée) adaptées à l'effort réel." },
+        { n:5094, aff:94, u:"s", g:510, t:"Calculateur d'Hydratation & Pertes en Sueur",
+          q:"Combien dois-je boire pendant et après mon entraînement quand il fait 28 °C ?",
+          i:"durée d'effort, température ambiante et intensité (ou pesée avant/après optionnelle)", o:"volume horaire conseillé pendant l'effort + volume exact de réhydratation après",
+          p:"Crée un calculateur d'hydratation sportive clair qui évite autant la déshydratation que l'excès d'eau pure sur effort long (rappel électrolytes/sel si > 1h30 par temps chaud)." },
+        { n:5095, aff:95, u:"s", g:510, t:"Recettes de Barres & Gâteaux Sport Maison",
+          q:"Comment faire 8 barres énergétiques saines et économiques en 15 minutes pour mes sorties ?",
+          i:"base souhaitée (Flocons d'avoine, Dattes/Amandes, Banane, Salé) + nombre de portions", o:"1 recette rapide avec quantités exactes, conservation et coût estimé par barre",
+          p:"Crée un recueil interactif de collations sportives maison (barres avoine-miel, energy balls, gâteau sport petit-déjeuner de course, bouchées salées trail) avec ajustement automatique des portions et mode Cuisine vocal." },
+        { n:5096, aff:96, u:"s", g:510, t:"Score de Récupération Matinal Simple",
+          q:"Aujourd'hui, j'appuie fort à l'entraînement ou je fais une séance légère ?",
+          i:"4 taps au réveil (Qualité sommeil, Courbatures, Envie de bouger, Fatigue générale)", o:"1 feu tricolore clair (Feu vert séance intense / Endurance douce / Jour de repos)",
+          p:"Crée un indicateur de fraîcheur matinal (inspiré du questionnaire Hooper utilisé dans le sport pro) 100 % local et sans capteur coûteux, qui aide à ajuster l'intensité du jour pour éviter le surentraînement." },
+        { n:5097, aff:97, u:"s", g:510, t:"Plan de Nutrition Jour de Compétition",
+          q:"Comment caler mon petit-déjeuner, ma boisson d'attente et mes ravitaillements pour un départ à 9h ?",
+          i:"heure exacte du départ + durée estimée de l'épreuve", o:"chronologie complète de la veille au soir jusqu'à l'arrivée, imprimable en 1 page",
+          p:"Crée un générateur de feuille de route nutritionnelle de course (10 km, semi, marathon, cyclosportive, tournoi sur la journée) rétro-calculée à la minute près à partir de l'heure de départ." },
+        { n:5098, aff:98, u:"s", g:510, t:"Protocole Froid / Chaud & Récupération Musculaire",
+          q:"Sur un coup, une tendinite ou des courbatures : je mets du froid ou du chaud ?",
+          i:"situation en 1 tap (Choc/Entorse récente, Courbatures, Contracture/Raideur dos, Jambes lourdes)", o:"choix clair (Froid / Chaud / Douche alternée / Repos actif) + durée sûre + quand consulter",
+          p:"Crée un mémento de récupération physique basé sur les recommandations actuelles (nuance entre choc aigu et contracture musculaire, protection de la peau contre la glace directe, repos relatif actif)." },
+        { n:5099, aff:99, u:"s", g:510, t:"Calculateur de Besoins Protéines & Énergie (Sans Régime)",
+          q:"Est-ce que je mange assez pour soutenir mes 4 séances de sport par semaine ?",
+          i:"poids, pratique dominante (Endurance / Force / Loisir) et volume hebdomadaire", o:"fourchette repère simple en portions concrètes (œufs, poisson, yaourt, lentilles, féculents)",
+          p:"Crée un repère nutritionnel sportif éducatif (orienté carburant et récupération, jamais amaigrissement extrême) traduisant les grammes théoriques en vrais aliments du quotidien facilement visualisables." },
+        { n:5100, aff:100, u:"s", g:510, t:"Hydratation & Chaleur pour les Sports d'Été",
+          q:"À partir de quelle température et humidité faut-il décaler mon entraînement ?",
+          i:"position GPS (température + humidité Open-Meteo)", o:"indice de stress thermique simple + créneau horaire le plus sûr de la journée",
+          p:"Crée un outil de prévention coup de chaleur pour sportifs d'été : calcule le ressenti thermique réel (chaleur + humidité), indique les meilleures heures matinales/soirées et rappelle les signes d'alerte à ne jamais ignorer." },
+
+        // ── Sport · groupe 11 ──
+        { n:5101, aff:101, u:"s", g:511, t:"Comprendre un Sport en 2 Minutes",
+          q:"Je regarde un match de rugby, NBA, F1, football américain ou curling : quelles sont les 5 règles de base ?",
+          i:"sport choisi en 1 tap (25+ disciplines)", o:"fiche ultra-claire en 5 règles essentielles, comment on marque et ce qu'il faut observer",
+          p:"Crée un guide du spectateur curieux 100 % local (25+ sports olympiques et populaires : rugby, basket NBA/FIBA, Formule 1, tennis, hand, foot US, cyclisme, surf, curling, judo...) qui rend n'importe quel match passionnant en 2 minutes de lecture." },
+        { n:5102, aff:102, u:"s", g:511, t:"Décodeur de Stratégie Formule 1 & Sports Mécaniques",
+          q:"C'est quoi un undercut, le DRS, les pneus tendres/durs et la fenêtre d'arrêt aux stands ?",
+          i:"terme ou situation de course en 1 tap", o:"explication visuelle simple (couleurs de pneus, drapeaux, pénalités, stratégie arrêts)",
+          p:"Crée un compagnon de Grand Prix pour suivre une course de F1/MotoGP comme un fin stratège : guide visuel des pneus, drapeaux de commissaires, tactiques undercut/overcut et calculateur simple d'écart après arrêt aux stands." },
+        { n:5103, aff:103, u:"s", g:511, t:"Décrypteur de Stats Avancées (NBA, Foot, Tennis)",
+          q:"Que signifient vraiment xG au foot, +/- et PER en NBA, ou points gagnés au retour au tennis ?",
+          i:"sport + statistique choisie", o:"définition limpide en 2 phrases + un exemple concret qui éclaire le jeu",
+          p:"Crée un lexique accessible de l'analyse sportive moderne (basket, football, tennis, cyclisme, athlétisme) traduisant les chiffres des commentateurs en compréhension concrète du jeu." },
+        { n:5104, aff:104, u:"s", g:511, t:"Pronostics & Défis Entre Amis Sans Argent",
+          q:"Comment organiser un petit concours de pronos convivial entre amis pour un grand tournoi sans pub ni paris d'argent ?",
+          i:"liste de matchs + prénoms des amis + pronos saisis en local", o:"classement convivial automatique (3 pts score exact, 1 pt bon vainqueur) partageable par texte/image",
+          p:"Crée un jeu de pronostics 100 % amical et zéro argent (sans aucune incitation aux paris sportifs) pour Coupe du Monde, Euro, Playoffs NBA, Tour de France ou Ligue 1, géré intégralement en `localStorage`." },
+        { n:5105, aff:105, u:"s", g:511, t:"Quiz & Culture Générale Sportive (Solo ou Apéro)",
+          q:"Qui connaît vraiment l'histoire du sport, des JO, du foot, du basket ou du cyclisme autour de la table ?",
+          i:"thème en 1 tap (Multi-sports, Foot, Basket/NBA, JO, Cyclisme, Surf/Glisse) + mode Solo ou Équipes", o:"quiz rythmé de 10 questions avec anecdotes étonnantes après chaque réponse",
+          p:"Crée un jeu de culture sportive convivial 100 % autonome (banque locale de 150+ questions vérifiées + génération sur mesure via Mistral BYOK) avec mode lecture vocale pour jouer à plusieurs sans se passer le téléphone." },
+        { n:5106, aff:106, u:"s", g:511, t:"Mon Agenda Personnel des Grands Matchs & Épreuves",
+          q:"Quels matchs ou courses ne veux-je surtout pas rater ce mois-ci ?",
+          i:"ses équipes, athlètes ou compétitions suivies + dates ajoutées", o:"programme personnel sobre sans spoilers + export calendrier `.ics` en 1 tap",
+          p:"Crée un agenda de supporter minimaliste 100 % local (zéro flux anxiogène, zéro spoiler de score) permettant de noter ses rendez-vous sportifs importants, gérer les décalages horaires (ex. matchs NBA de nuit) et créer des rappels `.ics`." },
+        { n:5107, aff:107, u:"s", g:511, t:"Débat Sportif : Comparer Deux Légendes ou Deux Équipes",
+          q:"Comment comparer honnêtement deux athlètes d'époques différentes (GOAT) avec des critères clairs ?",
+          i:"2 athlètes/équipes + 5 critères pondérés (Palmarès, Longévité, Pic de niveau, Impact, Fair-play)", o:"radar comparatif visuel SVG + fiche arguments prête à partager pour animer le débat",
+          p:"Crée un outil ludique de comparaison sportive (graphique radar SVG clair) permettant d'évaluer deux légendes ou équipes selon ses propres critères pondérés, avec mise en perspective historique via Mistral BYOK en option." },
+        { n:5108, aff:108, u:"s", g:511, t:"Convertisseur d'Horaires de Matchs (US / Europe / Asie)",
+          q:"Un match NBA à 7:30 PM ET ou un GP à Suzuka à 14h locale, c'est exactement quelle heure chez moi ?",
+          i:"fuseau du match (ET, PT, UK, Japon, Australie) + heure annoncée", o:"heure française exacte (date incluse si après minuit !) + lien `.ics`",
+          p:"Crée un convertisseur ultra-rapide pensé pour les fans de sports internationaux (NBA, F1, Grand Chelem tennis, UFC/Boxe, JO) qui évite les pièges du passage de minuit et des changements d'heure décalés entre Europe et États-Unis." },
+        { n:5109, aff:109, u:"s", g:511, t:"Carnet de Mes Matchs Vus au Stade",
+          q:"Quels matchs, stades, concerts-stades ou étapes du Tour j'ai vécus en vrai dans ma vie ?",
+          i:"date, lieu/stade, affiche, score, avec qui j'y étais + 1 photo souvenir", o:"passeport de supporter privé avec compteur de stades visités et bilan de tes équipes vues en vrai",
+          p:"Crée un journal souvenir de spectateur (groundhopping doux) 100 % local : recense ses matchs et événements sportifs vécus sur place, calcule son ratio victoires/défaites « porte-bonheur » et exporte un bel album souvenir." },
+        { n:5110, aff:110, u:"s", g:511, t:"Les Gestes d'Arbitres Expliqués en Images",
+          q:"Pourquoi l'arbitre vient-il de croiser les bras ou de faire ce signe en rugby, basket ou volley ?",
+          i:"sport en 1 tap + galerie de gestes illustrés", o:"signification officielle immédiate de chaque signal d'arbitrage",
+          p:"Crée un imagier interactif des principaux signaux d'arbitrage (basket, rugby, football, volley, handball) avec pictogrammes clairs, nom de la faute et conséquence sur le jeu (lancer franc, mêlée, pénalité, coup franc)." },
+
+        // ── Sport · groupe 12 ──
+        { n:5111, aff:111, u:"s", g:512, t:"Tableau de Score Universel Plein Écran",
+          q:"Comment afficher un score géant visible de tout le terrain pour n'importe quel sport ?",
+          i:"noms et couleurs des 2 équipes + 1 tap pour +1 (ou glisser pour -1)", o:"scoreboard géant paysage/portrait à contraste maximal avec chrono intégré optionnel",
+          p:"Crée un tableau d'affichage sportif universel en plein écran (contraste AAA, mode paysage automatique, empêchement de mise en veille `Wake Lock`), gérant score, manches/sets, fautes d'équipe et chronomètre." },
+        { n:5112, aff:112, u:"s", g:512, t:"Chronomètre Multi-Tours & Intermédiaires (Laps)",
+          q:"Comment chronométrer précisément plusieurs coureurs ou mes tours de piste au dixième ?",
+          i:"1 gros bouton Départ/Tour/Stop (zéro latence)", o:"temps au tour, meilleur tour surligné, moyenne et export CSV/texte immédiat",
+          p:"Crée un chronomètre de précision de bord de piste (`performance.now()`) avec boutons géants impossibles à rater même en mouvement, comparaison instantanée de chaque tour par rapport au précédent et mode multi-chronos simultanés (jusqu'à 4 coureurs)." },
+        { n:5113, aff:113, u:"s", g:512, t:"Convertisseur d'Unités Sportives Universel",
+          q:"Combien font 135 livres en kilos, un mile en km, un 6:30/mile en min/km ou 18 nœuds en km/h ?",
+          i:"valeur + catégorie en 1 tap (Poids kg/lb, Distance km/mi, Allure, Vent, Température, Pression bar/PSI)", o:"conversion instantanée bidirectionnelle avec repères concrets",
+          p:"Crée un convertisseur 100 % dédié aux sportifs (musculation US lb ↔ kg, course miles ↔ km et min/mi ↔ min/km, nautisme nœuds ↔ km/h, vélo bar ↔ PSI, altitude pieds ↔ mètres) ultra-rapide sur un seul écran." },
+        { n:5114, aff:114, u:"s", g:512, t:"Buzzer Sonore de Jeu & Relais (2 à 4 Joueurs)",
+          q:"Comment transformer la tablette ou le téléphone en buzzer de défi sportif ou quiz entre amis ?",
+          i:"2 à 4 zones tactiles colorées géantes aux coins de l'écran", o:"détection du premier appui à la milliseconde + son distinct par joueur + score rapide",
+          p:"Crée un buzzer multi-joueurs plein écran sans latence (Web Audio API) utilisable sur une table ou en atelier sportif ludique, avec verrouillage immédiat du premier joueur qui déclenche et remise à zéro en 1 tap." },
+        { n:5115, aff:115, u:"s", g:512, t:"Mon Calendrier d'Activité « Zéro Pression » (Vue Annuelle)",
+          q:"Est-ce que j'ai bougé régulièrement cette année, tous sports confondus ?",
+          i:"1 tap après n'importe quelle activité (Marche, Vélo, Nage, Pétanque, Foot, Yoga, Jardiner)", o:"belle mosaïque annuelle des jours actifs + variété de mes pratiques en local",
+          p:"Crée un journal annuel de mouvement 100 % privé qui valorise toute activité physique (pas seulement le chrono) sur une grille annuelle colorée et apaisante, exportable en image bilan en fin d'année." },
+        { n:5116, aff:116, u:"s", g:512, t:"Calculateur de Temps de Départ pour Relais & Handicaps",
+          q:"Comment lancer une course amicale où tout le monde a sa chance grâce à un départ décalé ?",
+          i:"prénoms + vitesse habituelle de chaque participant + distance commune", o:"ordre et décalages exacts de départ + compte à rebours automatisé qui appelle chaque coureur",
+          p:"Crée un starter de « course à handicap » (où le moins rapide part en premier et tout le monde arrive théoriquement en même temps !) avec annonces vocales automatiques du départ de chaque participant." },
+        { n:5117, aff:117, u:"s", g:512, t:"Testeur de Temps de Réaction (Départ / Réflexes)",
+          q:"Quels sont mes réflexes aujourd'hui façon feux de départ F1 ou athlétisme ?",
+          i:"5 départs visuels/sonores avec délai aléatoire", o:"temps de réaction moyen en millisecondes + détection des faux départs + record local",
+          p:"Crée un petit atelier de réflexes (feux rouges F1 qui s'éteignent ou signal sonore athlétisme) mesuré avec `performance.now()`, fun seul ou entre amis, avec mode daltonien/sonore accessible." },
+        { n:5118, aff:118, u:"s", g:512, t:"Générateur d'Objectif Sportif Réaliste (Méthode Petits Pas)",
+          q:"Comment transformer une grande envie floue (\"me remettre en forme\") en objectif tenable sur 6 semaines ?",
+          i:"envie choisie + temps réellement libre par semaine", o:"1 contrat personnel réaliste en 6 paliers hebdomadaires imprimable ou suivi en local",
+          p:"Crée un calibrateur d'objectif sportif anti-abandon : ramène toute ambition à ce qui tient vraiment dans la vie quotidienne, découpe en 6 petites étapes cochables et permet d'ajuster sans culpabilité en cas d'imprévu. Mistral BYOK + trames locales." },
+        { n:5119, aff:119, u:"s", g:512, t:"Carte des Équipements Sportifs Gratuits autour de Moi",
+          q:"Où trouver un terrain de basket, un boulodrome, une barre de traction ou une table de ping-pong gratuite près d'ici ?",
+          i:"position GPS + équipement en 1 tap (Basket, Foot, Pétanque, Street Workout, Ping-Pong, Piste)", o:"liste et repères des lieux publics gratuits proches (OpenStreetMap Overpass) + bouton Itinéraire",
+          p:"Crée un localisateur d'équipements sportifs en libre accès basé sur OpenStreetMap (terrains de pétanque/boulodromes, city-stades, paniers de basket, tables de tennis de table, parcs de street workout) avec carnet local de ses spots préférés." },
+        { n:5120, aff:120, u:"s", g:512, t:"Récapitulatif de Ma Saison Sportive (Affiche Souvenir)",
+          q:"Comment garder une belle trace de mes sorties, matchs et souvenirs sportifs de l'année ?",
+          i:"quelques chiffres clés (sorties, sports pratiqués, meilleur souvenir, photo optionnelle)", o:"affiche rétrospective annuelle personnalisée prête à imprimer ou partager (zéro filigrane)",
+          p:"Crée un générateur d'affiche souvenir de saison sportive 100 % local (Canvas / impression A4) : met en page élégamment ses chiffres marquants, ses disciplines, son coup de cœur de l'année et une photo dans la palette claire/sombre d'Alphabette." },
       ];
 
       GROUPES.forEach((g) => { g.u = g.u || "d"; g.aff = g.aff || g.id; });
@@ -2924,7 +3448,7 @@
       let actif = "d";
       const sautsEl = document.getElementById("sauts");
       const groupesEl = document.getElementById("groupes");
-      const UNIV = ["d", "q", "i", "b", "r"];
+      const UNIV = ["d", "q", "i", "b", "r", "s"];
 
       for (const g of GROUPES) {
         const section = document.createElement("section");
@@ -2982,7 +3506,7 @@
           a.setAttribute("aria-label", "Famille " + g.aff + " : " + g.titre);
           sautsEl.appendChild(a);
         }
-        if (majHash) history.replaceState(null, "", u === "q" ? "#quotidien" : u === "i" ? "#informatique" : u === "b" ? "#bien-etre" : u === "r" ? "#bricolage" : "#devinent");
+        if (majHash) history.replaceState(null, "", u === "q" ? "#quotidien" : u === "i" ? "#informatique" : u === "b" ? "#bien-etre" : u === "r" ? "#bricolage" : u === "s" ? "#sport" : "#devinent");
       }
       for (const k of UNIV) {
         const t = document.getElementById("onglet-" + k);
@@ -3035,7 +3559,7 @@
       (function () {
         const h = location.hash.replace("#", "");
         const m = /^g(\d+)$/.exec(h);
-        const u = h === "quotidien" ? "q" : h === "informatique" ? "i" : h === "bien-etre" ? "b" : h === "bricolage" ? "r" : m ? (GROUPES.find((g) => g.id === Number(m[1])) || { u: "d" }).u : "d";
+        const u = h === "quotidien" ? "q" : h === "informatique" ? "i" : h === "bien-etre" ? "b" : h === "bricolage" ? "r" : h === "sport" ? "s" : m ? (GROUPES.find((g) => g.id === Number(m[1])) || { u: "d" }).u : "d";
         ouvrirOnglet(u, false);
         if (m) { const el = document.getElementById(h); if (el) setTimeout(() => el.scrollIntoView(), 50); }
       })();

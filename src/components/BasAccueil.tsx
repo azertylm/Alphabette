@@ -127,7 +127,7 @@ export const BasAccueil: React.FC<BasAccueilProps> = ({ gratuites }) => {
           <a href="mailto:contact@alphabette.fr">contact@alphabette.fr</a>
         </p>
         <p>
-          <a href="/50-idees-logiciels-decouverte.html">600 idées d'applications</a>
+          <a href="/50-idees-logiciels-decouverte.html">720 idées d'applications</a>
         </p>
         {/* Pages de la vitrine (elles n'existent que sur alphabette.fr) */}
         <p>
