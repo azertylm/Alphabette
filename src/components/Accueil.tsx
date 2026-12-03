@@ -184,16 +184,6 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
 
   return (
     <div className="accueil">
-      {!MODE_LABO && (
-        <a className="atelier-une atelier-une--bandeau" href="https://alphabette.eu/50-idees-logiciels-decouverte.html">
-          <span className="atelier-une__icone" aria-hidden="true">💡</span>
-          <span className="atelier-une__texte">
-            <strong>Atelier d'idées : 120 logiciels qui devinent</strong>
-            <span>À découvrir sur alphabette.eu</span>
-          </span>
-          <span className="atelier-une__fleche" aria-hidden="true">→</span>
-        </a>
-      )}
       <section className="accueil__haut pop-halo">
         {/* La Météo du Labo vit désormais dans la double barre (pastille, @alphabette/shell) : plus de bandeau séparé ici. */}
         {MODE_LABO ? (
@@ -214,8 +204,8 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
             <a className="atelier-une" href="/50-idees-logiciels-decouverte.html">
               <span className="atelier-une__icone" aria-hidden="true">💡</span>
               <span className="atelier-une__texte">
-                <strong>Atelier d'idées : 120 logiciels qui devinent</strong>
-                <span>Cliquez sur les idées qui vous parlent, le prompt de votre projet se construit tout seul.</span>
+                <strong>Atelier d'idées · 240 applis</strong>
+                <span>120 qui devinent · 120 au quotidien</span>
               </span>
               <span className="atelier-une__fleche" aria-hidden="true">→</span>
             </a>
@@ -279,6 +269,17 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
               Tout afficher
             </button>
           </EcranVide>
+        )}
+
+        {!MODE_LABO && !recherche.trim() && (
+          <a className="atelier-une atelier-une--fr" href="https://alphabette.eu/50-idees-logiciels-decouverte.html">
+            <span className="atelier-une__icone" aria-hidden="true">💡</span>
+            <span className="atelier-une__texte">
+              <strong>Atelier d'idées · 240 applis</strong>
+              <span>À explorer sur alphabette.eu</span>
+            </span>
+            <span className="atelier-une__fleche" aria-hidden="true">→</span>
+          </a>
         )}
 
         <div className={MODE_LABO ? 'accueil__tuiles accueil__tuiles--labo' : 'accueil__tuiles'}>

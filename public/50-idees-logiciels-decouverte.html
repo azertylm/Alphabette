@@ -3,26 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>120 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
-    <meta name="description" content="120 idées de logiciels qui devinent au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
+    <title>240 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
+    <meta name="description" content="240 idées d'applications utiles : 120 qui devinent, 120 qui aident au quotidien au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
     <link rel="canonical" href="https://alphabette.fr/50-idees-logiciels-decouverte.html" />
     <style>
       :root {
-        --nuit: #f4e8cf;      /* fond parchemin */
-        --nuit2: #efe0c2;     /* carte */
-        --nuit3: #f9f1df;     /* carte d'idée */
-        --carte-survol: #f2e6cb;
-        --carte-sel: #ecd9b4;
-        --puce: #efe0c2;
+        --nuit: #fbf6ea;      /* fond parchemin */
+        --nuit2: #f6eedb;     /* carte */
+        --nuit3: #fffdf8;     /* carte d'idée */
+        --carte-survol: #fdf3dd;
+        --carte-sel: #f8ebcb;
+        --puce: #f6eedb;
         --or: #b08d3c;        /* laiton : décor seulement */
         --sang: #7a2e22;      /* texte, liens et boutons : sanguine */
         --sur-sang: #fff8ea;
         --texte: #2c1a0e;
         --gris: #4a2e1b;
-        --bord: #9c7b55;
+        --bord: #d2bc97;
         --bord-fort: #7d6240;
-        --barre-fond: rgba(244, 232, 207, .95);
-        --halo: rgba(176, 141, 60, .16);
+        --barre-fond: rgba(251, 246, 234, .96);
+        --halo: rgba(176, 141, 60, .10);
         --ok: #166534;
       }
       html[data-ab-theme="nuit"] {
@@ -53,6 +53,21 @@
       .marque span { color: var(--sang); font-size: 1.1rem; }
       h1 { font-size: clamp(1.6rem, 4vw, 2.15rem); margin: 0 0 .5rem; line-height: 1.25; }
       h1 em { color: var(--sang); font-style: normal; }
+      [hidden] { display: none !important; }
+      .sous-u { margin: -.4rem 0 1rem; font-weight: 800; color: var(--sang); font-size: 1.05rem; }
+      .onglets { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 0 0 1.4rem; }
+      .onglet {
+        font: inherit; text-align: left; cursor: pointer; min-height: 64px; padding: .7rem .9rem;
+        display: flex; flex-direction: column; gap: .2rem; border-radius: 14px;
+        background: var(--nuit3); color: var(--texte); border: 2px solid var(--bord);
+      }
+      .onglet:hover { border-color: var(--sang); }
+      .onglet:focus-visible { outline: 3px solid var(--sang); outline-offset: 2px; }
+      .onglet[aria-selected="true"] { background: var(--sang); border-color: var(--sang); color: var(--sur-sang); }
+      .onglet-nom { font-weight: 800; font-size: .98rem; line-height: 1.25; }
+      .onglet-meta { font-size: .78rem; font-weight: 600; }
+      .onglet-meta b { font-weight: 800; }
+      @media (max-width: 520px) { .onglets { gap: .4rem; } .onglet { padding: .6rem .6rem; } .onglet-nom { font-size: .88rem; } .onglet-meta { font-size: .72rem; } }
       .sous { color: var(--gris); margin: 0 0 1.4rem; max-width: 62ch; }
       .principe {
         display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -172,27 +187,46 @@
     </style>
   </head>
   <body>
-    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="120 idées" data-accent="#7a2e22"></script>
+    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="240 idées" data-accent="#7a2e22"></script>
     <div class="page">
       <div class="marque"><span>◉</span> ALPHABETTE · atelier d'idées</div>
-      <h1>120 logiciels qui <em>devinent</em> au lieu de demander</h1>
+      <h1>240 idées d'applications <em>utiles</em></h1>
+      <p class="sous-u">120 qui devinent · 120 qui aident au quotidien</p>
       <p class="sous">
-        Personne n'a envie d'expliquer ce qu'il aime, ni d'aller chercher l'information. Chaque carte est une
-        question : cliquez sur celles qui vous parlent. Le prompt de projet se construit tout seul, en bas.
+        Chaque carte est une question : cliquez sur celles qui vous parlent. Vous pouvez changer d'onglet sans perdre
+        votre sélection, et mélanger les deux univers. Le prompt de projet se construit tout seul, en bas.
       </p>
 
-      <div class="principe">
+      <div class="onglets" role="tablist" aria-label="Choisir l'univers d'idées">
+        <button type="button" class="onglet" role="tab" id="onglet-d" aria-controls="panneau" aria-selected="true">
+          <span class="onglet-nom">Les applications qui devinent</span>
+          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-d"></b></span>
+        </button>
+        <button type="button" class="onglet" role="tab" id="onglet-q" aria-controls="panneau" aria-selected="false" tabindex="-1">
+          <span class="onglet-nom">Les applications qui aident dans le quotidien</span>
+          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-q"></b></span>
+        </button>
+      </div>
+
+      <div id="panneau" role="tabpanel" aria-labelledby="onglet-d">
+      <div class="principe" id="intro-d">
         <div><strong>Zéro saisie</strong> Photo, voix, un tap, un swipe. Jamais un formulaire.</div>
         <div><strong>Une seule réponse</strong> L'app tranche. Pas de liste de 40 résultats.</div>
         <div><strong>Le goût révélé</strong> Elle dit à l'utilisateur ce qu'il aime avant qu'il le sache.</div>
+      </div>
+      <div class="principe" id="intro-q" hidden>
+        <div><strong>Utile tout de suite</strong> Un geste du quotidien, une réponse claire et pratique.</div>
+        <div><strong>Chez vous, sans compte</strong> Les données restent sur l'appareil, sans cloud imposé.</div>
+        <div><strong>Sans pression</strong> Zéro pub, zéro score, zéro culpabilité.</div>
       </div>
 
       <nav class="sauts" id="sauts" aria-label="Aller directement à une famille d'idées"></nav>
 
       <div id="groupes"></div>
+      </div>
 
       <p class="rien">
-        120 idées, 12 familles. Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
+        <span id="resume">120 idées, 12 familles.</span> Sélectionnez-en une (ou plusieurs, des deux univers) puis <b>Construire le prompt</b>.<br />
         Aperçu de la base commune : <a href="http://localhost:3000/base">localhost:3000/base</a>
       </p>
     </div>
@@ -276,6 +310,18 @@
           titre: "Animaux, voisins & petits coups de main",
           desc: "Prendre soin de ses bêtes, de son immeuble et de ses proches sans y passer des heures.",
         },
+        { id: 101, aff: 1, u: "q", titre: "Animaux domestiques & compagnons", desc: "Prendre soin de son chien, chat, oiseau ou aquarium chaque jour sans oublier l'essentiel." },
+        { id: 102, aff: 2, u: "q", titre: "Jardinage, balcon & potager", desc: "Semer au bon moment, associer les bonnes plantes et récolter même sur un petit balcon." },
+        { id: 103, aff: 3, u: "q", titre: "Reconnaissance nature (animaux, végétaux, poissons, ciel)", desc: "Identifier en un geste ce que l'on croise dans la forêt, au jardin, dans l'eau ou dans le ciel." },
+        { id: 104, aff: 4, u: "q", titre: "Balades en nature, randonnée & plein air", desc: "Profiter de la nature en sécurité, à son rythme, même sans réseau mobile." },
+        { id: 105, aff: 5, u: "q", titre: "Lecture, livres & bibliothèques", desc: "Lire plus sereinement, se souvenir de ses livres et partager ses coups de cœur." },
+        { id: 106, aff: 6, u: "q", titre: "Relations humaines, amitié & vie de quartier", desc: "Créer du lien réel autour de soi, entretenir ses amitiés et s'entraider simplement." },
+        { id: 107, aff: 7, u: "q", titre: "Cuisine, anti-gaspi & courses malignes", desc: "Manger mieux, dépenser moins et ne plus jamais jeter le fond du frigo." },
+        { id: 108, aff: 8, u: "q", titre: "Budget, abonnements & économies", desc: "Reprendre le contrôle de son argent en privé, sans connecter sa banque à un tiers." },
+        { id: 109, aff: 9, u: "q", titre: "Maison, bricolage & réparation", desc: "Entretenir son logement, réussir ses petits travaux et faire durer ses objets." },
+        { id: 110, aff: 10, u: "q", titre: "Santé douce, seniors & autonomie", desc: "Des repères clairs, lisibles et rassurants pour soi ou ses parents, sans traçage." },
+        { id: 111, aff: 11, u: "q", titre: "Concentration, études & habitudes calmes", desc: "Travailler, réviser ou lâcher son écran avec douceur, sans pression ni culpabilité." },
+        { id: 112, aff: 12, u: "q", titre: "Mobilité, voiture & vie pratique", desc: "Gagner du temps sur la route, dans les transports et dans les imprévus du quotidien." },
       ];
 
       const IDEES = [
@@ -782,30 +828,534 @@
           q:"Comment remercier quelqu'un qui nous a rendu un vrai service ?",
           i:"15 secondes racontant le service rendu à la voix", o:"1 message sincère + 1 petite attention concrète adaptée",
           p:"Crée une app qui transforme un petit récit vocal en un remerciement touchant (sans lourdeur) accompagné d'une idée de petite attention concrète et proportionnée (café, plante, petit mot, spécialité locale). Écran 1 : micro. Écran 2 : message prêt à envoyer + idée d'attention. Mistral + repli local." },
+
+        // ── Quotidien · groupe 1 ──
+        { n:1001, aff:1, u:"q", g:101, t:"Carnet Santé Animal",
+          q:"Où en sont les vaccins, le vermifuge et le poids de mon animal ?",
+          i:"nom, espèce, dates de soins (ou photo du carnet)", o:"carnet local clair + prochain rappel et fiche d'urgence vétérinaire",
+          p:"Crée un carnet de santé animal 100 % local (`localStorage`) pour chien, chat ou NAC : suivi vaccins, antiparasitaires, poids, traitements et numéro du vétérinaire de garde. Photo du carnet lue par Mistral Vision (ou saisie simple en repli local). Bouton d'action : exporter/imprimer la fiche d'urgence à confier au pet-sitter." },
+        { n:1002, aff:2, u:"q", g:101, t:"Toxique ou Sans Danger ? (Chien & Chat)",
+          q:"Mon chien ou mon chat peut-il manger cet aliment ou approcher cette plante ?",
+          i:"1 photo d'aliment/plante ou 1 mot dicté à la voix", o:"verdict feu tricolore immédiat (Sûr / Attention / Danger) + geste réflexe",
+          p:"Crée un vérificateur instantané de toxicité pour chiens et chats (aliments, plantes d'intérieur/jardin, produits ménagers). Base locale embarquée fiable (chocolat, raisin, lys, oignon, xylitol...) enrichie par Mistral Vision sur photo. Affichage géant WCAG AAA + bouton appel centre antipoison vétérinaire." },
+        { n:1003, aff:3, u:"q", g:101, t:"Budget & Soins de mon Compagnon",
+          q:"Combien me coûte vraiment mon animal par mois et comment anticiper ?",
+          i:"photo de ticket (croquettes, véto) ou ajout rapide en 1 tap", o:"tableau clair mensuel + réserve vétérinaire conseillée",
+          p:"Crée un gestionnaire de budget dédié aux animaux (alimentation, vétérinaire, accessoires, garde) inspiré des meilleurs trackers animaliers, 100 % privé en local, avec lecture de tickets par Mistral Vision + saisie rapide sans compte, et export CSV/imprimable." },
+        { n:1004, aff:4, u:"q", g:101, t:"Parcs Canins & Points d'Eau",
+          q:"Où promener mon chien en sécurité avec de l'ombre et de l'eau ?",
+          i:"position GPS + filtre 1 tap (Libre / Ombre / Eau)", o:"carte locale des spots dog-friendly + alerte chaleur bitume",
+          p:"Crée une carte de balades canines utilisant OpenStreetMap/Overpass et la météo locale pour repérer parcs autorisés, points d'eau potable et coins ombragés, avec alerte automatique si l'asphalte brûle les coussinets (> 25 °C) et carnet local de ses spots favoris." },
+        { n:1005, aff:5, u:"q", g:101, t:"Mon Aquarium Équilibré",
+          q:"Mes poissons sont-ils compatibles et quand changer l'eau ?",
+          i:"volume du bac + photo de bandelette de test ou espèces présentes", o:"diagnostic d'eau + compatibilité poissons + planning d'entretien simple",
+          p:"Crée un assistant d'aquariophilie accessible : vérifie la compatibilité entre espèces (eau douce/eau de mer, température, pH, volume), aide à lire une bandelette de test sur photo (Mistral Vision + guide couleurs local) et génère un calendrier calme de changements d'eau." },
+        { n:1006, aff:6, u:"q", g:101, t:"Garde d'Animal entre Voisins",
+          q:"Comment confier mon chat ou mon chien sereinement pendant un week-end ?",
+          i:"habitudes dictées en 30s + photo de la gamelle/laisse", o:"fiche de garde complète prête à imprimer ou envoyer + check-list quotidienne",
+          p:"Crée un générateur de fiche de garde claire pour pet-sitter ou voisin : doses exactes de nourriture, horaires de sortie, cachettes habituelles, allergies, contact vétérinaire et check-list matin/soir à cocher. Export imprimable A4 et partage lien/texte sans compte." },
+        { n:1007, aff:7, u:"q", g:101, t:"Éducation Canine Douce",
+          q:"Comment apprendre le rappel ou la marche en laisse en 5 minutes par jour ?",
+          i:"âge du chien + 1 objectif en 1 tap", o:"séance guidée de 5 minutes en méthode positive + clicker sonore intégré",
+          p:"Crée un coach d'éducation canine bienveillante : séances courtes de 5 minutes pas à pas (rappel, calme, laisse, propreté), clicker audio Web Audio API intégré, et suivi de progression locale sans jargon. Mistral adapte l'exercice si le chien bloque + bibliothèque locale complète." },
+        { n:1008, aff:8, u:"q", g:101, t:"Décrypteur de Croquettes & Pâtées",
+          q:"Ce paquet de croquettes est-il vraiment adapté à mon animal ?",
+          i:"1 photo de la composition analytique au dos du paquet", o:"taux de glucides calculé + qualité des protéines + ration journalière estimée",
+          p:"Crée un analyseur d'étiquettes pour animaux qui calcule automatiquement le taux de glucides cachés (100 - protéines - graisses - cendres - fibres - humidité), évalue la clarté des ingrédients et donne la ration conseillée selon le poids. Mistral Vision + calculateur local exact." },
+        { n:1009, aff:9, u:"q", g:101, t:"Kit Vacances avec mon Animal",
+          q:"Qu'est-ce qu'il faut absolument prévoir avant de partir avec lui ?",
+          i:"destination + mode de transport + durée", o:"check-list réglementaire (passeport, puce, laisse) + trousse premiers secours",
+          p:"Crée un préparateur de voyage avec animal (voiture, train, avion, étranger) : règles de transport et papiers obligatoires selon la destination, check-list visuelle à cocher et mini-trousse de secours animale. Mistral + base réglementaire locale." },
+        { n:1010, aff:10, u:"q", g:101, t:"Accompagner son Animal Senior",
+          q:"Comment adapter la maison et suivre le confort de mon vieux compagnon ?",
+          i:"espèce + âge + observations quotidiennes en 1 tap", o:"journal de confort pour le vétérinaire + 3 aménagements simples",
+          p:"Crée un journal de suivi doux pour animaux âgés (appétit, mobilité, sommeil, boisson) permettant de repérer les changements progressifs et d'imprimer un résumé synthétique pour le vétérinaire, accompagné d'astuces d'aménagement confort. 100 % local + conseils Mistral." },
+
+        // ── Quotidien · groupe 2 ──
+        { n:1011, aff:11, u:"q", g:102, t:"Mon Potager par Commune",
+          q:"Qu'est-ce que je sème, plante ou récolte cette semaine exactement chez moi ?",
+          i:"ville ou position GPS + espace (Balcon / Carré / Jardin)", o:"calendrier de la semaine recalé sur le climat local + plan simple",
+          p:"Crée un assistant potager géolocalisé (inspiré des calendriers par commune) : croise la zone climatique et le mois courant pour afficher les 3 actions prioritaires de la semaine (semer, repiquer, récolter) et un plan visuel interactif de son potager en grille sauvegardé en local." },
+        { n:1012, aff:12, u:"q", g:102, t:"Alerte Gel, Mildiou & Canicule Jardin",
+          q:"Mes tomates ou mes semis risquent-ils quelque chose cette semaine ?",
+          i:"position GPS + liste de ses plantes en 1 tap", o:"bulletin de vigilance météo jardin + geste préventif naturel",
+          p:"Crée un tableau de vigilance météo pour jardiniers branché sur Open-Meteo (sans clé) : détecte gelées tardives, forte humidité propice au mildiou ou coups de chaud, et indique le geste naturel exact (voile d'hivernage, paillage, arrosage matin). Repli local saisonnier + Mistral." },
+        { n:1013, aff:13, u:"q", g:102, t:"Les Bonnes Associations de Plantes",
+          q:"Est-ce que je peux planter mes tomates à côté des haricots ou du basilic ?",
+          i:"2 plantes choisies en 2 taps", o:"verdict Amies / Neutres / À éloigner + pourquoi en 1 phrase",
+          p:"Crée un guide de compagnonnage du potager ultra-rapide avec matrice complète embarquée en local (plus de 60 légumes, fleurs et aromatiques) : sélection de 2 plantes ou d'une plante centrale pour voir ses meilleures voisines (repousse-ravageurs, pollinisateurs) et celles à éviter." },
+        { n:1014, aff:14, u:"q", g:102, t:"Calendrier de Taille & Bouturage",
+          q:"Est-ce le bon mois pour tailler ce rosier, cet olivier ou cet arbre fruitier ?",
+          i:"1 photo de l'arbuste/arbre ou nom choisi", o:"feu vert/rouge du mois + schéma simple de coupe en 3 points",
+          p:"Crée un guide de taille et bouturage saisonnier : indique immédiatement si c'est la bonne période (ou quel mois attendre), où couper exactement (œil extérieur, bois mort) et comment réussir une bouture à partir des branches coupées. Base locale + Mistral Vision." },
+        { n:1015, aff:15, u:"q", g:102, t:"Carnet d'Arrosage Intelligent",
+          q:"Quelles plantes dois-je arroser aujourd'hui compte tenu de la pluie ?",
+          i:"mes plantes enregistrées + météo locale", o:"liste courte du jour « À arroser / Pas besoin » en 1 écran",
+          p:"Crée un agenda d'arrosage local pour plantes d'intérieur et d'extérieur qui ajuste automatiquement les fréquences selon la saison et les précipitations locales (Open-Meteo), avec validation en 1 tap par plante et rappel visuel sans notifications envahissantes." },
+        { n:1016, aff:16, u:"q", g:102, t:"SOS Compost Facile",
+          q:"Pourquoi mon compost sent mauvais, reste sec ou attire les moucherons ?",
+          i:"1 photo du compost ou 1 tap sur le symptôme", o:"diagnostic équilibrage carbone/azote + action immédiate + guide oui/non",
+          p:"Crée un compagnon de compostage (jardin ou lombricomposteur d'appartement) : vérificateur instantané « Puis-je mettre ça au compost ? » + dépanneur par symptôme/photo pour rééquilibrer matières vertes et brunes. 100 % autonome en local + Mistral Vision." },
+        { n:1017, aff:17, u:"q", g:102, t:"Inventaire de mes Graines",
+          q:"Quelles graines ai-je déjà et sont-elles encore bonnes à semer ?",
+          i:"photo du sachet de graines (ou ajout rapide)", o:"boîte à graines virtuelle triée par mois de semis + durée germinative",
+          p:"Crée un gestionnaire de graines pour éviter de racheter en double : scan photo du sachet (Mistral Vision ou saisie rapide), calcul automatique de la durée de faculté germinative par espèce, et vue « À semer ce mois-ci » filtrée sur son propre stock local." },
+        { n:1018, aff:18, u:"q", g:102, t:"Jardiner avec la Lune (Simple)",
+          q:"Aujourd'hui c'est jour feuilles, racines, fleurs ou fruits ?",
+          i:"ouverture directe (date du jour automatique)", o:"phase lunaire calculée + travaux conseillés et à reporter",
+          p:"Crée un calendrier lunaire de jardinage 100 % autonome (calcul astronomique local sans serveur ni pub) affichant clairement la phase du jour, lune montante/descendante, type de jour (feuilles, racines, fleurs, fruits) et les gestes adaptés au mois courant." },
+        { n:1019, aff:19, u:"q", g:102, t:"Mon Balcon Comestible",
+          q:"Que faire pousser sur un balcon au nord, en plein soleil ou très venteux ?",
+          i:"orientation en 1 tap + surface approximative", o:"plan de 4 bacs faciles (aromatiques + légumes) + profondeur de pot exacte",
+          p:"Crée un configurateur de balcon/terrasse comestible : selon l'ensoleillement (Nord, Est, Sud, Ouest) et le vent, propose une sélection infaillible de plantes adaptées avec taille de pot minimale, terreau conseillé et calendrier d'entretien. Mistral + base locale complète." },
+        { n:1020, aff:20, u:"q", g:102, t:"Troc de Graines & Boutures du Quartier",
+          q:"Comment partager mes surplus de courgettes ou boutures avec mes voisins ?",
+          i:"photo de la plante/récolte + quantité", o:"fiche d'échange illustrée (conseils de culture inclus) + affichette imprimable",
+          p:"Crée un outil de partage local entre jardiniers : génère une belle étiquette/affiche d'échange ou de don pour ses surplus de plants, boutures ou récoltes, avec mini-mode d'emploi de culture auto-généré et QR/coordonnées optionnelles. Imprimable ou partageable en image." },
+
+        // ── Quotidien · groupe 3 ──
+        { n:1021, aff:21, u:"q", g:103, t:"Reconnaître un Poisson",
+          q:"Quel est ce poisson vu en snorkeling, à la pêche, sur l'étal ou en aquarium ?",
+          i:"1 photo (ou 3 critères visuels : milieu, couleurs, forme)", o:"nom commun et latin + milieu, taille légale/statut protégé + anecdote",
+          p:"Crée un identificateur de poissons (mer Méditerranée/Atlantique, rivière, aquarium) par photo (Mistral Vision) doublé d'une clé de détermination visuelle hors-ligne (milieu, silhouette, rayures/couleurs). Indique si l'espèce est protégée, venimeuse (ex. vive, rascasse) ou commune." },
+        { n:1022, aff:22, u:"q", g:103, t:"Reconnaître un Oiseau (Chant & Photo)",
+          q:"Quel oiseau chante dans cet arbre ou se pose sur mon rebord de fenêtre ?",
+          i:"1 photo ou 10 secondes d'écoute / description rapide", o:"espèce identifiée + fiche habitat, migration et carnet d'observations local",
+          p:"Crée un guide ornithologique de poche (inspiré BirdNet/guides de terrain) combinant reconnaissance photo (Mistral Vision), clé visuelle hors-ligne (taille, bec, couleurs, lieu) et carnet personnel d'observations géolocalisées sauvegardé en local." },
+        { n:1023, aff:23, u:"q", g:103, t:"Reconnaître un Arbre (Clé de Forêt)",
+          q:"Quel est cet arbre devant moi, même sans réseau en pleine forêt ?",
+          i:"1 photo de feuille/écorce/fruit ou 3 clics de clé visuelle hors-ligne", o:"nom de l'arbre + longévité, usage du bois et 1 secret botanique",
+          p:"Crée un guide d'identification d'arbres inspiré des clés forestières ONF : fonctionne 100 % hors-ligne par clé visuelle illustrée (feuille simple/composée, bord denté/lisse, aiguilles, écorce) ET par photo via Mistral Vision, avec fiche accessible grand format et lecture audio." },
+        { n:1024, aff:24, u:"q", g:103, t:"Reconnaître une Plante Sauvage & Fleur",
+          q:"Quelle est cette fleur au bord du chemin et est-elle protégée ou comestible ?",
+          i:"1 photo de la fleur ou feuille", o:"nom précis + statut (protégée, invasive, mellifère, toxique) + précautions",
+          p:"Crée un herbier numérique de terrain (dans l'esprit Pl@ntNet souverain) : identifie fleurs et plantes sauvages sur photo (Mistral Vision + clé couleurs/pétales locale), affiche un bandeau clair de vigilance (espèce protégée à ne pas cueillir / plante toxique) et conserve son herbier personnel en local." },
+        { n:1025, aff:25, u:"q", g:103, t:"Reconnaître un Insecte ou Papillon",
+          q:"Cet insecte dans mon jardin est-il un précieux pollinisateur ou un nuisible ?",
+          i:"1 photo macro (ou forme/couleurs en 2 taps)", o:"nom + rôle écologique + dangerosité réelle (pique ou inoffensif)",
+          p:"Crée un identificateur d'insectes, araignées et papillons pensé pour rassurer et protéger la biodiversité : distingue clairement les auxiliaires utiles (syrphe, coccinelle, abeille solitaire) des espèces à surveiller (frelon asiatique, moustique tigre, chenille processionnaire) avec conduite à tenir." },
+        { n:1026, aff:26, u:"q", g:103, t:"Guide Champignons (Prudence Maximale)",
+          q:"À quelle famille appartient ce champignon et quels sont ses sosies toxiques ?",
+          i:"1 photo (chapeau + lamelles/tubes) ou clé visuelle locale", o:"pistes d'identification + sosies dangereux à vérifier absolument en pharmacie",
+          p:"Crée un guide pédagogique de mycologie avec règle de sécurité absolue : ne garantit jamais la comestibilité par IA seule, affiche systématiquement les confusions mortelles possibles, les critères botaniques à observer (anneau, volve, lamelles, odeur) et rappelle la vérification obligatoire en pharmacie." },
+        { n:1027, aff:27, u:"q", g:103, t:"Reconnaître une Empreinte ou Trace Animale",
+          q:"Quel animal est passé sur ce chemin boueux ou dans la neige ?",
+          i:"1 photo de la trace (+ taille estimée) ou clé nombre de doigts", o:"animal probable (renard, chevreuil, sanglier, blaireau...) + mode de vie",
+          p:"Crée un pisteur nature pour balades en famille : clé de détermination visuelle hors-ligne (sabots, coussinets, 4 ou 5 doigts, griffes visibles, taille) + analyse photo Mistral Vision, avec silhouettes SVG comparatives à l'échelle." },
+        { n:1028, aff:28, u:"q", g:103, t:"Reconnaître un Coquillage, Crabe ou Algue",
+          q:"Qu'est-ce qu'on vient de trouver sur la plage à marée basse ?",
+          i:"1 photo sur le sable ou dans une flaque", o:"nom + biologie amusante + rappel respect du littoral",
+          p:"Crée un guide du bord de mer (Atlantique, Manche, Méditerranée) identifiant coquillages, crustacés, méduses, œufs de raie et algues par photo (Mistral Vision) ou galerie visuelle hors-ligne, avec alerte espèces urticantes et règles de pêche à pied responsable." },
+        { n:1029, aff:29, u:"q", g:103, t:"Reconnaître une Roche, Minéral ou Fossile",
+          q:"C'est quoi ce caillou brillant ou ce fossile ramassé en rando ?",
+          i:"1 photo à la lumière + 2 critères (aspect, rayure)", o:"famille géologique (granit, quartz, calcaire, ammonite...) + histoire de formation",
+          p:"Crée un compagnon de géologie accessible qui identifie roches courantes, galets et fossiles à partir d'une photo (Mistral Vision) et de tests simples sans matériel (aspect cristallin, couches, couleur), racontant en 3 lignes l'histoire géologique du caillou." },
+        { n:1030, aff:30, u:"q", g:103, t:"Le Ciel de Ce Soir (Étoiles & Planètes)",
+          q:"Quelle est cette étoile très brillante au sud ce soir ?",
+          i:"position GPS + date/heure (et boussole si dispo)", o:"carte simple des planètes visibles, constellations majeures et phase de Lune",
+          p:"Crée une carte du ciel nocturne légère et 100 % autonome (calculs astronomiques locaux + vue SVG en mode nuit rouge/Onyx préservant la vision nocturne) indiquant quelles planètes et constellations sont visibles à l'œil nu ce soir, sans surcharger l'écran." },
+
+        // ── Quotidien · groupe 4 ──
+        { n:1031, aff:31, u:"q", g:104, t:"Carnet Rando Hors-Ligne & Boussole",
+          q:"Comment suivre ma balade et revenir au départ sans perdre le fil hors réseau ?",
+          i:"1 tap « Démarrer la trace » (GPS local)", o:"distance, dénivelé, point de départ mémorisé et flèche retour",
+          p:"Crée un outil de randonnée sobre et économe en batterie : enregistre la trace GPS en local (`localStorage`), affiche distance, temps, altitude, boussole simple vers la voiture/départ, et permet d'exporter ou importer un fichier GPX sans aucun compte." },
+        { n:1032, aff:32, u:"q", g:104, t:"Fontaines & Points d'Eau sur ma Route",
+          q:"Où remplir ma gourde gratuitement autour de moi ?",
+          i:"position GPS actuelle", o:"carte des fontaines d'eau potable proches + distance à pied",
+          p:"Crée un localisateur de points d'eau potable gratuits (inspiré FreeTaps / données OpenStreetMap Overpass) pour éviter les bouteilles plastiques en balade ou voyage, avec itinéraire direct, indicateur saisonnier et ajout local de ses propres repères." },
+        { n:1033, aff:33, u:"q", g:104, t:"Sentiers Poussette, Seniors & PMR",
+          q:"Où se promener en pleine nature sur un chemin plat, large et avec des bancs ?",
+          i:"position GPS + besoin (Poussette / Bancs / Fauteuil / Facile)", o:"sélection courte de balades accessibles + revêtement et pente",
+          p:"Crée un guide de balades accessibles à tous (familles avec poussette, seniors, mobilité réduite) qui met en avant le type de sol, l'ombre, la présence de bancs et de parkings proches, avec fiche imprimable et carnet communautaire/local." },
+        { n:1034, aff:34, u:"q", g:104, t:"Zones de Chasse & Nature Protégée",
+          q:"Quelles précautions prendre en forêt aujourd'hui selon la saison ?",
+          i:"position GPS + date actuelle", o:"rappel clair période de chasse, risque incendie massif et règles locales",
+          p:"Crée un tableau de sécurité nature avant de partir marcher : indique les périodes sensibles (chasse automne/hiver, risque incendie été en zone méditerranéenne, nidification), la check-list visibilité/eau et un bouton direct vers les bulletins officiels du département." },
+        { n:1035, aff:35, u:"q", g:104, t:"Météo Marée, Vent & Mer",
+          q:"À quelle heure se baigner, naviguer ou pêcher sans mauvaise surprise ?",
+          i:"plage ou port choisi / GPS", o:"vent, houle, indice UV et conseil clair d'activité côtière",
+          p:"Crée un tableau littoral clair (via API Open-Meteo Marine gratuite sans clé) affichant température de l'eau, hauteur de vagues, direction du vent, indice UV et fenêtre idéale pour la baignade, le paddle ou la balade sur la plage." },
+        { n:1036, aff:36, u:"q", g:104, t:"Sécurité Rando Solo",
+          q:"Comment rassurer mes proches quand je pars marcher seul ?",
+          i:"lieu de départ + heure de retour prévue + contact de confiance", o:"message pré-rempli prêt à envoyer + compte à rebours de retour + fiche coordonnées GPS",
+          p:"Crée un compagnon de sortie solo sans serveur ni abonnement : génère en 1 tap un SMS/message structuré avec point GPS de départ, itinéraire prévu et heure de retour, puis affiche en gros caractères ses coordonnées exactes (latitude/longitude + altitude) à dicter aux secours (112) en cas de besoin." },
+        { n:1037, aff:37, u:"q", g:104, t:"Cueillettes Sauvages Sûres",
+          q:"Quelles plantes faciles et sans confusion cueillir ce mois-ci (mûres, orties, sureau) ?",
+          i:"mois courant + milieu (Haie, Prairie, Forêt)", o:"5 cueillettes faciles du moment + critères de certitude + 1 recette simple",
+          p:"Crée un almanach de cueillette débutant focalisé uniquement sur les plantes faciles à reconnaître sans danger (mûre, pissenlit, ortie, ail des ours avec rappel muguet, sureau, châtaigne), avec règles de cueillette respectueuse et recette express pour chacune." },
+        { n:1038, aff:38, u:"q", g:104, t:"Carnet de mes Balades & Sommets",
+          q:"Où suis-je déjà allé marcher et quels coins j'ai envie de refaire ?",
+          i:"1 photo souvenir + lieu + note en 1 tap", o:"journal visuel local de ses promenades et coups de cœur",
+          p:"Crée un carnet personnel de randonnées et promenades 100 % privé : conserve photo, date, distance, météo vécue et petite note vocale transcrite pour chaque sortie, avec carte récapitulative et export JSON/imprimable." },
+        { n:1039, aff:39, u:"q", g:104, t:"Préparateur de Pique-Nique Zéro Oubli",
+          q:"Qu'est-ce qu'il faut emporter pour un pique-nique réussi sans plastique jetable ?",
+          i:"nombre de personnes + saison en 2 taps", o:"liste exacte nourriture, ustensiles malins (tire-bouchon, couteau, nappe) et quantités",
+          p:"Crée un organisateur de pique-nique minimaliste : calcule les quantités exactes selon le nombre de convives, rappelle les grands oubliés (couteau, sel, sac à déchets, crème solaire, plaid) et propose un menu froid équilibré. Mistral + listes locales." },
+        { n:1040, aff:40, u:"q", g:104, t:"Sorties Vélo Voies Vertes",
+          q:"Où faire une balade à vélo tranquille, loin des voitures ?",
+          i:"position GPS + durée souhaitée", o:"pistes cyclables/voies vertes proches + check rapide du vélo avant départ",
+          p:"Crée un compagnon vélo loisir qui met en avant les voies vertes et pistes sécurisées (données OSM), estime le temps cool (14 km/h) et propose une mini check-list sécurité en 30 secondes (pneus, freins, éclairage, kit crevaison)." },
+
+        // ── Quotidien · groupe 5 ──
+        { n:1041, aff:41, u:"q", g:105, t:"Ma Bibliothèque & Prêts de Livres",
+          q:"À qui ai-je prêté ce roman il y a six mois ?",
+          i:"photo de couverture (ou code ISBN / titre) + prénom de l'emprunteur", o:"inventaire personnel clair + liste « Livres prêtés » avec rappel doux",
+          p:"Crée une bibliothèque personnelle 100 % locale sans compte : ajout par photo de couverture (Mistral Vision) ou recherche OpenLibrary, suivi des livres lus/en cours/à lire, et module dédié « À qui j'ai prêté quoi » avec petit message gentil de rappel prêt à envoyer." },
+        { n:1042, aff:42, u:"q", g:105, t:"Carte des Boîtes à Livres",
+          q:"Où déposer ou prendre un livre gratuit dans mon quartier ?",
+          i:"position GPS actuelle", o:"carte locale des boîtes à livres (OSM) + carnet des pépites trouvées",
+          p:"Crée un localisateur de boîtes à livres publiques basé sur OpenStreetMap (Overpass API) autour de soi, permettant de repérer la plus proche, lancer l'itinéraire à pied et tenir un petit journal des livres déposés et dénichés." },
+        { n:1043, aff:43, u:"q", g:105, t:"Reprendre mon Livre Sans Spoiler",
+          q:"Où j'en étais dans ce roman que j'ai posé il y a trois semaines ?",
+          i:"titre du livre + numéro de page ou chapitre actuel", o:"résumé garanti SANS spoiler de tout ce qui précède cette page + rappel des personnages",
+          p:"Crée un marque-page intelligent : on indique le titre du livre et son avancement (page ou chapitre), et l'app résume strictement le début de l'histoire et les personnages clés sans jamais révéler la suite. Mistral BYOK + carnet de notes personnel local en repli." },
+        { n:1044, aff:44, u:"q", g:105, t:"Carnet de Citations & Passages",
+          q:"Comment garder les belles phrases de mes lectures sans corner les pages ?",
+          i:"1 photo de la page (ou dictée vocale du passage)", o:"citation extraite, classée par livre/thème + belle carte partageable",
+          p:"Crée un collecteur de citations littéraires : photographie une page et surligne/extrait la phrase qui touche (Mistral Vision ou saisie/dictée), la classe par auteur et thème en local, et permet d'en faire une jolie image typographique ou de relire une citation au hasard chaque matin." },
+        { n:1045, aff:45, u:"q", g:105, t:"Minuteur de Lecture Apaisé",
+          q:"Comment retrouver l'habitude de lire 15 minutes chaque soir sans téléphone ?",
+          i:"1 tap durée (10, 15 ou 30 min)", o:"écran sobre sans distraction + suivi calme de mes séances et pages lues",
+          p:"Crée un compagnon de lecture calme (zéro compétition agressive) : minuteur épuré en mode Onyx/papier chaud, petite musique d'ambiance optionnelle (pluie/cheminée Web Audio), suivi local des pages lues et estimation du temps restant pour finir son livre." },
+        { n:1046, aff:46, u:"q", g:105, t:"Club de Lecture entre Amis",
+          q:"Comment animer notre discussion autour d'un livre sans blancs gênants ?",
+          i:"titre du livre choisi", o:"5 questions fines de discussion + anecdotes sur l'auteur + vote du prochain livre",
+          p:"Crée un kit d'animation de club de lecture (en vrai ou entre amis) : génère 5 questions ouvertes intelligentes sur le livre lu (sans résumé scolaire), un système simple de vote local pour le prochain titre et une fiche imprimable. Mistral + trames locales." },
+        { n:1047, aff:47, u:"q", g:105, t:"Aide à la Lecture Confort & Dyslexie",
+          q:"Comment lire plus facilement un document dense ou un article trop petit ?",
+          i:"1 photo de texte imprimé ou texte collé", o:"affichage aéré (police lisible, règle de suivi de ligne, lecture vocale synchronisée)",
+          p:"Crée un lecteur d'accessibilité universel (dyslexie, fatigue visuelle, seniors) : scanne une page papier (Mistral Vision) ou un texte collé, l'affiche avec interlignage large, contraste doux ou AAA, masque de suivi de ligne et lecture audio mot-à-mot ou phrase-par-phrase réglable en vitesse." },
+        { n:1048, aff:48, u:"q", g:105, t:"Trier ma Pile à Lire (PAL)",
+          q:"Lequel des 15 livres qui dorment sur mon étagère vais-je enfin ouvrir ?",
+          i:"1 photo de sa pile de livres (ou sa liste) + humeur du moment", o:"1 seul livre choisi dans sa propre pile + temps de lecture estimé",
+          p:"Crée un déclencheur de lecture anti-accumulation : photographie son étagère ou sa pile à lire, indique son envie du moment (Court, Dépaysant, Réconfortant, Captivant), et l'app choisit LE livre qu'on possède déjà à commencer ce soir. Mistral Vision + tirage local malin." },
+        { n:1049, aff:49, u:"q", g:105, t:"Rétrospective de mes Lectures",
+          q:"Qu'est-ce que mes lectures de l'année disent de mon parcours ?",
+          i:"liste des livres lus enregistrés dans l'année", o:"affiche visuelle récapitulative façon mosaïque + top 3 coups de cœur à partager",
+          p:"Crée un générateur de bilan de lecture annuel élégant et privé : à partir des livres notés dans l'année, construit une belle planche imprimable/exportable en image avec genres dominants, nombre de pages parcourues et 3 recommandations offertes à ses proches." },
+        { n:1050, aff:50, u:"q", g:105, t:"Guide des Librairies Indépendantes",
+          q:"Où acheter ce livre près de chez moi plutôt que sur un géant du web ?",
+          i:"position GPS + titre ou genre cherché", o:"librairies indépendantes proches (OSM) + fiche prête à montrer au libraire",
+          p:"Crée un outil de soutien aux librairies locales : localise les librairies indépendantes et médiathèques proches via OpenStreetMap, prépare une carte claire avec titre/auteur/ISBN/éditeur pour commander sur place en 10 secondes et conserve sa liste d'envies." },
+
+        // ── Quotidien · groupe 6 ──
+        { n:1051, aff:51, u:"q", g:106, t:"Pause Café à Deux",
+          q:"Comment rencontrer quelqu'un d'intéressant autour d'un vrai café sans swipe ?",
+          i:"créneau libre + 3 centres d'intérêt + ville", o:"invitation prête à proposer dans un café calme local + 3 brise-glace naturels",
+          p:"Crée un organisateur de rencontres amicales 1:1 autour d'un café (inspiré UnCafé) : génère une proposition de rendez-vous claire et rassurante (lieu public, durée 45 min, sujet commun) partageable par lien/QR dans son réseau ou asso locale, avec mode anti-malaise." },
+        { n:1052, aff:52, u:"q", g:106, t:"Petit Groupe de Sortie Locale",
+          q:"Comment monter une balade, un jeu ou un verre à 5 personnes sans galérer ?",
+          i:"activité + date/heure + ville (4 à 6 places max)", o:"page/carte d'invitation claire avec charte bienveillante anti-drague",
+          p:"Crée un micro-organisateur de sorties en petit comité (4 à 6 personnes, inspiré Entre Potes / Meet5) : crée en 20 secondes une fiche sortie propre (lieu, budget, niveau, charte conviviale) exportable en image ou texte pour ses groupes locaux, avec suivi local des présents." },
+        { n:1053, aff:53, u:"q", g:106, t:"Dîner ou Apéro de Voisins",
+          q:"Comment réunir les voisins de l'immeuble ou de la rue simplement ?",
+          i:"date, lieu (cour/hall/parc) et « chacun apporte un truc »", o:"affiche hall d'immeuble A4 + fiche répartition salé/sucré/boissons",
+          p:"Crée un kit clé en main pour organiser une rencontre de voisinage : génère une affiche chaleureuse imprimable avec coupons-réponse à découper et un tableau simple de qui apporte quoi pour éviter 12 paquets de chips." },
+        { n:1054, aff:54, u:"q", g:106, t:"Ne Plus Oublier ses Proches",
+          q:"À qui je n'ai pas donné de nouvelles depuis trop longtemps ?",
+          i:"liste locale de ses proches importants + rythme souhaité (15j, 1 mois, 3 mois)", o:"1 personne à contacter aujourd'hui + 1 idée de message naturel",
+          p:"Crée un jardin relationnel 100 % privé (`localStorage`, zéro accès aux contacts serveur) : on note ses 10 à 30 proches, leurs anniversaires et petits repères (prénom des enfants, passion), et l'app suggère doucement chaque semaine à qui envoyer un signe sympa." },
+        { n:1055, aff:55, u:"q", g:106, t:"Boîte à Vraies Questions",
+          q:"De quoi parler en famille, en couple ou entre amis au lieu de la météo ?",
+          i:"1 tap sur le contexte (Famille, Couple, Amis, Grands-parents, Premier café)", o:"1 carte question profonde, drôle ou tendre à la fois",
+          p:"Crée un jeu de cartes de conversation bienveillant (plein écran grand format) pour briser la glace ou découvrir des histoires inédites chez ses proches : 200+ questions locales classées par ambiance + génération sur mesure via Mistral." },
+        { n:1056, aff:56, u:"q", g:106, t:"Prêt d'Outils entre Voisins",
+          q:"Pourquoi acheter une perceuse qui servira 10 minutes quand le voisin en a une ?",
+          i:"liste des objets qu'on accepte de prêter (perceuse, raclette, escabeau)", o:"affiche de hall ou carte de partage + fiche de suivi des prêts",
+          p:"Crée une « bibliothèque d'objets » de palier ou d'amis : liste ses outils/appareils partageables, génère une fiche propre imprimable ou partageable dans le groupe de l'immeuble, et suit localement qui a emprunté quoi et depuis quand." },
+        { n:1057, aff:57, u:"q", g:106, t:"Entraide Courses & Petits Trajets",
+          q:"Comment coordonner facilement les courses ou trajets pour un proche âgé ?",
+          i:"besoins de la semaine + prénoms des aidants/voisins", o:"planning clair de la semaine + liste de courses partagée imprimable",
+          p:"Crée un cahier de liaison léger pour la famille ou les voisins qui aident un aîné : qui passe quel jour, liste des courses simples, rendez-vous médicaux de la semaine, exportable en résumé texte/WhatsApp ou imprimable en gros caractères." },
+        { n:1058, aff:58, u:"q", g:106, t:"Organisateur de Week-End entre Amis",
+          q:"Comment décider date, logement et repas à 8 sans 400 messages ?",
+          i:"dates possibles + nombre d'amis + budget/personne", o:"feuille de route unique (repas, voitures, courses, budget) prête à partager",
+          p:"Crée un tableau de bord de week-end de groupe simple : répartit les voitures, attribue un repas par binôme, génère la liste de courses globale et estime le coût par personne sans inscription obligatoire. Export récapitulatif propre." },
+        { n:1059, aff:59, u:"q", g:106, t:"Livre d'Or Collectif",
+          q:"Comment réunir les mots et photos de tout le monde pour un départ ou 50 ans ?",
+          i:"messages dictés ou collés + photos reçues des amis", o:"beau livret souvenir mis en page, prêt à imprimer ou relier",
+          p:"Crée un assembleur de livre d'or cadeau 100 % local : importe les textes et photos envoyés par les proches, harmonise automatiquement la mise en page façon magazine ou carnet de famille, et exporte un PDF/impression A4 ou A5 impeccable." },
+        { n:1060, aff:60, u:"q", g:106, t:"Journal de Liaison Aidant Familial",
+          q:"Comment transmettre les infos importantes entre frères, sœurs et intervenants ?",
+          i:"notes rapides du jour (repas, humeur, visite infirmière) à la voix", o:"journal chronologique propre + résumé hebdomadaire partageable",
+          p:"Crée un cahier de transmission bienveillant pour aidants familiaux : dictée vocale rapide des événements du jour, vue chronologique claire en gros caractères, et génération en 1 tap d'un récapitulatif factuel à envoyer à la famille ou au médecin." },
+
+        // ── Quotidien · groupe 7 ──
+        { n:1061, aff:61, u:"q", g:107, t:"Alerte Anti-Gaspi du Frigo",
+          q:"Quels produits de mon frigo périment dans les 3 prochains jours ?",
+          i:"photo du ticket de caisse ou ajout vocal rapide des produits frais", o:"liste d'urgence « À manger d'abord » + 1 recette vide-frigo immédiate",
+          p:"Crée un gardien anti-gaspi local : enregistre les produits périssables (scan ticket Mistral Vision ou dictée vocale), trie automatiquement par urgence (Aujourd'hui / 2 jours / Cette semaine) et propose 1 recette express combinant exactement les produits prioritaires." },
+        { n:1062, aff:62, u:"q", g:107, t:"Inventaire du Congélateur",
+          q:"Qu'est-ce qui dort au fond de mon congélateur depuis 6 mois ?",
+          i:"ajout vocal (« 2 parts lasagnes, petits pois, pain ») par tiroir", o:"carte visuelle des tiroirs + alerte durée de conservation idéale",
+          p:"Crée un plan visuel de congélateur en 1 écran (Tiroir 1, 2, 3...) : on ajoute/retire en 1 tap ou à la voix, l'app calcule la durée de conservation optimale par type d'aliment et signale ce qu'il est temps de sortir pour le dîner." },
+        { n:1063, aff:63, u:"q", g:107, t:"Batch Cooking en 2 Heures",
+          q:"Comment préparer 4 dîners maison d'un coup le dimanche sans y passer la journée ?",
+          i:"nombre de personnes + régime en 1 tap + budget", o:"1 liste de courses unique + déroulé minute par minute optimisé (four + plaques)",
+          p:"Crée un planificateur de batch cooking malin : choisit 4 plats de saison qui partagent les mêmes légumes/cuissons pour minimiser le coût et la vaisselle, produit une liste de courses par rayon et un guide chronologique 2h avec minuteurs intégrés. Mistral + menus locaux saisonniers." },
+        { n:1064, aff:64, u:"q", g:107, t:"Vrai Prix au Kilo en Rayon",
+          q:"Le grand paquet en promo est-il vraiment moins cher que le petit ?",
+          i:"2 prix + 2 poids (ou photo des 2 étiquettes de rayon)", o:"gagnant immédiat + économie réelle en pourcentage",
+          p:"Crée un comparateur instantané d'étiquettes de supermarché : compare 2 ou 3 formats (g, kg, ml, L, unités) par saisie ultra-rapide ou photo (Mistral Vision) pour démasquer les fausses promos et la shrinkflation en 2 secondes." },
+        { n:1065, aff:65, u:"q", g:107, t:"Liste de Courses par Rayon",
+          q:"Comment faire mes courses sans traverser trois fois tout le magasin ?",
+          i:"produits dictés en vrac à la voix", o:"liste triée automatiquement dans l'ordre réel des rayons + gros boutons à cocher",
+          p:"Crée une liste de courses ultra-pratique à la voix : tu dictes tout en vrac (« lait, tomates, papier toilette, pâtes, pommes »), l'app range instantanément par rayon personnalisable (Fruits & Légumes, Frais, Épicerie, Hygiène...) avec de grandes cases à cocher d'une main." },
+        { n:1066, aff:66, u:"q", g:107, t:"Mes Recettes Sans Pub ni Roman",
+          q:"Comment garder mes recettes préférées sans 15 pop-ups ni 3 pages de blabla ?",
+          i:"lien web, texte collé ou photo d'une page de livre", o:"fiche recette épurée (ingrédients + étapes claires + écran qui reste allumé)",
+          p:"Crée un carnet de recettes personnel zéro pub et local : extrait uniquement les ingrédients et les étapes essentielles depuis une photo ou un texte, ajuste les portions en 1 tap, garde l'écran éveillé (`Wake Lock API`) et lit les étapes à voix haute les mains farinées." },
+        { n:1067, aff:67, u:"q", g:107, t:"Convertisseur Cuisine & Moules",
+          q:"Comment adapter cette recette prévue pour un moule de 24 cm dans mon plat de 18 cm ?",
+          i:"dimensions des deux moules (ou tasse/grammes/thermostat)", o:"coefficient exact + ingrédients recalculés automatiquement",
+          p:"Crée une boîte à outils culinaire 100 % locale : convertit les quantités entre deux formes/tailles de moules (rond, carré, rectangulaire), les mesures anglaises (cups, oz, °F) en grammes/°C, et les thermostats de four sans calcul mental." },
+        { n:1068, aff:68, u:"q", g:107, t:"Calendrier Fruits & Légumes du Mois",
+          q:"Quels produits sont vraiment bons, locaux et moins chers ce mois-ci ?",
+          i:"ouverture directe (mois actuel automatique)", o:"panier visuel du mois (légumes, fruits, fromages, poissons durables)",
+          p:"Crée un calendrier de saisonnalité français 100 % autonome en local : affiche les produits de pleine saison du mois en cours, distingue ceux qui arrivent et ceux qui finissent, avec 1 astuce de choix et 1 méthode de conservation pour chacun." },
+        { n:1069, aff:69, u:"q", g:107, t:"Zéro Déchet : Fanes, Pain Dur & Restes",
+          q:"Quoi faire de mes fanes de radis, restes de riz ou pain rassis ?",
+          i:"1 tap sur le reste (ou 1 photo)", o:"1 recette anti-gaspi rapide de 10 minutes",
+          p:"Crée un dictionnaire pratique des restes et épluchures : à partir d'un ingrédient souvent jeté (pain sec, blancs d'œufs, fanes, peau de banane bio, fond de fromage, reste de pâtes), affiche une recette express gourmande et réalisable avec les basiques du placard." },
+        { n:1070, aff:70, u:"q", g:107, t:"Producteurs & Marchés Locaux",
+          q:"Où acheter en direct ferme ou au marché autour de chez moi ?",
+          i:"position GPS + jour de la semaine", o:"marchés du jour et points de vente directe proches + horaires",
+          p:"Crée un repère de circuits courts utilisant OpenStreetMap (marchés, fermes, AMAP, distributeurs automatiques fermiers) autour de sa position, filtrable par jour, avec carnet local de ses producteurs favoris." },
+
+        // ── Quotidien · groupe 8 ──
+        { n:1071, aff:71, u:"q", g:108, t:"Chasseur d'Abonnements Oubliés",
+          q:"Combien je paie chaque année en petits abonnements invisibles ?",
+          i:"ajout rapide des abonnements (streaming, tel, salle, applis) ou import CSV local", o:"total annuel choc + dates de renouvellement + lettre de résiliation prête",
+          p:"Crée un audit d'abonnements 100 % local (zéro connexion bancaire obligatoire, inspiré Emma) : calcule le vrai coût annuel de chaque prélèvement récurrent, classe du plus rentable au moins utilisé, rappelle les échéances et génère en 1 tap le courrier/mail de résiliation (loi Chatel/3 clics)." },
+        { n:1072, aff:72, u:"q", g:108, t:"Comptes Entre Amis Sans Compte",
+          q:"Qui doit combien après les vacances ou la coloc sans créer un compte ?",
+          i:"prénoms + dépenses saisies ou dictées", o:"bilan équilibré au centime près avec le minimum de virements",
+          p:"Crée un équivalent souverain de Tricount 100 % local et partageable par lien/texte : gère dépenses inégales, devises et remboursements optimisés en un minimum de transferts, avec export récapitulatif clair prêt à coller sur WhatsApp ou SMS." },
+        { n:1073, aff:73, u:"q", g:108, t:"Budget en 3 Enveloppes Simples",
+          q:"Combien puis-je dépenser cette semaine sans finir dans le rouge ?",
+          i:"revenu net + charges fixes saisies une fois", o:"un seul chiffre clair : ton reste à vivre de la semaine",
+          p:"Crée un outil de budget anti-tableur : sépare automatiquement Charges fixes, Épargne de sécurité et Reste à vivre hebdomadaire, avec une jauge visuelle très lisible où l'on saisit juste ses dépenses courantes en 3 secondes en local." },
+        { n:1074, aff:74, u:"q", g:108, t:"Coffre-Fort Garanties & Tickets",
+          q:"Où est la facture de ce lave-linge qui vient de tomber en panne ?",
+          i:"1 photo du ticket ou de la facture", o:"fiche produit archivée en local + date de fin de garantie légale (2 ans)",
+          p:"Crée un classeur local de garanties : photographie le ticket (Mistral Vision extrait enseigne, produit, date, prix ; ou saisie manuelle), calcule automatiquement la fin de garantie légale de conformité (2 ans) et permet d'exporter son dossier complet en ZIP/JSON." },
+        { n:1075, aff:75, u:"q", g:108, t:"Combien d'Heures de Travail Coûte cet Achat ?",
+          q:"Cet achat impulsif vaut-il vraiment deux jours de mon travail ?",
+          i:"prix de l'objet (taux horaire net enregistré en local)", o:"équivalent en heures/jours de travail + délai de réflexion 48h",
+          p:"Crée un frein bienveillant aux achats impulsifs : convertit instantanément n'importe quel prix en heures de vie travaillées (et en équivalents concrets comme sorties ou jours de vacances), avec une liste locale « J'y repense dans 48h »." },
+        { n:1076, aff:76, u:"q", g:108, t:"Suivi Eau, Électricité & Gaz",
+          q:"Est-ce que ma consommation dérape cet hiver par rapport au mois dernier ?",
+          i:"1 photo du compteur (ou relevé mensuel en chiffres)", o:"évolution claire en euros estimés + 1 écogeste le plus rentable chez soi",
+          p:"Crée un releveur de compteurs privé : lit les chiffres sur photo (Mistral Vision) ou saisie manuelle, trace l'évolution mois par mois en local, détecte une fuite d'eau ou hausse anormale et estime la prochaine facture." },
+        { n:1077, aff:77, u:"q", g:108, t:"Vrai Coût de ma Voiture",
+          q:"Combien me coûte réellement ma voiture au kilomètre, tout compris ?",
+          i:"carburant, assurance, entretien, péage, décote estimée", o:"coût réel mensuel et au km + comparaison avec train/covoiturage",
+          p:"Crée un calculateur lucide du budget auto : agrège pleins (avec suivi conso L/100km), assurance, entretien et stationnement en local pour afficher le coût réel au kilomètre et comparer ponctuellement un trajet voiture vs train." },
+        { n:1078, aff:78, u:"q", g:108, t:"Petits Défis d'Épargne Visuels",
+          q:"Comment mettre de côté 500 € pour un projet sans s'en rendre compte ?",
+          i:"objectif (vacances, cadeau, coup dur) + montant visé", o:"grille visuelle de petits montants à cocher à son rythme",
+          p:"Crée un tracker d'épargne motivant façon enveloppes illustrées (défi des 52 semaines, cagnotte vacances, fonds d'urgence) : on coche visuellement chaque petit versement mis de côté, sans pression ni lien bancaire." },
+        { n:1079, aff:79, u:"q", g:108, t:"Renégocier ses Contrats Annuels",
+          q:"Comment faire baisser mon assurance, ma box internet ou mon forfait mobile ?",
+          i:"type de contrat + montant actuel + ancienneté", o:"check-list de négociation + script d'appel et mail de demande de geste commercial",
+          p:"Crée un coach d'économies annuelles : guide l'utilisateur pour vérifier ses contrats (box, mobile, auto, habitation, banque), fournit le script précis à lire au téléphone au service rétention et le courrier prêt à envoyer en 1 tap." },
+        { n:1080, aff:80, u:"q", g:108, t:"Suivi Remboursements Santé",
+          q:"Est-ce que la Sécu et ma mutuelle m'ont bien tout remboursé ?",
+          i:"date, dépense avancée, statut Sécu / Mutuelle en 1 tap", o:"tableau clair des sommes en attente + modèle de relance",
+          p:"Crée un carnet privé de suivi des frais de santé avancés (dentaire, optique, kiné, spécialistes) : visualise immédiatement ce qui reste à percevoir de la CPAM ou de la mutuelle et génère un message de relance si le délai dépasse 15 jours." },
+
+        // ── Quotidien · groupe 9 ──
+        { n:1081, aff:81, u:"q", g:109, t:"Carnet d'Entretien de la Maison",
+          q:"Quand ai-je purgé les radiateurs, ramoné la cheminée ou nettoyé la VMC ?",
+          i:"type de logement (Appart / Maison) + équipements en 1 tap", o:"calendrier annuel d'entretien préventif + historique local",
+          p:"Crée un carnet de santé du logement 100 % local : génère automatiquement le calendrier d'entretien adapté (chaudière, détecteur fumée, VMC, gouttières, filtres lave-vaisselle, joints), avec validation datée et conseils courts pour chaque tâche." },
+        { n:1082, aff:82, u:"q", g:109, t:"Guide de Tri de ma Commune",
+          q:"Ce pot de yaourt, cette ampoule ou cette poêle va dans quelle poubelle ?",
+          i:"1 photo de l'objet ou mot dicté à la voix", o:"bac exact (Jaune, Verre, Ordures, Déchèterie, Magasin) + astuce réemploi",
+          p:"Crée un assistant de tri sélectif instantané respectant l'extension des consignes de tri en France : photo (Mistral Vision) ou dictée vocale, affichage grand format de la couleur de bac ou du point de collecte spécifique (piles, médicaments, textiles, DEEE)." },
+        { n:1083, aff:83, u:"q", g:109, t:"Calculateur Peinture, Carrelage & Parquet",
+          q:"Combien de litres de peinture ou de m² de parquet acheter sans gâcher ?",
+          i:"longueur, largeur, hauteur + ouvertures (fenêtres/portes)", o:"quantité exacte avec marge de sécurité (10 %) + liste du matériel indispensable",
+          p:"Crée un calculateur de matériaux bricolage clair et sans erreur : calcule surfaces nettes (murs moins ouvertures), nombre de pots selon le rendement et le nombre de couches, ou boîtes de carrelage/parquet avec marge de coupe, plus check-list matériel (bâche, scotch, rouleau adapté)." },
+        { n:1084, aff:84, u:"q", g:109, t:"Boîte à Outils Brico de Poche",
+          q:"Ce cadre est-il droit et quelle cheville choisir pour ce mur ?",
+          i:"capteurs du téléphone (niveau) ou type de mur + poids de l'objet", o:"niveau à bulle visuel + cheville/foret exacts recommandés",
+          p:"Crée une trousse de petit bricolage 100 % locale : niveau à bulle via capteurs d'orientation du téléphone, sélecteur intelligent de chevilles (placo, brique creuse, béton, bois) selon le poids à accrocher et convertisseur vis/forets." },
+        { n:1085, aff:85, u:"q", g:109, t:"Diagnostic Panne Électroménager",
+          q:"Que signifie ce code erreur sur mon lave-linge ou mon lave-vaisselle ?",
+          i:"photo de l'écran/code erreur + marque", o:"signification claire + les 3 vérifications simples avant d'appeler un dépanneur",
+          p:"Crée un dépanneur premier niveau pour gros électroménager : décode les codes pannes courants et symptômes (ne vidange plus, fuit, ne chauffe plus), propose 3 contrôles hors-tension sécurisés (filtre, tuyau, reset) et estime si la réparation vaut le coup (bonus réparation)." },
+        { n:1086, aff:86, u:"q", g:109, t:"Inventaire Assurance Habitation",
+          q:"Si un sinistre arrive demain, ai-je les preuves de mes biens importants ?",
+          i:"1 photo par pièce ou objet de valeur + valeur estimée", o:"dossier local chiffrable/exportable prêt pour l'assureur",
+          p:"Crée un outil d'inventaire préventif pièce par pièce stocké exclusivement chez l'utilisateur : photos compressées, numéros de série, factures associées et export complet en un fichier HTML/PDF imprimable ou archive ZIP à garder sur clé USB." },
+        { n:1087, aff:87, u:"q", g:109, t:"Ménage en 15 Minutes par Jour",
+          q:"Comment garder un logement propre sans sacrifier tout le samedi ?",
+          i:"pièces du logement cochées une fois", o:"1 seule mission claire de 15 minutes pour aujourd'hui + minuteur",
+          p:"Crée un planificateur de ménage déculpabilisant : découpe l'entretien en micro-sessions de 15 minutes tournantes par jour de la semaine, avec chrono intégré, validation satisfaisante et mode « Invités dans 20 minutes » pour l'essentiel express." },
+        { n:1088, aff:88, u:"q", g:109, t:"Mes Références Maison (Ampoules, Filtres, Peintures)",
+          q:"Quel était le culot de l'ampoule du couloir ou la référence du sac d'aspirateur ?",
+          i:"photo de l'ampoule/boîte/pot de peinture", o:"carnet des références exactes par pièce, toujours dans la poche en magasin",
+          p:"Crée un mémo matériel du logement : stocke par pièce la référence de peinture, le culot/kelvin des ampoules, les filtres (hotte, cafetière, frigo), dimensions de rideaux/matelas et sacs d'aspirateur, consultable hors-ligne dans le magasin de bricolage." },
+        { n:1089, aff:89, u:"q", g:109, t:"Repair Cafés & Ressourceries autour de moi",
+          q:"Où faire réparer mon grille-pain ou acheter un meuble de seconde main ?",
+          i:"position GPS + type d'objet", o:"ateliers réparation, ressourceries et recycleries proches + bonus réparation",
+          p:"Crée un guide local de la réparation et seconde main (OSM + rappel du Bonus Réparation QualiRépar en France) pour prolonger la vie de ses appareils, vélos, vêtements et meubles près de chez soi." },
+        { n:1090, aff:90, u:"q", g:109, t:"Check-List Déménagement Sans Panique",
+          q:"Quelles démarches faire à J-30, J-7 et le jour J pour ne rien oublier ?",
+          i:"date du déménagement", o:"rétroplanning daté automatiquement + étiquettes de cartons imprimables",
+          p:"Crée un copilote de déménagement : génère un rétroplanning calé sur la date exacte (préavis, énergie, internet, suivi courrier, impôts, école) et un générateur d'étiquettes de cartons par pièce/fragilité prêtes à imprimer." },
+
+        // ── Quotidien · groupe 10 ──
+        { n:1091, aff:91, u:"q", g:110, t:"Pilulier Simple & Grand Format",
+          q:"Ai-je bien pris mon comprimé de ce matin ou de ce soir ?",
+          i:"liste de prises (Matin / Midi / Soir) + photo des boîtes optionnelle", o:"écran géant 4 boutons à valider + historique clair du jour",
+          p:"Crée un suivi de prises médicamenteuses ultra-accessible WCAG AAA (grandes polices, contraste ≥ 7:1, 100 % local sans compte) : évite les doubles prises ou oublis grâce à une validation horodatée claire par moment de la journée et rappel de renouvellement d'ordonnance. (Rappel : ne remplace pas l'avis du médecin/pharmacien.)" },
+        { n:1092, aff:92, u:"q", g:110, t:"Carnet Tension & Constantes pour le Médecin",
+          q:"Comment noter proprement mes mesures de tension avant mon rendez-vous ?",
+          i:"mesures matin/soir saisies ou dictées à la voix", o:"tableau propre avec moyennes automatiques prêt à imprimer pour le médecin",
+          p:"Crée un carnet d'automesure tensionnelle (règle des 3 mesures matin et soir sur 3 jours) et suivi poids/glycémie 100 % local : calcule automatiquement les moyennes et génère une feuille A4 impeccable à remettre en consultation." },
+        { n:1093, aff:93, u:"q", g:110, t:"Fiche d'Urgence Grand Format",
+          q:"Quels numéros appeler et quelles infos donner si un proche a un souci ?",
+          i:"adresse exacte, code immeuble, médecin traitant, personne à prévenir", o:"affiche frigo A4 ultra-lisible + accès direct 15 / 18 / 112 / 114 / 3114",
+          p:"Crée une fiche de sécurité domestique personnalisée (idéale pour seniors, baby-sitters, familles) réunissant les numéros d'urgence français, l'adresse complète avec étage/digicode à lire sans paniquer au téléphone et les contacts clés, imprimable pour le frigo." },
+        { n:1094, aff:94, u:"q", g:110, t:"Gym Douce de la Mémoire",
+          q:"Comment entretenir sa mémoire 5 minutes par jour avec plaisir et sans chronomètre stressant ?",
+          i:"1 tap « Séance du jour »", o:"3 petits jeux variés (mots, logique douce, souvenirs, calcul) en gros caractères",
+          p:"Crée un rituel quotidien de stimulation cognitive bienveillante (inspiré des ateliers mémoire seniors) : 3 mini-jeux variés chaque jour sans chrono anxiogène, gros boutons contrastés, lecture vocale possible et zéro pub." },
+        { n:1095, aff:95, u:"q", g:110, t:"Mobilité & Équilibre en 5 Minutes",
+          q:"Quels mouvements doux faire sur une chaise ou debout pour rester souple ?",
+          i:"choix 1 tap (Assis / Debout avec appui / Matin)", o:"4 mouvements lents guidés à la voix, sans matériel",
+          p:"Crée un guide de gymnastique douce et prévention des chutes adapté aux seniors et télétravailleurs : enchaînement lent de 4 mouvements simples (avec chaise comme appui), guidé à la voix étape par étape et rappel de ne jamais forcer sur une douleur." },
+        { n:1096, aff:96, u:"q", g:110, t:"Indice Pollens & Qualité de l'Air du Jour",
+          q:"Est-ce que je peux aérer ou courir dehors aujourd'hui malgré mes allergies ?",
+          i:"position GPS + allergènes sensibles en 1 tap", o:"feu tricolore air/pollens du jour + meilleure heure pour aérer",
+          p:"Crée un bulletin clair qualité de l'air et pollens (API Open-Meteo Air Quality gratuite sans clé) : traduit les indices techniques en un seul conseil pratique quotidien (meilleure fenêtre d'aération, sport extérieur conseillé ou reporté, rinçage cheveux le soir)." },
+        { n:1097, aff:97, u:"q", g:110, t:"Journal de Migraines & Déclencheurs",
+          q:"Qu'est-ce qui déclenche mes maux de tête ou ma fatigue à chaque fois ?",
+          i:"3 taps rapides (Intensité, Sommeil, Météo/Aliment)", o:"calendrier mensuel lisible + pistes de corrélations à montrer au médecin",
+          p:"Crée un journal de symptômes ultra-rapide (pensé pour être utilisable même en pleine migraine, mode Onyx très doux) : note heure, intensité, contexte et météo locale automatiquement, puis génère un récapitulatif mensuel imprimable pour la consultation médicale." },
+        { n:1098, aff:98, u:"q", g:110, t:"Liste Valise Hôpital, Maternité ou Cure",
+          q:"Qu'est-ce qu'il ne faut surtout pas oublier avant un séjour médical ?",
+          i:"type de séjour en 1 tap (Ambulatoire, Hospitalisation, Maternité, Cure)", o:"check-list complète papiers (Carte Vitale, mutuelle, ordonnances) + confort",
+          p:"Crée un préparateur serein de séjour médical ou maternité : liste claire en gros caractères séparant documents indispensables, traitements en cours et effets de confort (chargeur long, bouchons d'oreilles, chaussons), imprimable et cochable en local." },
+        { n:1099, aff:99, u:"q", g:110, t:"Mon Agenda Semaine Imprimable (Seniors)",
+          q:"Comment offrir à mes parents un planning de la semaine clair sur papier ?",
+          i:"rendez-vous, visites et repas de la semaine saisis rapidement", o:"grande feuille A4 paysage ultra-contrastée à poser sur la table ou le frigo",
+          p:"Crée un générateur d'emploi du temps hebdomadaire pour seniors : saisie simple par un proche ou à la voix, mise en page A4 géante très lisible avec icônes claires (médecin, visite, courses, coiffure) prête à imprimer chaque dimanche." },
+        { n:1100, aff:100, u:"q", g:110, t:"Mes Infos Vitales & Papiers Classés",
+          q:"Est-ce que mes proches sauraient où trouver mes contrats et volontés en cas de coup dur ?",
+          i:"guide pas à pas 100 % hors-ligne (où sont rangés les dossiers, jamais de mots de passe)", o:"livret d'organisation familiale imprimable à ranger dans un classeur physique",
+          p:"Crée un assistant d'organisation « Classeur de sérénité » 100 % local (zéro stockage cloud, avertissement de ne jamais saisir de codes bancaires) : aide à répertorier où se trouvent les documents clés (banque, assurances, bail, notaire, personne de confiance) et génère un document propre à imprimer." },
+
+        // ── Quotidien · groupe 11 ──
+        { n:1101, aff:101, u:"q", g:111, t:"Compagnon Calme de Concentration",
+          q:"Comment rester concentré 25 minutes sans toucher au téléphone ?",
+          i:"durée en 1 tap (15, 25, 45 min)", o:"un petit compagnon calme (inspiré d'Octet ou plante qui pousse) qui reste avec toi",
+          p:"Crée un minuteur de concentration bienveillant (inspiré Focus Friend / Forest, zéro pub, zéro punition agressive) : un petit atelier calme s'anime doucement pendant la session (désactivable en Mode calme), avec bruit blanc/pluie optionnel en Web Audio et historique local de temps focalisé." },
+        { n:1102, aff:102, u:"q", g:111, t:"Fiches de Révision Intelligentes (Flashcards)",
+          q:"Comment mémoriser un cours ou du vocabulaire durablement sans bachoter ?",
+          i:"1 photo de page de cours ou liste de questions/réponses", o:"jeu de cartes recto-verso avec répétition espacée locale",
+          p:"Crée une app de flashcards à répétition espacée (algorithme SM-2 local en `localStorage`) : importe des cartes manuellement ou en photographiant un cours (Mistral Vision génère 10 cartes claires), mode révision rapide + synthèse vocale pour réviser en marchant." },
+        { n:1103, aff:103, u:"q", g:111, t:"Coach Collège & Lycée Sans Stress",
+          q:"Comment comprendre cet exercice de maths ou physique sans avoir juste la réponse brute ?",
+          i:"1 photo de l'énoncé (ou question dictée)", o:"explication étape par étape + indice progressif + 1 exercice similaire d'entraînement",
+          p:"Crée un tuteur pédagogique (maths, physique, français, histoire) qui n'écrase jamais l'élève avec la solution directe : décompose l'énoncé en étapes claires, propose d'abord un indice, puis la méthode complète et génère un mini-exercice jumeau pour vérifier la compréhension. Mistral Vision + fiches méthodes locales (Thalès, Pythagore, équations...)." },
+        { n:1104, aff:104, u:"q", g:111, t:"10 Phrases Utiles Avant de Partir",
+          q:"Quels mots essentiels maîtriser en 5 minutes avant d'atterrir à l'étranger ?",
+          i:"pays / langue en 1 tap", o:"10 phrases vitales avec prononciation phonétique + écoute audio native",
+          p:"Crée un guide de survie linguistique ultra-compact (politesse, restaurant, allergies, direction, urgence) : prononciation lisible en français, bouton écoute audio (`speechSynthesis`), mode carte géante à montrer à son interlocuteur et fonctionnement 100 % hors-ligne." },
+        { n:1105, aff:105, u:"q", g:111, t:"Expliquer un Devoir à mon Enfant",
+          q:"Comment réexpliquer les fractions ou la grammaire simplement ce soir ?",
+          i:"notion dite à la voix + classe (CP à 3e)", o:"1 métaphore visuelle du quotidien + 3 questions guidées bienveillantes",
+          p:"Crée un antisèche bienveillant pour parents pendant les devoirs : traduit une notion scolaire en exemple concret de la vie courante (pizza, Lego, sport), donne les 3 questions à poser pour faire trouver l'enfant lui-même et calme la tension du soir. Mistral + base programmes locaux." },
+        { n:1106, aff:106, u:"q", g:111, t:"Plan de Révision Anti-Surcharge",
+          q:"Comment répartir mes révisions avant l'examen sans paniquer la veille ?",
+          i:"date de l'examen + matières à réviser", o:"planning réaliste par créneaux courts avec pauses et jours tampons inclus",
+          p:"Crée un planificateur d'examens réaliste : découpe automatiquement les chapitres jusqu'à la date J en blocs de 30 minutes avec pauses obligatoires et révisions de rappel, coche l'avancement en local et recalcule sans culpabiliser si un jour est sauté." },
+        { n:1107, aff:107, u:"q", g:111, t:"Traducteur de Jargon (Pro, Banque, Tech, Droit)",
+          q:"Qu'est-ce que veut vraiment dire ce terme barbare dans ce mail ou cet article ?",
+          i:"1 mot ou phrase collée/dictée", o:"explication en 2 phrases simples + 1 exemple concret",
+          p:"Crée un décodeur de jargon instantané (administratif, juridique, bancaire, informatique, médical général) : explique sans condescendance ce que le terme implique concrètement dans la vraie vie. Mistral + lexique local des 150 termes les plus courants." },
+        { n:1108, aff:108, u:"q", g:111, t:"Carte Mentale à la Voix",
+          q:"Comment mettre de l'ordre dans toutes mes idées en vrac ?",
+          i:"45 secondes de brainstorming parlé librement", o:"1 plan visuel clair en branches imprimable ou exportable en Markdown",
+          p:"Crée un organisateur d'idées vocal : tu parles librement de ton projet, d'un exposé ou d'un souci, et l'app structure instantanément tes propos en une carte mentale SVG lisible (3 à 5 branches claires) éditable et exportable. Mistral + structuration locale par mots-clés." },
+        { n:1109, aff:109, u:"q", g:111, t:"Mes 3 Petites Habitudes Douces",
+          q:"Comment ancrer de bonnes habitudes sans casser une série et tout abandonner ?",
+          i:"maximum 3 habitudes choisies (lire, marcher, boire, dessiner...)", o:"tableau mensuel doux qui valorise la régularité globale (pas le zéro défaut)",
+          p:"Crée un suivi d'habitudes inspiré de Finch (anti-perfectionnisme) : limité volontairement à 3 habitudes pour éviter la surcharge, affiche un jardin visuel qui fleurit à chaque petit pas sans jamais remettre le compteur à zéro après un jour manqué." },
+        { n:1110, aff:110, u:"q", g:111, t:"Sas de Déconnexion du Soir",
+          q:"Comment poser enfin le téléphone à 22h au lieu de scroller une heure ?",
+          i:"1 tap « Je décroche »", o:"1 micro-rituel de clôture (note 1 pensée pour demain + 1 idée hors-écran)",
+          p:"Crée un rituel de fermeture de journée : permet de vider en 10 secondes la dernière pensée qui tourne en tête (rangée pour demain matin), propose 1 activité calme sans écran et passe l'écran en rideau sombre « Bonne nuit » pour inciter à poser l'appareil." },
+
+        // ── Quotidien · groupe 12 ──
+        { n:1111, aff:111, u:"q", g:112, t:"Carnet Voiture & Contrôle Technique",
+          q:"Quand faire ma prochaine vidange, changer la courroie ou passer le contrôle technique ?",
+          i:"modèle, kilométrage actuel, date dernier contrôle technique", o:"tableau clair des prochaines échéances + historique des factures en local",
+          p:"Crée un carnet d'entretien automobile 100 % privé : suit vidange, pneus, freins, contrôle technique (rappel 2 ans), assurance et kilométrage, avec export d'une fiche propre « Historique d'entretien » valorisant le véhicule en cas de revente." },
+        { n:1112, aff:112, u:"q", g:112, t:"Où Ai-je Garé ma Voiture ?",
+          q:"Dans quelle rue ou à quel étage du parking j'ai laissé ma voiture ?",
+          i:"1 tap à l'arrêt (+ photo du pilier/numéro de place + heure parcmètre)", o:"boussole + itinéraire retour direct + compte à rebours stationnement",
+          p:"Crée un mémo stationnement instantané 100 % local : enregistre la position GPS exacte en 1 tap, une photo du niveau/allée en parking souterrain et l'heure de fin de parcmètre, puis guide vers la voiture en un geste." },
+        { n:1113, aff:113, u:"q", g:112, t:"Carte des Toilettes Publiques & Bancs",
+          q:"Où trouver des toilettes propres ou un banc public juste autour de moi ?",
+          i:"position GPS actuelle", o:"les 3 points les plus proches (OSM) avec accessibilité PMR et itinéraire à pied",
+          p:"Crée un localisateur indispensable en ville ou en voyage (familles, seniors, coureurs) basé sur OpenStreetMap : affiche immédiatement les toilettes publiques (gratuites, PMR) et bancs les plus proches avec distance exacte et bouton Itinéraire." },
+        { n:1114, aff:114, u:"q", g:112, t:"Voyants du Tableau de Bord & Pneus",
+          q:"Ce voyant orange ou rouge vient de s'allumer : je m'arrête tout de suite ou je peux rouler ?",
+          i:"1 photo du voyant (ou sélection visuelle parmi les icônes)", o:"verdict d'urgence immédiat (Stop sécurité / Garage rapide / Info) + geste à faire",
+          p:"Crée un décodeur visuel de voyants auto fonctionnant 100 % hors-ligne (bibliothèque complète d'icônes SVG rouge/orange/vert + photo Mistral Vision) et mémo de pression des pneus constructeur pour éviter toute panique sur la route." },
+        { n:1115, aff:115, u:"q", g:112, t:"Check-List Avant un Long Trajet",
+          q:"Ma voiture et mon coffre sont-ils prêts pour les 600 km de demain ?",
+          i:"saison (Été / Hiver / Montagne) + passagers (Enfants / Animal)", o:"check-list rapide en 2 minutes (niveaux, pression, gilets, chaînes, eau)",
+          p:"Crée un contrôle pré-départ malin qui adapte sa liste à la saison (loi Montagne/chaînes l'hiver, pare-soleil/eau l'été) et aux passagers, avec rappel des équipements obligatoires en France et en Europe." },
+        { n:1116, aff:116, u:"q", g:112, t:"Je Suis Bien Rentré(e)",
+          q:"Comment prévenir facilement un proche quand je rentre tard seul(e) ?",
+          i:"contact choisi + temps de trajet estimé", o:"message de départ prêt + gros bouton « Bien arrivé(e) » en 1 tap à l'arrivée",
+          p:"Crée un compagnon rassurant de retour de soirée sans compte ni traçage serveur : prépare le SMS de départ avec heure estimée d'arrivée, affiche un raccourci d'urgence discret et un bouton unique « Je suis bien rentré(e) » qui envoie le message de confirmation." },
+        { n:1117, aff:117, u:"q", g:112, t:"Suivi de mes Colis & Retours",
+          q:"Quels colis j'attends et jusqu'à quand puis-je renvoyer cet article ?",
+          i:"enseigne, numéro de suivi (ou capture mail), date limite de retour", o:"vue unique de tous ses colis + alerte date limite de rétractation (14 jours)",
+          p:"Crée un tableau de bord colis 100 % privé en local : centralise les numéros de suivi avec lien direct transporteur (La Poste, Mondial Relay, Chronopost, Relais Colis...), garde les codes de retrait à portée de main et calcule la fin du délai légal de retour." },
+        { n:1118, aff:118, u:"q", g:112, t:"Calculateur Covoiturage Juste",
+          q:"Combien partager honnêtement pour ce trajet entre amis ou collègues ?",
+          i:"distance en km + péages + nombre de personnes dans la voiture", o:"part équitable exacte par passager + détail transparent (essence + péage)",
+          p:"Crée un calculateur de partage de trajet transparent : estime le coût carburant (selon conso et prix moyen réglable) + péages, divise équitablement conducteur inclus ou exclu selon le choix, et copie un petit message clair pour les passagers." },
+        { n:1119, aff:119, u:"q", g:112, t:"Droits Voyageurs (Train & Avion en Retard)",
+          q:"Mon train ou mon vol a 2 heures de retard : ai-je droit à un remboursement ?",
+          i:"mode de transport + durée du retard + distance/prix du billet", o:"montant exact de l'indemnisation légale (G30 SNCF / règlement EU261) + réclamation prête",
+          p:"Crée un assistant droits des voyageurs (barèmes officiels français et européens embarqués en local) : calcule immédiatement l'indemnité due en cas de retard, annulation ou correspondance manquée (train SNCF/TER/TGV et avion UE) et génère le texte de réclamation prêt à envoyer." },
+        { n:1120, aff:120, u:"q", g:112, t:"Boîte à Lettres Types du Quotidien",
+          q:"Comment rédiger vite un préavis de logement, une attestation d'hébergement ou une réclamation ?",
+          i:"1 tap sur le modèle + 4 infos clés dictées ou saisies", o:"courrier conforme juridiquement, mis en page et prêt à imprimer ou envoyer",
+          p:"Crée un générateur local de courriers essentiels de la vie courante (attestation sur l'honneur, hébergement, préavis location zone tendue/non tendue, contestation colis non reçu, demande de délai paiement, résiliation) avec mise en page officielle imprimable A4 et ajustement sur mesure par Mistral." },
       ];
 
+      GROUPES.forEach((g) => { g.u = g.u || "d"; g.aff = g.aff || g.id; });
+      IDEES.forEach((x) => { x.u = x.u || "d"; x.aff = x.aff || x.n; });
+      const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       const selection = new Set();
+      let actif = "d";
       const sautsEl = document.getElementById("sauts");
-      for (const g of GROUPES) {
-        const a = document.createElement("a");
-        a.href = "#g" + g.id;
-        a.innerHTML = "<b>" + g.id + "</b><span>" + g.titre + "</span>";
-        a.setAttribute("aria-label", "Famille " + g.id + " : " + g.titre);
-        sautsEl.appendChild(a);
-      }
       const groupesEl = document.getElementById("groupes");
+      const NOMS = { d: "qui devinent", q: "qui aident au quotidien" };
 
       for (const g of GROUPES) {
         const section = document.createElement("section");
         section.className = "groupe";
         section.id = "g" + g.id;
+        section.dataset.u = g.u;
+        section.hidden = g.u !== actif;
         section.innerHTML =
           '<div class="groupe-tete">' +
-            '<span class="badge-g">GROUPE ' + g.id + "</span>" +
-            "<h2>" + g.titre + "</h2>" +
+            '<span class="badge-g">GROUPE ' + g.aff + "</span>" +
+            "<h2>" + esc(g.titre) + "</h2>" +
             '<button class="tout" data-g="' + g.id + '">tout sélectionner</button>' +
           "</div>" +
-          '<p class="groupe-desc">' + g.desc + "</p>";
+          '<p class="groupe-desc">' + esc(g.desc) + "</p>";
 
         const cartes = document.createElement("div");
         cartes.className = "cartes";
@@ -819,16 +1369,50 @@
           b.dataset.n = id.n;
           b.innerHTML =
             '<span class="case" aria-hidden="true"></span>' +
-            '<span class="num">' + String(id.n).padStart(2, "0") + "</span>" +
-            '<span class="titre">' + id.t + "</span>" +
-            '<span class="question">« ' + id.q + " »</span>" +
-            '<span class="chips"><span>entrée : ' + id.i + "</span><span>sortie : " + id.o + "</span></span>";
+            '<span class="num">' + String(id.aff).padStart(2, "0") + "</span>" +
+            '<span class="titre">' + esc(id.t) + "</span>" +
+            '<span class="question">« ' + esc(id.q) + " »</span>" +
+            '<span class="chips"><span>entrée : ' + esc(id.i) + "</span><span>sortie : " + esc(id.o) + "</span></span>";
           b.addEventListener("click", () => basculer(id.n, b));
           cartes.appendChild(b);
         }
 
         section.appendChild(cartes);
         groupesEl.appendChild(section);
+      }
+
+      function ouvrirOnglet(u, majHash) {
+        actif = u;
+        for (const k of ["d", "q"]) {
+          const t = document.getElementById("onglet-" + k);
+          t.setAttribute("aria-selected", String(k === u));
+          t.tabIndex = k === u ? 0 : -1;
+          document.getElementById("intro-" + k).hidden = k !== u;
+        }
+        document.getElementById("panneau").setAttribute("aria-labelledby", "onglet-" + u);
+        document.querySelectorAll(".groupe").forEach((sec) => { sec.hidden = sec.dataset.u !== u; });
+        sautsEl.innerHTML = "";
+        for (const g of GROUPES.filter((x) => x.u === u)) {
+          const a = document.createElement("a");
+          a.href = "#g" + g.id;
+          a.innerHTML = "<b>" + g.aff + "</b><span>" + esc(g.titre) + "</span>";
+          a.setAttribute("aria-label", "Famille " + g.aff + " : " + g.titre);
+          sautsEl.appendChild(a);
+        }
+        document.getElementById("resume").textContent =
+          "120 idées, 12 familles dans l'onglet « " + NOMS[u] + " » (240 au total).";
+        if (majHash) history.replaceState(null, "", u === "q" ? "#quotidien" : "#devinent");
+      }
+      for (const k of ["d", "q"]) {
+        const t = document.getElementById("onglet-" + k);
+        t.addEventListener("click", () => ouvrirOnglet(k, true));
+        t.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            const autre = k === "d" ? "q" : "d";
+            ouvrirOnglet(autre, true);
+            document.getElementById("onglet-" + autre).focus();
+          }
+        });
       }
 
       function basculer(n, el) {
@@ -859,7 +1443,20 @@
       function majBarre() {
         document.getElementById("compte").textContent = selection.size;
         document.getElementById("barre").classList.toggle("visible", selection.size > 0);
+        for (const k of ["d", "q"]) {
+          const c = IDEES.filter((x) => x.u === k && selection.has(x.n)).length;
+          document.getElementById("cpt-" + k).textContent = c ? "· " + c + " choisie" + (c > 1 ? "s" : "") : "";
+        }
       }
+
+      // Ouverture directe : #quotidien, #devinent ou l'ancre d'une famille (#g105)
+      (function () {
+        const h = location.hash.replace("#", "");
+        const m = /^g(\d+)$/.exec(h);
+        const u = h === "quotidien" ? "q" : m ? (GROUPES.find((g) => g.id === Number(m[1])) || { u: "d" }).u : "d";
+        ouvrirOnglet(u, false);
+        if (m) { const el = document.getElementById(h); if (el) setTimeout(() => el.scrollIntoView(), 50); }
+      })();
 
       document.getElementById("vider").addEventListener("click", () => {
         selection.clear();
@@ -874,17 +1471,22 @@
           "Lis BRIEFING-ALPHABETTE.md (sinon AGENTS.md) avant de coder.\n" +
           "AUTORISATION D'ÉCRITURE : tu es pleinement autorisé à lire, créer, modifier et enregistrer\n" +
           "tous les fichiers nécessaires dans le dépôt de l'application. Ne touche à aucune application tierce.\n\n" +
-          "PRINCIPE DIRECTEUR : zéro effort. L'utilisateur ne décrit rien et ne cherche rien.\n" +
-          "Il donne un signal déjà présent (photo, voix, geste, position, historique)\n" +
-          "et l'application lui rend une réponse unique, prête à l'emploi.\n" +
-          "Jamais de formulaire, jamais de liste de 40 résultats.\n\n";
+          (choisies.length && choisies.every((c) => c.u === "q")
+            ? "PRINCIPE DIRECTEUR : utile tout de suite, sobre et privé par défaut.\n" +
+              "Un geste simple = un résultat clair. Les données restent sur l'appareil (stockage local),\n" +
+              "sans compte, sans pub, sans traceur. Aucune culpabilité, aucune pression.\n\n"
+            : "PRINCIPE DIRECTEUR : zéro effort. L'utilisateur ne décrit rien et ne cherche rien.\n" +
+              "Il donne un signal déjà présent (photo, voix, geste, position, historique)\n" +
+              "et l'application lui rend une réponse unique, prête à l'emploi.\n" +
+              "Jamais de formulaire, jamais de liste de 40 résultats.\n\n");
         const contraintes =
           "CONTRAINTES ALPHABETTE\n" +
           "- Générer avec bun run new:app <slug> \"Nom\" \"Sous-titre\" ; ne jamais recoder les barres (double barre = base commune @alphabette/shell)\n" +
           "- Identité uniquement dans src/alphabette.app.ts, couleurs dérivées de accent (thèmes Clarté / Onyx), Mode calme, mode texte BIG, WCAG AAA\n" +
           "- Zéro pub, zéro compte, zéro traceur\n" +
           "- Tarifs, IBAN et liens de paiement lus depuis le hub, jamais en dur\n" +
-          "- IA : Mistral en BYOK (clé de l'utilisateur) avec repli local si aucune clé\n" +
+          "- IA : Mistral en BYOK (clé de l'utilisateur) avec repli local autonome si aucune clé\n" +
+          "- Accessibilité WCAG AAA (contraste ≥ 7:1, zones tactiles ≥ 48 px), Mode calme, mode texte BIG\n" +
           "- Livrer : bun run lint, bun run build, et un aperçu réel (capture mobile + desktop)\n\n" +
           "fusionne";
 
