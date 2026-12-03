@@ -1,0 +1,32 @@
+diff --git a/packages/shell/src/shell.css b/packages/shell/src/shell.css
+index 7716cec8..89027382 100644
+--- a/packages/shell/src/shell.css
++++ b/packages/shell/src/shell.css
+@@ -1241,3 +1241,27 @@ html[data-ab-calme="oui"] .ab-barres { transition: none; }
+ .ab-licences { list-style: none; padding-left: 0 !important; margin-top: 10px !important; display: grid; gap: 8px; }
+ .ab-licences a { font-weight: 700; text-decoration: underline; color: inherit; }
+ .ab-offre--carte .ab-btn[disabled], .ab-offre--carte .ab-btn[aria-disabled='true'] { opacity: .6; cursor: not-allowed; }
++
++/* ───── Barre 2 (React) sur petit téléphone : les 6 boutons tiennent dans l'écran, BIG compris (Labo, 03/12/2026) ─────
++   Les boutons à 44 px de l'univers (pop/barres.css) font 287 px de large à 280 px d'écran. La place réelle de la barre décide
++   (requête de conteneur sur .ab-barres, nommée abeco), jamais @media ; en BIG Très grande, tailles en px pour que le zoom du texte de la
++   page ne pousse pas la barre hors de l'écran. Même remède que la barre des pages HTML (alphabette-barre.js, 02/12).
++   :where() garde la même priorité à toutes ces règles : c'est l'ordre (du plus large au plus étroit) qui décide. */
++@container abeco (max-width: 400px) {
++  :where(html[data-ab-density='xlarge']) .ab-barres .ab-bar { gap: 6px; padding-inline: 8px; }
++  :where(html[data-ab-density='xlarge']) .ab-barres .ab-bar__actions { gap: 4px; }
++  :where(html[data-ab-density='xlarge']) .ab-barres .ab-bar .ab-pico { min-width: 44px; height: 44px; padding: 0 4px; gap: 3px; font-size: 20px; }
++  :where(html[data-ab-density='xlarge']) .ab-barres .ab-bar .ab-pico--big { font-size: 14px; letter-spacing: 0; }
++  :where(html[data-ab-density='xlarge']) .ab-barres .ab-bar .ab-density { height: 12px; }
++  :where(html[data-ab-density='xlarge']) .ab-barres .ab-bar__name { font-size: 20px; overflow: hidden; text-overflow: ellipsis; }
++}
++@container abeco (max-width: 340px) {
++  .ab-barres .ab-bar { gap: 4px; padding-inline: 6px; }
++  .ab-barres .ab-bar__actions { gap: 3px; }
++  .ab-barres .ab-bar .ab-pico { min-width: 38px; padding: 0 4px; }
++}
++@container abeco (max-width: 300px) {
++  .ab-barres .ab-bar__actions { gap: 2px; }
++  .ab-barres .ab-bar .ab-pico { min-width: 34px; padding: 0 3px; font-size: 17px; }
++  .ab-barres .ab-bar .ab-pico--big { font-size: 12px; letter-spacing: 0; gap: 2px; }
++}

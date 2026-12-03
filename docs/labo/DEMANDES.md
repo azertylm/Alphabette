@@ -3,6 +3,49 @@
 Écrites par le cycle du laboratoire (`/cycle-labo`) : demandes de Niveau 2 et propositions de transfert vers
 alphabette.fr. Réponse dans n'importe quelle conversation : « oui pour fb_… » ou « non pour fb_… (raison) ».
 
+## 03/12/2026 — Passage quotidien : 3 corrections de l'Atelier qualité, barre de l'accueil trop large sur petit téléphone (correctif prêt, ton ordre)
+
+### ⏳ Attend ton ordre — Accueil d'alphabette.fr et .eu : la barre du haut sort de l'écran sur petit téléphone
+- **Résumé** : il existe deux barres du haut : celle des pages du Labo (réparée hier sur ton ordre) et celle de la
+  page d'accueil, écrite autrement. Celle de l'accueil a 6 boutons trop larges : elle dépasse de 13 px sur un
+  téléphone de 280 px, et en grande taille (BIG « Très grande ») de 19 px à 320 px et 25 px à 360 px.
+- **Mon avis critique** : vrai défaut, invisible pour l'Agent Chaos (il ne teste pas l'accueil, ni la grande taille).
+  Il touche d'abord ceux qui agrandissent le texte. Même remède qu'hier : boutons un peu resserrés seulement sur les
+  très petits écrans, tous visibles. Cette barre sert alphabette.fr : je ne publie pas sans toi.
+- **Ce que j'ai fait** : correctif préparé et mesuré (barre dans l'écran de 280 à 390 px, 3 tailles BIG, menu ⋯ compris),
+  « OK correctif prêt » de qa-verifier : [docs/labo/correctifs/](https://github.com/azertylm/alphabette/tree/main/docs/labo/correctifs).
+  **Pour l'appliquer, dis-moi : « OK pour appliquer le correctif de la barre de l'accueil du 03/12 ».**
+
+### ⏸️ Niveau 2 bloqué — OmniStats : les statistiques des joueurs (avis fb_1796232261_3e9d, 1 « +1 »)
+- **Résumé** : Tintoon voudrait dans OmniStats les statistiques des joueurs, en plus des clubs et des nations
+  (deux avis le même jour ; le second est compté comme doublon).
+- **Mon avis critique** : idée cohérente, mais « tous les joueurs de 4 sports » alourdirait beaucoup l'appli et
+  exigerait des chiffres fiables, autorisés et mis à jour chaque nuit, sans serveur. Je ferais une version légère
+  (quelques meilleurs joueurs par sport, avec source et date), seulement si une source gratuite et fiable existe.
+- **Ce que j'ai fait** : avis classé, rien construit : le dépôt d'OmniStats (azertylm/Omnistat) n'est pas ouvert à la
+  tâche planifiée, comme 14 autres dépôts ajoutés depuis sa création (Radar, Memovoix, Curioz…). Pour l'ouvrir : dans
+  une nouvelle conversation sur [claude.ai](https://claude.ai/), demande « ajoute tous les dépôts de data/apps-sources.json
+  et recrée la tâche du Labo avec eux ». Le passage suivant fera alors la bêta.
+
+### ✅ Fait — 3 corrections de l'Atelier qualité (Niveau 1, « OK pour publier » de qa-verifier)
+- **Résumé** : ÉcoBâtisol avait des textes de moins de 12 px et, en grande taille sur petit téléphone, des fiches
+  coupées et un défilement de côté ; le Crash-Testeur ne prévenait pas que ses avis viennent d'une IA ; dans Wikicom,
+  les boutons « Grille / Liste » étaient un peu petits pour le doigt.
+- **Mon avis critique** : trois vrais freins, réglés sans rien changer d'autre. Orbit n'est pas touché (sa page sert aussi
+  alphabette.fr), ni Info Perso et ProxiLien (en pause), ni la barre commune (ton ordre, ci-dessus).
+- **Ce que j'ai fait** : [ÉcoBâtisol 0b1f086](https://github.com/azertylm/ecobatisol.alphabette.fr/commit/0b1f086d86537b223f0da90af228ecf2676012fb)
+  et [e35ad48](https://github.com/azertylm/ecobatisol.alphabette.fr/commit/e35ad48c6b83356c77f2e3a007fea26828e8ce85)
+  ([l'appli](https://alphabette.eu/apps/ecobatisol/)) ; [Crash-Testeur](https://alphabette.eu/crash-testeur/) et
+  [Wikicom](https://alphabette.eu/wikicom/) dans le commit « Labo : cycle du 2026-12-03 » du hub. Contrôlé à 280, 320 et
+  360 px : plus de défilement de côté (sauf ÉcoBâtisol à 280 px en « Très grande », un peu trop large, au-delà du contrôle obligatoire).
+
+### Pour information
+- 2 avis lus (OmniStats), 1 rejeté (doublon), 0 anomalie de l'Agent Chaos, aucune réponse nouvelle dans `autorisations.json`.
+  Aucune appli prête pour alphabette.fr.
+- L'erreur « Transition was aborted » jointe à l'avis est sans gravité (animation de changement de page), pas un bug d'OmniStats.
+- Signalements, propositions et boîte à idées : non relus ce passage (alphabette.eu injoignable depuis la tâche planifiée).
+- Crédit OpenRouter toujours épuisé ([ajouter du crédit](https://openrouter.ai/settings/credits)) ; le Mode Gratuit continue.
+
 ## 02/12/2026 — Passage quotidien : la barre commune déborde toujours (correctif refait, ton ordre), 6 pages du Labo réparées en grande taille
 
 ### ✅ Appliqué le 02/12 au soir sur ton ordre — Barre commune : les 6 boutons sortent de l'écran (17 anomalies de l'Agent Chaos)

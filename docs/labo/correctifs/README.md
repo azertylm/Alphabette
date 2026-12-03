@@ -1,6 +1,8 @@
 # ⏳ En attente de l'ordre de Valentin
 
-Aucun correctif en attente.
+| Date | Correctif | Ce qu'il fait |
+|---|---|---|
+| 03/12/2026 | `barre2-react-280px-big-0312.patch` (hub : `packages/shell/src/shell.css`, 24 lignes de CSS ajoutées en fin de feuille) | Barre 2 **React** (celle de l'accueil d'alphabette.fr / .eu et des applis à dépôt après `sync:shell`), distincte de la barre des pages HTML corrigée le 02/12. Ses 6 boutons à 44 px font 287 px de large : l'accueil déborde de 13 px à 280 px, et en BIG Très grande de 53 px (280 px), 19 px (320 px), 25 px (360 px). Remède : requêtes de conteneur sur `.ab-barres` (`abeco`), boutons resserrés sous 340 et 300 px de barre (34 px de large au moins, 44 px de haut), tailles en px en Très grande. Résultat mesuré : la barre tient de 280 à 390 px dans les 3 tailles BIG, menu ⋯ dans l'écran ; aucun changement au-dessus de 400 px. Appliquer : `git apply docs/labo/correctifs/barre2-react-280px-big-0312.patch`, `bun run lint`, `bun run test`, `bun run build`, commit, push sur `main`. « OK correctif prêt » de qa-verifier ; `git apply --check` OK sur c4c81ab. |
 
 # ✅ Appliqué le 02/12/2026 sur ordre de Valentin — ne pas réappliquer
 
