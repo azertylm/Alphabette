@@ -4,8 +4,8 @@
     <script src="/labo/capteur.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>50 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
-    <meta name="description" content="50 idées de logiciels qui devinent au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
+    <title>120 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
+    <meta name="description" content="120 idées de logiciels qui devinent au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
     <link rel="canonical" href="https://alphabette.fr/50-idees-logiciels-decouverte.html" />
     <style>
       :root {
@@ -49,6 +49,21 @@
       }
       .principe strong { color: var(--or); display: block; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
 
+      .page { font-size: calc(1rem * var(--ab-zoom, 1)); }
+      .sauts { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 2rem; }
+      .sauts a {
+        display: inline-flex; align-items: center; gap: .35rem; min-height: 48px; padding: 0 .8rem;
+        border: 1px solid var(--bord); background: var(--nuit2); color: var(--texte);
+        border-radius: 999px; font-size: .82rem; font-weight: 700; text-decoration: none;
+      }
+      .sauts a b { color: var(--or); font-size: .74rem; }
+      .sauts a:hover { border-color: var(--or); }
+      .sauts a:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+      @media (max-width: 520px) { .sauts a { flex: 1 1 calc(33.33% - .45rem); justify-content: center; padding: 0 .4rem; } .sauts a span { display: none; } }
+      @media (prefers-reduced-motion: reduce), (update: slow) { html { scroll-behavior: auto; } .carte { transition: none; } }
+      html[data-ab-simple] { scroll-behavior: auto; }
+      html[data-ab-simple] .carte { transition: none; }
+
       .groupe { margin-bottom: 2.6rem; scroll-margin-top: 4.5rem; }
       .groupe-tete { display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap; margin-bottom: .15rem; }
       .groupe-tete h2 { font-size: 1.12rem; margin: 0; }
@@ -60,7 +75,7 @@
       .groupe-desc { color: var(--gris); font-size: .88rem; margin: 0 0 .9rem; }
       .tout {
         margin-left: auto; background: none; border: 1px solid var(--bord); color: var(--gris);
-        font: inherit; font-size: .74rem; font-weight: 700; padding: .22rem .6rem;
+        font: inherit; font-size: .78rem; font-weight: 700; padding: 0 .9rem; min-height: 48px;
         border-radius: 999px; cursor: pointer;
       }
       .tout:hover { border-color: var(--or); color: var(--or); }
@@ -82,13 +97,13 @@
       }
       .carte .num {
         position: absolute; right: .8rem; top: .9rem;
-        font-size: .68rem; font-weight: 800; color: #4b5f8a; letter-spacing: .05em;
+        font-size: .7rem; font-weight: 800; color: #a5b6d8; letter-spacing: .05em;
       }
       .carte .titre { font-weight: 800; font-size: .94rem; display: block; margin-bottom: .12rem; }
-      .carte .question { display: block; color: #a9b8d4; font-size: .82rem; font-style: italic; }
+      .carte .question { display: block; color: #c3d0e8; font-size: .82rem; font-style: italic; }
       .carte .chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .55rem; }
       .carte .chips span {
-        font-size: .68rem; color: #8fa3c6; background: #16233f; border: 1px solid #223050;
+        font-size: .72rem; color: #c3d0e8; background: #16233f; border: 1px solid #223050;
         border-radius: 999px; padding: .1rem .45rem; font-style: normal;
       }
       .carte[aria-checked="true"] {
@@ -97,6 +112,7 @@
       }
       .carte[aria-checked="true"] .case { background: var(--or); border-color: var(--or); }
       .carte[aria-checked="true"] .num { color: var(--or); }
+      .barre { padding-bottom: calc(.7rem + env(safe-area-inset-bottom, 0px)); }
 
       .barre {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
@@ -111,7 +127,7 @@
       .bouton {
         font: inherit; font-weight: 800; cursor: pointer;
         background: var(--or); color: var(--nuit); border: 0;
-        padding: .55rem 1.05rem; border-radius: 10px;
+        padding: .55rem 1.05rem; border-radius: 10px; min-height: 48px;
       }
       .bouton:hover { filter: brightness(1.08); }
       .bouton.ghost { background: none; color: var(--gris); border: 1px solid var(--bord); }
@@ -140,9 +156,10 @@
     </style>
   </head>
   <body>
+    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="120 idées" data-accent="#92400e"></script>
     <div class="page">
       <div class="marque"><span>◉</span> ALPHABETTE · atelier d'idées</div>
-      <h1>50 logiciels qui <em>devinent</em> au lieu de demander</h1>
+      <h1>120 logiciels qui <em>devinent</em> au lieu de demander</h1>
       <p class="sous">
         Personne n'a envie d'expliquer ce qu'il aime, ni d'aller chercher l'information. Chaque carte est une
         question : cliquez sur celles qui vous parlent. Le prompt de projet se construit tout seul, en bas.
@@ -154,10 +171,12 @@
         <div><strong>Le goût révélé</strong> Elle dit à l'utilisateur ce qu'il aime avant qu'il le sache.</div>
       </div>
 
+      <nav class="sauts" id="sauts" aria-label="Aller directement à une famille d'idées"></nav>
+
       <div id="groupes"></div>
 
       <p class="rien">
-        50 idées, 5 familles. Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
+        120 idées, 12 familles. Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
         Aperçu de la base commune : <a href="http://localhost:3000/base">localhost:3000/base</a>
       </p>
     </div>
@@ -205,6 +224,41 @@
           id: 5,
           titre: "Apprendre sans effort",
           desc: "La curiosité nourrie chaque jour, sans moteur de recherche et sans plan de carrière.",
+        },
+        {
+          id: 6,
+          titre: "Souvenirs, famille & transmission",
+          desc: "Transformer une photo, une date ou deux minutes de voix en objet de mémoire prêt à offrir ou garder.",
+        },
+        {
+          id: 7,
+          titre: "Maison, jardin & réparation",
+          desc: "Un coup d'œil photo ou dix secondes d'écoute pour sauver une plante, une pièce ou un objet.",
+        },
+        {
+          id: 8,
+          titre: "Sorties, territoire & voyages",
+          desc: "La position, l'heure et un regard autour de soi suffisent pour sortir au bon endroit.",
+        },
+        {
+          id: 9,
+          titre: "Culture, création & jeux",
+          desc: "Un titre soufflé, une mélodie fredonnée ou une photo prise sur le vif suffisent pour créer ou jouer.",
+        },
+        {
+          id: 10,
+          titre: "Papiers, mots & sérénité pratique",
+          desc: "Enlever le stress des courriers, des messages délicats et des démarches en un seul geste.",
+        },
+        {
+          id: 11,
+          titre: "Corps, calme & vie douce",
+          desc: "Des micro-rituels sans injonction, sans courbe de performance et sans écran inutile.",
+        },
+        {
+          id: 12,
+          titre: "Animaux, voisins & petits coups de main",
+          desc: "Prendre soin de ses bêtes, de son immeuble et de ses proches sans y passer des heures.",
         },
       ];
 
@@ -418,9 +472,311 @@
           q:"Et si mon année se résumait à ce que j'ai aimé découvrir ?",
           i:"historique d'usage", o:"rétrospective + 10 envies",
           p:"En fin d'année, l'app rassemble tout ce qu'elle a fait découvrir à l'utilisateur, en tire un récit et dix envies pour l'année suivante." },
+
+        // ── Groupe 6 ───────────────────────────────────────────────
+        { n:51, g:6, t:"La Une du Jour",
+          q:"Et si ton année de naissance avait son journal sur mesure ?",
+          i:"date de naissance + prénom (ou vieille photo)", o:"1 Une de journal d'époque prête à imprimer",
+          p:"Crée une app qui génère une vraie maquette de Une de journal du jour de naissance (actualité marquante réelle de l'époque, météo probable, tube numéro 1, prix du pain et clin d'œil au prénom). Écran 1 : sélecteur date + prénom en 2 gestes. Écran 2 : Une de presse typographiée prête à imprimer en A4 ou encadrer (`@media print`). Profil de goût mémorisant le style éditorial préféré (vintage, tendre, drôle). Mistral BYOK + repli local riche par décennie." },
+        { n:52, g:6, t:"Le Conte de l'Objet",
+          q:"Quelle histoire se cache dans le doudou du soir ?",
+          i:"1 photo d'un jouet, doudou ou objet de la chambre", o:"1 conte audio et illustré de 5 minutes",
+          p:"Crée une app où l'on photographie un doudou ou un objet du quotidien pour obtenir immédiatement un conte du soir inédit de 5 minutes structuré en 4 scènes, lisible en grand format et écoutable en synthèse vocale douce. Écran 1 : 1 tap photo (compression client). Écran 2 : livre illustré + bouton « Lire le conte à voix haute ». Le profil mémorise l'âge et les univers aimés. Mistral Vision (Pixtral) + repli local autonome." },
+        { n:53, g:6, t:"La Carte Postale Parlante",
+          q:"Et si tes vacances s'écrivaient toutes seules ?",
+          i:"3 photos du téléphone (date + lieu EXIF)", o:"1 carte postale recto-verso avec timbre prête à imprimer",
+          p:"Crée une app qui assemble 1 à 3 photos de voyage, lit automatiquement lieu et date si présents, et compose une carte postale recto-verso complète : montage élégant au recto, texte sincère et vivant au verso, timbre SVG thématique. Écran 1 : dépôt de 3 photos. Écran 2 : aperçu recto/verso retournable + bouton Imprimer/Partager. Mistral Vision + repli local." },
+        { n:54, g:6, t:"Mémoire en 3 Minutes",
+          q:"Comment garder la voix et les récits d'un proche sans écrire un livre ?",
+          i:"2 minutes de parole libre au micro", o:"1 chapitre biographique mis en page façon beau livre",
+          p:"Crée une app ultra-accessible seniors qui enregistre et transcrit 2 à 3 minutes de récit libre d'un parent ou grand-parent (Web Speech API), puis le restructure fidèlement sans trahir sa voix en un chapitre illustré avec titre, date estimée et citation mise en exergue. Écran 1 : 1 gros bouton micro. Écran 2 : chapitre prêt à imprimer ou archiver dans le livre de famille local. Mistral + repli local." },
+        { n:55, g:6, t:"La Radio de ma Promo",
+          q:"Quelle était la bande-son de mes 18 ans ?",
+          i:"année + ville de lycée (ou photo de classe)", o:"1 émission radio nostalgique commentée + playlist",
+          p:"Crée une app qui transforme une année et une ville en une mini-émission de radio locale d'époque : jingle parlé, 6 titres incontournables de l'année et 3 anecdotes culturelles ou locales. Écran 1 : année + ville. Écran 2 : lecteur radio vintage avec lecture vocale de l'animateur et export playlist. Mistral + repli local par année." },
+        { n:56, g:6, t:"La Recette de Mamie Retrouvée",
+          q:"Et si un vieux cahier griffonné redevenait une fiche cuisine claire ?",
+          i:"1 photo d'une recette manuscrite ou tachée", o:"1 fiche cuisine lisible en grand format, proportions ajustables",
+          p:"Crée une app qui déchiffre une photo de vieille fiche manuscrite ou coupure de journal pour la restaurer en une carte recette impeccable, très contrastée, avec un curseur unique pour adapter le nombre de convives et un mode lecture pas à pas vocale les mains libres. Écran 1 : 1 photo. Écran 2 : fiche restaurée + bouton Imprimer/Cuisiner. Mistral Vision + repli local." },
+        { n:57, g:6, t:"L'Arbre en 1 Photo",
+          q:"Et si une vieille photo de famille racontait son époque toute seule ?",
+          i:"1 photo de famille ancienne", o:"datation estimée, contexte et 3 questions douces à poser aux aînés",
+          p:"Crée une app qui observe vêtements, décors et grain d'une vieille photo pour proposer une fourchette d'année, 3 repères sur la vie quotidienne à cette époque et 3 questions bienveillantes à poser à sa famille pour réveiller les souvenirs. Écran 1 : 1 photo. Écran 2 : fiche patrimoine familial + bouton « Noter leurs réponses à la voix ». Mistral Vision + repli local." },
+        { n:58, g:6, t:"La Lettre qu'on n'ose pas écrire",
+          q:"Comment dire merci, pardon ou je t'aime sans rester devant une page blanche ?",
+          i:"30 secondes parlées en vrac au micro", o:"1 lettre sincère prête à recopier ou imprimer",
+          p:"Crée une app qui capte 30 secondes de pensée brute à la voix et rédige une seule lettre humaine, sobre et juste (jamais pompeuse), avec un geste simple d'ajustement (Plus simple / Plus chaleureux). Écran 1 : 1 bouton micro. Écran 2 : lettre mise en page façon papier à lettres + bouton Copier ou Imprimer. Mistral + repli local." },
+        { n:59, g:6, t:"Le Journal du Bébé",
+          q:"Et si sa première année s'écrivait à partir de tes photos du téléphone ?",
+          i:"1 photo du mois + prénom", o:"1 page illustrée du mois prête à archiver",
+          p:"Crée une app qui transforme une simple photo mensuelle en une page d'album tendre et chronologique (titre du mois, petite anecdote tirée de la scène, date et repère d'âge automatique). Écran 1 : 1 photo. Écran 2 : page d'album imprimable sauvegardée en local dans le carnet annuel. Mistral Vision + repli local." },
+        { n:60, g:6, t:"La Capsule du Futur",
+          q:"Qu'est-ce qu'on aimerait réentendre dans cinq ans ?",
+          i:"1 minute de voix + 1 photo du jour", o:"1 capsule souvenir datée, scellée en fichier local",
+          p:"Crée une app qui capture un instant (voix transcrite + photo du jour + météo/date du moment) et fabrique une capsule temporelle autonome exportable en un seul fichier HTML/JSON souverain avec une date d'ouverture choisie en 1 tap (1 an, 5 ans, 10 ans). Écran 1 : photo + micro. Écran 2 : capsule scellée + bouton Télécharger ma capsule. Mistral + repli local." },
+
+        // ── Groupe 7 ───────────────────────────────────────────────
+        { n:61, g:7, t:"SOS Plante",
+          q:"Pourquoi ma plante fait-elle cette tête ?",
+          i:"1 photo de la plante + position GPS (saison/climat)", o:"1 diagnostic unique + plan de sauvetage en 3 gestes",
+          p:"Crée une app qui identifie la plante et son problème visible (arrosage, lumière, parasite) en tenant compte de la saison locale, et livre un diagnostic franc suivi de 3 gestes précis datés. Écran 1 : 1 photo (+ GPS auto). Écran 2 : fiche sauvetage + check-list des 3 gestes. Mistral Vision + repli local." },
+        { n:62, g:7, t:"La Bonne Pièce",
+          q:"Comment faire respirer mon salon sans rien acheter ?",
+          i:"1 photo de la pièce prise depuis la porte", o:"1 plan unique avec les 3 déplacements de meubles qui changent tout",
+          p:"Crée une app qui analyse la circulation et la lumière d'une pièce photographiée depuis le seuil et propose exactement 3 déplacements de meubles existants (zéro achat) pour gagner en espace et confort, accompagnés d'un schéma simple avant/après. Écran 1 : 1 photo. Écran 2 : 3 mouvements numérotés + check-list. Mistral Vision + repli local." },
+        { n:63, g:7, t:"L'Étiquette Traduite",
+          q:"C'est vraiment bon ou c'est du marketing ?",
+          i:"1 photo d'un dos d'emballage, d'une carte étrangère ou d'un produit", o:"1 verdict franc en 3 lignes + usage idéal immédiat",
+          p:"Crée une app qui lit une étiquette alimentaire, cosmétique, de bricolage ou un menu étranger, traduit sans jargon et tranche en 3 lignes : ce que c'est vraiment, le point de vigilance éventuel et le meilleur usage immédiat. Écran 1 : 1 photo. Écran 2 : carte verdict haut contraste + lecture vocale. Mistral Vision + repli local." },
+        { n:64, g:7, t:"L'Accord de la Bouteille",
+          q:"Quel plat improviser autour de ce vin précis ?",
+          i:"1 photo de l'étiquette d'un vin ou d'une bière artisanale", o:"1 seule recette express accordée + température et carafage",
+          p:"Crée une app qui reconnaît l'étiquette d'une bouteille et décide d'une seule recette rapide qui la met en valeur, avec la température exacte de service et le temps d'ouverture/carafage. Écran 1 : 1 photo d'étiquette. Écran 2 : fiche accord + bouton Mode Cuisine vocal. Mistral Vision + repli local." },
+        { n:65, g:7, t:"L'Objet qui Mérite une Seconde Vie",
+          q:"Je répare, je transforme ou je jette ?",
+          i:"1 photo d'un objet cassé ou abîmé", o:"1 verdict franc + tuto réparation en 3 étapes ou réemploi",
+          p:"Crée une app anti-gaspillage qui examine un objet abîmé sur photo et tranche entre Réparer soi-même (3 étapes simples + outil nécessaire), Détourner (1 idée concrète) ou Recycler au bon endroit. Écran 1 : 1 photo. Écran 2 : verdict + plan d'action immédiat. Mistral Vision + repli local." },
+        { n:66, g:7, t:"Quel Produit pour cette Tache ?",
+          q:"Comment sauver ce vêtement avant qu'il ne soit trop tard ?",
+          i:"1 photo de la tache + matière en 1 tap", o:"1 méthode maison avec ce qui existe déjà dans les placards",
+          p:"Crée une app d'urgence textile : 1 photo de la tache + 1 tap sur la matière (Coton, Laine, Synthétique, Canapé) pour recevoir LA méthode exacte (température d'eau, produit du placard, geste à éviter absolument). Écran 1 : photo + 1 tap. Écran 2 : protocole en 3 gestes + chrono de pose intégré. Mistral Vision + repli local complet par tache/matière." },
+        { n:67, g:7, t:"Le Bon Réglage de la Machine",
+          q:"Que veulent dire ces hiéroglyphes sur mon étiquette ?",
+          i:"1 photo de l'étiquette de lavage du vêtement", o:"1 carte géante avec programme, température et essorage exacts",
+          p:"Crée une app qui décode les symboles d'entretien sur photo et affiche en gros caractères le seul réglage à mettre sur le lave-linge, le sèche-linge et le fer, avec alerte claire si risque de rétrécissement. Écran 1 : 1 photo. Écran 2 : tableau de bord de réglage ultra-lisible. Mistral Vision + repli local." },
+        { n:68, g:7, t:"Le Bruit Bizarre",
+          q:"C'est grave ce bruit dans mon frigo, ma chaudière ou ma voiture ?",
+          i:"10 secondes d'enregistrement du bruit (+ 1 tap sur l'appareil)", o:"1 cause probable + le seul geste de sécurité immédiat",
+          p:"Crée une app qui enregistre 10 secondes d'un bruit anormal (analyse audio basique fréquence/rythme + contexte de l'appareil en 1 tap) pour donner un niveau d'urgence (Bénin / À surveiller / Couper et appeler) et le premier contrôle simple à faire sans danger. Écran 1 : micro + 1 tap appareil. Écran 2 : fiche diagnostic + texte prêt à lire au réparateur. Mistral + repli local." },
+        { n:69, g:7, t:"La Couleur du Mur",
+          q:"Quelle teinte réchaufferait cette pièce sans la rétrécir ?",
+          i:"1 photo de la pièce à la lumière du jour", o:"1 nuance précise de peinture + aperçu sur un seul mur",
+          p:"Crée une app qui analyse la luminosité et les tons dominants d'une photo de pièce et recommande UNE seule teinte harmonieuse (nom, code hex/RAL indicatif, fini mat/velours) en précisant quel mur peindre en priorité. Écran 1 : 1 photo. Écran 2 : échantillon grand format + simulation visuelle douce. Mistral Vision + repli local (extraction palette Canvas)." },
+        { n:70, g:7, t:"Le Semis du Moment",
+          q:"Qu'est-ce que je peux planter cette semaine sur mon balcon ou mon jardin ?",
+          i:"position GPS + 1 photo de l'espace", o:"1 plante idéale pour ce mois-ci et cette exposition",
+          p:"Crée une app qui croise la saison, la zone climatique locale et une photo du balcon ou potager pour proposer UNE plante facile à réussir maintenant, avec le geste de plantation et le rythme d'arrosage. Écran 1 : GPS + photo. Écran 2 : fiche jardinage unique + rappel d'arrosage. Mistral Vision + repli local saisonnier." },
+
+        // ── Groupe 8 ───────────────────────────────────────────────
+        { n:71, g:8, t:"La Balade à ma Porte",
+          q:"Où marcher 45 minutes juste autour d'ici ?",
+          i:"position GPS + 1 tap d'humeur (Calme, Curieux, Photo)", o:"1 boucle pédestre unique + 3 anecdotes audio géolocalisées",
+          p:"Crée une app qui génère une seule boucle de marche de 45 minutes au départ exact de l'utilisateur selon son humeur du moment, jalonnée de 3 points d'attention racontés en audio. Écran 1 : GPS + 1 tap humeur. Écran 2 : feuille de route + lecture audio des 3 haltes + bouton Ouvrir l'itinéraire. Mistral + repli local." },
+        { n:72, g:8, t:"L'Audio-Guide de Poche",
+          q:"C'est quoi ce bâtiment devant moi ?",
+          i:"1 photo de façade, statue, pont ou ruine (+ GPS)", o:"1 capsule audio de 90 secondes + le détail caché à repérer",
+          p:"Crée une app qui reconnaît un bâtiment, un monument ou un style architectural à partir d'une photo et déclenche une capsule audio vivante de 90 secondes façon guide passionné, en pointant un détail discret à observer sur place. Écran 1 : 1 photo. Écran 2 : lecteur audio + repère visuel du détail. Mistral Vision + repli local." },
+        { n:73, g:8, t:"La Valise Exacte",
+          q:"Qu'est-ce que j'emporte sans réfléchir ?",
+          i:"capture d'un billet de train/avion (ou destination + dates) + taille du bagage", o:"1 liste visuelle calibrée sur la météo et la durée",
+          p:"Crée une app qui lit une capture de billet (ou 2 taps destination/durée) et la taille du sac pour sortir une check-list minimaliste exacte (nombre de tenues, couche pluie/soleil, essentiels) sans rien en trop. Écran 1 : capture de billet + 1 tap taille bagage. Écran 2 : valise visuelle à cocher en 1 tap. Mistral Vision + repli local." },
+        { n:74, g:8, t:"Le Spot Lumière",
+          q:"Où et à quelle heure réussir LA photo aujourd'hui ?",
+          i:"position GPS actuelle", o:"1 point photo proche + horaire exact de la meilleure lumière + cadrage",
+          p:"Crée une app pour photographes et curieux qui calcule l'heure dorée / heure bleue locale réelle à partir du GPS et recommande un point précis à moins de 15 minutes avec l'axe de prise de vue et le cadrage conseillé. Écran 1 : GPS auto. Écran 2 : fiche lumière du jour + compte à rebours + bouton Itinéraire. Calcul astronomique local + Mistral." },
+        { n:75, g:8, t:"Une Seule Table",
+          q:"Où manger ce soir sans lire 200 avis ?",
+          i:"position GPS + heure actuelle + budget en 1 geste", o:"1 seule adresse recommandée résumée en 3 lignes + itinéraire direct",
+          p:"Crée une app qui tranche immédiatement sur une seule table cohérente avec l'heure, la localisation et le budget (€, €€, €€€), présentée en 3 lignes franches (ambiance, plat signature, pourquoi y aller) et un seul bouton Itinéraire. Écran 1 : GPS + 1 tap budget. Écran 2 : carte adresse unique + bouton « Autre ambiance » si besoin. Mistral + repli local." },
+        { n:76, g:8, t:"Le Banc au Soleil",
+          q:"Où m'asseoir au calme pendant 20 minutes juste maintenant ?",
+          i:"position GPS + heure actuelle", o:"1 banc, parc ou spot abrité à moins de 5 minutes à pied",
+          p:"Crée une app qui repère le coin le plus apaisant à deux pas (parc, quai, placette ombragée l'été ou ensoleillée l'hiver selon l'heure et la saison) et guide directement vers cet endroit sans détour. Écran 1 : 1 tap « Trouver un coin calme ». Écran 2 : 1 lieu + durée à pied + bouton Y aller. Mistral + repli local." },
+        { n:77, g:8, t:"L'Arbre Devant Moi",
+          q:"C'est quoi cette plante, cet arbre ou cet oiseau ?",
+          i:"1 photo ou 5 secondes d'écoute d'un chant", o:"son nom, 1 anecdote étonnante et son rôle local",
+          p:"Crée une app naturaliste zéro-jargon : on photographie une feuille, une écorce ou une fleur (ou on capture un son), et l'app renvoie son nom commun, un détail facile pour la reconnaître à vie et son rôle dans l'écosystème local. Écran 1 : photo ou micro. Écran 2 : fiche nature illustrée + bouton Écouter. Mistral Vision + repli local." },
+        { n:78, g:8, t:"La Pluie Arrive",
+          q:"Je sors maintenant ou j'attends vingt minutes ?",
+          i:"position GPS actuelle", o:"1 verdict feu vert / orange / rouge + l'équipement exact",
+          p:"Crée une app météo anti-graphiques : à partir du GPS, elle affiche un seul grand verdict immédiat (Sors maintenant / Attends 20 min / Prends le parapluie) et l'unique vêtement clé à emporter. Écran 1 : GPS auto. Écran 2 : écran verdict géant lisible d'un coup d'œil. Open-Meteo/calcul local + Mistral." },
+        { n:79, g:8, t:"La Carte du Marché",
+          q:"Qu'est-ce qui est vraiment de saison sur cet étal ?",
+          i:"1 photo d'un étal de marché + GPS", o:"le meilleur produit du jour + comment le cuisiner ce soir",
+          p:"Crée une app de marché qui observe un étal en photo selon le mois et la région, pointe le produit de pleine saison à choisir, donne le truc pour bien le sélectionner (odeur, toucher) et une idée express pour le soir même. Écran 1 : 1 photo. Écran 2 : carte coup de cœur du marché. Mistral Vision + repli local saisonnier." },
+        { n:80, g:8, t:"Mon Itinéraire Sans Stress",
+          q:"Quel est le trajet le plus agréable, pas le plus pressé ?",
+          i:"destination dite à la voix (+ GPS départ)", o:"1 parcours apaisé, ombragé ou panoramique",
+          p:"Crée une app de trajet lent qui privilégie les rues calmes, les bords d'eau, les passages piétons confortables ou les petites routes jolies plutôt que le gain de 2 minutes sur un axe bruyant. Écran 1 : destination vocale. Écran 2 : parcours apaisé étape par étape + bouton Lancer la carte. Mistral + repli local." },
+
+        // ── Groupe 9 ───────────────────────────────────────────────
+        { n:81, g:9, t:"Le Film de Ce Soir à Deux",
+          q:"On regarde quoi sans débattre 40 minutes ?",
+          i:"2 titres aimés récemment dits à la voix par deux personnes", o:"1 seul film réconciliateur + pitch sans spoiler",
+          p:"Crée une app de réconciliation cinéma : chacun dit 1 film qu'il a aimé récemment, et l'app trouve L'UNIQUE film passerelle entre les deux univers, avec un pitch garanti sans spoiler et pourquoi il plaira aux deux. Écran 1 : 2 boutons micro (Personne 1 / Personne 2). Écran 2 : affiche typographique du film choisi + bouton « On valide » qui nourrit le profil commun. Mistral + repli local." },
+        { n:82, g:9, t:"L'Air dans ma Tête",
+          q:"C'est quoi cette mélodie et comment la jouer ?",
+          i:"10 secondes fredonnées au micro ou tapotées sur un pad", o:"morceau identifié (ou boucle jouable) + grille d'accords simplifiée",
+          p:"Crée une app musicale qui capture un air fredonné ou un rythme tapoté, propose le morceau correspondant (ou transforme l'esquisse en boucle originale), affiche une grille de 4 accords simples et permet de la réécouter via Web Audio API. Écran 1 : micro / pad rythmique. Écran 2 : grille + lecteur synthé intégré. Mistral + repli local Web Audio." },
+        { n:83, g:9, t:"L'Œil Portrait",
+          q:"Comment réussir cette photo maintenant ?",
+          i:"1 photo test de la scène avant la prise", o:"1 réglage lumière, 1 réglage cadrage et 1 phrase pour détendre le sujet",
+          p:"Crée un coach photo instantané : on prend une photo test, et l'app rend exactement 3 indications concrètes avant de déclencher — où tourner le sujet pour la lumière, comment bouger le cadre d'un pas, et une phrase naturelle pour faire naître une vraie expression. Écran 1 : photo test. Écran 2 : 3 repères géants + lecture vocale. Mistral Vision + repli local." },
+        { n:84, g:9, t:"Le Détail du Tableau",
+          q:"Qu'est-ce que je dois regarder dans cette œuvre ?",
+          i:"1 photo d'un tableau, d'une fresque ou d'une pochette d'album", o:"1 zoom guidé de 60 secondes sur l'élément caché qui éclaire tout",
+          p:"Crée une app d'art qui repère le détail souvent manqué dans une œuvre photographiée, place un halo de focus visuel dessus et raconte en 60 secondes (texte + audio) comment ce détail change toute la lecture de l'œuvre. Écran 1 : 1 photo. Écran 2 : zoom animé (respectant Mode calme) + narration audio. Mistral Vision + repli local." },
+        { n:85, g:9, t:"Le Jeu de la Table",
+          q:"On joue à quoi avec les gens autour de moi ?",
+          i:"1 photo de la table (ou 1 tap par joueur présent)", o:"1 partie unique prête à lancer, règles en 3 lignes, zéro matériel",
+          p:"Crée une app d'animation de soirée qui observe le nombre de personnes (par photo de la table ou taps) et lance immédiatement UN jeu original sans matériel : règles en 3 lignes, première manche prête, chrono et tirage intégrés. Écran 1 : photo ou taps joueurs. Écran 2 : plateau minimaliste + bouton Manche suivante. Mistral + repli local de jeux variés." },
+        { n:86, g:9, t:"La Chanson de la Scène",
+          q:"Quelle chanson collerait parfaitement à ce que je vois là ?",
+          i:"1 photo prise sur l'instant", o:"1 morceau précis assorti à la lumière et l'ambiance",
+          p:"Crée une app poétique qui lit l'atmosphère, les couleurs et l'heure d'une photo prise à l'instant et lui associe LA chanson idéale, expliquée en une phrase, avec un lien direct d'écoute. Écran 1 : 1 photo. Écran 2 : pochette éditoriale + bouton Écouter. Mistral Vision + repli local." },
+        { n:87, g:9, t:"La Suite du Dessin",
+          q:"Qu'est-ce que ce gribouillage pourrait devenir ?",
+          i:"1 photo d'un croquis ou dessin d'enfant", o:"1 micro-histoire + 1 idée simple pour continuer sur papier",
+          p:"Crée une app complice de dessin qui prend un gribouillage ou un dessin d'enfant en photo, imagine le personnage qui s'y cache en 5 lignes amusantes et propose 1 seul ajout facile à dessiner au crayon pour poursuivre. Écran 1 : 1 photo. Écran 2 : fiche créative illustrée + lecture vocale. Mistral Vision + repli local." },
+        { n:88, g:9, t:"Le Poème du Ticket",
+          q:"Et si un détail banal de ma journée devenait un texte ?",
+          i:"1 photo d'un ticket de caisse, billet de train ou coin de rue", o:"1 micro-récit ou poème sur mesure de 10 lignes",
+          p:"Crée une app littéraire qui détourne un fragment ordinaire photographié (un ticket, un panneau, une tasse) en un texte court, drôle ou tendre de 10 lignes prêt à imprimer ou envoyer. Écran 1 : 1 photo. Écran 2 : carte typographique + bouton Partager/Imprimer. Mistral Vision + repli local." },
+        { n:89, g:9, t:"L'Accord de Guitare",
+          q:"Comment accompagner cette chanson avec trois accords faciles ?",
+          i:"titre dit à la voix ou 10 secondes d'écoute", o:"1 grille simplifiée débutant + rythme visuel",
+          p:"Crée une app pour jouer tout de suite sans solfège : on dit le nom d'une chanson, et l'app renvoie une transposition facile en 3 ou 4 accords ouverts (avec diagrammes SVG géants) et un métronome visuel pour la main droite. Écran 1 : micro. Écran 2 : grille complète sur 1 écran sans défilement + tempo ajustable. Mistral + repli local." },
+        { n:90, g:9, t:"La Photo à Garder",
+          q:"Laquelle de mes dix photos presque identiques est vraiment la meilleure ?",
+          i:"4 à 10 photos d'une même rafale", o:"LA photo gagnante + la raison en 1 phrase + 1 recadrage",
+          p:"Crée une app de tri photo sans prise de tête : on dépose une série de photos quasi identiques, et l'app désigne l'unique gagnante (netteté, regard, équilibre), explique pourquoi en une phrase et propose un recadrage prêt à télécharger. Écran 1 : sélection multiple. Écran 2 : photo élue + bouton Télécharger. Mistral Vision + analyse netteté locale Canvas." },
+
+        // ── Groupe 10 ───────────────────────────────────────────────
+        { n:91, g:10, t:"La Réponse Juste",
+          q:"Qu'est-ce que je réponds sans y passer une heure ?",
+          i:"capture d'écran d'un SMS, mail délicat ou message de voisinage", o:"1 seul message prêt à copier-coller, ajustable en 1 geste",
+          p:"Crée une app qui lit une capture de message reçu et propose une seule réponse posée et naturelle, avec un curseur immédiat 3 positions (Plus doux / Équilibré / Plus ferme). Écran 1 : capture d'écran ou texte dicté. Écran 2 : message unique + bouton Copier en 1 tap. Mistral Vision + repli local." },
+        { n:92, g:10, t:"Le Courrier en Français Simple",
+          q:"Qu'est-ce que cette lettre officielle me demande vraiment ?",
+          i:"1 photo d'un courrier administratif, impôts, banque ou mutuelle", o:"résumé en 3 lignes claires + date limite + 1 action unique",
+          p:"Crée une app d'apaisement administratif : on photographie un courrier complexe et l'app le traduit en français de tous les jours en 3 lignes maximum, surligne la date limite réelle et affiche l'unique action à faire (ou « Rien à faire, juste archiver »). Écran 1 : 1 photo (traitement zéro stockage serveur). Écran 2 : fiche claire grand format + lecture vocale. Mistral Vision + repli local." },
+        { n:93, g:10, t:"Arnaque ou Vrai Message ?",
+          q:"Je peux cliquer sur ce SMS ou je l'efface tout de suite ?",
+          i:"1 capture d'écran d'un SMS, mail ou appel suspect", o:"1 verdict net (Fiable / Méfiance / Arnaque) + le détail qui trahit",
+          p:"Crée un bouclier anti-arnaque pensé pour tous les âges : on dépose la capture d'un SMS (colis, Ameli, banque, CPF) et l'app donne un feu tricolore sans ambiguïté, pointe l'indice précis qui prouve le piège et indique le seul réflexe à avoir. Écran 1 : capture d'écran. Écran 2 : verdict géant + bouton « Signaler au 33700 (marche à suivre) ». Mistral Vision + moteur local d'heuristiques anti-phishing." },
+        { n:94, g:10, t:"La Facture Décryptée",
+          q:"Pourquoi ma facture a-t-elle augmenté ce mois-ci ?",
+          i:"1 photo d'une facture d'énergie, téléphone ou garage", o:"la ligne qui explique l'écart + 1 phrase prête pour appeler le service client",
+          p:"Crée une app qui inspecte une photo de facture, isole en langage clair le poste qui pèse le plus ou l'option cachée, et prépare la phrase exacte à dire au téléphone ou envoyer pour demander une explication ou un ajustement. Écran 1 : 1 photo. Écran 2 : point clé surligné + script prêt à lire/copier. Mistral Vision + repli local." },
+        { n:95, g:10, t:"Le Mot sur le Bout de la Langue",
+          q:"Comment s'appelle déjà ce truc que je décris mal ?",
+          i:"10 secondes d'explication floue à la voix", o:"le mot exact + 1 exemple immédiat",
+          p:"Crée une app dictionnaire inversé à la voix : on décrit maladroitement un objet, une émotion, un outil ou un nom oublié, et l'app sort immédiatement LE bon mot en grand, avec sa prononciation audio et une phrase d'exemple. Écran 1 : 1 bouton micro. Écran 2 : le mot exact + bouton « Ce n'est pas celui-là » (1 autre essai). Mistral + repli local." },
+        { n:96, g:10, t:"Le Résumé Vocal de Réunion",
+          q:"Qu'est-ce qu'on a vraiment décidé au bout d'une heure ?",
+          i:"mémo vocal de fin de rendez-vous ou photo du tableau blanc", o:"1 fiche en 3 décisions clés + prochaines étapes datées",
+          p:"Crée une app qui transforme un débrief vocal de 45 secondes ou une photo de tableau blanc en un compte-rendu ultra-court : 3 décisions, qui fait quoi et pour quand, prêt à partager par mail ou SMS. Écran 1 : micro ou photo. Écran 2 : fiche action + bouton Copier le compte-rendu. Mistral + repli local." },
+        { n:97, g:10, t:"Le Bon Numéro au Bon Moment",
+          q:"Qui dois-je contacter pour ce problème précis ?",
+          i:"problème dit en 1 phrase + position GPS", o:"1 seul interlocuteur local pertinent + quoi préparer avant d'appeler",
+          p:"Crée une app d'orientation pratique : on explique son souci en une phrase (fuite voie publique, carte d'identité, aide senior, objet perdu) et l'app identifie l'unique service compétent (mairie, France Services, service public) et les 2 pièces à garder sous la main avant d'appeler. Écran 1 : micro + GPS. Écran 2 : fiche contact unique + check-list avant appel. Mistral + repli local." },
+        { n:98, g:10, t:"La Notice en 3 Gestes",
+          q:"Comment marche cet appareil sans lire 80 pages ?",
+          i:"1 photo de la façade ou de la référence d'un appareil", o:"les 3 boutons qui comptent vraiment expliqués en gros caractères",
+          p:"Crée une app qui déchiffre une télécommande, un four, un thermostat ou un boîtier Wi-Fi pris en photo et génère un mini-guide d'usage courant en 3 gestes ultra-lisibles, imprimable pour le coller à côté de l'appareil. Écran 1 : 1 photo. Écran 2 : guide 3 gestes + bouton Imprimer l'aide-mémoire. Mistral Vision + repli local." },
+        { n:99, g:10, t:"L'Objet Trouvé au Grenier",
+          q:"Ça a de la valeur ou c'est juste un souvenir ?",
+          i:"1 photo d'un objet ancien, vinyle, timbre ou meuble", o:"1 estimation réaliste + la meilleure façon de le transmettre ou vendre",
+          p:"Crée une app d'identification brocante : on photographie un objet trouvé dans un carton et l'app donne son origine probable, une fourchette réaliste sans faux espoirs et l'unique conseil concret (garder, brocante, annonce spécialisée avec titre déjà rédigé). Écran 1 : 1 photo. Écran 2 : fiche estimation + annonce prête à copier. Mistral Vision + repli local." },
+        { n:100, g:10, t:"Mon Rendez-vous Préparé",
+          q:"Quelles questions ne pas oublier devant le médecin, le banquier ou l'artisan ?",
+          i:"20 secondes de voix libre sur ce qui t'inquiète", o:"1 fiche de 3 questions essentielles en gros caractères",
+          p:"Crée une app qui écoute 20 secondes d'explication libre avant un rendez-vous important et synthétise 3 questions claires et structurées à garder en main (ou à montrer sur l'écran en gros caractères) pour ne rien oublier le jour J. Écran 1 : micro. Écran 2 : carte de 3 questions + mode plein écran lisible. Mistral + repli local." },
+
+        // ── Groupe 11 ───────────────────────────────────────────────
+        { n:101, g:11, t:"La Pause de 2 Minutes",
+          q:"Comment faire redescendre la pression là, tout de suite ?",
+          i:"1 tap sur ton état (Tendu, Dispersé, Fatigué)", o:"1 exercice audio guidé de 2 minutes adapté à l'instant",
+          p:"Crée une app de respiration et recentrage immédiat : 1 seul tap sur son état du moment lance une guidance vocale douce de 120 secondes accompagnée d'un repère visuel lent (désactivable en Mode calme). Écran 1 : 3 grands boutons d'état. Écran 2 : minuteur serein + voix guidée. Mistral + scripts locaux hors-ligne." },
+        { n:102, g:11, t:"L'Étirement Exact",
+          q:"Quel geste simple pour soulager cette raideur après le bureau ou la marche ?",
+          i:"1 tap sur la zone tendue (nuque, dos, épaules, jambes)", o:"1 seul étirement doux de 60 secondes guidé à la voix",
+          p:"Crée une app qui propose UNE seule posture douce et sécuritaire (avec rappel de ne jamais forcer sur une douleur aiguë) ciblant la zone touchée sur une silhouette simple, guidée au rythme de la respiration. Écran 1 : silhouette tactile. Écran 2 : fiche geste + chrono vocal 60s. Mistral + bibliothèque locale vérifiée." },
+        { n:103, g:11, t:"L'Heure de Dormir",
+          q:"À quelle heure me coucher ce soir pour me réveiller en forme ?",
+          i:"1 tap sur l'heure du réveil demain", o:"1 horaire idéal de coucher + 1 rituel calme de 5 minutes",
+          p:"Crée une app qui calcule en 1 tap l'heure de coucher alignée sur des cycles de sommeil complets à partir de l'heure de réveil, et propose un micro-rituel sans écran de 5 minutes pour faciliter l'endormissement. Écran 1 : sélecteur d'heure tactile. Écran 2 : horaire unique + bouton « Lancer les 5 min calmes ». Calcul local + Mistral." },
+        { n:104, g:11, t:"La Voix Qui Apaise",
+          q:"Et si un récit calme m'aidait à décrocher du téléphone ce soir ?",
+          i:"1 tap d'ambiance (Mer, Pluie, Train de nuit, Forêt)", o:"1 récit audio apaisant de 6 minutes, écran sombre",
+          p:"Crée une app du soir conçue pour poser le téléphone : 1 tap d'ambiance génère une histoire lente et contemplative de 6 minutes lue d'une voix posée sur écran Onyx ultra-sobre, avec arrêt automatique à la fin. Écran 1 : 4 ambiances. Écran 2 : lecteur nocturne minimaliste. Mistral + récits locaux de repli." },
+        { n:105, g:11, t:"Le Bon Éclairage de Soirée",
+          q:"Quelle ambiance lumineuse et sonore pour finir la journée ?",
+          i:"heure actuelle + 1 photo de la pièce", o:"1 ajustement simple de lumière + 1 ambiance sonore douce",
+          p:"Crée une app qui observe les sources lumineuses visibles sur une photo de salon/chambre et propose un seul ajustement concret (lampe d'appoint à allumer, plafonnier à couper) couplé à un générateur sonore Web Audio apaisant (pluie douce, vent léger). Écran 1 : 1 photo. Écran 2 : conseil + bouton Ambiance sonore. Mistral Vision + Web Audio local." },
+        { n:106, g:11, t:"Mon Hydratation Discrète",
+          q:"Comment penser à boire sans notifications agaçantes ?",
+          i:"météo locale + 1 tap le matin", o:"1 repère visuel calme en 3 moments clés de la journée",
+          p:"Crée une app d'hydratation zéro-culpabilité, particulièrement utile pour les seniors en été : à partir de la température locale, elle fixe 3 repères doux (matin, après-midi, fin de journée) à valider d'un tap sur un grand verre visuel. Écran 1 : GPS météo auto. Écran 2 : jauge visuelle ultra-lisible. Calcul local + Mistral." },
+        { n:107, g:11, t:"La Marche Digestive",
+          q:"Où faire 15 minutes de pas tranquilles après le repas ?",
+          i:"position GPS + heure", o:"1 aller-retour plat et agréable de 15 minutes exactement",
+          p:"Crée une app qui trace un aller-retour doux de 7 minutes 30 (retour au point de départ en 15 min pile) adapté à l'heure et à la lumière du moment, avec un bip discret à mi-parcours pour faire demi-tour. Écran 1 : 1 tap « Partir 15 min ». Écran 2 : cap conseillé + chrono demi-tour intégré. Mistral + repli local." },
+        { n:108, g:11, t:"Le Silence Mesuré",
+          q:"Cet endroit est-il vraiment calme pour lire, dormir ou travailler ?",
+          i:"5 secondes d'écoute au micro", o:"1 verdict acoustique clair + 1 conseil pour réduire la fatigue sonore",
+          p:"Crée une app qui mesure le niveau sonore ambiant relatif via Web Audio API pendant 5 secondes (sans jamais enregistrer ni envoyer de son), affiche un verdict lisible (Calme / Modéré / Fatigant) et donne 1 conseil concret d'aménagement ou de repos auditif. Écran 1 : 1 bouton Écouter 5s. Écran 2 : jauge acoustique claire + conseil. Web Audio local + Mistral." },
+        { n:109, g:11, t:"Mon Petit Rituel du Matin",
+          q:"Par quoi commencer les dix premières minutes sans ouvrir les actus ?",
+          i:"heure de lever + météo automatique", o:"1 routine légère en 3 temps pour démarrer la journée",
+          p:"Crée une app qui remplace le réflexe anxiogène du fil d'actualité au réveil par une seule carte matinale apaisée : 1 mouvement simple, 1 pensée ou curiosité du jour, et 1 intention concrète adaptée à la météo locale. Écran 1 : ouverture directe (zéro saisie). Écran 2 : carte matin en 3 temps + lecture vocale. Mistral + repli local." },
+        { n:110, g:11, t:"Le Billet de Gratitude",
+          q:"Qu'est-ce qui a compté dans ma journée, même tout petit ?",
+          i:"15 secondes parlées le soir", o:"1 phrase-souvenir élégante archivée en privé",
+          p:"Crée un carnet du soir ultra-simple : on raconte en 15 secondes un petit moment sympa de la journée, l'app le distille en une phrase lumineuse datée et la range dans un bocal à souvenirs 100 % local (`localStorage`), réouvrable en fin de mois. Écran 1 : 1 bouton micro. Écran 2 : billet du jour + accès au bocal mensuel. Mistral + repli local." },
+
+        // ── Groupe 12 ───────────────────────────────────────────────
+        { n:111, g:12, t:"Que Veut Dire Mon Chien ou Mon Chat ?",
+          q:"Pourquoi fait-il ça à cet instant précis ?",
+          i:"1 photo ou 5 secondes de son de l'animal", o:"1 décryptage clair + la bonne réaction immédiate",
+          p:"Crée une app qui observe la posture, les oreilles ou la queue sur une photo d'animal (ou un court contexte vocal) pour décrypter son état probable (jeu, inconfort, stress, curiosité) et indiquer le geste calme à adopter (avec alerte vétérinaire si signe préoccupant). Écran 1 : 1 photo. Écran 2 : fiche décryptage + geste conseillé. Mistral Vision + repli local." },
+        { n:112, g:12, t:"La Balade du Chien",
+          q:"Où le promener 30 minutes à l'ombre et sans danger aujourd'hui ?",
+          i:"position GPS + température réelle", o:"1 parcours adapté à la chaleur du bitume + point d'eau proche",
+          p:"Crée une app qui vérifie la température locale (alerte pattes chaudes sur l'asphalte si > 25 °C) et recommande une promenade ombragée de 30 minutes adaptée, en rappelant l'eau si besoin. Écran 1 : GPS auto. Écran 2 : feu vert/alerte chaleur + idée de balade + bouton Carte. Mistral + repli local météo." },
+        { n:113, g:12, t:"L'Affiche de Voisinage",
+          q:"Comment prévenir l'immeuble avec le sourire pour une fête, des travaux ou un chat perdu ?",
+          i:"15 secondes de voix (+ photo optionnelle)", o:"1 affiche chaleureuse prête à imprimer en A4 pour le hall",
+          p:"Crée une app qui génère en un instant une belle affiche de hall d'immeuble bienveillante, lisible de loin, avec un ton humain (fête des voisins, travaux, chat égaré, don de meuble) prête à imprimer en A4. Écran 1 : micro + photo optionnelle. Écran 2 : aperçu A4 + bouton Imprimer (`@media print`). Mistral + repli local." },
+        { n:114, g:12, t:"Le Petit Mot de Bonne Entente",
+          q:"Comment demander gentiment moins de bruit ou un service à un voisin ?",
+          i:"situation dite en 1 phrase à la voix", o:"1 petit mot courtois et humain à glisser dans la boîte aux lettres",
+          p:"Crée une app de diplomatie de palier : on expose le petit souci à la voix, et l'app rédige un mot court, chaleureux et non agressif qui résout la situation sans créer de tension, prêt à recopier ou imprimer. Écran 1 : micro. Écran 2 : carte mot + curseur (Très doux / Direct mais poli) + bouton Copier/Imprimer. Mistral + repli local." },
+        { n:115, g:12, t:"Le Coup de Main Express",
+          q:"Quelle asso locale peut récupérer ce meuble ou ces vêtements ?",
+          i:"1 photo des objets à donner + position GPS", o:"1 lieu de don pertinent proche + conseils de préparation",
+          p:"Crée une app qui identifie le type d'objets sur une photo (vêtements, livres, électroménager, jouets) et oriente vers le type de structure locale le plus utile près de chez soi (ressourcerie, Emmaüs, boîte à livres, Secours populaire) avec une annonce prête si don entre voisins. Écran 1 : photo + GPS. Écran 2 : orientation unique + texte de don prêt à copier. Mistral Vision + repli local." },
+        { n:116, g:12, t:"Le Jeu avec les Petits-Enfants",
+          q:"Qu'est-ce qu'on invente ensemble cet après-midi sans écran ?",
+          i:"âge en 1 tap + 1 photo de ce qu'il y a sur la table", o:"1 activité créative de 30 minutes prête à lancer tout de suite",
+          p:"Crée une app intergénérationnelle : on photographie 2 ou 3 objets présents sur la table (papier, bouchons, pâtes, cartes) et on choisit la tranche d'âge en 1 tap pour obtenir UNE activité manuelle ou un jeu malin de 30 minutes en 3 étapes simples. Écran 1 : tap âge + photo. Écran 2 : fiche activité illustrée + bouton Lecture vocale. Mistral Vision + repli local." },
+        { n:117, g:12, t:"L'Invitation en 10 Secondes",
+          q:"Comment inviter les amis à l'apéro ou à la pétanque sans faire un roman ?",
+          i:"lieu + heure + occasion dits à la voix", o:"1 carte d'invitation illustrée + message court prêt à envoyer",
+          p:"Crée une app conviviale qui transforme 10 secondes de voix (« Pétanque et apéro samedi 18h au parc ») en une jolie carte visuelle partageable (image/Canvas) accompagnée d'un message SMS/WhatsApp court et entraînant. Écran 1 : 1 bouton micro. Écran 2 : carte visuelle + bouton Partager/Copier. Mistral + repli local." },
+        { n:118, g:12, t:"Le Partage des Frais Sans Calcul",
+          q:"Qui doit combien après le resto ou le week-end entre amis ?",
+          i:"1 photo des tickets de caisse + nombre de participants en 1 tap", o:"le minimum de remboursements en 1 écran clair",
+          p:"Crée une app qui lit les montants sur 1 ou plusieurs photos de tickets, répartit en 1 tap par personne (ou par qui a payé quoi) et affiche la solution la plus simple possible en un seul résumé prêt à envoyer dans le groupe d'amis. Écran 1 : photo ticket + taps participants. Écran 2 : tableau des remboursements + bouton Copier le récap. Mistral Vision + calcul local exact." },
+        { n:119, g:12, t:"Le Cadeau Collectif Facile",
+          q:"Qu'est-ce qu'on offre à plusieurs pour un départ ou un anniversaire ?",
+          i:"budget total en 1 tap + 3 mots sur la personne dits à la voix", o:"1 idée marquante + le texte de la carte commune prêt à signer",
+          p:"Crée une app qui résout les cagnottes collectives en 10 secondes : à partir du montant global et de 3 mots sur la personne, elle propose UNE idée cadeau mémorable dans le budget et rédige le texte chaleureux de la carte commune. Écran 1 : budget + micro. Écran 2 : idée unique + carte commune imprimable/copiable. Mistral + repli local." },
+        { n:120, g:12, t:"Le Merci qui Fait Mouche",
+          q:"Comment remercier quelqu'un qui nous a rendu un vrai service ?",
+          i:"15 secondes racontant le service rendu à la voix", o:"1 message sincère + 1 petite attention concrète adaptée",
+          p:"Crée une app qui transforme un petit récit vocal en un remerciement touchant (sans lourdeur) accompagné d'une idée de petite attention concrète et proportionnée (café, plante, petit mot, spécialité locale). Écran 1 : micro. Écran 2 : message prêt à envoyer + idée d'attention. Mistral + repli local." },
       ];
 
       const selection = new Set();
+      const sautsEl = document.getElementById("sauts");
+      for (const g of GROUPES) {
+        const a = document.createElement("a");
+        a.href = "#g" + g.id;
+        a.innerHTML = "<b>" + g.id + "</b><span>" + g.titre + "</span>";
+        a.setAttribute("aria-label", "Famille " + g.id + " : " + g.titre);
+        sautsEl.appendChild(a);
+      }
       const groupesEl = document.getElementById("groupes");
 
       for (const g of GROUPES) {
@@ -499,11 +855,22 @@
         const choisies = IDEES.filter((x) => selection.has(x.n));
         const tete =
           "SESSION ALPHABETTE — nouvelle application\n" +
-          "Lis BRIEFING-ALPHABETTE.md (sinon AGENTS.md) avant de coder.\n\n" +
-          "PRINCIPE DIRECTEUR : l'utilisateur ne décrit rien et ne cherche rien.\n" +
+          "Lis BRIEFING-ALPHABETTE.md (sinon AGENTS.md) avant de coder.\n" +
+          "AUTORISATION D'ÉCRITURE : tu es pleinement autorisé à lire, créer, modifier et enregistrer\n" +
+          "tous les fichiers nécessaires dans le dépôt de l'application. Ne touche à aucune application tierce.\n\n" +
+          "PRINCIPE DIRECTEUR : zéro effort. L'utilisateur ne décrit rien et ne cherche rien.\n" +
           "Il donne un signal déjà présent (photo, voix, geste, position, historique)\n" +
           "et l'application lui rend une réponse unique, prête à l'emploi.\n" +
           "Jamais de formulaire, jamais de liste de 40 résultats.\n\n";
+        const contraintes =
+          "CONTRAINTES ALPHABETTE\n" +
+          "- Générer avec bun run new:app <slug> \"Nom\" \"Sous-titre\" ; ne jamais recoder les barres (double barre = base commune @alphabette/shell)\n" +
+          "- Identité uniquement dans src/alphabette.app.ts, couleurs dérivées de accent (thèmes Clarté / Onyx), Mode calme, mode texte BIG, WCAG AAA\n" +
+          "- Zéro pub, zéro compte, zéro traceur\n" +
+          "- Tarifs, IBAN et liens de paiement lus depuis le hub, jamais en dur\n" +
+          "- IA : Mistral en BYOK (clé de l'utilisateur) avec repli local si aucune clé\n" +
+          "- Livrer : bun run lint, bun run build, et un aperçu réel (capture mobile + desktop)\n\n" +
+          "fusionne";
 
         if (choisies.length === 1) {
           const c = choisies[0];
@@ -512,17 +879,12 @@
             "Question posée à l'utilisateur : « " + c.q + " »\n" +
             "Entrée (zéro effort) : " + c.i + "\n" +
             "Sortie (une seule) : " + c.o + "\n\n" +
-            "CONCEPT\n" + c.p + "\n\n" +
+            "PROMPT DE L'IDÉE\n" + c.p + "\n\n" +
             "MVP ATTENDU\n" +
             "- 1 écran d'entrée qui accepte : " + c.i + "\n" +
             "- 1 écran de résultat : " + c.o + ", avec un bouton d'action concret\n" +
-            "- Le profil de goût se stocke et s'améliore à chaque usage\n" +
-            "- IA Mistral (BYOK ou clé managée), repli local si aucune clé\n\n" +
-            "CONTRAINTES ALPHABETTE\n" +
-            "- Générer avec bun run new:app <slug> \"Nom\" \"Sous-titre\" ; ne jamais recoder les barres\n" +
-            "- Identité uniquement dans src/alphabette.app.ts, couleurs dérivées de accent\n" +
-            "- Tarifs, IBAN et liens de paiement lus depuis le hub, jamais en dur\n" +
-            "- Livrer : bun run lint, bun run build, et un aperçu réel (capture)\n";
+            "- Le profil de goût se stocke (localement) et s'améliore à chaque usage\n\n" +
+            contraintes;
         }
 
         let txt = tete + "PROGRAMME : une application qui réunit les idées suivantes.\n" +
@@ -530,18 +892,14 @@
         choisies.forEach((c, k) => {
           txt += (k + 1) + ". « " + c.t + " »\n" +
             "   Question : « " + c.q + " »\n" +
-            "   Entrée : " + c.i + " -> Sortie : " + c.o + "\n" +
-            "   Concept : " + c.p + "\n\n";
+            "   Entrée : " + c.i + "\n" +
+            "   Sortie : " + c.o + "\n" +
+            "   Prompt : " + c.p + "\n\n";
         });
         txt += "ARCHITECTURE\n" +
-          "- Un seul profil de goût partagé, alimenté par chaque module\n" +
-          "- Chaque module = 1 écran d'entrée + 1 résultat + 1 action\n" +
-          "- IA Mistral (BYOK ou clé managée), repli local\n\n" +
-          "CONTRAINTES ALPHABETTE\n" +
-          "- bun run new:app pour partir de @alphabette/shell ; barres jamais recodées\n" +
-          "- Identité dans src/alphabette.app.ts, couleurs dérivées de accent\n" +
-          "- Tarifs / IBAN / paiement lus depuis le hub, jamais en dur\n" +
-          "- Livrer : bun run lint, bun run build, aperçu réel\n";
+          "- Un seul profil de goût partagé (local), alimenté par chaque module\n" +
+          "- Chaque module = 1 écran d'entrée + 1 résultat + 1 action\n\n" +
+          contraintes;
         return txt;
       }
 
