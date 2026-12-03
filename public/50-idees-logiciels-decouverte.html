@@ -110,57 +110,42 @@
         padding: .16rem .55rem;
       }
       .groupe-desc { color: var(--gris); font-size: .88rem; margin: 0 0 .9rem; }
-      .tout {
-        margin-left: auto; background: none; border: 1px solid var(--bord); color: var(--gris);
-        font: inherit; font-size: .78rem; font-weight: 700; padding: 0 .9rem; min-height: 48px;
-        border-radius: 999px; cursor: pointer;
-      }
-      .tout:hover { border-color: var(--sang); color: var(--sang); }
-
       .cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: .7rem; }
       .carte {
-        position: relative; display: block; text-align: left; width: 100%;
+        position: relative; display: flex; flex-direction: column; text-align: left; width: 100%;
         background: var(--nuit3); border: 1px solid var(--bord); border-radius: 14px;
-        padding: .85rem .95rem .8rem 2.6rem; color: inherit; font: inherit;
-        cursor: pointer; transition: border-color .15s, background .15s, transform .15s;
+        padding: .85rem .95rem .8rem; color: inherit; font: inherit;
+        transition: border-color .15s, background .15s;
       }
       .carte:hover { border-color: var(--sang); background: var(--carte-survol); }
-      .carte:focus-visible { outline: 3px solid var(--sang); outline-offset: 2px; }
-      .carte .case {
-        position: absolute; left: .85rem; top: .95rem;
-        width: 1.15rem; height: 1.15rem; border-radius: 6px;
-        border: 1.5px solid var(--bord-fort); display: grid; place-items: center;
-        font-size: .7rem; font-weight: 900; color: var(--sur-sang);
-      }
       .carte .num {
         position: absolute; right: .8rem; top: .9rem;
         font-size: .7rem; font-weight: 800; color: var(--gris); letter-spacing: .05em;
       }
-      .carte .titre { font-weight: 800; font-size: .94rem; display: block; margin-bottom: .12rem; }
+      .carte .titre { font-weight: 800; font-size: .94rem; display: block; margin: 0 0 .12rem; padding-right: 2.2rem; line-height: 1.35; }
       .carte .question { display: block; color: var(--gris); font-size: .82rem; font-style: italic; }
       .carte .chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .55rem; }
       .carte .chips span {
         font-size: .72rem; color: var(--gris); background: var(--puce); border: 1px solid var(--bord);
         border-radius: 999px; padding: .1rem .45rem; font-style: normal;
       }
-      .carte[aria-checked="true"] {
-        border-color: var(--sang); background: var(--carte-sel);
-        box-shadow: 0 0 0 1px var(--sang), 0 8px 24px -18px var(--sang);
+      .carte.sur-etabli { border-color: var(--sang); box-shadow: 0 0 0 1px var(--sang); }
+      .carte-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: auto; padding-top: .75rem; }
+      .mini {
+        font: inherit; font-size: .8rem; font-weight: 800; cursor: pointer; min-height: 48px;
+        padding: 0 .85rem; border-radius: 10px; flex: 1 1 auto;
+        background: none; color: var(--texte); border: 1.5px solid var(--bord-fort);
       }
-      .carte[aria-checked="true"] .case { background: var(--sang); border-color: var(--sang); }
-      .carte[aria-checked="true"] .num { color: var(--sang); }
-      .barre { padding-bottom: calc(.7rem + env(safe-area-inset-bottom, 0px)); }
+      .mini:hover { border-color: var(--sang); color: var(--sang); }
+      .mini.principal { background: var(--sang); color: var(--sur-sang); border-color: var(--sang); }
+      .mini.principal:hover { filter: brightness(1.08); color: var(--sur-sang); }
+      .mini.fait { background: var(--ok); border-color: var(--ok); color: var(--sur-sang); }
+      html[data-ab-theme="nuit"] .mini.fait { color: #20140b; }
+      .mini:focus-visible, .bouton:focus-visible, .pastille:focus-visible, .pilule:focus-visible,
+      .etabli summary:focus-visible, .etabli textarea:focus-visible, .etabli input:focus-visible + .coche {
+        outline: 3px solid var(--sang); outline-offset: 2px;
+      }
 
-      .barre {
-        position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-        background: var(--barre-fond); backdrop-filter: blur(10px);
-        border-top: 1px solid var(--bord);
-        padding: .7rem 1.25rem; display: none; align-items: center; gap: .9rem; justify-content: center;
-        flex-wrap: wrap;
-      }
-      .barre.visible { display: flex; }
-      .barre .compte { font-size: .85rem; color: var(--gris); }
-      .barre .compte b { color: var(--sang); font-size: 1rem; }
       .bouton {
         font: inherit; font-weight: 800; cursor: pointer;
         background: var(--sang); color: var(--sur-sang); border: 0;
@@ -171,24 +156,140 @@
       .bouton.ghost:hover { color: var(--texte); border-color: var(--sang); }
       .bouton.fait { background: var(--ok); color: var(--sur-sang); }
       html[data-ab-theme="nuit"] .bouton.fait { color: #20140b; }
+      .bouton[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
 
-      dialog {
-        border: 1px solid var(--bord); background: var(--nuit2); color: var(--texte);
-        border-radius: 16px; padding: 0; width: min(760px, calc(100vw - 2rem)); max-height: 86vh;
+      /* ── Encart « L'Établi à Prompts » en haut de l'Atelier ── */
+      .encart-etabli {
+        display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: space-between;
+        border: 2px solid var(--sang); background: var(--nuit2); border-radius: 16px;
+        padding: .9rem 1.1rem; margin: 0 0 1.6rem; max-width: 62ch;
       }
-      dialog::backdrop { background: rgba(3, 7, 18, .72); }
-      .dlg-tete {
-        display: flex; align-items: center; gap: .8rem; justify-content: space-between;
-        padding: .9rem 1.1rem; border-bottom: 1px solid var(--bord); position: sticky; top: 0;
-        background: var(--nuit2); border-radius: 16px 16px 0 0;
+      .encart-etabli strong { display: block; color: var(--sang); font-size: 1.05rem; }
+      .encart-etabli p { margin: .15rem 0 0; color: var(--gris); font-size: .9rem; flex: 1 1 240px; }
+      .encart-etabli > div { flex: 1 1 240px; }
+
+      /* ── L'Établi à Prompts ── */
+      .etabli {
+        --acc: #7a2e22; --acc-ui: var(--acc);
+        margin: 3rem 0 1rem; scroll-margin-top: 4.5rem;
+        border: 1px solid var(--bord); border-top: 6px solid var(--acc-ui);
+        background: var(--nuit2); border-radius: 18px; padding: 1.2rem 1.1rem 1.4rem;
       }
-      .dlg-tete h3 { margin: 0; font-size: .98rem; }
-      #prompt {
-        margin: 0; padding: 1.1rem; white-space: pre-wrap; word-break: break-word;
-        font-family: "Cascadia Code", Consolas, monospace; font-size: .8rem;
-        color: var(--texte); max-height: 56vh; overflow: auto;
+      html[data-ab-theme="nuit"] .etabli { --acc-ui: color-mix(in srgb, var(--acc) 40%, #ffffff); }
+      .etabli h2 { margin: 0 0 .2rem; font-size: 1.35rem; }
+      .etabli h2:focus { outline: none; }
+      .etabli h2:focus-visible { outline: 3px solid var(--sang); outline-offset: 3px; }
+      .etabli .intro { color: var(--gris); margin: 0 0 1.1rem; font-size: .92rem; }
+      .etabli h3 { font-size: .98rem; margin: 1.3rem 0 .5rem; }
+      .etabli .bloc-sous { color: var(--gris); font-size: .82rem; margin: -.3rem 0 .6rem; }
+
+      .idee-chargee {
+        border: 1px solid var(--bord); border-left: 8px solid var(--acc-ui); background: var(--nuit3);
+        border-radius: 12px; padding: .8rem .95rem; margin: 0 0 1rem;
       }
-      .dlg-pied { display: flex; gap: .6rem; justify-content: flex-end; padding: .8rem 1.1rem; border-top: 1px solid var(--bord); }
+      .idee-chargee .tete { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+      .idee-chargee .tete b { font-size: 1.02rem; }
+      .badge-cat {
+        font-size: .72rem; font-weight: 800; border-radius: 999px; padding: .12rem .6rem;
+        border: 1.5px solid var(--acc-ui); color: var(--texte); background: var(--puce);
+      }
+      .idee-chargee p { margin: .35rem 0 0; font-size: .86rem; color: var(--gris); }
+      .idee-chargee details { margin-top: .6rem; }
+      .idee-chargee summary, .reglage-tiroir summary { cursor: pointer; font-weight: 700; min-height: 48px; display: flex; align-items: center; }
+      .idee-chargee pre {
+        white-space: pre-wrap; word-break: break-word; margin: .2rem 0 .4rem; font-size: .8rem;
+        font-family: "Cascadia Code", Consolas, monospace; background: var(--puce); border: 1px solid var(--bord);
+        border-radius: 8px; padding: .6rem .75rem; color: var(--texte);
+      }
+      .libre-note { color: var(--gris); font-size: .86rem; margin: 0 0 .8rem; }
+
+      .etabli label.champ { display: block; font-weight: 800; margin: 0 0 .35rem; }
+      .etabli textarea {
+        display: block; width: 100%; min-height: 8.5rem; resize: none; overflow: hidden;
+        font: inherit; font-size: 1rem; line-height: 1.5; padding: .75rem .85rem;
+        background: var(--nuit3); color: var(--texte); border: 2px solid var(--bord-fort); border-radius: 12px;
+      }
+      .etabli textarea::placeholder { color: var(--gris); opacity: .85; }
+
+      .pilules { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+      .pilule {
+        font: inherit; font-weight: 800; cursor: pointer; min-height: 48px; padding: 0 1rem; border-radius: 999px;
+        background: var(--nuit3); color: var(--texte); border: 2px solid var(--bord-fort); text-align: left;
+      }
+      .pilule small { display: block; font-weight: 600; font-size: .72rem; color: var(--gris); line-height: 1.2; }
+      .pilule:hover { border-color: var(--sang); }
+      .pilule[aria-checked="true"] { background: var(--sang); border-color: var(--sang); color: var(--sur-sang); }
+      .pilule[aria-checked="true"] small { color: var(--sur-sang); }
+      .pilule.discrete { margin-left: auto; font-size: .78rem; border-style: dashed; padding: 0 .85rem; min-height: 48px; }
+      .pilule.discrete[aria-checked="true"] { border-style: solid; }
+      .note-createur { margin: .5rem 0 0; font-size: .82rem; color: var(--gris); }
+
+      .options { display: grid; gap: .5rem; }
+      .option {
+        display: flex; gap: .7rem; align-items: flex-start; min-height: 48px; cursor: pointer;
+        border: 1px solid var(--bord); background: var(--nuit3); border-radius: 12px; padding: .6rem .8rem;
+      }
+      .option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+      .option .coche {
+        flex: 0 0 auto; width: 1.4rem; height: 1.4rem; border-radius: 6px; margin-top: .1rem;
+        border: 2px solid var(--bord-fort); display: grid; place-items: center; font-weight: 900; font-size: .85rem; color: var(--sur-sang);
+      }
+      .option input:checked + .coche { background: var(--sang); border-color: var(--sang); }
+      .option input:checked + .coche::after { content: "✓"; }
+      .option input:disabled + .coche { opacity: .75; }
+      .option b { display: block; }
+      .option small { color: var(--gris); font-size: .8rem; display: block; }
+      .option.verrouille { cursor: not-allowed; }
+
+      .pastilles { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+      .pastille {
+        width: 48px; height: 48px; border-radius: 999px; cursor: pointer; display: grid; place-items: center;
+        background: transparent; border: 2px solid transparent; padding: 0; font: inherit;
+      }
+      .pastille i { display: block; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--bord-fort); background: var(--c); }
+      .pastille[aria-checked="true"] { border-color: var(--sang); }
+      .pastille.auto { width: auto; border-radius: 999px; padding: 0 .8rem; gap: .45rem; grid-auto-flow: column; font-weight: 800; color: var(--texte); border-color: var(--bord); }
+      .pastille.auto[aria-checked="true"] { border-color: var(--sang); }
+      .pastille.auto i { background: var(--c); }
+      .socle { margin: 1rem 0 0; font-size: .82rem; color: var(--gris); border-top: 1px dashed var(--bord); padding-top: .7rem; }
+
+      .jauge { margin: 1.3rem 0 .5rem; }
+      .jauge-ligne { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; font-weight: 800; }
+      .jauge-segs { display: flex; gap: 4px; }
+      .jauge-segs i { width: 34px; height: 10px; border-radius: 5px; background: var(--bord); display: block; }
+      .jauge[data-niv="1"] .jauge-segs i:nth-child(-n+1),
+      .jauge[data-niv="2"] .jauge-segs i:nth-child(-n+2),
+      .jauge[data-niv="3"] .jauge-segs i:nth-child(-n+3) { background: var(--sang); }
+      .jauge[data-niv="1"] #jauge-txt { color: var(--ok); }
+      .alerte {
+        margin: .6rem 0 .8rem; padding: .8rem .95rem; border-radius: 12px; font-size: .9rem;
+        border: 2px solid var(--sang); background: var(--carte-sel); color: var(--texte);
+      }
+      .alerte .bouton { margin-top: .6rem; }
+      #apercu {
+        margin: 0 0 .9rem; padding: 1rem; white-space: pre-wrap; word-break: break-word;
+        font-family: "Cascadia Code", Consolas, monospace; font-size: .8rem; line-height: 1.55;
+        background: var(--nuit3); color: var(--texte); border: 1px solid var(--bord); border-radius: 12px;
+        max-height: 60vh; overflow: auto;
+      }
+      .actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+      .actions .bouton:first-child { flex: 1 1 220px; font-size: 1.02rem; }
+      .indice { color: var(--gris); font-size: .82rem; margin: .4rem 0 0; }
+      .histo-liste { list-style: none; margin: .3rem 0 0; padding: 0; display: grid; gap: .5rem; }
+      .histo-liste li {
+        border: 1px solid var(--bord); background: var(--nuit3); border-radius: 12px; padding: .6rem .8rem;
+        display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between;
+      }
+      .histo-liste .meta { font-size: .78rem; color: var(--gris); }
+      .histo-liste .btns { display: flex; gap: .4rem; flex-wrap: wrap; }
+      .toast {
+        position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 50;
+        background: var(--sang); color: var(--sur-sang); font-weight: 800; border-radius: 12px;
+        padding: .8rem 1.2rem; box-shadow: 0 8px 28px rgba(0, 0, 0, .35); max-width: calc(100vw - 2rem);
+      }
+      @media (max-width: 520px) { .pilule.discrete { margin-left: 0; } .jauge-segs i { width: 26px; } }
+      @media print { .etabli, .encart-etabli, .carte-actions { display: none !important; } }
+
       .rien { color: var(--gris); font-size: .8rem; text-align: center; margin-top: 2.5rem; }
       .rien a { color: var(--sang); }
     </style>
@@ -200,58 +301,65 @@
       <h1>1440 idées d'applications <em>utiles</em></h1>
       <p class="sous-u">120 qui devinent · 120 quotidien · 120 informatique · 120 bien-être · 120 bricolage · 120 sport · 120 création &amp; arts · 120 famille &amp; école · 120 jeux &amp; soirées · 120 voyages &amp; vacances · 120 culture &amp; sciences · 120 écologie &amp; citoyenneté</p>
       <p class="sous">
-        Chaque carte est une question : cliquez sur celles qui vous parlent. Vous pouvez changer d'onglet sans perdre
-        votre sélection, et mélanger les douze univers. Le prompt de projet se construit tout seul, en bas.
+        Chaque carte est une question : copiez son prompt tel quel, ou passez-la sur L'Établi pour le façonner.
+        Vous pouvez changer d'onglet et mélanger les douze univers : L'Établi travaille sur une idée à la fois.
       </p>
+      <aside class="encart-etabli" aria-labelledby="encart-titre">
+        <div>
+          <strong id="encart-titre">L'Établi à Prompts</strong>
+          <p>Façonne un prompt sur mesure à partir d'une des 1 440 idées ou de ta propre idée</p>
+        </div>
+        <button type="button" class="bouton" id="ouvrir-etabli">Ouvrir L'Établi à Prompts</button>
+      </aside>
 
       <div class="onglets" role="tablist" aria-label="Choisir l'univers d'idées">
         <button type="button" class="onglet" role="tab" id="onglet-d" aria-controls="panneau" aria-selected="true">
           <span class="onglet-nom">Les applications qui devinent</span>
-          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-d"></b></span>
+          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-q" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Les applications qui aident dans le quotidien</span>
-          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-q"></b></span>
+          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-i" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Informatique, numérique &amp; outils tech</span>
-          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-i"></b></span>
+          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-b" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Bien-être, sérénité &amp; équilibre</span>
-          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-b"></b></span>
+          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-r" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Bricolage, travaux &amp; réparation</span>
-          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-r"></b></span>
+          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-s" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Sport, mouvement &amp; plaisir du jeu</span>
-          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-s"></b></span>
+          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-c" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Création, Arts, Photo &amp; Musique</span>
-          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-c"></b></span>
+          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-f" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Famille, enfants &amp; école</span>
-          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-f"></b></span>
+          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-j" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Jeux, soirées &amp; fêtes entre amis</span>
-          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-j"></b></span>
+          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-v" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Voyages, vacances &amp; road-trips</span>
-          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-v"></b></span>
+          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-x" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Culture, sciences &amp; curiosité</span>
-          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-x"></b></span>
+          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
         <button type="button" class="onglet" role="tab" id="onglet-e" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Écologie pratique, énergie &amp; vie citoyenne</span>
-          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-e"></b></span>
+          <span class="onglet-meta">120 idées · 12 familles</span>
         </button>
       </div>
 
@@ -323,27 +431,78 @@
       </div>
 
       <p class="rien">
-        <span id="resume">1440 idées, 12 univers, 144 familles.</span> Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
+        <span id="resume">1440 idées, 12 univers, 144 familles.</span> Copiez le prompt d'une carte tel quel, ou passez-la sur <b>L'Établi à Prompts</b> ci-dessous pour le façonner.<br />
         Aperçu de la base commune : <a href="http://localhost:3000/base">localhost:3000/base</a>
       </p>
+
+      <section class="etabli" id="etabli" aria-labelledby="etabli-titre">
+        <h2 id="etabli-titre" tabindex="-1">L'Établi à Prompts</h2>
+        <p class="intro">Une idée de l'Atelier ou la tienne, quelques réglages utiles, et ton prompt est prêt. Une seule idée à la fois.</p>
+
+        <div id="zone-idee"></div>
+
+        <label class="champ" for="extra" id="extra-label">Décris ton idée d'application (ou colle un prompt existant)</label>
+        <textarea id="extra" rows="5" spellcheck="true"></textarea>
+
+        <h3 id="h-cible">A. Où vas-tu créer l'application ?</h3>
+        <div class="pilules" role="radiogroup" aria-labelledby="h-cible">
+          <button type="button" class="pilule" role="radio" data-cible="web" aria-checked="true">IA web<small>Google AI Studio, ChatGPT, Claude…</small></button>
+          <button type="button" class="pilule" role="radio" data-cible="html" aria-checked="false">Fichier HTML unique<small>tout-en-un, s'ouvre en un clic</small></button>
+          <button type="button" class="pilule discrete" role="radio" data-cible="claude" aria-checked="false">Mode créateur — Claude Code (Alphabette)</button>
+        </div>
+        <p class="note-createur" id="note-createur" hidden>Mode créateur actif : « Compatible Alphabette » est coché et verrouillé pour éviter toute contradiction.</p>
+
+        <h3 id="h-moteur">B. Moteur d'intelligence artificielle</h3>
+        <div class="pilules" role="radiogroup" aria-labelledby="h-moteur">
+          <button type="button" class="pilule" role="radio" data-moteur="mistral" aria-checked="true">Mistral BYOK + repli local<small>ta clé reste dans ton navigateur</small></button>
+          <button type="button" class="pilule" role="radio" data-moteur="offline" aria-checked="false">100 % hors-ligne sans IA<small>aucun appel réseau, aucune clé</small></button>
+        </div>
+
+        <h3>C. Options à la carte</h3>
+        <p class="bloc-sous">Coche seulement ce dont ton idée a vraiment besoin.</p>
+        <div class="options">
+          <label class="option" id="opt-compat"><input type="checkbox" data-opt="compat" checked /><span class="coche" aria-hidden="true"></span><span><b>Compatible Alphabette</b><small>Double barre Alphabette, prête pour alphabette.eu. Décochée : en-tête minimaliste autonome.</small></span></label>
+          <label class="option"><input type="checkbox" data-opt="confort" checked /><span class="coche" aria-hidden="true"></span><span><b>Confort Seniors &amp; WCAG AAA</b><small>Contraste AAA, boutons de 48 px, bouton BIG, Mode calme.</small></span></label>
+          <label class="option"><input type="checkbox" data-opt="voix" /><span class="coche" aria-hidden="true"></span><span><b>Voix native (micro + lecture audio)</b><small>Dicter dans les champs, écouter les résultats.</small></span></label>
+          <label class="option"><input type="checkbox" data-opt="impr" /><span class="coche" aria-hidden="true"></span><span><b>Impression propre A4 / A5</b><small>Seul le contenu utile, en noir et blanc lisible.</small></span></label>
+        </div>
+
+        <h3 id="h-accent">D. Couleur d'accent</h3>
+        <div class="pastilles" role="radiogroup" aria-labelledby="h-accent" id="pastilles"></div>
+
+        <p class="socle">Inclus d'office dans chaque prompt : zéro pub, zéro compte, zéro traceur, données 100 % locales (<code>localStorage</code> + export/effacement 1 clic), thèmes Clarté &amp; Onyx, et bouton « Tester avec un exemple réel ».</p>
+
+        <div class="jauge" id="jauge" data-niv="1">
+          <div class="jauge-ligne">
+            <span>Densité du prompt :</span>
+            <span class="jauge-segs" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="jauge-txt">Léger et précis</span>
+          </div>
+        </div>
+        <div class="alerte" id="alerte" role="status" hidden>
+          <strong>Attention :</strong> ton prompt devient très chargé. Une IA code beaucoup moins bien quand on lui demande trop de choses en même temps — elle risque de se disperser, de bâcler le cœur de ton application ou de couper le code avant la fin. Décoche les options qui ne sont pas indispensables à cette idée (par exemple la voix ou l'impression si ton appli n'en a pas besoin).
+          <div><button type="button" class="bouton" id="essentiel">Revenir aux réglages essentiels</button></div>
+        </div>
+
+        <h3 id="h-apercu">Ton prompt, en direct</h3>
+        <pre id="apercu" tabindex="0" aria-labelledby="h-apercu"></pre>
+        <div class="actions">
+          <button type="button" class="bouton" id="copier-etabli">Copier le prompt</button>
+          <button type="button" class="bouton ghost" id="reset-etabli">Réinitialiser L'Établi</button>
+        </div>
+        <p class="indice" id="indice-copie" hidden>Décris ton idée ou charge une carte pour activer la copie.</p>
+
+        <details class="reglage-tiroir" id="histo">
+          <summary>Derniers prompts façonnés</summary>
+          <p class="bloc-sous">Gardés uniquement sur cet appareil (<code>localStorage</code>) : les 8 derniers prompts copiés.</p>
+          <ul class="histo-liste" id="histo-liste"></ul>
+          <p><button type="button" class="bouton ghost" id="histo-vider">Tout effacer</button></p>
+        </details>
+      </section>
     </div>
 
-    <div class="barre" id="barre">
-      <span class="compte"><b id="compte">0</b> idée(s) sélectionnée(s)</span>
-      <button class="bouton" id="ouvrir">Construire le prompt</button>
-      <button class="bouton ghost" id="vider">Vider</button>
-    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-    <dialog id="dlg">
-      <div class="dlg-tete">
-        <h3>Prompt prêt à coller dans une nouvelle session</h3>
-        <button class="bouton ghost" id="fermer">Fermer</button>
-      </div>
-      <pre id="prompt"></pre>
-      <div class="dlg-pied">
-        <button class="bouton" id="copier">Copier le prompt</button>
-      </div>
-    </dialog>
 
     <script>
       const GROUPES = [
@@ -6594,7 +6753,6 @@
       GROUPES.forEach((g) => { g.u = g.u || "d"; g.aff = g.aff || g.id; });
       IDEES.forEach((x) => { x.u = x.u || "d"; x.aff = x.aff || x.n; });
       const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      const selection = new Set();
       let actif = "d";
       const sautsEl = document.getElementById("sauts");
       const groupesEl = document.getElementById("groupes");
@@ -6610,7 +6768,6 @@
           '<div class="groupe-tete">' +
             '<span class="badge-g">GROUPE ' + g.aff + "</span>" +
             "<h2>" + esc(g.titre) + "</h2>" +
-            '<button class="tout" data-g="' + g.id + '">tout sélectionner</button>' +
           "</div>" +
           '<p class="groupe-desc">' + esc(g.desc) + "</p>";
 
@@ -6618,19 +6775,18 @@
         cartes.className = "cartes";
 
         for (const id of IDEES.filter((x) => x.g === g.id)) {
-          const b = document.createElement("button");
-          b.type = "button";
+          const b = document.createElement("article");
           b.className = "carte";
-          b.setAttribute("role", "checkbox");
-          b.setAttribute("aria-checked", "false");
           b.dataset.n = id.n;
           b.innerHTML =
-            '<span class="case" aria-hidden="true"></span>' +
             '<span class="num">' + String(id.aff).padStart(2, "0") + "</span>" +
-            '<span class="titre">' + esc(id.t) + "</span>" +
+            '<h3 class="titre">' + esc(id.t) + "</h3>" +
             '<span class="question">« ' + esc(id.q) + " »</span>" +
-            '<span class="chips"><span>entrée : ' + esc(id.i) + "</span><span>sortie : " + esc(id.o) + "</span></span>";
-          b.addEventListener("click", () => basculer(id.n, b));
+            '<span class="chips"><span>entrée : ' + esc(id.i) + "</span><span>sortie : " + esc(id.o) + "</span></span>" +
+            '<div class="carte-actions">' +
+              '<button type="button" class="mini" data-act="copie" aria-label="Copier le prompt de « ' + esc(id.t) + ' »">Copier le prompt</button>' +
+              '<button type="button" class="mini principal" data-act="etabli" aria-label="Passer « ' + esc(id.t) + ' » sur l\'Établi">Passer sur l\'Établi</button>' +
+            "</div>";
           cartes.appendChild(b);
         }
 
@@ -6671,40 +6827,6 @@
         });
       }
 
-      function basculer(n, el) {
-        if (selection.has(n)) {
-          selection.delete(n);
-          el.setAttribute("aria-checked", "false");
-        } else {
-          selection.add(n);
-          el.setAttribute("aria-checked", "true");
-        }
-        majBarre();
-      }
-
-      document.querySelectorAll(".tout").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const g = Number(btn.dataset.g);
-          const ids = IDEES.filter((x) => x.g === g).map((x) => x.n);
-          const tousPris = ids.every((n) => selection.has(n));
-          ids.forEach((n) => {
-            const el = document.querySelector('.carte[data-n="' + n + '"]');
-            if (tousPris) { selection.delete(n); el.setAttribute("aria-checked", "false"); }
-            else { selection.add(n); el.setAttribute("aria-checked", "true"); }
-          });
-          majBarre();
-        });
-      });
-
-      function majBarre() {
-        document.getElementById("compte").textContent = selection.size;
-        document.getElementById("barre").classList.toggle("visible", selection.size > 0);
-        for (const k of UNIV) {
-          const c = IDEES.filter((x) => x.u === k && selection.has(x.n)).length;
-          document.getElementById("cpt-" + k).textContent = c ? "· " + c + " choisie" + (c > 1 ? "s" : "") : "";
-        }
-      }
-
       // Ouverture directe : #quotidien, #devinent ou l'ancre d'une famille (#g105)
       (function () {
         const h = location.hash.replace("#", "");
@@ -6714,20 +6836,14 @@
         if (m) { const el = document.getElementById(h); if (el) setTimeout(() => el.scrollIntoView(), 50); }
       })();
 
-      document.getElementById("vider").addEventListener("click", () => {
-        selection.clear();
-        document.querySelectorAll(".carte").forEach((el) => el.setAttribute("aria-checked", "false"));
-        majBarre();
-      });
-
-      function construirePrompt() {
-        const choisies = IDEES.filter((x) => selection.has(x.n));
+      /* ── Prompt rapide d'une carte (copie directe, inchangé dans l'esprit) ── */
+      function promptRapide(c) {
         const tete =
           "SESSION ALPHABETTE — nouvelle application\n" +
           "Lis BRIEFING-ALPHABETTE.md (sinon AGENTS.md) avant de coder.\n" +
           "AUTORISATION D'ÉCRITURE : tu es pleinement autorisé à lire, créer, modifier et enregistrer\n" +
           "tous les fichiers nécessaires dans le dépôt de l'application. Ne touche à aucune application tierce.\n\n" +
-          (choisies.length && choisies.every((c) => c.u !== "d")
+          (c.u !== "d"
             ? "PRINCIPE DIRECTEUR : utile tout de suite, sobre et privé par défaut.\n" +
               "Traitement local dans le navigateur dès que possible (rien n'est envoyé à un serveur inconnu).\n" +
               "Un geste simple = un résultat clair. Les données restent sur l'appareil (stockage local),\n" +
@@ -6736,20 +6852,29 @@
               "Il donne un signal déjà présent (photo, voix, geste, position, historique)\n" +
               "et l'application lui rend une réponse unique, prête à l'emploi.\n" +
               "Jamais de formulaire, jamais de liste de 40 résultats.\n\n") +
-          (choisies.some((c) => c.u === "b")
-            ? "ÉTHIQUE BIEN-ÊTRE (idées de la catégorie Bien-être) : ton bienveillant et non culpabilisant, données 100 % privées\n" +
-              "(localStorage), et rappel sobre qu'un outil de bien-être ne remplace pas un suivi médical ou psychologique professionnel si besoin.\n\n"
+          (c.u === "b"
+            ? "ÉTHIQUE BIEN-ÊTRE : ton bienveillant et non culpabilisant, données 100 % privées (localStorage),\n" +
+              "et rappel sobre qu'un outil de bien-être ne remplace pas un suivi médical ou psychologique professionnel si besoin.\n\n"
             : "") +
-          (choisies.some((c) => c.u === "r")
-            ? "SÉCURITÉ CHANTIER (idées de la catégorie Bricolage) : l'application affiche clairement les réflexes vitaux du métier concerné :\n" +
+          (c.u === "r"
+            ? "SÉCURITÉ CHANTIER : l'application affiche clairement les réflexes vitaux du métier concerné :\n" +
               "couper le disjoncteur général et vérifier l'absence de tension en électricité, fermer la vanne d'arrêt en plomberie, porter les EPI,\n" +
               "ne jamais toucher au gaz, à l'amiante ou aux murs porteurs sans professionnel qualifié.\n\n"
             : "") +
-          (choisies.some((c) => c.u === "f")
-            ? "ÉTHIQUE ENFANT & ÉCOLE (idées de la catégorie Famille) : zéro publicité, zéro pistage de mineurs, aucune mécanique addictive manipulatrice,\n" +
+          (c.u === "f"
+            ? "ÉTHIQUE ENFANT & ÉCOLE : zéro publicité, zéro pistage de mineurs, aucune mécanique addictive manipulatrice,\n" +
               "données 100 % en localStorage, et pédagogie active : guider vers la compréhension plutôt que donner la réponse brute d'un devoir.\n\n"
             : "");
-        const contraintes =
+        return tete +
+          "APPLICATION : « " + c.t + " »\n" +
+          "Question posée à l'utilisateur : « " + c.q + " »\n" +
+          "Entrée (zéro effort) : " + c.i + "\n" +
+          "Sortie (une seule) : " + c.o + "\n\n" +
+          "PROMPT DE L'IDÉE\n" + c.p + "\n\n" +
+          "MVP ATTENDU\n" +
+          "- 1 écran d'entrée qui accepte : " + c.i + "\n" +
+          "- 1 écran de résultat : " + c.o + ", avec un bouton d'action concret\n" +
+          "- Le profil de goût se stocke (localement) et s'améliore à chaque usage\n\n" +
           "CONTRAINTES ALPHABETTE\n" +
           "- Générer avec bun run new:app <slug> \"Nom\" \"Sous-titre\" ; ne jamais recoder les barres (double barre = base commune @alphabette/shell)\n" +
           "- Identité uniquement dans src/alphabette.app.ts, couleurs dérivées de accent (thèmes Clarté / Onyx), Mode calme, mode texte BIG, WCAG AAA\n" +
@@ -6759,62 +6884,295 @@
           "- Accessibilité WCAG AAA (contraste ≥ 7:1, zones tactiles ≥ 48 px), Mode calme, mode texte BIG\n" +
           "- Livrer : bun run lint, bun run build, et un aperçu réel (capture mobile + desktop)\n\n" +
           "fusionne";
+      }
 
-        if (choisies.length === 1) {
-          const c = choisies[0];
-          return tete +
-            "APPLICATION : « " + c.t + " »\n" +
-            "Question posée à l'utilisateur : « " + c.q + " »\n" +
-            "Entrée (zéro effort) : " + c.i + "\n" +
-            "Sortie (une seule) : " + c.o + "\n\n" +
-            "PROMPT DE L'IDÉE\n" + c.p + "\n\n" +
-            "MVP ATTENDU\n" +
-            "- 1 écran d'entrée qui accepte : " + c.i + "\n" +
-            "- 1 écran de résultat : " + c.o + ", avec un bouton d'action concret\n" +
-            "- Le profil de goût se stocke (localement) et s'améliore à chaque usage\n\n" +
-            contraintes;
+      /* ── Presse-papiers (partagé : cartes + Établi) ── */
+      async function copierTexte(texte) {
+        try {
+          await navigator.clipboard.writeText(texte);
+          return true;
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = texte;
+          ta.setAttribute("readonly", "");
+          ta.style.cssText = "position:fixed;left:-9999px;top:0";
+          document.body.appendChild(ta);
+          ta.select();
+          let ok = false;
+          try { ok = document.execCommand("copy"); } catch { ok = false; }
+          ta.remove();
+          return ok;
         }
+      }
+      function confirmer(btn, avant, apres) {
+        btn.textContent = apres;
+        btn.classList.add("fait");
+        setTimeout(() => { btn.textContent = avant; btn.classList.remove("fait"); }, 1800);
+      }
+      const calme = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.hasAttribute("data-ab-simple");
+      const toastEl = document.getElementById("toast");
+      let toastT = 0;
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastT);
+        toastT = setTimeout(() => { toastEl.hidden = true; }, 2600);
+      }
 
-        let txt = tete + "PROGRAMME : une application qui réunit les idées suivantes.\n" +
-          "La première est le cœur du produit (MVP) ; les autres sont des modules à ouvrir ensuite.\n\n";
-        choisies.forEach((c, k) => {
-          txt += (k + 1) + ". « " + c.t + " »\n" +
-            "   Question : « " + c.q + " »\n" +
-            "   Entrée : " + c.i + "\n" +
-            "   Sortie : " + c.o + "\n" +
-            "   Prompt : " + c.p + "\n\n";
-        });
-        txt += "ARCHITECTURE\n" +
-          "- Un seul profil de goût partagé (local), alimenté par chaque module\n" +
-          "- Chaque module = 1 écran d'entrée + 1 résultat + 1 action\n\n" +
-          contraintes;
+      /* ── L'Établi à Prompts ── */
+      const UNIV_NOM = {
+        d: "Applis qui devinent", q: "Quotidien", i: "Informatique", b: "Bien-être", r: "Bricolage", s: "Sport",
+        c: "Création & arts", f: "Famille & école", j: "Jeux & soirées", v: "Voyages", x: "Culture & sciences", e: "Écologie & citoyenneté",
+      };
+      // Accents sombres (≥ 7:1 sur fond clair) ; en Onyx ils sont éclaircis automatiquement pour l'affichage.
+      const ACC_CAT = {
+        d: "#7a2e22", q: "#1e3a8a", i: "#3730a3", b: "#14532d", r: "#854d0e", s: "#0e4f6b",
+        c: "#5b21b6", f: "#9d174d", j: "#701a75", v: "#115e59", x: "#1e40af", e: "#166534",
+      };
+      const PRESETS = [
+        { hex: "#7a2e22", nom: "Sanguine" }, { hex: "#1e3a8a", nom: "Bleu nuit" }, { hex: "#14532d", nom: "Vert forêt" },
+        { hex: "#5b21b6", nom: "Violet" }, { hex: "#115e59", nom: "Turquoise sombre" },
+      ];
+      const CLE_HISTO = "ab-etabli-historique-v1";
+      const REGLAGES_ESSENTIELS = { compat: true, confort: true, voix: false, impr: false };
+      const DEFAUT = () => ({ idee: null, cible: "web", moteur: "mistral", compat: true, confort: true, voix: false, impr: false, accent: "auto", extra: "" });
+      const E = DEFAUT();
+
+      const $ = (id) => document.getElementById(id);
+      const etabliEl = $("etabli"), extraEl = $("extra");
+
+      function moteurConseille(c) {
+        const t = c.p + " " + c.i + " " + c.o;
+        if (/mistral|\bIA\b|intelligence artificielle|\bvision\b|\bLLM\b/i.test(t)) return "mistral";
+        return ["j", "s", "r", "c", "v", "f"].includes(c.u) ? "offline" : "mistral";
+      }
+      const accentActif = () => (E.accent === "auto" ? (E.idee ? ACC_CAT[E.idee.u] || ACC_CAT.d : PRESETS[0].hex) : E.accent);
+
+      function nbOptions() { return (E.compat || E.cible === "claude" ? 1 : 0) + (E.confort ? 1 : 0) + (E.voix ? 1 : 0) + (E.impr ? 1 : 0); }
+      function densite() {
+        const n = nbOptions(), L = E.extra.length;
+        if (n >= 3 || L > 3500 || (n >= 2 && L > 1500)) return { niv: 3, txt: "Prompt chargé — risque de dispersion", alerte: true };
+        if (L > 600) return { niv: 2, txt: "Équilibré", alerte: false };
+        return { niv: 1, txt: "Léger et précis", alerte: false };
+      }
+
+      function assembler() {
+        const B = [];
+        const c = E.idee;
+        const claude = E.cible === "claude";
+        if (claude) {
+          B.push(
+            "MODE CRÉATEUR — CLAUDE CODE (ALPHABETTE)\n" +
+            "- Autorisation d'écriture : tu es pleinement autorisé à lire, créer, modifier et supprimer les fichiers nécessaires dans le dépôt de CETTE application.\n" +
+            "- Interdiction absolue de toucher, modifier ou déplacer la moindre application de créateur tiers.\n" +
+            "- Lis BRIEFING-ALPHABETTE.md avant de coder. Crée l'application avec `bun run new:app <slug> \"Nom\" \"Sous-titre\"` ; son identité vit uniquement dans `src/alphabette.app.ts`.\n" +
+            "- Tarifs, IBAN et paiements : lus dynamiquement depuis le hub, jamais écrits en dur.");
+        }
+        if (c) {
+          B.push(
+            "IDÉE : « " + c.t + " » (" + UNIV_NOM[c.u] + ")\n" +
+            "Question : « " + c.q + " »\nEntrée : " + c.i + "\nSortie : " + c.o + "\n\nPrompt de base : " + c.p);
+          if (E.extra.trim()) B.push("PRÉCISIONS ET CONSIGNES EN PLUS\n" + E.extra.trim());
+        } else {
+          B.push("IDÉE\n" + (E.extra.trim() || "[décris ton idée d'application ici]"));
+        }
+        if (!claude) {
+          B.push(E.cible === "html"
+            ? "FORMAT : livre UN SEUL fichier .html autonome (HTML, CSS et JavaScript intégrés, aucune dépendance externe bloquante), qui s'ouvre d'un clic dans un navigateur ou sur smartphone Android / TrebEdit, sans installation."
+            : "FORMAT : application web complète, prête à tourner tout de suite en aperçu, organisée en tiroirs progressifs (l'essentiel d'abord, le reste à la demande), sans jargon de dépôt local.");
+        }
+        B.push(E.moteur === "offline"
+          ? "MOTEUR : 100 % hors-ligne, sans IA. Aucun appel réseau externe, aucune demande de clé API ; logique purement locale dans le navigateur."
+          : "MOTEUR : IA Mistral en BYOK. Un tiroir discret « Clé API Mistral » (clé saisie par l'utilisateur, stockée uniquement dans `localStorage`) et un vrai mode de repli local, fonctionnel sans clé.");
+        B.push(E.compat || claude
+          ? (claude
+              ? "COMPATIBLE ALPHABETTE : double barre Alphabette fournie par la base commune @alphabette/shell (ne jamais la recoder), architecture propre prête pour soumission sur alphabette.eu, navigation par tiroirs progressifs."
+              : "COMPATIBLE ALPHABETTE : double barre Alphabette en haut de page, architecture propre prête pour soumission sur alphabette.eu, navigation par tiroirs progressifs.")
+          : "EN-TÊTE : minimaliste et autonome (titre de l'application + bouton Clarté/Onyx), sans double barre Alphabette ni lien externe.");
+        if (E.confort) B.push("CONFORT SENIORS & WCAG AAA : contraste AAA, boutons tactiles d'au moins 48 px, bouton BIG (agrandit tout de suite la police) et Mode calme (animations et distractions réduites).");
+        else B.push("LISIBILITÉ : interface lisible et contrastée (AA minimum) ; mise en page compacte ou dynamique autorisée.");
+        if (E.voix) B.push(claude
+          ? "VOIX : bouton micro (`SpeechRecognition`) sur les champs de saisie et lecture audio des résultats via `alphabetteAudio` (voix unique du shell, jamais `speechSynthesis` en direct) ; boutons masqués proprement si non supporté."
+          : "VOIX : bouton micro (`SpeechRecognition`) sur les champs de saisie et bouton d'écoute (`speechSynthesis`) sur les résultats ; boutons masqués proprement si le navigateur ne les supporte pas.");
+        if (E.impr) B.push("IMPRESSION : feuille `@media print` propre au format A4/A5 qui masque barres, boutons et tiroirs et n'imprime que le contenu utile, en noir et blanc lisible.");
+        B.push("COULEUR D'ACCENT : " + accentActif() + ". Dérive automatiquement les palettes Clarté et Onyx depuis la variable CSS `--accent`.");
+        B.push("SOCLE (inclus d'office) : zéro pub, zéro compte, zéro traceur ; données 100 % locales (`localStorage`, export et effacement en 1 clic) ; thèmes Clarté et Onyx ; bouton « Tester avec un exemple réel ».");
+        if (claude) B.push("VALIDATION FINALE OBLIGATOIRE : `bun run lint`, `bun run build`, puis une capture d'aperçu (mobile + desktop).");
+        let txt = B.join("\n\n");
+        if (claude) txt += "\n\nfusionne";
         return txt;
       }
 
-      const dlg = document.getElementById("dlg");
-      const pre = document.getElementById("prompt");
-      document.getElementById("ouvrir").addEventListener("click", () => {
-        pre.textContent = construirePrompt();
-        dlg.showModal();
-      });
-      document.getElementById("fermer").addEventListener("click", () => dlg.close());
+      function grandir() {
+        extraEl.style.height = "auto";
+        extraEl.style.height = Math.max(extraEl.scrollHeight + 2, 136) + "px";
+      }
 
-      document.getElementById("copier").addEventListener("click", async (e) => {
-        const btn = e.currentTarget;
-        try {
-          await navigator.clipboard.writeText(pre.textContent);
-        } catch {
-          const r = document.createRange();
-          r.selectNodeContents(pre);
-          const s = getSelection();
-          s.removeAllRanges();
-          s.addRange(r);
-          document.execCommand("copy");
+      function titreCourant() {
+        if (E.idee) return E.idee.t;
+        const s = E.extra.trim().replace(/\s+/g, " ");
+        return s ? (s.length > 48 ? s.slice(0, 48) + "…" : s) : "Idée libre";
+      }
+
+      function rendreIdee() {
+        const z = $("zone-idee"), c = E.idee;
+        z.textContent = "";
+        if (!c) {
+          z.innerHTML = '<p class="libre-note">Mode idée libre. Pour partir d\'une des 1 440 idées, clique sur « Passer sur l\'Établi » sur une carte.</p>';
+          return;
         }
-        btn.textContent = "Copié ✓";
-        btn.classList.add("fait");
-        setTimeout(() => { btn.textContent = "Copier le prompt"; btn.classList.remove("fait"); }, 1800);
+        const div = document.createElement("div");
+        div.className = "idee-chargee";
+        div.innerHTML =
+          '<div class="tete"><b>' + esc(c.t) + '</b><span class="badge-cat">' + esc(UNIV_NOM[c.u]) + "</span></div>" +
+          "<p><b>Question :</b> « " + esc(c.q) + " »</p>" +
+          "<p><b>Entrée :</b> " + esc(c.i) + " · <b>Sortie :</b> " + esc(c.o) + "</p>" +
+          '<details><summary>Voir le prompt de base</summary><pre>' + esc(c.p) + "</pre></details>" +
+          '<button type="button" class="bouton ghost" id="retirer-idee">Retirer l\'idée (passer en idée libre)</button>';
+        z.appendChild(div);
+        $("retirer-idee").addEventListener("click", () => { E.idee = null; rendre(); });
+      }
+
+      function rendre() {
+        const claude = E.cible === "claude";
+        etabliEl.style.setProperty("--acc", accentActif());
+        rendreIdee();
+        $("extra-label").textContent = E.idee ? "Tes précisions et consignes en plus (optionnel)" : "Décris ton idée d'application (ou colle un prompt existant)";
+        extraEl.placeholder = E.idee
+          ? "Ex. : ajoute un mode 2 joueurs, utilise un ton humoristique, affiche un score sur 10…"
+          : "Ex. : une appli qui m'aide à choisir ma tenue du jour selon la météo et mon agenda…";
+        if (extraEl.value !== E.extra) extraEl.value = E.extra;
+        grandir();
+        document.querySelectorAll("[data-cible]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.cible === E.cible)));
+        document.querySelectorAll("[data-moteur]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.moteur === E.moteur)));
+        $("note-createur").hidden = !claude;
+        document.querySelectorAll("[data-opt]").forEach((inp) => {
+          const k = inp.dataset.opt;
+          inp.checked = k === "compat" && claude ? true : E[k];
+          inp.disabled = k === "compat" && claude;
+          if (k === "compat") $("opt-compat").classList.toggle("verrouille", claude);
+        });
+        // pastilles d'accent
+        const box = $("pastilles");
+        box.textContent = "";
+        const auto = document.createElement("button");
+        auto.type = "button"; auto.className = "pastille auto"; auto.setAttribute("role", "radio");
+        auto.setAttribute("aria-checked", String(E.accent === "auto"));
+        auto.style.setProperty("--c", E.idee ? ACC_CAT[E.idee.u] : PRESETS[0].hex);
+        auto.innerHTML = "<i></i><span>Auto (catégorie)</span>";
+        auto.addEventListener("click", () => { E.accent = "auto"; rendre(); });
+        box.appendChild(auto);
+        PRESETS.forEach((p) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "pastille"; b.setAttribute("role", "radio");
+          b.setAttribute("aria-checked", String(E.accent === p.hex));
+          b.setAttribute("aria-label", p.nom + " " + p.hex);
+          b.title = p.nom;
+          b.style.setProperty("--c", p.hex);
+          b.innerHTML = "<i></i>";
+          b.addEventListener("click", () => { E.accent = p.hex; rendre(); });
+          box.appendChild(b);
+        });
+        // jauge
+        const d = densite();
+        $("jauge").dataset.niv = d.niv;
+        $("jauge-txt").textContent = d.txt;
+        $("alerte").hidden = !d.alerte;
+        // aperçu + copie
+        $("apercu").textContent = assembler();
+        const vide = !E.idee && !E.extra.trim();
+        $("copier-etabli").setAttribute("aria-disabled", String(vide));
+        $("indice-copie").hidden = !vide;
+        // carte active
+        document.querySelectorAll(".carte.sur-etabli").forEach((x) => x.classList.remove("sur-etabli"));
+        if (E.idee) { const cc = document.querySelector('.carte[data-n="' + E.idee.n + '"]'); if (cc) cc.classList.add("sur-etabli"); }
+        rendreHisto();
+      }
+
+      function chargerIdee(n) {
+        const c = IDEES.find((x) => x.n === n);
+        if (!c) return;
+        E.idee = c;
+        E.extra = "";
+        E.moteur = moteurConseille(c);
+        E.accent = "auto";
+        rendre();
+        allerEtabli();
+        toast("Idée chargée sur l'Établi");
+      }
+      function allerEtabli() {
+        const r = calme();
+        etabliEl.scrollIntoView({ behavior: r ? "auto" : "smooth", block: "start" });
+        setTimeout(() => $("etabli-titre").focus({ preventScroll: true }), r ? 0 : 500);
+      }
+
+      /* Historique local : 8 derniers prompts copiés */
+      function lireHisto() { try { const v = JSON.parse(localStorage.getItem(CLE_HISTO) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } }
+      function ecrireHisto(l) { try { localStorage.setItem(CLE_HISTO, JSON.stringify(l.slice(0, 8))); } catch { /* stockage indisponible */ } }
+      function noterHisto() {
+        const l = lireHisto();
+        l.unshift({
+          id: Date.now(), t: titreCourant(), d: new Date().toISOString(), x: E.extra, n: E.idee ? E.idee.n : null,
+          s: { cible: E.cible, moteur: E.moteur, compat: E.compat, confort: E.confort, voix: E.voix, impr: E.impr, accent: E.accent },
+        });
+        ecrireHisto(l);
+        rendreHisto();
+      }
+      function rendreHisto() {
+        const ul = $("histo-liste"), l = lireHisto();
+        ul.textContent = "";
+        if (!l.length) { const li = document.createElement("li"); li.textContent = "Rien pour l'instant."; ul.appendChild(li); }
+        l.forEach((h) => {
+          const li = document.createElement("li");
+          const s = h.s || {};
+          const reg = [s.cible === "claude" ? "Claude Code" : s.cible === "html" ? "HTML unique" : "IA web", s.moteur === "offline" ? "hors-ligne" : "Mistral",
+            s.compat ? "Alphabette" : "", s.confort ? "Seniors AAA" : "", s.voix ? "voix" : "", s.impr ? "impression" : ""].filter(Boolean).join(" · ");
+          li.innerHTML = '<div><b>' + esc(h.t) + '</b><div class="meta">' + esc(new Date(h.d).toLocaleString("fr-FR")) + " — " + esc(reg) +
+            (h.x ? " — " + esc(h.x.length > 60 ? h.x.slice(0, 60) + "…" : h.x) : "") + '</div></div><div class="btns"></div>';
+          const btns = li.querySelector(".btns");
+          const r = document.createElement("button"); r.type = "button"; r.className = "mini"; r.textContent = "Recharger";
+          r.addEventListener("click", () => {
+            Object.assign(E, DEFAUT(), h.s || {});
+            E.idee = h.n ? IDEES.find((x) => x.n === h.n) || null : null;
+            E.extra = h.x || "";
+            rendre();
+            toast("Réglages rechargés");
+          });
+          const d = document.createElement("button"); d.type = "button"; d.className = "mini"; d.textContent = "Supprimer";
+          d.addEventListener("click", () => { ecrireHisto(lireHisto().filter((x) => x.id !== h.id)); rendreHisto(); });
+          btns.append(r, d);
+          ul.appendChild(li);
+        });
+        $("histo-vider").hidden = !l.length;
+      }
+
+      /* Événements */
+      extraEl.addEventListener("input", () => { E.extra = extraEl.value; grandir(); rendre(); });
+      window.addEventListener("resize", grandir);
+      document.querySelectorAll("[data-cible]").forEach((b) => b.addEventListener("click", () => {
+        E.cible = E.cible === b.dataset.cible && b.dataset.cible === "claude" ? "web" : b.dataset.cible;
+        rendre();
+      }));
+      document.querySelectorAll("[data-moteur]").forEach((b) => b.addEventListener("click", () => { E.moteur = b.dataset.moteur; rendre(); }));
+      document.querySelectorAll("[data-opt]").forEach((inp) => inp.addEventListener("change", () => { E[inp.dataset.opt] = inp.checked; rendre(); }));
+      $("essentiel").addEventListener("click", () => { Object.assign(E, REGLAGES_ESSENTIELS); rendre(); toast("Réglages essentiels rétablis"); });
+      $("reset-etabli").addEventListener("click", () => { Object.assign(E, DEFAUT()); rendre(); toast("L'Établi est réinitialisé"); });
+      $("copier-etabli").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        if (btn.getAttribute("aria-disabled") === "true") { extraEl.focus(); return; }
+        if (await copierTexte(assembler())) { noterHisto(); confirmer(btn, "Copier le prompt", "Copié !"); }
       });
+      $("histo-vider").addEventListener("click", () => { ecrireHisto([]); rendreHisto(); });
+      $("ouvrir-etabli").addEventListener("click", allerEtabli);
+      groupesEl.addEventListener("click", async (e) => {
+        const b = e.target.closest("button[data-act]");
+        if (!b) return;
+        const n = Number(b.closest(".carte").dataset.n);
+        if (b.dataset.act === "etabli") chargerIdee(n);
+        else if (await copierTexte(promptRapide(IDEES.find((x) => x.n === n)))) confirmer(b, "Copier le prompt", "Copié !");
+      });
+      if (location.hash === "#etabli") setTimeout(allerEtabli, 50);
+      rendre();
     </script>
   </body>
 </html>
