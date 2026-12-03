@@ -204,8 +204,8 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
             <a className="atelier-une" href="/50-idees-logiciels-decouverte.html">
               <span className="atelier-une__icone" aria-hidden="true">💡</span>
               <span className="atelier-une__texte">
-                <strong>Atelier d'idées · 1200 applis</strong>
-                <span>dix univers d'idées</span>
+                <strong>Atelier d'idées · 1320 applis</strong>
+                <span>onze univers d'idées</span>
               </span>
               <span className="atelier-une__fleche" aria-hidden="true">→</span>
             </a>
@@ -275,7 +275,7 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
           <a className="atelier-une atelier-une--fr" href="https://alphabette.eu/50-idees-logiciels-decouverte.html">
             <span className="atelier-une__icone" aria-hidden="true">💡</span>
             <span className="atelier-une__texte">
-              <strong>Atelier d'idées · 1200 applis</strong>
+              <strong>Atelier d'idées · 1320 applis</strong>
               <span>À explorer sur alphabette.eu</span>
             </span>
             <span className="atelier-une__fleche" aria-hidden="true">→</span>
