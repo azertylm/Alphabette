@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>720 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
-    <meta name="description" content="720 idées d'applications utiles : 120 qui devinent, 120 pour le quotidien, 120 informatique, 120 bien-être, 120 bricolage, 120 sport au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
+    <title>840 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
+    <meta name="description" content="720 idées d'applications utiles : 120 qui devinent, 120 pour le quotidien, 120 informatique, 120 bien-être, 120 bricolage, 120 sport, 120 création et arts au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
     <link rel="canonical" href="https://alphabette.fr/50-idees-logiciels-decouverte.html" />
     <style>
       :root {
@@ -55,8 +55,9 @@
       h1 em { color: var(--sang); font-style: normal; }
       [hidden] { display: none !important; }
       .sous-u { margin: -.4rem 0 1rem; font-weight: 800; color: var(--sang); font-size: 1.05rem; }
-      .onglets { display: grid; grid-template-columns: repeat(6, 1fr); gap: .6rem; margin: 0 0 1.4rem; }
-      .onglets .onglet { grid-column: span 2; }
+      .onglets { display: grid; grid-template-columns: repeat(12, 1fr); gap: .6rem; margin: 0 0 1.4rem; }
+      .onglets .onglet { grid-column: span 4; }
+      .onglets .onglet:nth-child(n+4) { grid-column: span 3; }
       .onglet {
         font: inherit; text-align: left; cursor: pointer; min-height: 64px; padding: .7rem .9rem;
         display: flex; flex-direction: column; gap: .2rem; border-radius: 14px;
@@ -70,7 +71,7 @@
       .onglet-meta b { font-weight: 800; }
       @media (max-width: 700px) {
         .onglets { grid-template-columns: 1fr; gap: .4rem; }
-        .onglets .onglet { grid-column: auto; }
+        .onglets .onglet, .onglets .onglet:nth-child(n+4) { grid-column: auto; }
         .onglet { min-height: 56px; padding: .45rem .8rem; flex-direction: row; align-items: center; justify-content: space-between; gap: .6rem; }
         .onglet-nom { font-size: .9rem; }
         .onglet-meta { font-size: .72rem; text-align: right; flex-shrink: 0; }
@@ -194,14 +195,14 @@
     </style>
   </head>
   <body>
-    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="720 idées" data-accent="#7a2e22"></script>
+    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="840 idées" data-accent="#7a2e22"></script>
     <div class="page">
       <div class="marque"><span>◉</span> ALPHABETTE · atelier d'idées</div>
-      <h1>720 idées d'applications <em>utiles</em></h1>
-      <p class="sous-u">120 qui devinent · 120 quotidien · 120 informatique · 120 bien-être · 120 bricolage · 120 sport</p>
+      <h1>840 idées d'applications <em>utiles</em></h1>
+      <p class="sous-u">120 qui devinent · 120 quotidien · 120 informatique · 120 bien-être · 120 bricolage · 120 sport · 120 création &amp; arts</p>
       <p class="sous">
         Chaque carte est une question : cliquez sur celles qui vous parlent. Vous pouvez changer d'onglet sans perdre
-        votre sélection, et mélanger les six univers. Le prompt de projet se construit tout seul, en bas.
+        votre sélection, et mélanger les sept univers. Le prompt de projet se construit tout seul, en bas.
       </p>
 
       <div class="onglets" role="tablist" aria-label="Choisir l'univers d'idées">
@@ -228,6 +229,10 @@
         <button type="button" class="onglet" role="tab" id="onglet-s" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Sport, mouvement &amp; plaisir du jeu</span>
           <span class="onglet-meta">120 idées · 12 familles <b id="cpt-s"></b></span>
+        </button>
+        <button type="button" class="onglet" role="tab" id="onglet-c" aria-controls="panneau" aria-selected="false" tabindex="-1">
+          <span class="onglet-nom">Création, Arts, Photo &amp; Musique</span>
+          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-c"></b></span>
         </button>
       </div>
 
@@ -257,6 +262,11 @@
         <div><strong>Pour le plaisir</strong> Aucun classement imposé, aucune pression de performance.</div>
         <div><strong>Privé, sans pub</strong> Vos séances et vos scores restent sur l'appareil.</div>
       </div>
+      <div class="principe" id="intro-c" hidden>
+        <div><strong>Au service de votre geste</strong> Calculs, minuteurs et carnets pour créer sans perdre le fil.</div>
+        <div><strong>Vos œuvres restent à vous</strong> Photos, textes et sons traités sur l'appareil, rien d'envoyé.</div>
+        <div><strong>Sans pub, sans compte</strong> Utilisable à l'atelier, en studio ou sur le terrain.</div>
+      </div>
       <div class="principe" id="intro-q" hidden>
         <div><strong>Utile tout de suite</strong> Un geste du quotidien, une réponse claire et pratique.</div>
         <div><strong>Chez vous, sans compte</strong> Les données restent sur l'appareil, sans cloud imposé.</div>
@@ -269,7 +279,7 @@
       </div>
 
       <p class="rien">
-        <span id="resume">720 idées, 6 univers, 72 familles.</span> Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
+        <span id="resume">840 idées, 7 univers, 84 familles.</span> Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
         Aperçu de la base commune : <a href="http://localhost:3000/base">localhost:3000/base</a>
       </p>
     </div>
@@ -413,6 +423,18 @@
         { id: 510, aff: 10, u: "s", titre: "Nutrition sportive, hydratation & récupération", desc: "Bien s'alimenter autour de l'effort, boire juste et récupérer efficacement avec des produits simples." },
         { id: 511, aff: 11, u: "s", titre: "Culture sport, supporters & compréhension des règles", desc: "Mieux comprendre ses sports préférés, vibrer devant les grands matchs et partager sa passion." },
         { id: 512, aff: 12, u: "s", titre: "Chronos, compteurs, scores & boîte à outils du sportif", desc: "Des utilitaires ultra-fiables, lisibles en plein soleil et prêts en 1 seconde sur n'importe quel terrain." },
+        { id: 601, aff: 1, u: "c", titre: "Photographie numérique, lumière & prise de vue", desc: "Maîtriser l'exposition, la lumière et le cadrage sur le terrain avec des outils précis et instantanés." },
+        { id: 602, aff: 2, u: "c", titre: "Photo argentique, labo & tirages", desc: "Shooter à la pellicule, développer à la maison et archiver ses négatifs avec rigueur." },
+        { id: 603, aff: 3, u: "c", titre: "Expositions, galeries & vie d'artiste visuel", desc: "Préparer un accrochage impeccable, documenter ses œuvres et gérer son atelier sans usine à gaz." },
+        { id: 604, aff: 4, u: "c", titre: "Musique : pratique, accords & oreille musicale", desc: "S'accorder, travailler son rythme et développer son oreille directement depuis le navigateur." },
+        { id: 605, aff: 5, u: "c", titre: "Écriture de chansons, paroles & composition", desc: "Trouver la rime juste, sculpter le flow, structurer ses textes et préparer ses morceaux." },
+        { id: 606, aff: 6, u: "c", titre: "Dessin, peinture, illustration & couleur", desc: "Préparer ses compositions, comprendre les valeurs, mélanger ses couleurs et s'entraîner chaque jour." },
+        { id: 607, aff: 7, u: "c", titre: "Écriture créative, romans, contes & carnets", desc: "Écrire avec fluidité, bâtir des univers solides et relire ses textes avec un œil affûté." },
+        { id: 608, aff: 8, u: "c", titre: "Bande dessinée, comics, storyboard & livres illustrés", desc: "Penser en cases, calibrer ses planches, tester ses bulles et construire un album cohérent." },
+        { id: 609, aff: 9, u: "c", titre: "Vidéo courte, montage & création audio/podcast", desc: "Tourner plus proprement, parler fluide face caméra et produire des contenus nets sans matériel lourd." },
+        { id: 610, aff: 10, u: "c", titre: "Couture, tricot, crochet & arts du fil", desc: "Réussir ses projets textiles sans erreurs de calcul, sans perdre son rang et en gérant son stock." },
+        { id: 611, aff: 11, u: "c", titre: "Travail du bois, céramique, poterie & artisanat d'art", desc: "Calculer ses découpes, suivre ses émaux et cuissons, et valoriser son savoir-faire manuel." },
+        { id: 612, aff: 12, u: "c", titre: "Calligraphie, papier, scène & étincelle créative", desc: "Outils de précision pour le papier, les planches de théâtre et les coups de pouce quand l'inspiration hésite." },
       ];
 
       const IDEES = [
@@ -3439,6 +3461,510 @@
           q:"Comment garder une belle trace de mes sorties, matchs et souvenirs sportifs de l'année ?",
           i:"quelques chiffres clés (sorties, sports pratiqués, meilleur souvenir, photo optionnelle)", o:"affiche rétrospective annuelle personnalisée prête à imprimer ou partager (zéro filigrane)",
           p:"Crée un générateur d'affiche souvenir de saison sportive 100 % local (Canvas / impression A4) : met en page élégamment ses chiffres marquants, ses disciplines, son coup de cœur de l'année et une photo dans la palette claire/sombre d'Alphabette." },
+
+        // ── Création · groupe 1 ──
+        { n:6001, aff:1, u:"c", g:601, t:"Calculateur de Profondeur de Champ & Hyperfocale",
+          q:"À quelle distance exacte faire la mise au point pour que tout mon paysage soit net du premier plan à l'horizon ?",
+          i:"capteur (Plein format, APS-C, Micro 4/3, 1\"), focale (mm), ouverture (f/) et distance du sujet", o:"distance hyperfocale exacte + schéma visuel clair de la zone de netteté (avant/arrière)",
+          p:"Crée un calculateur optique 100 % hors-ligne : calcule distance hyperfocale, limite proche et limite lointaine de netteté selon le cercle de confusion du capteur, avec schéma visuel SVG lisible sur le terrain et mémorisation de ses propres objectifs en local." },
+        { n:6002, aff:2, u:"c", g:601, t:"Calculateur Pose Longue & Filtres ND",
+          q:"Quel temps de pose exact régler avec mon filtre ND1000 pour lisser l'eau ou les nuages ?",
+          i:"vitesse mesurée sans filtre + intensité du filtre (ND8, ND64, ND1000, empilage de 2 filtres)", o:"temps d'exposition exact + chronomètre mode Bulb intégré avec alerte sonore à 3 secondes de la fin",
+          p:"Crée un compagnon pose longue 100 % local : convertit instantanément toute vitesse de base selon 1 à 15 stops de filtre ND, intègre un minuteur Bulb plein écran en mode Onyx (pour ne pas éblouir de nuit) avec bip de fin." },
+        { n:6003, aff:3, u:"c", g:601, t:"Simulateur de Triangle d'Exposition (Équivalences IL)",
+          q:"Si je ferme de 2 crans pour plus de netteté, quels ISO ou quelle vitesse compenser exactement ?",
+          i:"trio de départ (Ouverture, Vitesse, ISO) + paramètre verrouillé ou modifié", o:"nouveau réglage à exposition identique + indice de luminosité (EV/IL) et alerte flou de bougé",
+          p:"Crée un calculateur d'exposition réciproque interactif sur 3 molettes tactiles : ajuste automatiquement les paramètres équivalents à 1/3 de stop près, calcule la vitesse minimale à main levée selon la focale et explique clairement l'impact visuel." },
+        { n:6004, aff:4, u:"c", g:601, t:"Boussole Solaire & Direction de la Lumière",
+          q:"Par où exactement arrivera le soleil sur cette façade ou ce paysage à 18h30 ?",
+          i:"position GPS + date/heure choisie sur un curseur 24h", o:"azimut et hauteur du soleil en degrés sur une rose des vents claire + heures dorée et bleue exactes",
+          p:"Crée un planificateur solaire pour photographes 100 % local (algorithme astronomique embarqué sans API payante) affichant direction exacte du soleil, longueur relative des ombres, lever/coucher et créneaux heure dorée / heure bleue." },
+        { n:6005, aff:5, u:"c", g:601, t:"Planificateur de Séance Light Painting",
+          q:"Comment calibrer ouverture, ISO, temps de pose et ordre des gestes pour réussir une photo de light painting ?",
+          i:"type de source lumineuse (LED, fibre optique, néon, laine d'acier) + lumière ambiante", o:"trio de réglages de départ + chronomètre vocal séquentiel annonçant chaque couleur/geste dans le noir",
+          p:"Crée un compagnon de light painting conçu pour le noir complet (mode Onyx ultra-discret) : propose des réglages de base sûrs, permet de séquencer un déroulé minuté (« 0–10s fond bleu, 10–25s silhouette ») dicté à voix basse pendant la pose longue." },
+        { n:6006, aff:6, u:"c", g:601, t:"Schémas d'Éclairage Studio & Portrait (Clair-Obscur / Harcourt)",
+          q:"Où placer 1 ou 2 lampes et un réflecteur pour obtenir un rendu Rembrandt, Butterfly ou cinéma noir & blanc ?",
+          i:"nombre de sources disponibles (1 fenêtre, 1 flash/LED, 2 ou 3 sources) + ambiance voulue", o:"plan vu de dessus interactif (distances, angles, modeleurs) + réglages de départ et carnet de ses propres schémas",
+          p:"Crée un éditeur et répertoire de plans d'éclairage studio sur Canvas/SVG : 15 schémas classiques prêts (Rembrandt, Split, Clamshell, clair-obscur dramatique façon studio parisien) + mode création pour dessiner et sauver ses propres plans de lumière en local." },
+        { n:6007, aff:7, u:"c", g:601, t:"Guide de Composition & Cadrage sur Photo",
+          q:"Comment améliorer le cadrage de ce cliché grâce aux lignes de force, tiers ou symétrie ?",
+          i:"1 photo importée localement", o:"superposition de grilles optiques (Tiers, Nombre d'or, Spirale, Diagonales, Carré) + recadrage net exportable",
+          p:"Crée un atelier d'analyse et recadrage photographique 100 % client (Canvas) : superpose les grilles de composition classiques, permet d'inverser horizontalement ou passer en noir & blanc pour juger les masses, et propose une critique bienveillante optionnelle via Mistral Vision." },
+        { n:6008, aff:8, u:"c", g:601, t:"Convertisseur d'Équivalence Focale & Capteur",
+          q:"À quoi correspond vraiment un 35 mm f/1.8 monté sur un boîtier APS-C, Micro 4/3 ou moyen format ?",
+          i:"focale + ouverture + format de capteur", o:"focale équivalente plein format, angle de champ en degrés et profondeur de champ équivalente",
+          p:"Crée un comparateur visuel de cadres et d'objectifs (dessin SVG comparant les angles de champ côte à côte) qui évite toute confusion entre crop factor, luminosité réelle et rendu de flou d'arrière-plan." },
+        { n:6009, aff:9, u:"c", g:601, t:"Échelle de Balance des Blancs & Température Kelvin",
+          q:"Quel réglage Kelvin mettre manuellement sous ces lampes sodium, néons ou ciel couvert ?",
+          i:"type de lumière choisie en 1 tap (ou photo test)", o:"température exacte en Kelvin + teinte vert/magenta conseillée + aperçu visuel",
+          p:"Crée un repère visuel de température de couleur (1 800 K bougie à 10 000 K ombre bleue) avec réglages conseillés pour garder des tons de peau naturels ou créer une dominante artistique volontaire." },
+        { n:6010, aff:10, u:"c", g:601, t:"Check-List Sac Photo par Reportage",
+          q:"Ai-je bien les batteries chargées, cartes formatées et bons objectifs avant de partir en reportage ?",
+          i:"type de mission en 1 tap (Portrait, Mariage/Festival, Paysage, Nuit/Light Painting, Voyage)", o:"check-list matérielle complète personnalisable et réinitialisable en local",
+          p:"Crée un gestionnaire de sac photo anti-oubli stocké en `localStorage` : vérifie l'essentiel critique (batteries, cartes SD vides, boîtier secours, chiffons, trépied, déclencheur) et garde le poids total estimé du sac." },
+
+        // ── Création · groupe 2 ──
+        { n:6011, aff:11, u:"c", g:602, t:"Règle Sunny 16 & Posemètre de Secours",
+          q:"Comment exposer juste avec mon vieux boîtier mécanique sans cellule ni pile ?",
+          i:"ISO de la pellicule + météo/scène en 1 tap (Plein soleil, Léger voile, Nuageux, Ombre, Intérieur)", o:"tous les couples vitesse/ouverture exacts prêts à régler sur l'appareil",
+          p:"Crée un tableau de poche Sunny 16 interactif 100 % hors-ligne : donne instantanément la table complète des couples d'exposition équivalents, ajuste automatiquement selon un filtre jaune/orange/rouge (noir & blanc) et intègre un mode mesure indicative par caméra locale si autorisée." },
+        { n:6012, aff:12, u:"c", g:602, t:"Minuteur de Développement Chimie (N&B / C-41)",
+          q:"Quand exactement agiter ma cuve et vider le révélateur, le bain d'arrêt et le fixateur ?",
+          i:"pellicule + chimie choisies (ou temps personnalisés mémorisés en local) + température du bain", o:"chrono séquentiel complet avec bips d'agitation toutes les 30/60s et mode écran rouge chambre noire",
+          p:"Crée un vrai chronomètre de labo argentique : compense automatiquement le temps de révélateur si la température s'écarte de 20 °C, annonce vocalement et sonorement chaque agitation (ex. 10s toutes les minutes), et enchaîne révélateur, bain d'arrêt, fixateur et lavage." },
+        { n:6013, aff:13, u:"c", g:602, t:"Carnet de Pellicules Chargées (Mémo Boîtiers)",
+          q:"Quelle pellicule et à quel ISO j'ai mis dans mon Olympus ou mon Nikon il y a trois semaines ?",
+          i:"nom du boîtier, pellicule (ex. HP5+, Portra 400), ISO exposé (poussé/tiré) et vue actuelle", o:"vue claire de tous ses appareils chargés + notes rapides vue par vue (ouverture/vitesse/lieu)",
+          p:"Crée un carnet de terrain argentique 100 % local : suit simultanément plusieurs boîtiers et pellicules en cours, note en 2 taps les paramètres des clichés importants et conserve l'historique des rouleaux développés (export JSON/CSV)." },
+        { n:6014, aff:14, u:"c", g:602, t:"Calculateur d'Effet Schwarzschild (Réciprocité Argentique)",
+          q:"Ma cellule indique 4 secondes sur de la HP5+ ou de la Tri-X : combien de secondes exposer réellement ?",
+          i:"pellicule choisie (Ilford HP5+, FP4+, Delta, Kodak Tri-X, Portra, Ektar, Fomapan...) + temps mesuré", o:"temps réel corrigé + minuteur intégré prêt à déclencher",
+          p:"Crée un calculateur de non-réciprocité argentique basé sur les courbes constructeurs officielles embarquées en local, avec minuteur silencieux/sonore directement couplé au résultat." },
+        { n:6015, aff:15, u:"c", g:602, t:"Calculateur de Sténopé (Pinhole Camera)",
+          q:"Quel diamètre de trou et quel temps de pose choisir pour fabriquer un appareil sténopé maison ?",
+          i:"distance focale de la boîte (mm) + format du papier/film + ISO", o:"diamètre optimal du sténopé, ouverture réelle (ex. f/180) et table des temps de pose",
+          p:"Crée un atelier mathématique de fabrication de sténopé 100 % hors-ligne : calcule le diamètre idéal (formule de Rayleigh), l'angle de champ, l'ouverture équivalente et convertit une mesure de cellule f/8 en temps de pose sténopé exact." },
+        { n:6016, aff:16, u:"c", g:602, t:"Simulateur de Tirage Agrandisseur & F-Stop Printing",
+          q:"Comment calculer mes bandes d'essai et mes masquages par fractions de diaphragme sous l'agrandisseur ?",
+          i:"temps de base + pas choisi (1/6, 1/3 ou 1/2 stop) + zones à maquiller/brûler", o:"plan de tirage exact en secondes + minuteur chambre noire rouge inactinique",
+          p:"Crée un assistant de tirage noir & blanc en « f-stop printing » (mode rouge/noir haute lisibilité) : génère automatiquement la progression géométrique des bandes d'essai, recalcule le temps lors d'un changement de taille de tirage et sauvegarde la fiche de tirage du négatif." },
+        { n:6017, aff:17, u:"c", g:602, t:"Calculateur de Dilution Chimie Labo",
+          q:"Combien de ml de Rodinal (1+50) ou d'Ilfosol (1+9) mettre dans ma cuve de 600 ml sans me tromper ?",
+          i:"volume total de la cuve (ml) + ratio de dilution (1+1, 1+9, 1+25, 1+50, 1+100)", o:"volumes exacts de concentré et d'eau au millilitre près + température de mélange eau chaude/froide",
+          p:"Crée un calculateur de chimie photo 100 % local avec règle de mélange thermique (indique quelle quantité d'eau froide et chaude mélanger pour obtenir exactement 20 °C)." },
+        { n:6018, aff:18, u:"c", g:602, t:"Simulateur de Planche Contact Numérique & Classement Négatifs",
+          q:"Comment cataloguer mes pochettes de négatifs pour retrouver un cliché précis dans 5 ans ?",
+          i:"numéro de classeur/pochette, date, lieu, pellicule, mots-clés + photo rapide de la planche", o:"base d'archives locale interrogeable en 1 seconde + étiquettes de pochettes imprimables",
+          p:"Crée un catalogueur d'archives argentiques 100 % privé (`localStorage` + export JSON/CSV) avec génération d'étiquettes propres à coller sur les feuilles cristal et recherche instantanée par lieu, année ou sujet." },
+        { n:6019, aff:19, u:"c", g:602, t:"Inversion Rapide de Négatif Scanné",
+          q:"À quoi ressemble ce négatif noir & blanc ou couleur que je viens de photographier sur ma table lumineuse ?",
+          i:"1 photo de négatif importée localement", o:"aperçu positif inversé (avec neutralisation simple du masque orange et réglage contraste) exportable en PNG",
+          p:"Crée un prévisualiseur local de négatifs sur Canvas : inverse instantanément les tonalités, propose une pipette de bord de film pour compenser le masque orange couleur et permet d'ajuster exposition et noir & blanc." },
+        { n:6020, aff:20, u:"c", g:602, t:"Inventaire Matériel Vintage & Entretien Boîtiers",
+          q:"Quels objectifs, diamètres de filtres et piles correspondent à chacun de mes anciens appareils ?",
+          i:"boîtiers et optiques enregistrés en local", o:"fiche technique personnelle (monture, diamètre filtre mm, pile exacte, date révision mousses)",
+          p:"Crée un inventaire de collection photo/optique en local pour ne plus jamais acheter un filtre de 52 mm au lieu de 49 mm ni oublier la référence de pile d'un boîtier ancien." },
+
+        // ── Création · groupe 3 ──
+        { n:6021, aff:21, u:"c", g:603, t:"Calculateur d'Accrochage d'Exposition (Cimaise)",
+          q:"À quels centimètres exacts planter mes clous pour aligner 5 cadres sur un mur de 4,20 m ?",
+          i:"longueur du mur, hauteurs/largeurs des cadres, hauteur de ligne des yeux (ex. 145 ou 150 cm)", o:"plan coté exact au millimètre (espacement égal, position de chaque clou depuis la gauche et le sol) imprimable",
+          p:"Crée un calculateur d'accrochage muséal sur SVG : calcule automatiquement les espacements harmonieux et la hauteur exacte de chaque point d'accroche selon la distance fil/bord supérieur du cadre, avec schéma prêt à imprimer pour le montage d'expo." },
+        { n:6022, aff:22, u:"c", g:603, t:"Générateur de Cartels d'Exposition Imprimables",
+          q:"Comment créer et imprimer en 3 minutes tous les cartels propres et alignés de mon exposition ?",
+          i:"liste des œuvres (Titre, Technique, Dimensions, Année, Tirage/Prix optionnel)", o:"planche A4 de cartels typographiés avec traits de coupe précis prête à imprimer et massicoter",
+          p:"Crée un générateur de cartels d'art 100 % local : 3 styles muséaux sobres, option petit QR code vers la fiche ou le contact de l'artiste, traits de coupe nets et export impression A4 impeccable (`@media print`)." },
+        { n:6023, aff:23, u:"c", g:603, t:"Générateur de Certificat d'Authenticité Numéroté",
+          q:"Comment fournir un certificat d'authenticité sérieux et élégant à chaque acheteur d'une œuvre ou d'un tirage ?",
+          i:"nom de l'artiste, œuvre, dimensions, technique, numéro d'édition (ex. 1/12), date + vignette photo", o:"certificat A4/A5 mis en page avec emplacement signature manuscrite et registre local des éditions vendues",
+          p:"Crée un éditeur de certificats d'authenticité pour photographes, peintres et sculpteurs : suit automatiquement la numérotation des tirages limités (ex. 30 exemplaires maximum en photo d'art en France) en local et imprime un certificat sobre et officiel." },
+        { n:6024, aff:24, u:"c", g:603, t:"Calculateur de Prix Juste d'une Œuvre d'Art",
+          q:"Comment fixer un prix cohérent pour mes tirages, toiles ou pièces sans brader mon travail ?",
+          i:"coûts directs (tirage, cadre, matériaux), heures passées, commission galerie éventuelle (0 à 50 %), format", o:"prix atelier et prix galerie recommandés + calcul de marge nette réelle et grille de formats cohérente",
+          p:"Crée un simulateur de tarification artistique transparent 100 % local : intègre frais d'encadrement/production, commission galerie, cotisations artiste-auteur (URSSAF Limousin indicatif) et cohérence de prix par taille de format." },
+        { n:6025, aff:25, u:"c", g:603, t:"Calculateur d'Encadrement, Marges & Passe-Partout",
+          q:"Quelles dimensions exactes couper dans mon carton passe-partout pour un tirage 30×40 dans un cadre 40×50 ?",
+          i:"format image + format cadre extérieur + marge optique basse (option « marge musée » plus large en bas)", o:"cotes exactes d'ouverture fenêtre (avec chevauchement 5 mm) et schéma de coupe coté",
+          p:"Crée un assistant d'encadrement précis au millimètre : calcule l'ouverture réelle pour maintenir l'œuvre sans qu'elle glisse, propose l'équilibre optique (marge inférieure légèrement supérieure) et affiche un aperçu visuel à l'échelle." },
+        { n:6026, aff:26, u:"c", g:603, t:"Inventaire d'Atelier & Suivi des Œuvres",
+          q:"Où se trouve exactement telle œuvre aujourd'hui (atelier, galerie, expo, vendue, prêtée) ?",
+          i:"fiche œuvre (photo compressée, réf, dimensions, statut, localisation, prix)", o:"catalogue raisonné personnel 100 % local avec filtres par statut et export CSV/PDF d'assurance",
+          p:"Crée un gestionnaire de stock d'œuvres souverain (`localStorage` + sauvegarde JSON complète) permettant de suivre localisation, prêts, dépôts-vente et tirages disponibles en un coup d'œil." },
+        { n:6027, aff:27, u:"c", g:603, t:"Rédacteur de Note d'Intention & Biographie d'Artiste",
+          q:"Comment présenter ma démarche artistique avec sincérité sans tomber dans le jargon prétentieux ?",
+          i:"30 secondes parlées librement sur sa série ou son travail (+ 1 photo d'œuvre optionnelle)", o:"3 formats prêts à l'emploi : bio courte (3 lignes), texte de salle d'expo (150 mots) et communiqué presse",
+          p:"Crée un assistant éditorial pour artistes visuels : transforme une explication orale authentique en textes clairs, humains et justes pour candidatures, dossiers d'expo et vernissages. Mistral BYOK + trame structurée locale." },
+        { n:6028, aff:28, u:"c", g:603, t:"Préparateur de Dossier & Portfolio d'Exposition (PDF)",
+          q:"Comment assembler rapidement un portfolio propre de 10 œuvres à envoyer à une galerie ou mairie ?",
+          i:"bio, note d'intention + 6 à 15 photos légendées ordonnées localement", o:"portfolio éditorial épuré (1 œuvre par page, marges généreuses) prêt à enregistrer en PDF via impression",
+          p:"Crée un éditeur de portfolio PDF sans logiciel payant : mise en page sobre digne d'un catalogue d'exposition, numéros de page, coordonnées de contact en fin de dossier et zéro filigrane." },
+        { n:6029, aff:29, u:"c", g:603, t:"Fiche de Prêt & Bon de Dépôt-Vente d'Œuvres",
+          q:"Comment formaliser proprement un dépôt d'œuvres dans une galerie, un café ou une médiathèque ?",
+          i:"coordonnées artiste + lieu d'accueil + liste des œuvres avec valeur d'assurance + dates", o:"bordereau de dépôt/prêt clair prêt à imprimer et signer en double exemplaire",
+          p:"Crée un générateur de bordereaux de dépôt et prêt d'œuvres (trame standard claire : état des œuvres, valeur d'assurance, dates de dépôt/reprise, pourcentage de commission éventuel) imprimable en A4." },
+        { n:6030, aff:30, u:"c", g:603, t:"Générateur de Carton d'Invitation Vernissage",
+          q:"Comment créer un beau carton d'invitation pour mon vernissage (papier + format carré réseaux) ?",
+          i:"1 visuel principal, titre expo, lieu, dates, heure du vernissage", o:"visuel carré PNG partageable + planche A4 de 4 cartons A6 prêts à imprimer",
+          p:"Crée un studio d'invitation d'exposition sur Canvas : mise en page typographique sobre qui met en valeur l'œuvre sans la surcharger, avec export image réseaux + version papier imprimable." },
+
+        // ── Création · groupe 4 ──
+        { n:6031, aff:31, u:"c", g:604, t:"Accordeur Chromatique Précis (Web Audio)",
+          q:"Ma guitare, mon ukulélé, mon violon ou ma basse est-il parfaitement juste ?",
+          i:"écoute en direct au micro (100 % local, rien n'est enregistré)", o:"note détectée en géant, aiguille de justesse en cents + son de référence pur par corde (440 Hz réglable)",
+          p:"Crée un accordeur chromatique réactif 100 % Web Audio API (détection de pitch par autocorrélation locale) avec mode chromatique libre et préréglages d'accordages (Guitare standard, Drop D, DADGAD, Ukulélé, Basse, Violon) + diapason sonore de référence." },
+        { n:6032, aff:32, u:"c", g:604, t:"Métronome Pro & Polyrythmique",
+          q:"Comment travailler un rythme en 4/4, 3/4, 6/8 ou ternaire avec un vrai son agréable ?",
+          i:"BPM (ou Tap Tempo) + signature rythmique + subdivisions (noires, croches, triolets, doubles)", o:"pulsation ultra-précise (horloge Web Audio) avec accent sur le 1er temps, flash visuel et mode accélération progressive",
+          p:"Crée un métronome de musicien sans dérive temporelle (`AudioContext.currentTime`) proposant 4 sons boisés/doux, un mode « Coach vitesse » (augmente de +2 BPM toutes les 8 mesures) et un mode silence aléatoire d'une mesure pour tester son tempo interne." },
+        { n:6033, aff:33, u:"c", g:604, t:"Dictionnaire Visuel d'Accords (Guitare, Piano, Ukulélé)",
+          q:"Où poser mes doigts pour un Fa#m7 ou un Si bémol sans chercher sur 10 sites pleins de pubs ?",
+          i:"note fondamentale + nature (Majeur, Mineur, 7, Maj7, sus4, dim...) + instrument", o:"diagramme clair géant (manche ou clavier) + écoute réelle de l'accord plaqué ou arpégé en Web Audio",
+          p:"Crée un référentiel d'accords multi-instruments 100 % local : génère les positions principales (dont variantes faciles débutant sans barré quand possible), affiche les notes constitutives et fait sonner l'accord au clic." },
+        { n:6034, aff:34, u:"c", g:604, t:"Entraîneur d'Oreille Musicale Doux",
+          q:"Comment apprendre à reconnaître une quinte, un accord majeur/mineur ou une suite d'accords à l'oreille ?",
+          i:"atelier choisi en 1 tap (Intervalles, Qualité d'accords, Degrés dans la gamme, Rythme)", o:"exercices courts progressifs joués en Web Audio + suivi de progression local sans pression",
+          p:"Crée un gym douce de l'oreille musicale 100 % hors-ligne : associe chaque intervalle à une chanson connue pour le mémoriser facilement, adapte la difficulté au niveau et garde les statistiques en `localStorage`." },
+        { n:6035, aff:35, u:"c", g:604, t:"Cercle des Quintes Interactif & Gammes",
+          q:"Quels accords vont naturellement ensemble dans la tonalité de Sol majeur ou Ré mineur ?",
+          i:"1 tap sur une tonalité sur le cercle des quintes SVG", o:"les 7 accords diatoniques de la gamme (I à VII), la relative mineure/majeure et les notes jouables au clic",
+          p:"Crée un cercle des quintes cliquable et sonore : rend la théorie musicale immédiatement concrète en surlignant les 6 accords cousins d'une tonalité et en permettant de les enchaîner en direct." },
+        { n:6036, aff:36, u:"c", g:604, t:"Transpositeur de Chansons & Calculateur de Capodastre",
+          q:"Cette chanson est trop aiguë pour ma voix : quels accords jouer 3 demi-tons plus bas ou avec un capo en case 4 ?",
+          i:"grille d'accords/paroles collée + décalage en demi-tons (ou position du capodastre)", o:"toute la chanson transposée instantanément + suggestion du capodastre qui donne les accords les plus faciles",
+          p:"Crée un transpositeur intelligent de grilles (notation anglaise C/D/E ou française Do/Ré/Mi automatique) avec un bouton magique « Trouver le capo le plus facile » qui évite automatiquement les barrés complexes." },
+        { n:6037, aff:37, u:"c", g:604, t:"Boîte à Boucles d'Accords (Jam & Impro)",
+          q:"Comment lancer une boucle de 4 accords au bon tempo pour m'entraîner à improviser ou chanter dessus ?",
+          i:"4 accords choisis + tempo + style de pulsation (Ballade, Folk, Reggae, Blues 12 mesures, Boom-bap)", o:"accompagnement harmonique et rythmique propre synthétisé en boucle (Web Audio) + gamme conseillée pour improviser",
+          p:"Crée un outil d'accompagnement instantané 100 % navigateur : joue en boucle une suite d'accords avec basse et groove léger en Web Audio et affiche sur le manche/clavier les notes de la gamme pentatonique ou majeure correspondante." },
+        { n:6038, aff:38, u:"c", g:604, t:"Tap Tempo & Mesureur de BPM",
+          q:"Quel est exactement le tempo de ce morceau que j'écoute ?",
+          i:"4 à 8 taps au rythme de la musique (doigt ou barre espace)", o:"BPM précis moyenné + temps en millisecondes (pratique pour caler un delay/réverbe en studio)",
+          p:"Crée un outil BPM ultra-réactif qui calcule aussi les durées exactes en millisecondes (noire, croche, croche pointée, triolet) et la fréquence en Hz pour régler effets et delays sans calculette." },
+        { n:6039, aff:39, u:"c", g:604, t:"Carnet de Travail Musical & Séances",
+          q:"Quels morceaux et exercices travailler 20 minutes aujourd'hui pour vraiment progresser ?",
+          i:"liste de ses morceaux en cours + tempo atteint la dernière fois", o:"séance minutée en 3 blocs (Échauffement 5 min, Morceau en cours 10 min, Plaisir 5 min) + journal local",
+          p:"Crée un cahier de pratique instrumentale sobre : mémorise le dernier BPM propre atteint sur chaque passage difficile, chronomètre la séance et visualise les heures cumulées sur son instrument." },
+        { n:6040, aff:40, u:"c", g:604, t:"Gestionnaire de Setlist & Pupitre Scène",
+          q:"Comment afficher mes paroles et grilles en gros caractères sur tablette sur scène sans jamais perdre la page ?",
+          i:"chansons créées/importées en local + ordre du concert", o:"mode pupitre Onyx haut contraste, défilement doux réglable, tonalité/capo en gros en haut et durée totale du set",
+          p:"Crée un pupitre numérique de scène 100 % hors-ligne (`Wake Lock API` pour empêcher la veille) : transition d'une chanson à la suivante en 1 gros tap, mode défilement automatique lent et estimation précise de la durée du concert." },
+
+        // ── Création · groupe 5 ──
+        { n:6041, aff:41, u:"c", g:605, t:"Atelier de Paroles, Rimes & Assonances Françaises",
+          q:"Quelle rime riche ou assonance originale collerait avec ce vers sans tomber dans le cliché ?",
+          i:"vers en cours d'écriture", o:"compteur de syllabes en direct par ligne + suggestions de rimes riches, pauvres et assonances en français",
+          p:"Crée un éditeur de paroles pensé pour la chanson française, le rap et le slam : compte les syllabes chantées/parlées en marge de chaque vers, colore les rimes détectées automatiquement et suggère des pistes créatives via base phonétique locale + Mistral BYOK." },
+        { n:6042, aff:42, u:"c", g:605, t:"Sculpteur de Flow & Mesures (Rap / Slam / Chanson)",
+          q:"Est-ce que mon couplet de 16 mesures rentre bien sur un beat à 88 BPM ?",
+          i:"texte du couplet + tempo + beat minimaliste Web Audio (boom-bap, reggae, rock, acoustique)", o:"éditeur calé sur 4 temps visuels + enregistrement vocal test local pour réécouter son placement tout de suite",
+          p:"Crée un banc d'essai de placement rythmique : affiche un métronome visuel sur 4 temps couplé à un groove simple en Web Audio, permet d'enregistrer une maquette vocale rapide en local (`MediaRecorder`) et de réécouter aussitôt son flow." },
+        { n:6043, aff:43, u:"c", g:605, t:"Architecte de Chanson (Couplet, Pré-Refrain, Pont)",
+          q:"Comment structurer mes idées en vrac pour en faire une vraie chanson qui tient en 3 minutes 15 ?",
+          i:"thème + ambiance + fragments de phrases", o:"charpente visuelle en blocs déplaçables (Intro, Couplet 1, Refrain, Couplet 2, Pont, Outro) avec durée estimée",
+          p:"Crée un planificateur de structure musicale par cartes colorées : aide à équilibrer tension et refrain, calcule la durée approximative selon le BPM et le nombre de mesures, et exporte la feuille complète proprement." },
+        { n:6044, aff:44, u:"c", g:605, t:"Générateur de Progressions d'Accords par Émotion",
+          q:"Quelle suite d'accords crée immédiatement une ambiance nostalgique, solaire, épique ou reggae ?",
+          i:"émotion en 1 tap + tonalité", o:"1 progression d'accords claire jouable immédiatement en Web Audio + variantes de substitution",
+          p:"Crée un inspirateur harmonique local contenant 50+ progressions célèbres classées par couleur émotionnelle (mélancolique, folk chaleureux, soul, reggae, pop solaire, cinématographique), écoutables en 1 tap et exportables en grille." },
+        { n:6045, aff:45, u:"c", g:605, t:"Dictaphone à Idées Musicales (Riffs & Refrains)",
+          q:"Comment ne plus perdre cette mélodie fredonnée dans ma poche au milieu de 200 mémos anonymes ?",
+          i:"enregistrement micro rapide en 1 tap + 2 étiquettes (Refrain / Riff / Paroles + Ambiance/BPM)", o:"coffre local de maquettes audio classées (IndexedDB) avec note texte et tonalité associée",
+          p:"Crée un vrai carnet audio de compositeur stocké en local (`IndexedDB` pour garder l'audio sans limite de `localStorage`), avec capture en 1 gros bouton, étiquettes instantanées (instrument, tonalité, humeur) et export des fichiers audio." },
+        { n:6046, aff:46, u:"c", g:605, t:"Atelier de Prompts Musicaux & Styles (Suno / IA)",
+          q:"Comment décrire précisément un style musical, des instruments, un grain de voix et des balises de structure ?",
+          i:"genre, époque, instruments, tempo, voix et structure choisis par pastilles", o:"bloc style optimisé + paroles balisées (`[Intro]`, `[Verse]`, `[Chorus]`, `[Bridge]`, `[Outro]`) prêt à copier",
+          p:"Crée un compositeur de fiches de production musicale IA : assemble des balises propres d'instrumentation, de production (analogique, vinyle, acoustique sec, chœurs) et de structure de paroles, avec sauvegarde locale de ses styles préférés." },
+        { n:6047, aff:47, u:"c", g:605, t:"Boîte à Rythmes / Séquenceur Pas à Pas Simple",
+          q:"Comment esquisser vite une boucle de batterie (kick, snare, charley, percussions) pour composer dessus ?",
+          i:"grille 16 pas cliquable + tempo + préréglages (Boom-bap, Rock, Reggae one-drop, Electro, Bossa)", o:"boucle rythmique synthétisée proprement en Web Audio + export audio WAV local",
+          p:"Crée une boîte à rythmes 16 pas 100 % Web Audio API (synthèse propre de kick, caisse claire, charley, clap, basse) avec réglages swing/volume par piste, sauvegarde de motifs en local et export WAV." },
+        { n:6048, aff:48, u:"c", g:605, t:"Carnet d'Images, Métaphores & Titres de Chansons",
+          q:"Où noter mes belles formules entendues dans la rue avant de les oublier ?",
+          i:"1 phrase captée à la voix ou au clavier + thème en 1 tap", o:"banque personnelle de punchlines, titres et métaphores + tirage de 2 idées à marier pour déclencher un texte",
+          p:"Crée un « carnet de poche de parolier » instantané en local : saisie éclair en 3 secondes, classement par thèmes (amour, ville, voyage, satire, enfance) et bouton d'association créative." },
+        { n:6049, aff:49, u:"c", g:605, t:"Feuille de Route d'Enregistrement Home Studio",
+          q:"Dans quel ordre enregistrer mes pistes (guide, rythme, basse, voix, chœurs) et comment préparer mon mix ?",
+          i:"instruments du morceau cochés en 1 tap", o:"feuille de pistes claire (niveaux cibles en dBFS, panoramiques conseillés, check-list prise de son)",
+          p:"Crée un assistant de session home studio 100 % local : génère une feuille de suivi des pistes (À enregistrer / Prise validée / Éditée / Mixée), un schéma de placement stéréo simple et des repères anti-saturation." },
+        { n:6050, aff:50, u:"c", g:605, t:"Fiche Crédits, Partages & Dépôt d'Œuvre Musicale",
+          q:"Comment noter proprement qui a écrit les paroles, la musique et les arrangements avant de publier ?",
+          i:"titre, durée, auteurs, compositeurs, clés de répartition (%), ISRC/date de création", o:"fiche récapitulative claire (prête pour SACEM, distributeur ou entente entre musiciens) imprimable",
+          p:"Crée un organisateur de métadonnées musicales (split sheet) pour musiciens indépendants : vérifie que le total des parts fait exactement 100 %, archive les fiches par album en local et imprime un récapitulatif propre à signer entre co-auteurs." },
+
+        // ── Création · groupe 6 ──
+        { n:6051, aff:51, u:"c", g:606, t:"Grille de Mise au Carreau sur Photo",
+          q:"Comment reporter fidèlement les proportions d'une photo sur ma toile ou ma feuille de dessin ?",
+          i:"1 photo de référence + dimensions finales de la toile/feuille + nombre de carreaux", o:"image quadrillée avec coordonnées (A1, B2...), option diagonales et noir & blanc, prête à imprimer ou afficher",
+          p:"Crée un outil de mise au carreau 100 % local sur Canvas : adapte automatiquement le cadrage au ratio exact du support papier/toile (ex. 24×32 cm ou 50×70 cm), propose des repères discrets ou contrastés et empêche la mise en veille pendant qu'on dessine." },
+        { n:6052, aff:52, u:"c", g:606, t:"Vérificateur de Valeurs & Masses (Noir & Blanc / Postérisation)",
+          q:"Est-ce que mon dessin ou ma peinture a assez de contraste entre ombres, demi-teintes et lumières ?",
+          i:"1 photo de son œuvre en cours (ou de sa référence)", o:"vue instantanée en niveaux de gris + réduction en 3, 4 ou 5 valeurs franches (effet Notan)",
+          p:"Crée un analyseur de valeurs picturales sur Canvas 100 % client : réduit instantanément une image en 2 (Notan), 3 ou 5 niveaux de gris pour vérifier d'un coup d'œil la lisibilité des ombres et lumières avant d'aller plus loin." },
+        { n:6053, aff:53, u:"c", g:606, t:"Simulateur de Mélanges de Peinture (Pigments)",
+          q:"Quels tubes de peinture mélanger pour obtenir exactement ce vert olive, cette ocre ou cette ombre chaude ?",
+          i:"pipette sur une photo (ou couleur choisie) + sa propre palette de tubes (ex. primaires + terre d'ombre + blanc)", o:"recette indicative de mélange en proportions visuelles (ex. 60 % ocre jaune, 30 % outremer, 10 % blanc)",
+          p:"Crée un guide de mélanges picturaux en local (simulation soustractive adaptée aux pigments réels plutôt qu'au simple RVB) permettant de filtrer selon les tubes que l'artiste possède réellement dans sa boîte." },
+        { n:6054, aff:54, u:"c", g:606, t:"Retournement Miroir Instantané (Contrôle d'Œil Neuf)",
+          q:"Pourquoi mon portrait me semble bizarre sans que j'arrive à voir où est l'erreur de symétrie ?",
+          i:"1 photo de son dessin en cours (ou vue caméra en direct)", o:"affichage inversé en miroir horizontal et à l'envers (180°) pour repérer les défauts en 1 seconde",
+          p:"Crée un miroir de contrôle d'atelier ultra-rapide (caméra ou photo locale) : bascule en 1 tap entre vue normale, miroir horizontal, rotation 180° et noir & blanc pour redonner un regard neuf sur son dessin." },
+        { n:6055, aff:55, u:"c", g:606, t:"Chrono de Croquis Rapide (1 min / 2 min / 5 min)",
+          q:"Comment m'entraîner au dessin d'observation et au trait spontané sans rester bloqué 2 heures sur un œil ?",
+          i:"durée par pose (30s, 1 min, 2 min, 5 min) + nombre de croquis + thème (Mains, Silhouettes, Objets, Arbres)", o:"séance rythmée de poses minutées avec bip doux et consignes de geste (ligne continue, sans gomme, ombres seules)",
+          p:"Crée un minuteur d'atelier croquis rapide (gesture drawing) : enchaîne des séries courtes avec rappels de contraintes ludiques pour délier le trait, et permet de photographier ses croquis en fin de séance dans un carnet local." },
+        { n:6056, aff:56, u:"c", g:606, t:"Roue Chromatique & Harmonies Picturales",
+          q:"Quelles 3 couleurs associer pour une illustration lumineuse qui reste harmonieuse ?",
+          i:"1 couleur dominante choisie", o:"palettes prêtes (Complémentaire, Triade, Analogue, Complémentaire adjacente) avec règle 60 % / 30 % / 10 %",
+          p:"Crée un atelier d'harmonies colorées interactif (mode RYB traditionnel des peintres et HSL numérique) montrant concrètement les proportions dominantes/secondaires/accent sur une miniature d'illustration et exportant les nuanciers." },
+        { n:6057, aff:57, u:"c", g:606, t:"Générateur de Grilles de Perspective (1, 2 ou 3 Points)",
+          q:"Comment tracer vite une ligne d'horizon et des lignes de fuite justes pour une rue ou un intérieur ?",
+          i:"1, 2 ou 3 points de fuite placés au doigt sur la feuille virtuelle", o:"grille de perspective propre et légère prête à imprimer en A4/A3 (pour table lumineuse ou calque) ou exporter en PNG",
+          p:"Crée un générateur de trames de perspective sur SVG/Canvas : déplace librement la ligne d'horizon et les points de fuite, règle la densité et l'opacité des rayons, et imprime une feuille guide prête à glisser sous sa feuille de dessin." },
+        { n:6058, aff:58, u:"c", g:606, t:"Carnet de Nuanciers Aquarelle, Gouache & Crayons",
+          q:"Quels godets d'aquarelle ou références de crayons de couleur j'ai déjà dans ma trousse ?",
+          i:"nom du pigment/marque, transparence, granulation, teinte (ou photo du nuancier papier)", o:"inventaire visuel local de sa boîte + fiche nuancier vierge imprimable sur papier aquarelle",
+          p:"Crée un gestionnaire de matériel beaux-arts 100 % local pour éviter les rachats en double en magasin d'art, avec générateur de grilles de nuanciers vierges à imprimer et peindre soi-même." },
+        { n:6059, aff:59, u:"c", g:606, t:"Guide des Formats Toiles & Papiers (F / P / M & A0–A6)",
+          q:"Quelles sont les dimensions exactes d'une toile 15F, 20P ou d'une feuille Raisin ?",
+          i:"système choisi (Toiles françaises Figure/Paysage/Marine, Papiers ISO A, formats Beaux-Arts Raisin/Jésus)", o:"tableau comparatif clair en cm/mm + aperçu visuel superposé à l'échelle",
+          p:"Crée un mémento visuel des formats d'art traditionnels français et internationaux, avec calculateur de proportion pour redimensionner une esquisse vers une grande toile sans déformation." },
+        { n:6060, aff:60, u:"c", g:606, t:"Défi Dessin du Jour (Contrainte Créative)",
+          q:"Qu'est-ce que je peux dessiner ce soir pour remplir mon carnet sans fixer une page blanche ?",
+          i:"1 tap « Tirer un sujet » (+ filtre : Portrait, Scène de vie, Objet, Imaginaire, Couleur limitée)", o:"1 sujet concret + 1 petite contrainte stimulante (ex. « Un vélo sous la pluie, en 2 couleurs seulement »)",
+          p:"Crée un générateur d'idées de carnet de croquis 100 % local (des milliers de combinaisons sujet + lumière + contrainte technique) avec galerie privée des dessins réalisés." },
+
+        // ── Création · groupe 7 ──
+        { n:6061, aff:61, u:"c", g:607, t:"Atelier de Fiches Personnages Vivants",
+          q:"Comment créer un personnage crédible qui a sa propre voix, ses failles et ses contradictions ?",
+          i:"prénom, rôle, désir profond, défaut attachant et tic de langage", o:"fiche personnage synthétique sauvegardée par projet en local + 3 questions pour le tester en scène",
+          p:"Crée un carnet de personnages sobre (loin des questionnaires scolaires de 80 lignes) centré sur ce qui fait agir un personnage dans une scène : objectif, obstacle, secret, manière de parler et relations aux autres personnages (export Markdown/PDF)." },
+        { n:6062, aff:62, u:"c", g:607, t:"Détecteur de Répétitions & Tics de Langage",
+          q:"Quels mots est-ce que je répète trop souvent dans ce chapitre sans m'en rendre compte ?",
+          i:"chapitre ou texte collé localement", o:"surlignage visuel des mots proches répétés, adverbes en « -ment » excessifs et phrases très longues",
+          p:"Crée un outil de révision stylistique 100 % local (analyse instantanée dans le navigateur sans envoyer le manuscrit nulle part) qui met en couleur les répétitions à moins de 50 mots d'écart, la variété des débuts de phrases et le rythme du paragraphe." },
+        { n:6063, aff:63, u:"c", g:607, t:"Relecture à l'Oreille (Voix Haute)",
+          q:"Mon texte sonne-t-il fluide quand on le lit à voix haute ou y a-t-il des phrases qui accrochent ?",
+          i:"texte collé dans l'éditeur", o:"lecture vocale naturelle avec surlignage de la phrase lue + bouton « Marquer ce passage à retravailler »",
+          p:"Crée un banc de relecture audio pour écrivains et rédacteurs (`speechSynthesis` avec vitesse réglable) qui permet de cliquer un seul bouton dès qu'une phrase sonne faux à l'oreille pour la surligner automatiquement et la corriger ensuite." },
+        { n:6064, aff:64, u:"c", g:607, t:"Frise Chronologique d'un Récit",
+          q:"Est-ce que les dates, saisons et âges de mes personnages restent cohérents du chapitre 1 au chapitre 20 ?",
+          i:"scènes/événements datés ajoutés sur une ligne du temps", o:"frise claire par fils narratifs (personnage A / B) + détection automatique d'incohérences d'âges ou de dates",
+          p:"Crée un organisateur chronologique de roman ou scénario 100 % local : affiche les scènes par ordre réel ou ordre de lecture, vérifie les écarts temporels et exporte la frise en Markdown ou imprimable." },
+        { n:6065, aff:65, u:"c", g:607, t:"Générateur de Contes & Histoires à Lire aux Enfants",
+          q:"Comment inventer une belle histoire personnalisée du soir avec les prénoms et détails choisis par l'enfant ?",
+          i:"prénom du héros, compagnon (chat, dragon, robot), lieu et petite morale douce", o:"conte chapitré prêt à lire en grand format, imprimer en livret plié A5 ou écouter à la voix",
+          p:"Crée un atelier d'histoires familiales (Mistral BYOK + générateur narratif local riche en repli) avec mise en page « petit livre plié » imprimable en recto-verso et archive locale des histoires préférées." },
+        { n:6066, aff:66, u:"c", g:607, t:"Palette des Sensations & Ambiances",
+          q:"Comment faire ressentir le froid, une gare de nuit ou un marché d'été sans aligner des adjectifs plats ?",
+          i:"lieu ou émotion en 1 tap", o:"5 pistes sensorielles concrètes (un bruit précis, une odeur, une texture, une lumière, un petit geste humain)",
+          p:"Crée un thésaurus sensoriel pour auteurs (« montrer plutôt que dire ») : propose des détails physiques concrets par ambiance (base locale riche + suggestions sur mesure via Mistral BYOK)." },
+        { n:6067, aff:67, u:"c", g:607, t:"Machine à Amorces & Déblocage Page Blanche",
+          q:"Par quelle première phrase percutante démarrer ma nouvelle ou ma séance d'écriture aujourd'hui ?",
+          i:"genre en 1 tap (Polar, Poétique, Science-fiction, Humour, Quotidien, Fantastique)", o:"1 première phrase intrigante + chrono d'écriture libre de 10 minutes",
+          p:"Crée un déclencheur d'écriture instantané : tire une amorce vivante (100+ amorces locales originales + Mistral), ouvre immédiatement un éditeur propre sans distraction et sauvegarde le texte en local." },
+        { n:6068, aff:68, u:"c", g:607, t:"Atelier de Dialogues Naturels",
+          q:"Mes personnages parlent-ils tous exactement de la même manière ?",
+          i:"scène dialoguée collée", o:"vue isolant uniquement les répliques par personnage (longueur moyenne, tics, rythme) pour les différencier",
+          p:"Crée un analyseur de dialogues littéraires 100 % local : masque la narration en 1 clic pour ne lire que les échanges nus, vérifie si l'on reconnaît qui parle sans les incises (« dit-il ») et aide à resserrer le rythme." },
+        { n:6069, aff:69, u:"c", g:607, t:"Suivi d'Écriture Doux (Objectif Roman / Nouvelles)",
+          q:"À ce rythme tranquille de 400 mots par séance, quand aurai-je fini mon premier jet ?",
+          i:"objectif total de mots + compteur de mots ajoutés après chaque séance", o:"courbe sereine d'avancement, date estimée réaliste et zéro culpabilité les jours de pause",
+          p:"Crée un compagnon de projet d'écriture longue (roman, mémoire, essai, thèse) en `localStorage` qui suit la progression chapitre par chapitre, conserve un mini-journal de bord et exporte les stats." },
+        { n:6070, aff:70, u:"c", g:607, t:"Mise en Page Livret & Fanzine A5 Imprimable",
+          q:"Comment transformer mes textes en un vrai petit livret papier plié en deux à imprimer chez moi ?",
+          i:"titre, auteur et pages de texte (ou poèmes)", o:"imposition automatique des pages (ex. 8 ou 12 pages dans l'ordre exact d'impression recto-verso A4 plié en A5)",
+          p:"Crée un outil d'imposition de fanzine/livret 100 % navigateur : calcule automatiquement l'ordre des pages (ex. 8-1 / 2-7 / 6-3 / 4-5) et génère une vue d'impression prête à agrafer ou coudre au milieu." },
+
+        // ── Création · groupe 8 ──
+        { n:6071, aff:71, u:"c", g:608, t:"Générateur de Gaufriers & Planches BD",
+          q:"Quelle mise en page de cases choisir pour donner du rythme à cette scène d'action ou de dialogue ?",
+          i:"format (Franco-belge 4 bandes, Comics, Manga, Carré webtoon) + nombre de cases (3 à 12)", o:"planche gabarit bleue/grise aux bonnes marges et gouttières prête à imprimer en A4/A3 ou exporter en PNG",
+          p:"Crée un générateur de planches BD sur SVG/Canvas : propose des gaufriers classiques (ligne claire 4 strips, grande case d'ouverture, case muette verticale), permet de fusionner/diviser deux cases en 1 clic et d'imprimer la trame en bleu inactinique clair." },
+        { n:6072, aff:72, u:"c", g:608, t:"Testeur de Lisibilité des Bulles & Phylactères",
+          q:"Mon dialogue tient-il confortablement dans une bulle BD sans devenir un pavé illisible ?",
+          i:"répliques d'une planche saisies par case", o:"alerte dès qu'une bulle dépasse 25–30 mots + aperçu de l'encombrement réel sur la case",
+          p:"Crée un calibrateur de dialogues BD : compte les mots par bulle et par planche (repères éditoriaux classiques), propose une coupe plus percutante (Mistral BYOK en option) et vérifie le sens de lecture haut-gauche vers bas-droite." },
+        { n:6073, aff:73, u:"c", g:608, t:"Storyboard Express (6 ou 9 Cases)",
+          q:"Comment découper vite une scène de BD ou de court-métrage avant de dessiner au propre ?",
+          i:"croquis rapides au doigt/souris (ou photos) + type de plan (Gros plan, Plan large, Contre-plongée) + dialogue", o:"planche storyboard complète numérotée, réordonnable et imprimable en A4 paysage",
+          p:"Crée un outil de storyboard ultra-léger sur Canvas : mini-zone de dessin au trait rapide par case, étiquette de valeur de plan et durée/dialogue dessous, export PDF imprimable et sauvegarde JSON locale." },
+        { n:6074, aff:74, u:"c", g:608, t:"Chemin de Fer d'Album (32 / 48 / 64 Pages)",
+          q:"Comment visualiser d'un seul coup l'équilibre de tout mon album BD ou livre jeunesse en doubles-pages ?",
+          i:"nombre de pages (24, 32, 48, 64) + titre/résumé court par page", o:"vue complète en miniatures de doubles-pages (page de garde, page gauche/droite, cliffhangers de fin de page impaire)",
+          p:"Crée un chemin de fer interactif d'éditeur/auteur 100 % local : distingue pages paires (gauche) et impaires (droite, idéales pour les révélations avant de tourner la page), code couleur par avancement (Scénario / Crayonné / Encrage / Couleur) et impression murale." },
+        { n:6075, aff:75, u:"c", g:608, t:"Créateur de Strip Humour (3 ou 4 Cases)",
+          q:"Comment assembler facilement 3 ou 4 dessins ou photos avec des bulles propres pour un strip ?",
+          i:"3 ou 4 images + bulles/cartouches placés simplement", o:"bande dessinée horizontale ou carrée (2×2) propre, bordures nettes, exportée en PNG",
+          p:"Crée un assembleur de strips BD sur Canvas : dispose 3 ou 4 vignettes avec gouttières propres, ajoute bulles de parole, de pensée ou cartouches narratifs typographiés et exporte l'image sans filigrane." },
+        { n:6076, aff:76, u:"c", g:608, t:"Bible Graphique & Constance des Personnages",
+          q:"Quels étaient déjà les codes couleurs exacts du manteau, des yeux et des accessoires de mon héros ?",
+          i:"planche référence + palette hexadécimale + détails immuables (ex. 1 seule queue, cicatrice côté gauche, tenue)", o:"fiche modèle (« model sheet ») claire consultable à tout moment pendant le dessin ou la génération",
+          p:"Crée une bible visuelle de projet BD/animation en local : centralise palette officielle de chaque personnage, accessoires fixes, interdits visuels et proportions comparatives des personnages côte à côte." },
+        { n:6077, aff:77, u:"c", g:608, t:"Planche d'Onomatopées & Effets Sonores Visuels",
+          q:"Comment trouver et styliser l'onomatopée juste pour un bruit d'eau, de porte, de moteur ou de chute ?",
+          i:"action ou son décrit en 1 mot", o:"suggestions d'onomatopées françaises/internationales + studio SVG pour tester courbure, contour et couleur",
+          p:"Crée un dictionnaire créatif d'onomatopées BD couplé à un mini-studio typographique SVG permettant de dessiner un « VROUM ! » ou « PLOUF ! » exportable en PNG transparent." },
+        { n:6078, aff:78, u:"c", g:608, t:"Guide des Plans & Angles de Caméra Illustré",
+          q:"Quel cadrage (plongée, amorce, plan américain, insert) exprime le mieux la solitude ou la tension ?",
+          i:"intention émotionnelle en 1 tap", o:"2 propositions de cadrage illustrées en schémas simples + ce que ça raconte au lecteur",
+          p:"Crée un mémento visuel de grammaire cinématographique et BD 100 % local : explique 20 cadrages et mouvements par l'émotion qu'ils produisent, avec schémas SVG très clairs." },
+        { n:6079, aff:79, u:"c", g:608, t:"Prévisualisation Double-Page & Zone de Pliure",
+          q:"Est-ce que le visage de mon personnage ou mon texte risque d'être avalé par la reliure centrale à l'impression ?",
+          i:"2 pages (gauche + droite) ou 1 visuel panoramique importé", o:"aperçu livre ouvert avec zone de marge perdue (fond perdu 3–5 mm + pli central) clairement matérialisée",
+          p:"Crée un contrôleur prépresse simplifié pour auteurs d'albums illustrés et BD : vérifie visuellement le fond perdu, la marge de sécurité et la gouttière de reliure avant d'envoyer les fichiers à l'imprimeur." },
+        { n:6080, aff:80, u:"c", g:608, t:"Convertisseur Scénario BD → Découpage Case par Case",
+          q:"Comment transformer un synopsis de 10 lignes en vrai découpage séquencé page par page ?",
+          i:"résumé de scène dicté ou saisi + nombre de pages visé", o:"découpage structuré (Page / Case / Description visuelle / Dialogue) éditable et exportable en Markdown/PDF",
+          p:"Crée un éditeur de scénario bande dessinée structuré qui formate proprement les numéros de planches et cases, calcule le nombre total de cases par page et propose un assistant de découpage via Mistral BYOK (repli gabarit local)." },
+
+        // ── Création · groupe 9 ──
+        { n:6081, aff:81, u:"c", g:609, t:"Téléprompteur Fluide Plein Écran (Sans Pub)",
+          q:"Comment lire mon texte face caméra sur téléphone ou tablette sans avoir l'air de lire ?",
+          i:"script collé ou dicté + vitesse de défilement + taille de police", o:"défilement ultra-fluide centré près de l'objectif, mode miroir (pour vrai prompteur vitre) et pause au tap/clavier",
+          p:"Crée un téléprompteur professionnel gratuit 100 % local : police géante WCAG AAA, ligne de repère en haut près de la caméra frontale, réglage précis mots/minute, inversion miroir horizontal/vertical optionnelle et sauvegarde locale des scripts." },
+        { n:6082, aff:82, u:"c", g:609, t:"Calculateur de Durée de Voix-Off & Script",
+          q:"Mon texte de présentation dure-t-il 45 secondes ou 2 minutes 30 à l'oral ?",
+          i:"script collé + rythme (Posé 120 mots/min, Naturel 145, Dynamique 170)", o:"durée exacte à la seconde près + repères de temps insérés toutes les 15 secondes dans le texte",
+          p:"Crée un chronomètre éditorial pour vidéos courtes, podcasts et documentaires : indique immédiatement combien de mots couper pour tenir exactement 60 secondes et propose une lecture vocale test à la bonne cadence." },
+        { n:6083, aff:83, u:"c", g:609, t:"Clap de Tournage Numérique (Slate)",
+          q:"Comment synchroniser facilement mon son externe et repérer mes bonnes prises au montage ?",
+          i:"nom du projet, numéro de scène, plan, prise (+1 en 1 tap)", o:"ardoise plein écran géante avec timecode temps réel et clap sonore/visuel net (flash blanc + bip 1 kHz)",
+          p:"Crée un vrai clap de cinéma/tournage web sur tablette ou smartphone : grand affichage contrasté, incrémentation de prise en 1 tap, impulsion sonore + flash d'une image pour caler instantanément micro externe et caméra au montage." },
+        { n:6084, aff:84, u:"c", g:609, t:"Vérificateur de Zones Sûres Vidéo Verticale (9:16)",
+          q:"Est-ce que mon titre ou mes sous-titres vont être cachés par les boutons TikTok, Reels ou YouTube Shorts ?",
+          i:"1 image ou capture de sa vidéo verticale", o:"aperçu superposant les zones masquées réelles des grandes plateformes (boutons droite, légende bas, haut)",
+          p:"Crée un vérificateur de cadrage vertical 100 % local : superpose des masques semi-transparents exacts (YouTube Shorts, Reels, TikTok) sur une miniature ou image fixe pour s'assurer que texte et visages restent 100 % visibles." },
+        { n:6085, aff:85, u:"c", g:609, t:"Feuille de Tournage & Plan de Coupe (Shot List)",
+          q:"Quels plans filmer sur place pour ne pas arriver au montage en manquant d'images d'illustration ?",
+          i:"sujet de la vidéo + durée visée", o:"liste cochable des plans essentiels (Plan large lieu, Sujet, Détails mains/regard, Plans de coupe, Ambiance sonore)",
+          p:"Crée une check-list de tournage terrain cochable d'une main en local : organise plans principaux, plans de coupe (B-roll) et son seul (room tone) pour rentrer avec tout ce qu'il faut au montage. Mistral BYOK suggère des idées de B-roll + trames locales." },
+        { n:6086, aff:86, u:"c", g:609, t:"Conducteur d'Épisode Podcast",
+          q:"Comment structurer une interview ou un épisode solo de 20 minutes avec un vrai fil rouge ?",
+          i:"sujet, invité, durée cible et 4 grandes parties", o:"conducteur minuté avec questions de relance, chrono en direct pendant l'enregistrement et bouton « Marquer un moment fort »",
+          p:"Crée un conducteur de podcast interactif : chronomètre l'enregistrement en direct et enregistre en 1 tap les timecodes des meilleurs moments ou des coupes à faire au montage (export chapitrage YouTube/Podcast prêt à coller)." },
+        { n:6087, aff:87, u:"c", g:609, t:"Convertisseur FPS, Vitesse de Ralenti & Vitesse d'Obturation",
+          q:"À quelle vitesse d'obturation filmer en 25, 50 ou 120 images/seconde et quel ralenti j'obtiens ?",
+          i:"fréquence de tournage (24, 25, 30, 50, 60, 120 fps) + fréquence de montage finale", o:"règle des 180° (ex. 1/50s pour 25 fps), facteur de ralenti exact (%) et avertissement scintillement 50 Hz Europe",
+          p:"Crée une antisèche technique vidéo 100 % locale calculant vitesse d'obturation naturelle, pourcentages de ralenti fluide (ex. 50 fps sur timeline 25 fps = 50 % exact) et repères anti-flicker sous éclairage LED européen." },
+        { n:6088, aff:88, u:"c", g:609, t:"Générateur de Miniature & Titre Lisible (Test Mobile)",
+          q:"Ma miniature vidéo reste-t-elle vraiment lisible en tout petit sur un écran de téléphone ?",
+          i:"1 image miniature + titre court", o:"aperçu côte à côte en taille réelle mobile (160 px de large), desktop et mode sombre/clair + test de lisibilité",
+          p:"Crée un banc de test de miniatures vidéo 100 % local : affiche instantanément le rendu à toute petite échelle sur fond clair et sombre pour vérifier si le sujet et les 3 mots de titre se lisent en 1 seconde." },
+        { n:6089, aff:89, u:"c", g:609, t:"Studio de Sons Courts & Transitions Douces (Web Audio)",
+          q:"Où trouver un petit bip propre, un whoosh doux ou un jingle neutre 100 % libre de droits pour mon montage ?",
+          i:"type de son (Carillon, Transition douce, Pop discret, Note accordée, Cloche) + hauteur/durée", o:"effet sonore synthétisé localement et téléchargé en WAV propre, garanti sans aucune réclamation copyright",
+          p:"Crée un petit synthétiseur d'effets sonores utilitaires en Web Audio API (export WAV direct) produisant des transitions sobres et jingles minimalistes 100 % libres de droits pour vidéos et podcasts." },
+        { n:6090, aff:90, u:"c", g:609, t:"Check-List Matériel & Sécurité Audio Avant Tournage",
+          q:"Mon micro est-il bien allumé, branché, sans saturation et avec une minute de silence d'ambiance ?",
+          i:"1 tap « Contrôle avant REC »", o:"6 contrôles critiques (niveau micro, mode avion, mise au point, batterie, carte, 15s de son seul)",
+          p:"Crée une check-list pré-tournage éclair inspirée des pilotes d'avion pour éviter les drames classiques (micro cravate éteint, carte oubliée, mise au point décalée) avec rappel visuel en gros caractères." },
+
+        // ── Création · groupe 10 ──
+        { n:6091, aff:91, u:"c", g:610, t:"Compteur de Rangs & Mailles (Tactile Géant + Vocal)",
+          q:"À quel rang exactement de mon pull ou de ma torsade j'en suis sans lâcher mes aiguilles ?",
+          i:"1 gros tap n'importe où sur la zone (ou commande vocale « Plus un »)", o:"compteur principal + compteurs secondaires (répétition motif, diminutions tous les 6 rangs) sauvés par projet",
+          p:"Crée un compteur tricot/crochet ultra-ergonomique 100 % local (`Wake Lock API`) : bouton géant impossible à rater sans quitter son ouvrage des yeux, plusieurs projets simultanés, rappels automatiques sur les rangs d'augmentations/diminutions et option commande vocale." },
+        { n:6092, aff:92, u:"c", g:610, t:"Calculateur d'Échantillon & Adaptation de Patron Tricot",
+          q:"Mon échantillon fait 19 mailles au lieu de 22 : combien de mailles monter pour garder la bonne taille ?",
+          i:"mailles/rangs sur 10 cm du patron vs ton échantillon réel + nombre de mailles du patron", o:"nombre exact de mailles et de rangs recalculé + répartition régulière des augmentations/diminutions",
+          p:"Crée une calculatrice de tricot et crochet 100 % locale incluant le répartiteur magique d'augmentations/diminutions (ex. « Comment répartir exactement 17 diminutions de manière régulière sur 114 mailles ? » → formule exacte rang par rang)." },
+        { n:6093, aff:93, u:"c", g:610, t:"Calculateur de Métrage Tissu & Plan de Coupe",
+          q:"Quelle longueur de tissu en 140 cm de laize acheter pour cette jupe, nappe, coussin ou rideau ?",
+          i:"projet + dimensions + laize du tissu (110, 140, 150 cm) + marges de couture et ourlets", o:"métrage exact avec marge de rétrécissement au lavage + schéma de placement des pièces dans le droit-fil",
+          p:"Crée un assistant de coupe couture sur SVG : calcule les surfaces avec marges d'ourlets/coutures, optimise le placement visuel des rectangles sur la laize pour limiter les chutes et rappelle le lavage préalable du tissu." },
+        { n:6094, aff:94, u:"c", g:610, t:"Calculateur de Biais, Plis, Fronces & Jupe Cercle",
+          q:"Quel rayon tracer pour une jupe cercle ou combien de cm de tissu pour un biais continu ?",
+          i:"tour de taille + longueur souhaitée (ou périmètre à border)", o:"rayon exact à tracer au compas (jupe 1/2, 3/4 ou cercle complet) + patron de bande de biais continu",
+          p:"Crée une boîte à calculs géométriques de couture (jupe cercle, carré de biais continu, calcul de plis creux/plats régulièrement espacés, ratio de fronces) avec schémas cotés limpides." },
+        { n:6095, aff:95, u:"c", g:610, t:"Convertisseur Aiguilles, Crochets & Épaisseurs de Fils",
+          q:"À quelle taille en mm correspond un crochet US G/6 ou une laine Worsted / DK / Fingering ?",
+          i:"taille ou catégorie choisie (mm, US, UK, Japon, poids de fil Lace à Super Bulky)", o:"équivalence immédiate complète + métrage typique pour 100 g et taille d'aiguille recommandée",
+          p:"Crée un tableau de conversion textile universel 100 % hors-ligne pour lire sans erreur les patrons anglais, américains, japonais et français." },
+        { n:6096, aff:96, u:"c", g:610, t:"Mon Stock de Pelotes & Coupons de Tissus (Stash)",
+          q:"Quels tissus et pelotes dorment déjà dans mon armoire avant que j'en rachète en boutique ?",
+          i:"photo rapide + matière, métrage/poids, couleur et numéro de bain", o:"catalogue local filtrable par métrage disponible ou taille d'aiguille",
+          p:"Crée un gestionnaire de réserve textile 100 % privé en `localStorage` (avec export JSON) consultable en mercerie pour savoir instantanément quel métrage et quel lot de teinture on possède déjà." },
+        { n:6097, aff:97, u:"c", g:610, t:"Générateur de Grille Point de Croix / Pixel Textile depuis Photo",
+          q:"Comment transformer un petit dessin ou une photo en grille de broderie, crochet tapisserie ou perles ?",
+          i:"1 image locale + largeur en points (20 à 100) + nombre max de couleurs (4 à 16)", o:"grille quadrillée avec symboles lisibles par couleur, légende et impression A4 propre",
+          p:"Crée un convertisseur d'image en diagramme de points sur Canvas (quantification de couleurs locale) : génère une grille numérotée de 10 en 10, des symboles contrastés pour rester lisible en noir & blanc et le compte exact de points par couleur." },
+        { n:6098, aff:98, u:"c", g:610, t:"Traducteur d'Abréviations de Patrons (FR ↔ EN)",
+          q:"Que veut dire `k2tog`, `ssk`, `dc`, `m. end.`, `jeté` ou `br.` dans ce patron ?",
+          i:"abréviation saisie ou choisie (Tricot / Crochet UK vs US / Couture)", o:"traduction claire en français (avec alerte explicite sur la différence Crochet US vs UK !) + geste en 1 phrase",
+          p:"Crée un dictionnaire d'abréviations textile 100 % hors-ligne qui distingue scrupuleusement les termes Crochet US et UK (piège n°1 des crocheteurs) et traduit même une ligne entière de patron collée." },
+        { n:6099, aff:99, u:"c", g:610, t:"Carnet de Mensurations Famille & Proches",
+          q:"Quel était déjà le tour de tête, la taille ou la longueur de manche de ma fille ou de mon père ?",
+          i:"prénoms + mesures clés datées (poitrine, taille, hanches, tête, pointure, longueur bras)", o:"fiches mensurations privées en local avec schéma simple « où poser le mètre ruban »",
+          p:"Crée un carnet de mensurations familial 100 % local avec guide illustré des prises de mesures et correspondances automatiques avec les tailles standards européennes." },
+        { n:6100, aff:100, u:"c", g:610, t:"Calculateur « Ai-je Assez de Fil pour Finir ? »",
+          q:"Est-ce que ma dernière pelote suffira pour terminer les 12 derniers rangs ou la manche ?",
+          i:"poids de la pelote restante (balance cuisine) + poids de quelques rangs ou longueur mesurée", o:"estimation fiable du nombre de rangs faisables avec ce qui reste + marge de sécurité",
+          p:"Crée un calculateur anti-« yarn chicken » ultra-simple : à partir d'une pesée rapide sur balance de cuisine ou de la longueur d'un rang détricoté/mesuré, dit immédiatement si la pelote suffit pour boucler l'ouvrage." },
+
+        // ── Création · groupe 11 ──
+        { n:6101, aff:101, u:"c", g:611, t:"Optimiseur de Découpe de Panneaux Bois (Calepinage)",
+          q:"Comment découper toutes les planches de mon meuble dans un panneau de contreplaqué avec le moins de chutes possible ?",
+          i:"dimensions du panneau brut + liste des pièces à découper + épaisseur trait de scie (ex. 3 mm) + sens du fil", o:"plan de découpe visuel coté à l'échelle (SVG), taux de chute calculé et fiche imprimable pour l'atelier",
+          p:"Crée un optimiseur de découpe 2D 100 % local : tient compte de l'épaisseur de lame et du sens des veines du bois, dessine chaque planche à couper avec ses cotes exactes et indique le nombre minimal de panneaux à acheter." },
+        { n:6102, aff:102, u:"c", g:611, t:"Calculateur d'Angles, Coupes d'Onglet & Polygones",
+          q:"À quel angle exact régler ma scie pour assembler un cadre octogonal, une jardinière évasée ou un escalier ?",
+          i:"nombre de côtés (ou dimensions triangle/pente)", o:"angle de coupe exact sur la scie, longueurs d'hypoténuse/diagonales (contrôle d'équerrage) et schéma coté",
+          p:"Crée une équerre mathématique d'atelier bois 100 % locale : calcule angles d'onglet simples et composés, vérifie l'équerrage d'un rectangle par ses diagonales et convertit fractions en pouces (plans US) en millimètres exacts." },
+        { n:6103, aff:103, u:"c", g:611, t:"Calculateur de Retrait de l'Argile (Céramique & Poterie)",
+          q:"À quelle taille exacte tourner mon bol ou mon couvercle en terre crue pour qu'il fasse 14 cm après cuisson ?",
+          i:"dimensions finales souhaitées + taux de retrait de la terre utilisée (ex. 10 %, 12 %, 14 % grès/porcelaine)", o:"dimensions exactes à façonner en terre humide (hauteur, diamètre, épaisseur) + calcul inverse",
+          p:"Crée un calculateur de retrait céramique 100 % local avec mémorisation de ses propres terres (faïence, grès, porcelaine) et règle de mesure de retrait réel sur barrette test (trait de 10 cm avant/après cuisson)." },
+        { n:6104, aff:104, u:"c", g:611, t:"Carnet d'Émaux, Terres & Courbes de Cuisson",
+          q:"Quelle combinaison exactement de terre, d'engobe, d'émail et de palier à 1 260 °C a donné ce superbe bleu ?",
+          i:"photo de la tesselle/pièce + terre + couches d'émail + courbe de four (montée, palier, cône)", o:"bibliothèque personnelle de recettes et tests céramiques en local, filtrable par température et rendu",
+          p:"Crée un journal d'atelier céramiste souverain (`localStorage` + export JSON/PDF imprimable) qui trace graphiquement la courbe de cuisson (t°/heure), lie les photos de tesselles aux réglages exacts et évite d'oublier une recette réussie." },
+        { n:6105, aff:105, u:"c", g:611, t:"Calculateur de Volume & Dosages (Plâtre, Résine, Cire, Béton)",
+          q:"Combien exactement de grammes de plâtre, d'eau, de cire ou de résine préparer pour remplir ce moule sans gâcher ?",
+          i:"forme du moule (cylindre, pavé, bol, ou poids d'eau mesuré) + matériau choisi (ratios eau/poudre ou part A/part B)", o:"pesées exactes au gramme près de chaque composant + temps de prise indicatif",
+          p:"Crée un calculateur de moulage et coulée 100 % local (plâtre céramique, bougies cire + % parfum, résine bi-composant, jesmonite, mortier créatif) incluant l'astuce hyper fiable du « moule rempli d'eau pesé sur la balance »." },
+        { n:6106, aff:106, u:"c", g:611, t:"Calculateur de Volume & Coût du Bois (m³, Planches, Tasseaux)",
+          q:"Combien coûte vraiment ce plateau de chêne brut affiché au mètre cube en scierie ?",
+          i:"longueur, largeur, épaisseur (mm/cm/m) + prix au m³ (ou au mètre linéaire)", o:"volume exact en m³ et litres, poids approximatif selon l'essence (pin, chêne, hêtre, noyer) et prix exact",
+          p:"Crée un calculateur de scierie et menuiserie 100 % hors-ligne : calcule volume, poids estimé (pratique pour savoir si on peut le porter seul ou le mettre sur la galerie) et budget total d'une liste de débit." },
+        { n:6107, aff:107, u:"c", g:611, t:"Calculateur de Prix de Revient Artisanal Juste",
+          q:"Combien vendre cette pièce faite main en salon ou en boutique sans travailler à 3 € de l'heure ?",
+          i:"matières premières, énergie/cuisson, temps de fabrication, emballage, frais de stand/commission et taux horaire cible", o:"prix plancher, prix direct atelier et prix boutique détaillés avec marge réelle",
+          p:"Crée un simulateur économique pensé pour artisans créateurs (céramistes, tourneurs, bijoutiers, couturiers) qui rend visibles les coûts cachés (ratés, cuisson, temps de vente/stand, charges) pour fixer des prix soutenables." },
+        { n:6108, aff:108, u:"c", g:611, t:"Simulateur de Mosaïque, Pavage & Motifs Géométriques",
+          q:"Combien de tesselles ou de carreaux de chaque couleur prévoir pour ce plateau ou cette crédence ?",
+          i:"dimensions du support + taille des carreaux + palette de couleurs peinte sur grille", o:"plan visuel de pose + décompte exact du nombre de carreaux par couleur (+ 10 % casse)",
+          p:"Crée un éditeur de motifs sur grille (carrés, hexagones, briques) 100 % local qui compte en temps réel les pièces de chaque couleur et imprime le patron de pose à l'échelle." },
+        { n:6109, aff:109, u:"c", g:611, t:"Carnet de Recettes Finitions Naturelles (Huiles, Cires, Teintes)",
+          q:"Quelle finition sans solvants toxiques appliquer sur une planche à découper, une table ou un jouet en bois ?",
+          i:"usage de l'objet en 1 tap (Contact alimentaire, Extérieur, Meuble intérieur, Jouet enfant)", o:"finition adaptée (huile de lin/tung, cire d'abeille, vernis normé), temps de séchage et fiche d'entretien",
+          p:"Crée un guide de finitions artisanales responsables 100 % local avec recettes simples de cire maison, temps de polymérisation et petite carte d'entretien imprimable à glisser avec l'objet vendu ou offert." },
+        { n:6110, aff:110, u:"c", g:611, t:"Organisateur de Marché de Créateurs & Salon",
+          q:"Est-ce que j'ai bien pensé au terminal de paiement, à la monnaie, aux étiquettes prix et à l'éclairage du stand ?",
+          i:"date et durée du marché + liste des pièces emportées", o:"check-list stand complète + caisse rapide hors-ligne (suivi ventes espèces/CB/virement de la journée)",
+          p:"Crée un compagnon de stand pour exposants : check-list installation/démontage, livre de ventes éclair de la journée (1 tap par pièce vendue) et bilan net immédiat en fin de marché (export CSV local)." },
+
+        // ── Création · groupe 12 ──
+        { n:6111, aff:111, u:"c", g:612, t:"Générateur de Feuilles Réglées Calligraphie & Lettrage",
+          q:"Comment imprimer des guides d'inclinaison à 55° ou des réglures exactes à la taille de ma plume ?",
+          i:"largeur de plume (mm), ratio (ascendantes / hauteur x / descendantes), angle d'inclinaison (0° à 55°)", o:"feuille guide vectorielle nette (SVG) prête à imprimer en A4/A3 en gris très pâle",
+          p:"Crée un générateur de feuilles de calligraphie (Chancelière, Anglaise/Copperplate, Gothique, Brush lettering, écriture scolaire Seyès) 100 % local avec aperçu millimétré et impression directe sans marges parasites." },
+        { n:6112, aff:112, u:"c", g:612, t:"Calculateur de Reliure Artisanale & Carnets Faits Main",
+          q:"Combien de feuilles plier par cahier et où percer les trous pour relier mon carnet cousu main ?",
+          i:"format fini souhaité + nombre de pages + type de couture (Point de chaînette, Japonaise, Copte, Cahier simple)", o:"taille de papier à couper (avec rappel sens du grain), nombre de cahiers et règle de perçage imprimable à taille réelle 1:1",
+          p:"Crée un assistant de reliure manuelle : génère un gabarit de poinçonnage millimétré à imprimer et plier directement dans le fond des cahiers, plus la dimension exacte des cartons de couverture." },
+        { n:6113, aff:113, u:"c", g:612, t:"Guide d'Origami & Pliages Papier Pas à Pas",
+          q:"Comment plier une boîte, une grue, une enveloppe sans colle ou une étoile avec une simple feuille ?",
+          i:"modèle choisi (Facile, Enfant, Utile, Déco) + format de papier (Carré ou A4 direct)", o:"tutoriel visuel pas à pas avec plis vallée/montagne clairs et navigation 1 geste (idéal mains occupées)",
+          p:"Crée un atelier de pliages papier 100 % hors-ligne (15 modèles utiles et poétiques : enveloppe A4 sans colle, marque-page coin, boîte masu, grue, bateau, grenouille sauteuse) illustrés étape par étape en SVG contrasté." },
+        { n:6114, aff:114, u:"c", g:612, t:"Répétiteur de Texte Théâtre & Discours (Souffleur)",
+          q:"Comment apprendre mes répliques par cœur tout seul à la maison en donnant vraiment la réplique ?",
+          i:"scène collée (Nom du personnage : réplique) + ton rôle choisi", o:"l'app lit les répliques des autres personnages à voix haute, attend ton tour et affiche un indice (premiers mots) en 1 tap",
+          p:"Crée un souffleur de théâtre interactif (`speechSynthesis`) : mode lecture des partenaires avec pause chronométrée pour dire sa réplique, masquage progressif de son texte (100 % → premières lettres → caché) et répétition des passages difficiles." },
+        { n:6115, aff:115, u:"c", g:612, t:"Générateur de Contraintes d'Improvisation (Théâtre / Création)",
+          q:"Quels lieu, relation, objet et contrainte lancer pour animer un atelier d'impro en 2 secondes ?",
+          i:"mode (Solo / Duo / Groupe) + durée (1, 2 ou 3 min)", o:"1 carte complète (Lieu + Relation + Objet + Rebondissement en plein milieu au chrono)",
+          p:"Crée un maître de jeu d'improvisation théâtrale et créative 100 % local : pioche des combinaisons variées et drôles (sans vulgarité forcée), gère un chrono de scène visible de loin et peut déclencher un « rebondissement surprise » à mi-parcours." },
+        { n:6116, aff:116, u:"c", g:612, t:"Atelier Pochoir & Tampon (Contraste Pur 2 Tons)",
+          q:"Comment transformer une photo en pochoir découpable ou modèle de linogravure noir et blanc ?",
+          i:"1 photo locale + curseur de seuil + option « Ponts de découpe » et mode miroir (pour tampon/lino)", o:"visuel noir & blanc pur, inversable en miroir en 1 tap pour graver directement, prêt à imprimer à l'échelle exacte",
+          p:"Crée un préparateur de pochoirs et linogravure 100 % navigateur (Canvas) : règle seuil, lissage des petits îlots impossibles à découper, inversion horizontale indispensable pour les tampons/gravures et impression à la taille exacte en cm." },
+        { n:6117, aff:117, u:"c", g:612, t:"Studio de Palettes & Moodboard Hors-Ligne",
+          q:"Comment réunir 6 photos d'inspiration, 4 couleurs et 3 mots-clés sur une seule planche propre pour lancer un projet ?",
+          i:"4 à 8 images locales + titre du projet", o:"planche d'ambiance harmonieuse avec palette extraite automatiquement, exportable en PNG ou PDF",
+          p:"Crée un assembleur de moodboards souverain 100 % local : dispose automatiquement les images dans une grille éditoriale équilibrée, extrait les 5 couleurs dominantes en pastilles avec codes Hex et exporte la planche haute qualité." },
+        { n:6118, aff:118, u:"c", g:612, t:"Cartes « Stratégies Obliques » (Déblocage Créatif)",
+          q:"Je tourne en rond sur mon projet créatif : quel angle inattendu peut débloquer mon regard tout de suite ?",
+          i:"1 tap « Tirer une carte » (+ discipline optionnelle : Photo, Musique, Écriture, Dessin, Code)", o:"1 seule impulsion créative courte et percutante (ex. « Enlève l'élément que tu préfères », « Change d'échelle », « Fais-le en 2 minutes »)",
+          p:"Crée un jeu de 100+ cartes de déblocage créatif originales (dans l'esprit des célèbres cartes d'atelier, entièrement écrites en français vivant), avec possibilité d'ajouter ses propres cartes locales et d'obtenir une piste concrète via Mistral BYOK." },
+        { n:6119, aff:119, u:"c", g:612, t:"Calculateur de Temps & Devis de Projet Créatif",
+          q:"Combien d'heures va vraiment me prendre cette commande d'illustration, de reportage photo ou de musique ?",
+          i:"étapes clés (Préparation, Création/Tournage, Retouche/Mixage, Retours client, Livraison)", o:"estimation honnête du temps total (incluant la fameuse marge de finitions +20 %) et calendrier de jalons",
+          p:"Crée un estimateur lucide pour créatifs et artistes indépendants : décompose un projet en étapes réalistes pour ne plus sous-estimer le temps de post-production et de retours, et génère une feuille de jalons propre à partager au commanditaire." },
+        { n:6120, aff:120, u:"c", g:612, t:"Mon Journal d'Atelier & Projets en Cours",
+          q:"Où en sont mes 5 projets créatifs commencés et quelle est la toute petite prochaine étape sur chacun ?",
+          i:"nom du projet, 1 photo de l'état actuel et la prochaine action en 1 ligne", o:"étagère visuelle de tes projets créatifs en cours (En cours / En pause assumée / Terminé) 100 % locale",
+          p:"Crée un tableau de bord d'atelier créatif bienveillant (`localStorage` + sauvegarde JSON) : limite la surcharge mentale en affichant une seule « prochaine petite étape » par projet et conserve une belle galerie de tes œuvres terminées." },
       ];
 
       GROUPES.forEach((g) => { g.u = g.u || "d"; g.aff = g.aff || g.id; });
@@ -3448,7 +3974,7 @@
       let actif = "d";
       const sautsEl = document.getElementById("sauts");
       const groupesEl = document.getElementById("groupes");
-      const UNIV = ["d", "q", "i", "b", "r", "s"];
+      const UNIV = ["d", "q", "i", "b", "r", "s", "c"];
 
       for (const g of GROUPES) {
         const section = document.createElement("section");
@@ -3506,7 +4032,7 @@
           a.setAttribute("aria-label", "Famille " + g.aff + " : " + g.titre);
           sautsEl.appendChild(a);
         }
-        if (majHash) history.replaceState(null, "", u === "q" ? "#quotidien" : u === "i" ? "#informatique" : u === "b" ? "#bien-etre" : u === "r" ? "#bricolage" : u === "s" ? "#sport" : "#devinent");
+        if (majHash) history.replaceState(null, "", u === "q" ? "#quotidien" : u === "i" ? "#informatique" : u === "b" ? "#bien-etre" : u === "r" ? "#bricolage" : u === "s" ? "#sport" : u === "c" ? "#creation" : "#devinent");
       }
       for (const k of UNIV) {
         const t = document.getElementById("onglet-" + k);
@@ -3559,7 +4085,7 @@
       (function () {
         const h = location.hash.replace("#", "");
         const m = /^g(\d+)$/.exec(h);
-        const u = h === "quotidien" ? "q" : h === "informatique" ? "i" : h === "bien-etre" ? "b" : h === "bricolage" ? "r" : h === "sport" ? "s" : m ? (GROUPES.find((g) => g.id === Number(m[1])) || { u: "d" }).u : "d";
+        const u = h === "quotidien" ? "q" : h === "informatique" ? "i" : h === "bien-etre" ? "b" : h === "bricolage" ? "r" : h === "sport" ? "s" : h === "creation" ? "c" : m ? (GROUPES.find((g) => g.id === Number(m[1])) || { u: "d" }).u : "d";
         ouvrirOnglet(u, false);
         if (m) { const el = document.getElementById(h); if (el) setTimeout(() => el.scrollIntoView(), 50); }
       })();
