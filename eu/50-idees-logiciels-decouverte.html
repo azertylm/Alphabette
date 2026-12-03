@@ -4,8 +4,8 @@
     <script src="/labo/capteur.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>840 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
-    <meta name="description" content="720 idées d'applications utiles : 120 qui devinent, 120 pour le quotidien, 120 informatique, 120 bien-être, 120 bricolage, 120 sport, 120 création et arts au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
+    <title>960 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
+    <meta name="description" content="720 idées d'applications utiles : 120 qui devinent, 120 pour le quotidien, 120 informatique, 120 bien-être, 120 bricolage, 120 sport, 120 création et arts, 120 famille et école au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
     <link rel="canonical" href="https://alphabette.fr/50-idees-logiciels-decouverte.html" />
     <style>
       :root {
@@ -57,8 +57,7 @@
       [hidden] { display: none !important; }
       .sous-u { margin: -.4rem 0 1rem; font-weight: 800; color: var(--sang); font-size: 1.05rem; }
       .onglets { display: grid; grid-template-columns: repeat(12, 1fr); gap: .6rem; margin: 0 0 1.4rem; }
-      .onglets .onglet { grid-column: span 4; }
-      .onglets .onglet:nth-child(n+4) { grid-column: span 3; }
+      .onglets .onglet { grid-column: span 3; }
       .onglet {
         font: inherit; text-align: left; cursor: pointer; min-height: 64px; padding: .7rem .9rem;
         display: flex; flex-direction: column; gap: .2rem; border-radius: 14px;
@@ -196,14 +195,14 @@
     </style>
   </head>
   <body>
-    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="840 idées" data-accent="#7a2e22"></script>
+    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="960 idées" data-accent="#7a2e22"></script>
     <div class="page">
       <div class="marque"><span>◉</span> ALPHABETTE · atelier d'idées</div>
-      <h1>840 idées d'applications <em>utiles</em></h1>
-      <p class="sous-u">120 qui devinent · 120 quotidien · 120 informatique · 120 bien-être · 120 bricolage · 120 sport · 120 création &amp; arts</p>
+      <h1>960 idées d'applications <em>utiles</em></h1>
+      <p class="sous-u">120 qui devinent · 120 quotidien · 120 informatique · 120 bien-être · 120 bricolage · 120 sport · 120 création &amp; arts · 120 famille &amp; école</p>
       <p class="sous">
         Chaque carte est une question : cliquez sur celles qui vous parlent. Vous pouvez changer d'onglet sans perdre
-        votre sélection, et mélanger les sept univers. Le prompt de projet se construit tout seul, en bas.
+        votre sélection, et mélanger les huit univers. Le prompt de projet se construit tout seul, en bas.
       </p>
 
       <div class="onglets" role="tablist" aria-label="Choisir l'univers d'idées">
@@ -234,6 +233,10 @@
         <button type="button" class="onglet" role="tab" id="onglet-c" aria-controls="panneau" aria-selected="false" tabindex="-1">
           <span class="onglet-nom">Création, Arts, Photo &amp; Musique</span>
           <span class="onglet-meta">120 idées · 12 familles <b id="cpt-c"></b></span>
+        </button>
+        <button type="button" class="onglet" role="tab" id="onglet-f" aria-controls="panneau" aria-selected="false" tabindex="-1">
+          <span class="onglet-nom">Famille, enfants &amp; école</span>
+          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-f"></b></span>
         </button>
       </div>
 
@@ -268,6 +271,11 @@
         <div><strong>Vos œuvres restent à vous</strong> Photos, textes et sons traités sur l'appareil, rien d'envoyé.</div>
         <div><strong>Sans pub, sans compte</strong> Utilisable à l'atelier, en studio ou sur le terrain.</div>
       </div>
+      <div class="principe" id="intro-f" hidden>
+        <div><strong>Zéro pub, zéro pistage</strong> Aucun traceur, aucune mécanique pour retenir les enfants.</div>
+        <div><strong>On comprend, on ne copie pas</strong> L'outil guide vers la méthode plutôt que de donner la réponse.</div>
+        <div><strong>Tout reste dans la famille</strong> Les données restent sur l'appareil, sans compte.</div>
+      </div>
       <div class="principe" id="intro-q" hidden>
         <div><strong>Utile tout de suite</strong> Un geste du quotidien, une réponse claire et pratique.</div>
         <div><strong>Chez vous, sans compte</strong> Les données restent sur l'appareil, sans cloud imposé.</div>
@@ -280,7 +288,7 @@
       </div>
 
       <p class="rien">
-        <span id="resume">840 idées, 7 univers, 84 familles.</span> Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
+        <span id="resume">960 idées, 8 univers, 96 familles.</span> Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
         Aperçu de la base commune : <a href="http://localhost:3000/base">localhost:3000/base</a>
       </p>
     </div>
@@ -436,6 +444,18 @@
         { id: 610, aff: 10, u: "c", titre: "Couture, tricot, crochet & arts du fil", desc: "Réussir ses projets textiles sans erreurs de calcul, sans perdre son rang et en gérant son stock." },
         { id: 611, aff: 11, u: "c", titre: "Travail du bois, céramique, poterie & artisanat d'art", desc: "Calculer ses découpes, suivre ses émaux et cuissons, et valoriser son savoir-faire manuel." },
         { id: 612, aff: 12, u: "c", titre: "Calligraphie, papier, scène & étincelle créative", desc: "Outils de précision pour le papier, les planches de théâtre et les coups de pouce quand l'inspiration hésite." },
+        { id: 701, aff: 1, u: "f", titre: "Maths & logique (primaire, collège, lycée)", desc: "Comprendre enfin pourquoi ça marche, s'entraîner sans stress et progresser étape par étape." },
+        { id: 702, aff: 2, u: "f", titre: "Français, lecture, orthographe & rédaction", desc: "Aimer lire, écrire plus librement et apprivoiser les règles du français sans ennui." },
+        { id: 703, aff: 3, u: "f", titre: "Sciences, histoire, géographie & langues vivantes", desc: "Rendre vivantes les dates, les cartes, les expériences et les langues parlées." },
+        { id: 704, aff: 4, u: "f", titre: "Devoirs sereins, méthodes & examens (Brevet, Bac)", desc: "Transformer l'heure des devoirs en moment calme et structuré, du primaire aux examens." },
+        { id: 705, aff: 5, u: "f", titre: "Histoires du soir, imagination & contes", desc: "Inventer des moments magiques avant de dormir, éveiller l'imaginaire et apaiser le coucher." },
+        { id: 706, aff: 6, u: "f", titre: "Mercredis pluvieux & jeux sans écran", desc: "L'écran ne sert que 2 minutes pour lancer l'idée, puis toute la famille joue dans le monde réel." },
+        { id: 707, aff: 7, u: "f", titre: "Vacances scolaires, sorties & voyages en famille", desc: "Profiter des congés sans stress logistique et transformer chaque trajet en bon souvenir." },
+        { id: 708, aff: 8, u: "f", titre: "Vie quotidienne de la famille & organisation douce", desc: "Fluidifier la maison, responsabiliser les enfants et alléger la charge mentale des parents." },
+        { id: 709, aff: 9, u: "f", titre: "Petite enfance, bébés & jeunes parents", desc: "Des repères calmes, privés et utilisables d'une seule main à 3 heures du matin." },
+        { id: 710, aff: 10, u: "f", titre: "Grands-parents & liens intergénérationnels", desc: "Créer des ponts joyeux entre générations, transmettre l'histoire familiale et partager du vrai temps." },
+        { id: 711, aff: 11, u: "f", titre: "Émotions des enfants, ados & parentalité apaisée", desc: "Mieux communiquer en famille, traverser les tempêtes avec calme et grandir ensemble." },
+        { id: 712, aff: 12, u: "f", titre: "Accessibilité scolaire, besoins particuliers & inclusion", desc: "Adapter le texte, le temps et les repères pour que chaque enfant trouve sa façon d'apprendre." },
       ];
 
       const IDEES = [
@@ -3966,6 +3986,510 @@
           q:"Où en sont mes 5 projets créatifs commencés et quelle est la toute petite prochaine étape sur chacun ?",
           i:"nom du projet, 1 photo de l'état actuel et la prochaine action en 1 ligne", o:"étagère visuelle de tes projets créatifs en cours (En cours / En pause assumée / Terminé) 100 % locale",
           p:"Crée un tableau de bord d'atelier créatif bienveillant (`localStorage` + sauvegarde JSON) : limite la surcharge mentale en affichant une seule « prochaine petite étape » par projet et conserve une belle galerie de tes œuvres terminées." },
+
+        // ── Famille · groupe 1 ──
+        { n:7001, aff:1, u:"f", g:701, t:"Tables de Multiplication Sans Larmes",
+          q:"Comment mémoriser toutes ses tables de 2 à 10 sans stress ni chronomètre punitif ?",
+          i:"1 table choisie (ou révision ciblée sur celles qui coincent)", o:"mini-séance adaptative de 3 minutes qui fait revenir doucement les calculs ratés + grille de maîtrise visuelle",
+          p:"Crée un entraîneur bienveillant de tables de multiplication 100 % local (`localStorage`) : pas de compte à rebours anxiogène, astuces visuelles (ex. commutativité 7×8 = 8×7, règle des 9), mode vocal mains libres et carte des résultats acquis qui se colore progressivement." },
+        { n:7002, aff:2, u:"f", g:701, t:"Fractions & Pourcentages en Images",
+          q:"Pourquoi 1/3 est-il plus grand que 1/4 et comment additionner deux fractions ?",
+          i:"deux fractions ou un pourcentage saisis en 2 taps", o:"barres et parts de pizza SVG interactives + explication visuelle étape par étape",
+          p:"Crée un laboratoire visuel des fractions, décimaux et pourcentages (CM1 à 4e) : découpe en temps réel des parts colorées manipulables au doigt pour comparer, simplifier, mettre au même dénominateur et réussir un mini-quiz de 5 défis." },
+        { n:7003, aff:3, u:"f", g:701, t:"Atelier Géométrie : Thalès, Pythagore & Angles",
+          q:"Comment savoir quel théorème utiliser sur cette figure et rédiger proprement la preuve ?",
+          i:"figure choisie (Triangle rectangle, Parallèles, Cercle, Trigonométrie) + mesures connues", o:"schéma proportionnel SVG + rédaction rigoureuse pas à pas (« On sait que / Or / Donc »)",
+          p:"Crée un compagnon de géométrie collège (5e–3e) 100 % autonome : dessine le triangle à l'échelle en SVG, vérifie si c'est Pythagore, sa réciproque ou Thalès, et guide l'élève dans la rédaction attendue au contrôle sans donner la solution avant qu'il tente l'étape." },
+        { n:7004, aff:4, u:"f", g:701, t:"Équations Pas à Pas (Sans Donner la Réponse Brute)",
+          q:"Comment résoudre une équation comme $3x - 5 = 10$ en comprenant chaque mouvement ?",
+          i:"équation tapée ou photographiée (ou générée par niveau 4e/3e/2de)", o:"balance visuelle interactive où l'élève choisit l'opération à faire des deux côtés jusqu'à isoler $x$",
+          p:"Crée un résolveur pédagogique d'équations du 1er degré (et systèmes simples) qui fonctionne comme une balance équilibrée : l'élève choisit l'opération (« +5 des deux côtés », « ÷3 »), reçoit un retour immédiat bienveillant et progresse par niveaux. Mistral BYOK en renfort + moteur algébrique local exact." },
+        { n:7005, aff:5, u:"f", g:701, t:"Décodeur de Problèmes de Maths",
+          q:"Par où commencer quand je ne comprends rien à cet énoncé de problème plein de texte ?",
+          i:"1 photo de l'énoncé ou texte dicté", o:"tri visuel (Ce qu'on sait / Ce qu'on cherche / L'opération probable) + indice progressif en 3 niveaux",
+          p:"Crée un outil de compréhension d'énoncés mathématiques (CE2 à 3e) qui surligne les données utiles, écarte les infos pièges, transforme la situation en schéma simple et débloque l'élève avec 3 indices progressifs avant la méthode complète. Mistral Vision + banque locale d'énoncés types." },
+        { n:7006, aff:6, u:"f", g:701, t:"Calcul Mental Express (3 Minutes par Jour)",
+          q:"Comment devenir rapide en calcul mental (additions, retenues, doubles, moitiés) en s'amusant ?",
+          i:"niveau scolaire en 1 tap (CP à 3e)", o:"série douce de 10 calculs calibrés + 1 astuce de calcul rapide montrée à la fin",
+          p:"Crée un rituel quotidien de calcul mental 100 % local avec génération infinie calibrée par classe (compléments à 10/100, doubles, ×10/×100, fractions simples), astuce expliquée après chaque erreur et suivi calme des progrès." },
+        { n:7007, aff:7, u:"f", g:701, t:"Tableau Magique des Conversions",
+          q:"Combien font 2,4 km en mètres, 350 mL en litres ou 1h45 en minutes ?",
+          i:"grandeur (Longueurs, Masses, Contenances, Aires, Volumes, Durées) + valeur", o:"vrai tableau de conversion interactif où les chiffres glissent colonne par colonne avec la virgule",
+          p:"Crée un tableau de conversion scolaire animé (respectant le Mode calme) qui montre visuellement pourquoi on décale la virgule (et pourquoi les m² prennent 2 colonnes et les m³ 3 colonnes !), doublé d'un mode entraînement de 5 exercices." },
+        { n:7008, aff:8, u:"f", g:701, t:"Statistiques & Probabilités par l'Expérience",
+          q:"Quelle différence entre moyenne, médiane et étendue, et comment marchent vraiment les probabilités ?",
+          i:"série de notes/valeurs ou simulateur de dés/pièces/urnes en 1 tap", o:"tri visuel clair (médiane pointée au milieu) + graphique de 100 ou 1 000 tirages simulés instantanément",
+          p:"Crée un atelier interactif de stats et probas collège/lycée 100 % local : manipule des séries de nombres pour voir bouger moyenne et médiane en direct, et lance des simulations de dés/cartes pour comprendre intuitivement fréquences et probabilités." },
+        { n:7009, aff:9, u:"f", g:701, t:"Explorateur de Fonctions & Graphiques (Lycée)",
+          q:"À quoi ressemble vraiment $f(x) = 2x^2 - 3x + 1$ et où sont son sommet et ses racines ?",
+          i:"formule simple + curseurs interactifs pour $a$, $b$, $c$", o:"courbe SVG fluide en direct, tableau de valeurs, variations et points remarquables mis en lumière",
+          p:"Crée un traceur de courbes pédagogique 100 % local pensé pour la 3e, 2de et 1re : fait bouger les coefficients au doigt pour voir immédiatement l'effet sur la droite ou la parabole, affiche images/antécédents et génère 3 questions de lecture graphique." },
+        { n:7010, aff:10, u:"f", g:701, t:"Générateur de Contrôle Blanc sur Mesure",
+          q:"Comment réviser mon contrôle de maths de jeudi avec de vrais exercices corrigés pas à pas ?",
+          i:"classe + chapitre choisi en 2 taps (ou photo du sommaire du cahier)", o:"mini-sujet imprimable de 4 exercices progressifs + corrigé détaillé masqué par défaut",
+          p:"Crée un générateur d'interros d'entraînement collège/lycée (format imprimable A4 propre + version interactive écran) : l'élève fait d'abord ses exercices au brouillon, puis déplie le corrigé étape par étape. Mistral BYOK + générateur paramétrique local pour les chapitres clés." },
+
+        // ── Famille · groupe 2 ──
+        { n:7011, aff:11, u:"f", g:702, t:"Dictée Vocale Autonome",
+          q:"Comment m'entraîner à ma dictée préparée tout seul quand mes parents sont occupés ?",
+          i:"texte de la dictée collé/photographié (ou dictée de niveau intégrée) + vitesse de lecture", o:"l'app dicte lentement phrase par phrase avec la ponctuation, puis corrige en expliquant chaque faute",
+          p:"Crée un studio de dictée autonome (`speechSynthesis` lente et articulée, bouton « Répéter la phrase ») permettant d'écrire sur papier ou au clavier, puis de comparer mot à mot avec explication bienveillante de la règle (accord, homophone, conjugaison). Mistral + banque locale du CE1 à la 3e." },
+        { n:7012, aff:12, u:"f", g:702, t:"Conjugueur Vivant & Entraîneur de Temps",
+          q:"Comment ne plus confondre imparfait, passé simple, futur et conditionnel ?",
+          i:"verbe tapé/dicté ou temps à réviser en 1 tap", o:"terminaisons colorées visuellement + phrase d'exemple concrète + 5 défis rapides",
+          p:"Crée un compagnon de conjugaison clair qui met en couleur le radical et les terminaisons régulières, compare visuellement les paires pièges (futur `-ai` vs conditionnel `-ais`, `-er` vs `-é`) et propose des micro-sessions de 2 minutes." },
+        { n:7013, aff:13, u:"f", g:702, t:"Premiers Pas Lecture & Syllabes (CP / CE1)",
+          q:"Comment aider un enfant de CP à décoder les sons complexes (`ou`, `on`, `oi`, `ch`, `eau`) avec plaisir ?",
+          i:"son choisi en 1 tap", o:"cartes géantes de syllabes à combiner + écoute audio douce + 5 petits mots illustrés à lire",
+          p:"Crée un atelier de lecture syllabique WCAG AAA (lettres grandes et très lisibles, alternance douce de couleurs par syllabe, zéro pub, zéro son agressif) permettant d'assembler des syllabes, d'écouter le mot prononcé lentement et de lire de très courtes phrases valorisantes." },
+        { n:7014, aff:14, u:"f", g:702, t:"Comprendre la Consigne d'un Exercice",
+          q:"Que me demande vraiment le prof quand il écrit \"justifie\", \"relève\", \"développe\" ou \"analyse\" ?",
+          i:"consigne photographiée ou tapée", o:"traduction en 2 actions concrètes + exemple de début de phrase réponse",
+          p:"Crée un traducteur de verbes de consignes scolaires (primaire à lycée) : décompose une consigne double en étapes numérotées cochables pour éviter les hors-sujets. Mistral Vision + lexique local des 40 verbes de consigne." },
+        { n:7015, aff:15, u:"f", g:702, t:"Atelier Rédaction & Plan Guidé",
+          q:"Comment démarrer ma rédaction ou ma dissertation au lieu de rester bloqué devant la feuille blanche ?",
+          i:"sujet de rédaction ou d'argumentation saisi/dicté", o:"4 questions qui font surgir TES idées + squelette de plan (Intro / Paragraphes / Conclusion) sans écrire à ta place",
+          p:"Crée un coach d'écriture scolaire éthique qui refuse d'écrire le devoir à la place de l'élève : il aide à brainstormer des idées, organise un plan clair, propose des connecteurs logiques variés et aide ensuite à relire son propre brouillon. Mistral BYOK + trames locales." },
+        { n:7016, aff:16, u:"f", g:702, t:"Chasse aux Homophones Pièges",
+          q:"Est-ce que j'écris `a` ou `à`, `ces` ou `ses`, `c'est` ou `s'est`, `on` ou `ont` ?",
+          i:"1 tap sur la paire qui pose problème", o:"le truc infaillible de remplacement en 1 ligne + 8 phrases express pour l'ancrer définitivement",
+          p:"Crée un entraîneur ludique ciblé sur les 20 paires d'homophones qui coûtent le plus de points en français, basé sur les astuces de substitution concrètes (« remplacer par avait / étaient / celui-ci »), 100 % autonome en local." },
+        { n:7017, aff:17, u:"f", g:702, t:"Boîte à Mots Justes (Éviter « Faire », « Dire », « Truc »)",
+          q:"Quel verbe ou adjectif plus précis utiliser dans ma rédaction à la place de \"il a dit\" ou \"c'est bien\" ?",
+          i:"mot banal tapé ou choisi en 1 tap", o:"6 remplacements classés par nuance (Calme, Fort, Triste, Joyeux, Précis) avec exemple",
+          p:"Crée un thésaurus scolaire malin et épuré (adapté CM1 à Terminale) qui bannit les listes interminables de 80 synonymes au profit de 6 mots vivants classés par intention, pour enrichir naturellement ses textes." },
+        { n:7018, aff:18, u:"f", g:702, t:"Carnet de Fiches de Lecture",
+          q:"Comment résumer proprement le livre étudié en classe et retenir les personnages avant le contrôle ?",
+          i:"titre + notes rapides au fil des chapitres", o:"fiche de lecture structurée (Contexte, Personnages, Thèmes, 2 citations clés) imprimable en 1 page",
+          p:"Crée un atelier de fiche de lecture personnel 100 % local (`localStorage` + impression A4 propre) qui guide l'élève chapitre par chapitre pour bâtir sa propre fiche sans copier un résumé tout fait sur internet." },
+        { n:7019, aff:19, u:"f", g:702, t:"Mémoriser une Poésie Sans Peine",
+          q:"Comment apprendre ces 16 vers par cœur avant vendredi sans tout répéter bêtement ?",
+          i:"texte du poème collé ou photographié", o:"masquage progressif intelligent (efface 1 mot sur 4, puis la moitié, puis ne laisse que les initiales) + écoute audio",
+          p:"Crée un souffleur de poésie (et de textes de théâtre / citations) qui fait disparaître progressivement les mots en 4 paliers (25 %, 50 %, 75 %, initiales seules) avec un tap pour révéler un mot oublié et lecture vocale rythmée." },
+        { n:7020, aff:20, u:"f", g:702, t:"Préparateur d'Exposé & Grand Oral",
+          q:"Comment structurer mon exposé de 5 minutes et ne pas lire mes notes en paniquant ?",
+          i:"sujet + durée visée (3, 5 ou 10 min)", o:"3 fiches bristol imprimables (mots-clés seulement), chrono d'entraînement + 3 questions probables du jury",
+          p:"Crée un coach d'oral scolaire (exposé primaire/collège, oral du Brevet, Grand Oral du Bac) : transforme un texte trop long en fiches mots-clés lisibles d'un coup d'œil, chronomètre la répétition au micro et génère 3 questions bienveillantes d'entraînement. Mistral BYOK + outil local." },
+
+        // ── Famille · groupe 3 ──
+        { n:7021, aff:21, u:"f", g:703, t:"Frise Chronologique Vivante",
+          q:"Comment situer facilement les grandes dates d'histoire les unes par rapport aux autres ?",
+          i:"période choisie (Antiquité, Moyen Âge, Temps modernes, XIXe–XXe, ou ses propres dates de cours)", o:"frise visuelle claire + jeu « Place cet événement avant ou après »",
+          p:"Crée une frise chronologique interactive et imprimable (programme scolaire français) couplée à un mini-jeu type Timeline pour ancrer l'ordre des grands repères sans bachotage sec, avec possibilité d'ajouter les dates exactes de son cours en local." },
+        { n:7022, aff:22, u:"f", g:703, t:"Cartes Muettes de Géographie (France, Europe, Monde)",
+          q:"Où sont déjà la Loire, les départements, les capitales d'Europe et les grands océans ?",
+          i:"zone choisie (Départements/Régions FR, Fleuves & Montagnes, Europe, Monde)", o:"carte SVG interactive à cliquer (mode Découverte + mode Quiz doux)",
+          p:"Crée un atlas d'entraînement géographique 100 % hors-ligne en SVG net et contrasté : clique sur la région, le fleuve ou le pays demandé, reçois un indice visuel en cas d'erreur et suis les zones maîtrisées en local." },
+        { n:7023, aff:23, u:"f", g:703, t:"Compagnon Physique-Chimie (Collège & Lycée)",
+          q:"Quelle est la bonne formule ($v=d/t$, $U=R\\times I$, masse volumique) et comment convertir les unités ?",
+          i:"grandeur recherchée en 1 tap", o:"triangle magique interactif de la formule + vérificateur d'unités + exemple guidé",
+          p:"Crée un mémento interactif de physique-chimie (5e à Terminale) : aide à isoler l'inconnue dans une formule, vérifie automatiquement la cohérence des unités (m/s vs km/h, g/cm³ vs kg/m³), rappelle les pictogrammes de sécurité et propose des schémas électriques simples." },
+        { n:7024, aff:24, u:"f", g:703, t:"SVT : Le Vivant & le Corps Humain en Schémas",
+          q:"Comment retenir les légendes d'un schéma de cellule, de digestion, de volcan ou de plante ?",
+          i:"thème SVT du programme (ou photo du schéma du cahier)", o:"schéma interactif « Cacher / Révéler les légendes » + 5 questions éclair",
+          p:"Crée un atelier de révision SVT par schémas à légender (100 % local avec schémas SVG clairs + possibilité d'importer une photo du cahier et poser des pastilles de masquage dessus pour s'auto-interroger)." },
+        { n:7025, aff:25, u:"f", g:703, t:"Parler Anglais ou Espagnol Sans Gêne (Dialogue Doux)",
+          q:"Comment oser parler à l'oral en anglais ou en espagnol sans avoir peur de l'accent devant la classe ?",
+          i:"langue + niveau (Débutant A1 à B2) + scène du quotidien (Se présenter, Commander, Voyage)", o:"mini-conversation vocale bienveillante (Web Speech API) avec correction douce et reformulation",
+          p:"Crée un partenaire de conversation en langues vivantes (anglais, espagnol, allemand, italien) zéro pression : écoute à la voix, répond lentement avec sous-titres masquables et souffle un mot de secours quand on bloque. Mistral BYOK + 15 dialogues locaux hors-ligne." },
+        { n:7026, aff:26, u:"f", g:703, t:"Verbes Irréguliers Sans Souffrance",
+          q:"Comment retenir enfin les verbes irréguliers anglais (`go / went / gone`) sans réciter un tableau de 150 lignes ?",
+          i:"paquet de 10 verbes regroupés par sonorité similaire (ex. `sing/sang/sung`, `buy/bought/bought`)", o:"entraînement court avec prononciation audio native et répétition espacée locale",
+          p:"Crée un mémoriseur malin de verbes irréguliers (anglais/espagnol) qui regroupe les verbes par familles phonétiques logiques au lieu de l'ordre alphabétique, lit chaque forme à voix haute et retient en local ceux qui restent à consolider." },
+        { n:7027, aff:27, u:"f", g:703, t:"Labo Sciences Maison (Expériences Sans Danger)",
+          q:"Quelle expérience scientifique bluffante faire dans la cuisine avec de l'eau, du vinaigre ou une lampe ?",
+          i:"âge de l'enfant + ce qu'il y a dans la cuisine en 1 tap", o:"1 expérience sûre étape par étape (avec supervision adulte) + l'explication scientifique claire",
+          p:"Crée un carnet de 40 expériences scientifiques domestiques 100 % sûres (densité des liquides, arc-en-ciel, volcan bicarbonate, capillarité, boussole flottante, ombres) avec matériel banal, précautions claires et explication adaptée à l'âge." },
+        { n:7028, aff:28, u:"f", g:703, t:"L'Actualité Expliquée à Hauteur d'Enfant",
+          q:"Comment expliquer un sujet d'actualité ou une question sur le monde sans angoisser un enfant ?",
+          i:"question de l'enfant ou article collé + tranche d'âge (6–9 ans, 10–13 ans, 14+)", o:"explication claire, factuelle, rassurante et adaptée à son âge + 1 question d'ouverture",
+          p:"Crée un traducteur pédagogique qui reformule un événement ou un concept complexe (élections, climat, espace, économie, technologie) en mots simples, honnêtes et non anxiogènes adaptés à la tranche d'âge. Mistral BYOK + 30 grandes fiches locales." },
+        { n:7029, aff:29, u:"f", g:703, t:"Détective des Infos : Vrai, Faux ou Piège ?",
+          q:"Comment apprendre aux enfants et ados à repérer une fake news, une image truquée ou une pub déguisée ?",
+          i:"1 tap « Lancer une enquête (5 cas) »", o:"jeu d'éducation aux médias en 5 enquêtes courtes + réflexes de vérification (source, date, auteur)",
+          p:"Crée un jeu d'esprit critique et d'éducation aux médias (CM2 à Lycée) 100 % local : présente des situations réalistes (vidéo virale, titre choc, image IA, post sponsorisé caché) pour développer en s'amusant les 4 réflexes de vérification." },
+        { n:7030, aff:30, u:"f", g:703, t:"Générateur de Fiche de Révision Visuelle",
+          q:"Comment transformer mes 4 pages de cours en 1 seule fiche bristol claire et mémorisable ?",
+          i:"photo des pages du cahier ou notes collées", o:"1 fiche structurée (L'essentiel en 5 points, 3 définitions clés, 1 exemple, 3 questions flash) imprimable",
+          p:"Crée un synthétiseur de cours qui transforme des notes ou photos de cahier en une vraie fiche de révision aérée, contrastée et imprimable en format A5/bristol (`@media print`), avec auto-quiz en bas de fiche. Mistral Vision + éditeur de fiches local." },
+
+        // ── Famille · groupe 4 ──
+        { n:7031, aff:31, u:"f", g:704, t:"Tableau de Bord Devoirs de la Semaine",
+          q:"Comment répartir les devoirs sur la semaine pour éviter la catastrophe du dimanche soir à 20h ?",
+          i:"devoirs ajoutés à la voix avec leur date de rendu", o:"découpage automatique jour par jour (petites tranches de 20 min) en local",
+          p:"Crée un agenda de devoirs anti-panique 100 % local : quand un contrôle ou un exposé est noté pour dans 6 jours, l'app propose automatiquement 3 mini-créneaux répartis dans la semaine au lieu d'attendre la veille." },
+        { n:7032, aff:32, u:"f", g:704, t:"Minuteur Devoirs Anti-Crise",
+          q:"Comment aider un enfant qui s'éparpille à rester concentré 15 minutes puis faire une vraie pause ?",
+          i:"âge / durée choisie (10, 15 ou 20 min) + tâche en cours", o:"sablier visuel apaisant + vraie pause chronométrée de 5 minutes (boire, s'étirer)",
+          p:"Crée un minuteur visuel de devoirs pensé pour préserver la paix familiale : affiche clairement le temps restant sans tic-tac stressant, valide chaque bloc fini par une petite étoile calme et impose la pause entre deux matières." },
+        { n:7033, aff:33, u:"f", g:704, t:"Décodeur d'Exercice pour Parents Dépassés",
+          q:"Je ne me souviens plus du tout de la méthode scolaire actuelle : comment aider mon enfant sans l'embrouiller ?",
+          i:"photo de la leçon ou de l'exercice + classe", o:"rappel express de la méthode enseignée aujourd'hui + 3 questions bienveillantes à poser à l'enfant",
+          p:"Crée l'antisèche secrète des parents pendant les devoirs : réexplique en 30 secondes la méthode du programme actuel (division posée, COD/COI, Thalès, vecteurs) et suggère comment accompagner l'enfant sans faire à sa place. Mistral Vision + fiches méthodes locales." },
+        { n:7034, aff:34, u:"f", g:704, t:"Coach Brevet des Collèges (3e)",
+          q:"Comment organiser mes révisions du Brevet en maths, français, histoire-géo et sciences sans m'éparpiller ?",
+          i:"date des épreuves + niveau de confiance sur chaque thème (Rouge / Orange / Vert)", o:"feuille de route personnalisée + calcul automatique des points contrôle continu / épreuves + quiz express",
+          p:"Crée un compagnon complet de préparation au DNB (Brevet) 100 % privé : simulateur transparent des points et mentions, suivi visuel du programme par matière, fiches repères et entraînement à l'oral du Brevet." },
+        { n:7035, aff:35, u:"f", g:704, t:"Coach Baccalauréat (Philo, Spés, Grand Oral)",
+          q:"Comment réviser efficacement mes spécialités, ma philo et mon Grand Oral dans les 60 derniers jours ?",
+          i:"spécialités choisies + échéances", o:"plan de révision équilibré + simulateur de moyenne + entraîneur de problématiques philo/oral",
+          p:"Crée un tableau de bord de préparation au Bac 100 % local (zéro pub, zéro revente de données lycéennes) : simulateur de coefficients, révision par répétition espacée des notions clés et préparation guidée aux 2 questions du Grand Oral." },
+        { n:7036, aff:36, u:"f", g:704, t:"Réviser au Bon Moment (Courbe d'Oubli)",
+          q:"Quand relire ma leçon pour la retenir vraiment sans y passer deux heures la veille ?",
+          i:"titre de la leçon apprise aujourd'hui", o:"calendrier automatique J+1, J+3, J+7, J+21 avec mini-rappel de 3 minutes à chaque étape",
+          p:"Crée un planificateur de révisions espacées ultra-simple en `localStorage` : montre chaque jour uniquement les 2 ou 3 leçons qui méritent une relecture éclair de 3 minutes pour passer en mémoire long terme." },
+        { n:7037, aff:37, u:"f", g:704, t:"Check-List Cartable du Soir (Autonomie)",
+          q:"Ai-je mis mon cahier de maths, ma trousse, mes affaires de sport et mon mot signé pour demain ?",
+          i:"emploi du temps de la semaine saisi une seule fois", o:"liste exacte du cartable de DEMAIN affichée automatiquement chaque soir en gros boutons visuels",
+          p:"Crée un préparateur de cartable automatique basé sur le jour du lendemain (samedi/dimanche → affiche lundi !) : inclut matières, tenue EPS, musique, goûter et mots à faire signer pour des matins sans cris." },
+        { n:7038, aff:38, u:"f", g:704, t:"Boîte à Calme Avant un Contrôle ou Examen",
+          q:"Comment calmer le ventre noué et le trou noir juste avant de rentrer en salle d'examen ?",
+          i:"1 tap « J'ai un contrôle dans 10 minutes »", o:"90 secondes de respiration douce + 3 réflexes pour lire le sujet sans paniquer",
+          p:"Crée un rituel anti-trac scolaire court et rassurant : aide l'élève à relâcher la pression avant l'épreuve, puis rappelle une méthode simple face à la copie (commencer par la question la plus facile, relire 5 min à la fin)." },
+        { n:7039, aff:39, u:"f", g:704, t:"Cahier des Progrès & Fiertés Scolaires",
+          q:"Comment aider un enfant découragé par ses notes à voir tout ce qu'il sait déjà faire de mieux ?",
+          i:"1 progrès noté chaque semaine (une notion comprise, un effort, une belle écriture, une question osée)", o:"mur visuel encourageant des réussites accumulées, consultable les soirs de doute",
+          p:"Crée un carnet de valorisation de l'effort 100 % local qui déplace le regard de la seule note vers les vrais progrès concrets, avec possibilité d'imprimer un bilan positif à la fin de chaque trimestre." },
+        { n:7040, aff:40, u:"f", g:704, t:"Explorateur Doux de Métiers & Parcours",
+          q:"Quels métiers existent vraiment autour de ce que j'aime faire (animaux, dessin, sport, informatique, aider) ?",
+          i:"3 envies ou matières appréciées en 3 taps", o:"5 métiers concrets (y compris méconnus et manuels/techniques), une journée type réelle et les études possibles",
+          p:"Crée un outil d'orientation bienveillant (4e à Terminale) qui valorise autant les filières pro, manuelles et artistiques que les études longues, sans test psychologique enfermant. Mistral BYOK + base locale de 120 métiers." },
+
+        // ── Famille · groupe 5 ──
+        { n:7041, aff:41, u:"f", g:705, t:"L'Histoire du Soir sur Mesure",
+          q:"Et si l'histoire de ce soir mettait en scène le prénom de l'enfant, son animal préféré et un lieu choisi ?",
+          i:"prénom + 2 éléments choisis en icônes (ex. Renard + Forêt + Lune) + durée (3 ou 6 min)", o:"1 conte original tendre et apaisant, lisible en grand format ou écoutable à voix douce",
+          p:"Crée un conteur du soir pensé pour le rituel du coucher (mode Onyx tamisé pour ne pas exciter les yeux) : génère une histoire douce à fin calme qui prépare au sommeil, sauvegardée dans la bibliothèque familiale locale. Mistral BYOK + générateur combinatoire local riche." },
+        { n:7042, aff:42, u:"f", g:705, t:"L'Histoire Dont Tu Es le Héros (Enfant)",
+          q:"Que se passe-t-il si notre héros choisit le sentier brillant plutôt que le pont suspendu ?",
+          i:"1 tap à chaque croisement de l'aventure (2 choix illustrés simples)", o:"aventure interactive en 5 étapes adaptée à l'âge (lecture parent/enfant ou audio)",
+          p:"Crée un livre-jeu interactif bienveillant (zéro violence, zéro impasse frustrante) : 5 chapitres courts avec choix visuels géants, illustrés par icônes/décors SVG sobres, jouables hors-ligne (10 aventures locales complètes + créations infinies via Mistral)." },
+        { n:7043, aff:43, u:"f", g:705, t:"Fabrique de Personnages & Créatures",
+          q:"Et si on inventait ensemble un héros rigolo avec un super-pouvoir un peu fou ?",
+          i:"3 taps aléatoires ou choisis (Espèce, Caractère, Objet magique, Point faible drôle)", o:"fiche illustrée du personnage prête à imprimer pour dessiner ou inventer ses aventures",
+          p:"Crée un générateur d'imaginaire familial 100 % local qui assemble des fiches de personnages mémorables avec espace blanc sur la version imprimable A4 pour que l'enfant dessine son héros à la main." },
+        { n:7044, aff:44, u:"f", g:705, t:"Petits Contes pour Apprivoiser une Peur",
+          q:"Quelle histoire douce raconter pour rassurer un enfant qui a peur du noir, de la rentrée ou du docteur ?",
+          i:"sujet en 1 tap (Noir, Cauchemars, Nouvelle école, Séparation, Dentiste, Orage) + âge", o:"1 histoire métaphorique rassurante + 1 petite phrase magique de réassurance à garder",
+          p:"Crée un recueil de contes apaisants ciblant les petites peurs de l'enfance : ton tendre et sécurisant (jamais moralisateur), lecture calme en mode soir et conseils doux pour en parler ensemble. Mistral BYOK + 12 contes locaux complets." },
+        { n:7045, aff:45, u:"f", g:705, t:"Histoire à Deux Voix (Parent + Enfant)",
+          q:"Comment lire une histoire ensemble quand mon enfant commence tout juste à savoir déchiffrer ?",
+          i:"thème choisi + niveau lecture enfant (Mots simples / Phrases courtes)", o:"un récit mis en page avec deux couleurs/tailles : les passages riches pour l'adulte et les répliques faciles géantes pour l'enfant",
+          p:"Crée un outil de lecture partagée parent-enfant génial pour le CP/CE1 : alterne paragraphes lus par l'adulte et bulles courtes en très gros caractères syllabés pour l'enfant afin qu'il ressente la fierté de lire une « vraie » histoire." },
+        { n:7046, aff:46, u:"f", g:705, t:"Boîte à Idées pour Écrire Son Propre Livre",
+          q:"Comment aider un enfant de 7 à 12 ans à inventer et illustrer son premier petit livre ?",
+          i:"titre + 6 pages guidées (1 phrase ou dictée vocale par page)", o:"petit livret pliable en A4/A5 prêt à imprimer avec cadres vierges pour ses dessins au feutre",
+          p:"Crée un atelier d'édition junior 100 % local : l'enfant dicte ou tape son histoire page par page (couverture, 6 pages, 4e de couverture « À propos de l'auteur ») et imprime un vrai petit livre à plier et illustrer à la main." },
+        { n:7047, aff:47, u:"f", g:705, t:"Atelier Mini-BD en 4 Cases",
+          q:"Comment fabriquer une petite bande dessinée rigolote en 10 minutes ?",
+          i:"1 gabarit de 4 cases + bulles de dialogue + personnages simples (ou cadres à dessiner sur papier)", o:"planche BD imprimable nette (prête à colorier/dessiner ou déjà complétée en texte)",
+          p:"Crée un studio de mini-BD ludique inspiré de la ligne claire : aide à structurer un gag en 4 cases (Situation, Imprévu, Réaction, Chute), génère des bulles propres et exporte en planche A4 imprimable ou PNG." },
+        { n:7048, aff:48, u:"f", g:705, t:"Boîte à Comptines, Jeux de Doigts & Berceuses",
+          q:"Quelles étaient déjà les paroles exactes de cette comptine ou berceuse de mon enfance ?",
+          i:"ambiance en 1 tap (Jeux de doigts, Voiture, Calme/Dodo, Rigolo)", o:"paroles complètes + gestes expliqués en 3 lignes + mélodie douce optionnelle (Web Audio)",
+          p:"Crée un répertoire familial hors-ligne de 50 comptines, rondes et berceuses traditionnelles françaises (libres de droits) avec les gestes associés pour les tout-petits et un mode grand écran pour chanter ensemble." },
+        { n:7049, aff:49, u:"f", g:705, t:"Le Petit Journal de Famille (Enfant Reporter)",
+          q:"Et si l'enfant fabriquait le journal du week-end ou des vacances à offrir aux grands-parents ?",
+          i:"1 titre, 2 anecdotes dictées à la voix, 1 météo du week-end et 2 photos", o:"véritable maquette de gazette illustrée en 1 page A4 prête à imprimer ou envoyer",
+          p:"Crée un studio de presse junior 100 % local qui transforme les récits vocaux et 2 photos d'un enfant en une jolie gazette familiale typographiée avec date, rubrique « Le mot drôle » et impression A4 impeccable." },
+        { n:7050, aff:50, u:"f", g:705, t:"Contes Audio de Voyage (Voiture & Train)",
+          q:"Que faire écouter aux enfants pendant 20 minutes de route sans sortir une vidéo ?",
+          i:"âge + thème (Pirates, Espace, Animaux, Enquête douce, Nature)", o:"épisode narratif audio de 10–15 minutes découpé en scènes + 2 questions rigolotes à discuter en voiture",
+          p:"Crée une mini-radio de contes routiers 100 % navigateur (`speechSynthesis` posée + petits effets sonores discrets Web Audio) conçue pour être écoutée écran éteint/posé, stimulant la conversation familiale sur le trajet." },
+
+        // ── Famille · groupe 6 ──
+        { n:7051, aff:51, u:"f", g:706, t:"Chasse au Trésor Maison en 5 Minutes",
+          q:"Comment improviser une vraie chasse au trésor dans l'appartement ou le jardin sans y passer deux heures ?",
+          i:"âge des enfants + lieu (Appart / Maison / Jardin) + 5 cachettes classiques cochées (frigo, chaussure, coussin...)", o:"6 cartes d'énigmes rimées prêtes à imprimer/découper + feuille de placement secrète pour le parent",
+          p:"Crée un générateur instantané de chasses au trésor familiales : produit les indices adaptés à l'âge (images/énigmes simples pour 4–6 ans, rébus/codes secrets pour 7–11 ans) et la carte secrète parentale pour cacher les papiers en 3 minutes. Mistral BYOK + 8 scénarios locaux complets." },
+        { n:7052, aff:52, u:"f", g:706, t:"Atelier Origami & Pliages Pas à Pas",
+          q:"Comment plier une grenouille qui saute, un avion qui vole loin ou un bateau en papier ?",
+          i:"niveau en 1 tap (Facile / Moyen) + modèle choisi", o:"étapes visuelles SVG claires pli par pli (flèches vallée/montagne simples) 100 % hors-ligne",
+          p:"Crée un guide illustré de 20 pliages en papier cultes (avion planeur, cocotte, bateau, grenouille sauteuse, renard, grue, marque-page) avec navigation grande étape par grande étape sans pub ni vidéo qui coupe." },
+        { n:7053, aff:53, u:"f", g:706, t:"Bricolages Zéro Achat (Cartons, Rouleaux & Papier)",
+          q:"Que fabriquer cet après-midi avec 2 rouleaux de carton, du scotch et des feutres ?",
+          i:"matériel dispo coché en 1 tap (Boîte à œufs, Carton, Rouleaux, Bouchons, Pâtes, Feuilles) + âge", o:"1 bricolage malin détaillé en 5 étapes simples + durée estimée",
+          p:"Crée une boîte à idées créatives zéro déchet 100 % autonome (base locale de 50 ateliers créatifs + idées sur mesure via Mistral) filtrée par ce qu'on a réellement à la maison maintenant." },
+        { n:7054, aff:54, u:"f", g:706, t:"P'tits Chefs : Cuisiner Avec les Enfants",
+          q:"Quelle recette facile et sécuritaire faire avec un enfant de 4 ou 8 ans sans tout retourner ?",
+          i:"âge + envie (Gâteau yaourt, Crêpes, Pizza rigolote, Cookies, Compote) + nombre de parts", o:"recette illustrée avec mesures en pots/cuillères + répartition claire « Ce que fait l'enfant / Ce que fait l'adulte »",
+          p:"Crée un livre de recettes familiales participatives : découpe chaque recette en tâches adaptées à l'âge (verser, mélanger, découper au couteau rond vs four/plaques réservés à l'adulte), avec grosses étapes cochables et lecture vocale." },
+        { n:7055, aff:55, u:"f", g:706, t:"Jeux de Papier & Crayon (Générateur de Grilles)",
+          q:"Quels jeux malins jouer avec juste deux stylos et une feuille (Petit Bac, Bataille Navale, Points-Carrés, Pendu) ?",
+          i:"jeu choisi en 1 tap", o:"règles en 3 lignes + grilles propres prêtes à imprimer (ou tirage de lettre/mot secret sur l'écran)",
+          p:"Crée une ludothèque papier-crayon 100 % hors-ligne réunissant les grands classiques (Petit Bac avec tireur de lettre + catégories rigolotes, Bataille Navale, Pipopipette, Morpion géant, Labyrinthes générés à imprimer)." },
+        { n:7056, aff:56, u:"f", g:706, t:"Atelier Mimes, Charades & Théâtre en Famille",
+          q:"Comment déclencher un fou rire collectif de 20 minutes dans le salon sans aucun matériel ?",
+          i:"mode en 1 tap (Mimes, Charades, Taboo doux, Histoire improvisée) + âge minimum", o:"cartes plein écran géantes lisibles en un clin d'œil + chrono fun + score d'équipe",
+          p:"Crée un animateur de jeux d'expression familiale 100 % local (plus de 300 cartes calibrées pour que même les 6 ans puissent jouer avec les grands-parents), gros boutons, mode icônes pour les non-lecteurs." },
+        { n:7057, aff:57, u:"f", g:706, t:"Apprendre à Dessiner en 6 Traits",
+          q:"Comment dessiner facilement un chat, un dinosaure, une fusée ou un pirate sur ma feuille ?",
+          i:"modèle choisi (Animaux, Véhicules, Nature, Fantastique)", o:"décomposition en 6 étapes géométriques simples (rond, triangle, courbe) sur grand écran",
+          p:"Crée un guide de dessin pas à pas sur papier basé sur des formes simples SVG qui s'ajoutent trait par trait (le nouveau trait de l'étape apparaît en couleur accent), parfait pour prendre confiance en dessin dès 5 ans." },
+        { n:7058, aff:58, u:"f", g:706, t:"Jeux de Cour & Plein Air (Règles Oubliées)",
+          q:"Comment on jouait déjà à la balle aux prisonniers, au béret, à l'épervier ou au 1-2-3 Soleil ?",
+          i:"nombre d'enfants + lieu (Jardin / Parc / Plage / Salon)", o:"1 jeu moteur actif avec règles en 4 lignes, variante sécurité et zéro matériel compliqué",
+          p:"Crée un recueil de 60 jeux traditionnels d'extérieur et de cour de récréation (avec variantes selon le nombre de joueurs de 2 à 20) pour sauver les anniversaires, cousinades et mercredis au parc." },
+        { n:7059, aff:59, u:"f", g:706, t:"Parcours Motricité & Défis Actifs à la Maison",
+          q:"Comment faire bouger des enfants pleins d'énergie quand il pleut des cordes dehors ?",
+          i:"âge + espace (Petit salon / Maison)", o:"1 parcours sûr avec coussins et ruban + roue de défis animaux (« Marche comme un crabe », « Statue 10s »)",
+          p:"Crée un générateur de défis moteurs joyeux et sûrs (sans casser les meubles !) pour canaliser l'énergie les jours de pluie, avec minuteur ludique et retour au calme de 60 secondes à la fin." },
+        { n:7060, aff:60, u:"f", g:706, t:"Mini Escape Game Familial à Imprimer",
+          q:"Comment jouer à un vrai escape game coopératif à la maison autour de la table en 30 minutes ?",
+          i:"thème (Le Mystère du Phare, Le Trésor du Grenier, Mission Fusée) + tranche d'âge", o:"livret d'énigmes imprimable (codes, labyrinthes, messages secrets) + chrono d'ambiance et système d'indices progressifs sur l'écran",
+          p:"Crée un maître du jeu d'escape game familial 100 % local avec 3 scénarios complets imprimables en 4 pages A4, saisie des codes trouvés sur le téléphone pour débloquer la suite et indices graduels anti-blocage." },
+
+        // ── Famille · groupe 7 ──
+        { n:7061, aff:61, u:"f", g:707, t:"Planning Doux des Vacances Scolaires",
+          q:"Comment équilibrer les 15 jours de vacances entre repos, sorties, grands-parents et un peu de révision ?",
+          i:"dates de vacances + jours déjà pris (garde, centre, voyage)", o:"calendrier visuel imprimable pour le frigo où les enfants voient la semaine d'un coup d'œil",
+          p:"Crée un organisateur de vacances scolaires visuel en local : permet de placer en 1 tap les journées calmes, sorties, visites et activités, puis d'imprimer une grande frise illustrée qui rassure les enfants sur le programme." },
+        { n:7062, aff:62, u:"f", g:707, t:"Ma Valise Illustrée (L'Enfant la Prépare Seul)",
+          q:"Comment responsabiliser mon enfant pour faire sa valise sans oublier ni ses chaussettes ni son doudou ?",
+          i:"nombre de nuits + destination (Mer, Montagne, Campagne, Chez Papi/Mamie) + saison", o:"liste visuelle illustrée d'icônes claires à cocher au fur et à mesure (écran ou papier)",
+          p:"Crée un préparateur de bagage junior WCAG AAA : calcule automatiquement le bon nombre de culottes, chaussettes et t-shirts selon le nombre de nuits, ajoute les indispensables météo et transforme la valise en mission autonome valorisante." },
+        { n:7063, aff:63, u:"f", g:707, t:"Anti-Ennui Voiture & Train (Sans Écran)",
+          q:"On arrive quand ?! Quels jeux faire ensemble sur l'autoroute ou dans le train ?",
+          i:"moyen de transport (Voiture / Train / Avion) + âge des enfants", o:"cartes de jeux oraux et d'observation (Bingo des panneaux, Ni oui ni non, Portrait chinois, Qui suis-je ?)",
+          p:"Crée une boîte à jeux de trajet 100 % hors-ligne : inclut un bingo routier imprimable (camion rouge, éolienne, vache, pont), des devinettes par âge, des quiz musicaux/culture et un compteur d'étapes rigolo." },
+        { n:7064, aff:64, u:"f", g:707, t:"Carnet de Voyage Junior à Imprimer",
+          q:"Comment créer un petit carnet souvenir où l'enfant colle ses billets et dessine ses vacances ?",
+          i:"destination, prénom, nombre de jours", o:"cahier de voyage personnalisé prêt à imprimer et plier (pages du jour, météo, meilleur moment, espace dessin/collage)",
+          p:"Crée un générateur de carnet de voyage enfant 100 % local (`@media print`) avec couverture personnalisée, pages quotidiennes guidées (« Ce que j'ai préféré », « Un plat goûté », « Mon dessin du jour ») et page souvenirs à garder à vie." },
+        { n:7065, aff:65, u:"f", g:707, t:"Sorties Famille Petit Budget & Gratuites",
+          q:"Où emmener les enfants ce samedi sans dépenser 80 € d'entrée ?",
+          i:"position GPS + météo + tranche d'âge", o:"5 idées concrètes proches (parcs, médiathèques, fermes, sentiers, musées gratuits, aires de jeux OSM)",
+          p:"Crée un dénicheur de sorties familiales accessibles utilisant OpenStreetMap (aires de jeux, parcs, bibliothèques, points nature) + banque d'idées gratuites selon la météo (pluie vs soleil), sans pub ni bons plans sponsorisés." },
+        { n:7066, aff:66, u:"f", g:707, t:"Check-List Journée Plage, Piscine ou Parc en Famille",
+          q:"Qu'est-ce qu'on oublie toujours en partant à la plage ou au parc avec des enfants ?",
+          i:"sortie choisie + âges (Bébé / Enfant)", o:"check-list éclair anti-galère (crème solaire, chapeau, tenue de rechange, eau, sac linge mouillé, pansements)",
+          p:"Crée un mémo départ express familial personnalisable en `localStorage` qui se réinitialise en 1 tap pour chaque sortie, avec alerte indice UV si GPS actif." },
+        { n:7067, aff:67, u:"f", g:707, t:"Guide Premier Camping & Nuit Sous Tente en Famille",
+          q:"Quoi emporter et comment réussir la première nuit sous la tente avec des enfants sans avoir froid ?",
+          i:"nombre de personnes + saison + durée", o:"check-list camping complète + 5 astuces confort (lampe frontale, matelas, pyjama chaud, jeux du soir)",
+          p:"Crée un compagnon de micro-aventure familiale (camping ou nuit dans le jardin) : liste de matériel calibrée au nombre de campeurs, règles de feu/nature et idées d'observation des étoiles le soir." },
+        { n:7068, aff:68, u:"f", g:707, t:"Comment Je M'Habille Aujourd'hui ? (Météo Enfant)",
+          q:"Est-ce que j'ai besoin d'un pull, d'un manteau ou de bottes de pluie ce matin ?",
+          i:"position GPS (météo réelle Open-Meteo du matin et de l'après-midi)", o:"un petit personnage illustré habillé exactement pour la météo du jour (bonnet, K-way, casquette, pull)",
+          p:"Crée une météo visuelle pensée pour l'autonomie des 3–8 ans : traduit températures matin/midi, vent et pluie en tenues illustrées claires que l'enfant comprend seul le matin sans débat." },
+        { n:7069, aff:69, u:"f", g:707, t:"Règles de Sécurité Vacances Expliquées aux Enfants",
+          q:"Que faire si je perds mes parents sur la plage, dans un magasin ou en forêt ?",
+          i:"lieu en 1 tap (Plage, Foule/Magasin, Montagne/Forêt, Vélo, Piscine)", o:"3 réflexes simples et rassurants illustrés à revoir ensemble en 2 minutes avant de partir + bracelet papier numéro parent",
+          p:"Crée un petit guide de prévention bienveillant (jamais anxiogène) qui enseigne les bons réflexes aux enfants en 3 phrases mémorisables et génère un mini-bracelet papier de secours à glisser dans la poche ou le sac." },
+        { n:7070, aff:70, u:"f", g:707, t:"Album Souvenir de Vacances en 10 Minutes",
+          q:"Comment transformer nos 10 meilleures photos de vacances en un livret imprimable au lieu de les laisser dormir dans le téléphone ?",
+          i:"6 à 12 photos sélectionnées localement + 1 légende courte par photo", o:"livret souvenir propre prêt à imprimer en A4/A5 ou exporter en PDF",
+          p:"Crée un assembleur d'album photo familial 100 % local (aucune photo envoyée sur serveur) : compose automatiquement une belle mise en page de 4 à 8 pages avec titre, dates, légendes et impression sans marge inutile." },
+
+        // ── Famille · groupe 8 ──
+        { n:7071, aff:71, u:"f", g:708, t:"Tableau de Routines Matin & Soir Illustré",
+          q:"Comment passer des matins et des couchers plus calmes sans répéter dix fois \"brosse-toi les dents\" ?",
+          i:"étapes choisies (S'habiller, Petit-déj, Dents, Chaussures / Pyjama, Histoire, Dodo)", o:"tableau interactif à cocher en gros pictogrammes + version A4 imprimable avec rabats à plier",
+          p:"Crée un tableau de routines familiales visuelles (inspiré Montessori) utilisable sur tablette ou imprimé sur papier pour que l'enfant suive ses étapes avec fierté et autonomie." },
+        { n:7072, aff:72, u:"f", g:708, t:"Roue Équitable des Petites Tâches",
+          q:"Qui met la table, qui vide le lave-vaisselle ou qui nourrit le chat cette semaine sans disputes ?",
+          i:"prénoms de la famille + petites missions adaptées à l'âge", o:"répartition hebdomadaire tournante équitable + tirage ludique si souhaité",
+          p:"Crée un répartiteur de tâches familiales juste et joyeux en local : tourne automatiquement chaque semaine pour que personne ne fasse toujours la même corvée, avec fiche frigo imprimable." },
+        { n:7073, aff:73, u:"f", g:708, t:"Semainier Familial Imprimable (Activités, Cantine, Gardes)",
+          q:"Qui va au judo mardi, qui récupère Léo jeudi et qu'y a-t-il à la cantine cette semaine ?",
+          i:"prénoms + activités récurrentes sauvegardées en local", o:"planning familial A4 paysage ultra-lisible en couleurs par personne, prêt à coller sur le frigo",
+          p:"Crée un organisateur hebdomadaire multi-membres 100 % privé : conserve la semaine type en `localStorage`, permet d'ajuster rapidement les exceptions de la semaine et imprime un tableau limpide pour toute la maison." },
+        { n:7074, aff:74, u:"f", g:708, t:"Menus Familiaux Validés Ensemble",
+          q:"Comment décider des 7 dîners sans entendre \"encore ça ?\" tous les soirs ?",
+          i:"chaque membre choisit 1 ou 2 plats préférés dans la banque familiale locale", o:"menu de la semaine équilibré + liste de courses triée par rayon",
+          p:"Crée un planificateur de repas collaboratif familial : on constitue sa boîte à plats maison préférés en local, chacun vote pour son plat de la semaine, et l'app génère le menu frigo + la liste de courses." },
+        { n:7075, aff:75, u:"f", g:708, t:"Ma Petite Tirelire & Argent de Poche",
+          q:"Comment apprendre à un enfant à économiser pour un jouet ou un projet sans ouvrir de compte bancaire ?",
+          i:"somme reçue/dépensée + 1 objectif visuel (ex. Lego 30 €)", o:"jauge de progression visuelle (Épargne / Plaisir / Cadeaux) 100 % locale",
+          p:"Crée une tirelire pédagogique sans aucun argent réel en ligne : initie les enfants et pré-ados à la valeur des choses, aux 3 bocaux (dépenser, économiser, offrir) et à la patience pour atteindre un objectif." },
+        { n:7076, aff:76, u:"f", g:708, t:"Liste de Fournitures Scolaires Anti-Doublon",
+          q:"Avant d'acheter la liste de rentrée, qu'est-ce qui est encore parfait dans le placard de l'an dernier ?",
+          i:"photo de la liste d'école (ou saisie) + coche « Déjà à la maison »", o:"liste d'achats réduite au strict nécessaire + budget estimé",
+          p:"Crée un gestionnaire de rentrée scolaire anti-gaspillage : lit la liste fournie par l'école (Mistral Vision ou saisie), propose d'abord l'étape « Faire le tri du matériel récupérable » (règle, ciseaux, compas, classeurs), puis sort uniquement ce qu'il reste à acheter." },
+        { n:7077, aff:77, u:"f", g:708, t:"Mémo Tailles & Pointures de la Famille",
+          q:"C'est du 8 ans ou du 10 ans, du 33 ou du 34, quand je tombe sur des chaussures ou que mamie demande ?",
+          i:"tailles vêtements, pointures (en cm de pied), taille casque/vélo par enfant", o:"carte mémo toujours en poche + convertisseur cm de pied ↔ pointure EU + partage texte aux proches",
+          p:"Crée un pense-bête familial des tailles et mesures 100 % local avec guide de mesure du pied en centimètres (bien plus fiable que les pointures variables entre marques) et bouton « Envoyer les tailles actuelles aux grands-parents »." },
+        { n:7078, aff:78, u:"f", g:708, t:"Organisateur d'Anniversaire Enfant Clé en Main",
+          q:"Comment préparer l'anniversaire de samedi avec 8 copains sans oublier les allergies ni les jeux ?",
+          i:"prénom, âge, thème, date, nombre d'invités", o:"carton d'invitation imprimable (4 par page A4), suivi des réponses/allergies, déroulé de 2h de jeux et liste gâteau",
+          p:"Crée un assistant complet de goûter d'anniversaire 100 % local : génère des invitations illustrées prêtes à découper, un tableau clair des présents/téléphones parents/allergies et un conducteur minuté de 2h pour ne jamais se laisser déborder." },
+        { n:7079, aff:79, u:"f", g:708, t:"Pont Serein Entre Deux Maisons (Garde Alternée)",
+          q:"Comment ne plus oublier le doudou, le cahier de maths ou les crampons lors du changement de maison ?",
+          i:"affaires qui voyagent entre les deux foyers + rythme de garde", o:"check-list apaisée du sac de transition + calendrier visuel des semaines pour l'enfant",
+          p:"Crée un outil bienveillant et neutre pour familles séparées : aide l'enfant à repérer sereinement son planning sur un calendrier clair en deux couleurs douces et à préparer son sac de transition sans oubli ni tension." },
+        { n:7080, aff:80, u:"f", g:708, t:"Idées de Goûters & Boîtes Repas (Lunchbox)",
+          q:"Quoi glisser dans le cartable pour un goûter ou pique-nique équilibré, rapide et pas ultra-transformé ?",
+          i:"saison + allergies éventuelles + 1 tap « Goûter / Pique-nique scolaire »", o:"5 idées simples pour la semaine (fruit + féculent/pain/maison + eau) + liste courses",
+          p:"Crée un générateur de goûters sains et gourmands pour l'école (sans emballages superflus, respectant les contraintes d'allergies comme sans arachides) avec idées réalisables en 2 minutes le matin." },
+
+        // ── Famille · groupe 9 ──
+        { n:7081, aff:81, u:"f", g:709, t:"Carnet Doux de Bébé (100 % Local, Mode Nuit)",
+          q:"C'était quand le dernier biberon, tétée ou sieste, sans créer un compte sur un cloud étranger ?",
+          i:"1 gros bouton utilisable d'une main (Repas, Dodo, Couche) en mode Onyx doux", o:"chronologie claire des dernières 24h et résumé simple pour la visite pédiatre",
+          p:"Crée un carnet de suivi nouveau-né ultra-accessible à une main et sans lumière agressive la nuit (`localStorage`, zéro serveur), exportable en feuille récapitulative propre avant le rendez-vous PMI ou pédiatre." },
+        { n:7082, aff:82, u:"f", g:709, t:"Carnet de Diversification Alimentaire",
+          q:"Quels légumes, fruits et allergènes bébé a-t-il déjà goûtés cette semaine ?",
+          i:"aliment coché en 1 tap + réaction (Aimé / Bof / À retenter)", o:"tableau coloré des 100 premiers aliments + suivi clair des allergènes majeurs introduits",
+          p:"Crée un suivi ludique de la diversification alimentaire (4–24 mois) inspiré des recommandations santé publiques françaises, 100 % local, avec idées d'associations simples purée/morceaux fondants et rappel des aliments à éviter avant 1 an (miel, lait cru...)." },
+        { n:7083, aff:83, u:"f", g:709, t:"Repères de Croissance & Carnet de Visites",
+          q:"Où en sont les mesures de poids/taille et les questions à poser à la prochaine visite ?",
+          i:"poids, taille, périmètre crânien datés + notes libres", o:"historique clair en local + liste des visites clés et questions préparées pour le médecin",
+          p:"Crée un compagnon du carnet de santé papier 100 % privé qui conserve les mesures de croissance, rappelle les jalons classiques de visites médicales obligatoires et permet de noter ses questions dès qu'elles surgissent." },
+        { n:7084, aff:84, u:"f", g:709, t:"Sac à Langer Zéro Oubli",
+          q:"Ai-je pris assez de couches, le change complet, le doudou et le carnet de santé avant de sortir ?",
+          i:"type de sortie en 1 tap (Balade 1h / Demi-journée / Journée complète / Chez le médecin)", o:"check-list courte adaptée à la durée et à l'âge du bébé",
+          p:"Crée un pense-bête intelligent de sac à langer adaptable à l'âge (nouveau-né vs marcheur) et à la météo, réinitialisable en 1 tap et enrichissable avec ses propres indispensables locaux." },
+        { n:7085, aff:85, u:"f", g:709, t:"Berceuse Sonore & Bruits Doux Bébé (Hors-Ligne)",
+          q:"Comment lancer un bruit rose ou une pluie très douce pour aider bébé à dormir sans pub ni onde ?",
+          i:"1 tap (Bruit rose, Pluie douce, Battement lent, Chut doux) + minuterie fade-out", o:"son apaisant synthétisé en Web Audio API avec rappel volume doux et distance de sécurité du berceau",
+          p:"Crée un générateur de sons calmes pour bébé 100 % navigateur (fonctionne même en mode avion !), avec extinction très progressive et rappel clair des bonnes pratiques auditives (volume bas, appareil à distance du lit)." },
+        { n:7086, aff:86, u:"f", g:709, t:"Idées d'Éveil Sensoriel & Motricité Libre (0–3 Ans)",
+          q:"À quoi jouer avec mon bébé de 6, 12 ou 24 mois avec les objets simples de la maison ?",
+          i:"tranche d'âge en 1 tap (0–6m, 6–12m, 12–18m, 18–24m, 2–3 ans)", o:"3 idées de jeux d'éveil simples, sûrs et sans jouets chers (panier aux trésors, transvasement, coucou-caché)",
+          p:"Crée un guide de jeux d'éveil inspiré de la motricité libre, 100 % hors-ligne (60+ idées validées par tranche d'âge) avec vigilance sécurité petits objets et zéro culpabilité parentale." },
+        { n:7087, aff:87, u:"f", g:709, t:"Fiche Transmission Nounou, Crèche & Baby-Sitter",
+          q:"Comment laisser toutes les infos essentielles en 1 page claire à la personne qui garde mon enfant ?",
+          i:"rythme repas/sieste, doudou, allergies, numéros parents & urgences", o:"belle fiche A4 claire prête à imprimer et poser sur la table de l'entrée",
+          p:"Crée un générateur de fiche de garde bébé/enfant 100 % local, sauvegardé pour mises à jour rapides au fil des mois, imprimable en grand format lisible immédiatement par une baby-sitter ou un proche." },
+        { n:7088, aff:88, u:"f", g:709, t:"Mes 30 Premiers Signes Bébé (Langue des Signes Bébé)",
+          q:"Quels signes simples (encore, eau, lait, dodo, merci, fini) utiliser avec bébé avant qu'il ne parle ?",
+          i:"besoin quotidien choisi en 1 tap", o:"description gestuelle limpide en 2 lignes + schéma simple + 3 signes faciles pour débuter cette semaine",
+          p:"Crée un mémento bienveillant de communication gestuelle associée à la parole (30 signes essentiels du quotidien inspirés de la LSF) pour réduire les frustrations entre 8 et 20 mois, 100 % autonome." },
+        { n:7089, aff:89, u:"f", g:709, t:"Valise Maternité & Retour à la Maison",
+          q:"Qu'est-ce qui sert vraiment à la maternité (pour maman, bébé et co-parent) sans emporter toute la maison ?",
+          i:"saison de naissance en 1 tap", o:"check-list réaliste séparée en 3 sacs (Salle de naissance, Séjour, Retour maison)",
+          p:"Crée une check-list maternité honnête et sans placements de produits : sépare l'indispensable de salle de naissance (brumisateur, chargeur long, tenue naissance) du reste du séjour, cochable à deux en local." },
+        { n:7090, aff:90, u:"f", g:709, t:"Micro-Souffle Jeune Parent (3 Minutes)",
+          q:"Je n'ai dormi que 4 heures et je sature : comment tenir calmement les 10 prochaines minutes ?",
+          i:"1 tap « Besoin de souffler 3 min »", o:"1 respiration d'urgence, 1 mot déculpabilisant et 1 rappel de sécurité (« Si ça déborde, pose bébé en sécurité dans son lit et respire 2 minutes dans la pièce d'à côté »)",
+          p:"Crée une bulle de soutien immédiat et humain pour jeunes parents épuisés : zéro injonction, mode nuit, respiration guidée 90s, et numéros d'écoute bienveillants (Allô Parents Bébé / PMI) accessibles en 1 tap si besoin." },
+
+        // ── Famille · groupe 10 ──
+        { n:7091, aff:91, u:"f", g:710, t:"Idées d'Activités Grands-Parents & Petits-Enfants",
+          q:"Que faire de chouette ensemble ce mercredi quand on a 72 ans et 7 ans ?",
+          i:"âge du petit-enfant + énergie/mobilité du jour (Calme à table / Balade / Cuisine / Jardin)", o:"1 activité complice où chacun apprend quelque chose à l'autre",
+          p:"Crée un compagnon intergénérationnel accessible WCAG AAA (très gros caractères) proposant des activités adaptées aux deux âges (jardinage doux, jeux de cartes, couture/bricolage, cuisine, tri de vieilles photos, balade nature)." },
+        { n:7092, aff:92, u:"f", g:710, t:"« Raconte-Moi Quand Tu Avais Mon Âge »",
+          q:"Quelles vraies questions poser à papi ou mamie pour découvrir sa jeunesse ?",
+          i:"1 tap « Tirer une carte souvenir » (École, Jeux, Musique, Voyages, Bêtises, Premiers métiers)", o:"1 grande carte question + bouton micro pour enregistrer et transcrire la réponse en local",
+          p:"Crée un jeu de cartes de transmission familiale grand format : plus de 100 questions tendres et drôles (ex. « Quelle était ta plus grosse bêtise d'enfant ? », « Quel était le prix d'un bonbon ? ») couplé à la dictée vocale pour conserver les récits en un livret imprimable." },
+        { n:7093, aff:93, u:"f", g:710, t:"Cahier de Recettes Familiales à Quatre Mains",
+          q:"Comment cuisiner ensemble le plat fétiche de la famille et le transmettre dans un vrai livret ?",
+          i:"recette dictée par le grand-parent + photo du plat fait ensemble + petite dédicace", o:"fiche recette patrimoine magnifiquement mise en page, ajoutée au livre de famille imprimable",
+          p:"Crée un créateur de recueil culinaire intergénérationnel 100 % local : collecte les recettes de famille à la voix (sans clavier pénible), ajoute les secrets de fabrication et génère un livre de recettes imprimable à offrir à tous les petits-enfants." },
+        { n:7094, aff:94, u:"f", g:710, t:"Mini-Gazette Papier pour Grands-Parents",
+          q:"Comment envoyer facilement 4 photos et les nouvelles des enfants sur papier à un grand-parent sans smartphone ?",
+          i:"4 photos du mois + 4 légendes courtes + titre du mois", o:"gazette recto-verso A4 ultra-lisible (gros caractères) prête à imprimer et poster dans une enveloppe",
+          p:"Crée un éditeur de journal familial mensuel gratuit et sans abonnement (alternative locale souveraine aux gazettes payantes) : mise en page magazine chaleureuse en 3 minutes, gros caractères adaptés aux seniors et export PDF/impression A4." },
+        { n:7095, aff:95, u:"f", g:710, t:"Règles Simples des Jeux de Cartes Classiques",
+          q:"Comment on joue déjà à la Bataille Corse, au 8 Américain, au Rami, au Président ou à la Belote ?",
+          i:"nombre de joueurs + jeu de 32 ou 52 cartes", o:"règles limpides en 5 points géants + ordre des cartes illustré + aide-mémoire des points",
+          p:"Crée un manuel familial de 25 jeux de cartes traditionnels (accessibles dès 5 ans jusqu'aux grands classiques adultes) lisible en grand format sur la table, 100 % hors-ligne." },
+        { n:7096, aff:96, u:"f", g:710, t:"Arbre Généalogique Illustré de Famille",
+          q:"Comment dessiner ensemble notre arbre familial sur 3 ou 4 générations pour que les enfants comprennent qui est qui ?",
+          i:"prénoms, années, liens (et photos miniatures optionnelles) saisis en local", o:"arbre généalogique visuel clair en SVG prêt à imprimer en A4/A3 pour la chambre ou le salon",
+          p:"Crée un constructeur d'arbre généalogique familial simple et poétique 100 % privé (`localStorage`, export JSON + impression propre) pensé pour être rempli ensemble entre grands-parents et petits-enfants." },
+        { n:7097, aff:97, u:"f", g:710, t:"Atelier « Explique-Moi le Numérique » (Inversé)",
+          q:"Comment un ado ou petit-enfant peut-il apprendre patiemment 1 astuce smartphone à son grand-parent ?",
+          i:"thème en 1 tap (Envoyer une photo, Appel vidéo, Agrandir texte, QR code, Éviter les SMS pièges)", o:"mini-fiche pédagogique de 5 minutes en 4 étapes que le petit-enfant laisse ensuite imprimée près du téléphone",
+          p:"Crée un kit d'atelier numérique intergénérationnel : structure l'explication avec bienveillance (sans aller trop vite !), génère un aide-mémoire papier gros caractères à la fin et renforce la complicité entre générations." },
+        { n:7098, aff:98, u:"f", g:710, t:"Carnet de Vacances « Chez Papi & Mamie »",
+          q:"Comment garder la trace de la semaine de vacances chez les grands-parents ?",
+          i:"1 photo et 2 phrases par jour (dictées ensemble le soir)", o:"joli résumé illustré de la semaine à rapporter aux parents et garder en souvenir",
+          p:"Crée un mini-carnet de bord de séjour chez les grands-parents 100 % local, avec rubriques joyeuses (« Le plat préféré », « La balade », « La blague du jour ») et impression facile le dernier jour." },
+        { n:7099, aff:99, u:"f", g:710, t:"Check-List Accueil des Petits-Enfants",
+          q:"Est-ce que tout est prêt et sécurisé avant l'arrivée des petits ce week-end ?",
+          i:"âge des petits-enfants accueillis en 1 tap", o:"liste rapide sécurité (médicaments/produits en hauteur, prises, escalier) + essentiels repas/dodo",
+          p:"Crée un mémo pratique d'accueil pour grands-parents ou oncles/tantes qui reçoivent des enfants occasionnellement : vérifications sécurité rapides en 3 minutes et rappel des infos à demander aux parents (allergies, doudou, horaires)." },
+        { n:7100, aff:100, u:"f", g:710, t:"Carnet des « Mots d'Enfants » & Perles de Famille",
+          q:"Où noter tout de suite la phrase géniale et drôle que vient de sortir mon enfant avant de l'oublier ?",
+          i:"la citation dictée en 5 secondes + prénom + âge exact calculé automatiquement", o:"recueil chronologique privé des perles familiales + édition en petit livre souvenir imprimable",
+          p:"Crée un collecteur ultra-rapide de perles d'enfants (`localStorage`, ouverture instantanée + bouton micro), calculant automatiquement l'âge exact à la date du jour et mettant en page un recueil souvenir à offrir pour leurs 18 ans." },
+
+        // ── Famille · groupe 11 ──
+        { n:7101, aff:101, u:"f", g:711, t:"La Météo du Cœur (Émotions Enfant)",
+          q:"Comment aider un enfant de 3 à 10 ans à dire ce qu'il ressent quand il n'a pas encore les mots ?",
+          i:"1 tap sur 6 visages/météos simples (Soleil, Nuage, Orage, Pluie, Vent, Arc-en-ciel)", o:"validation douce de son émotion + choix d'un petit besoin visuel (Câlin, Boire de l'eau, Calme, Parler, Bouger)",
+          p:"Crée un tableau des émotions pour enfants grand format WCAG AAA : sans texte complexe, aide l'enfant à pointer son ressenti et choisir un moyen apaisant d'en sortir, avec suivi optionnel discret pour le parent." },
+        { n:7102, aff:102, u:"f", g:711, t:"Retour au Calme Après une Colère (Enfant)",
+          q:"Quel outil visuel calme peut aider un enfant à redescendre doucement après une grosse crise ?",
+          i:"1 tap « Souffler sur la bougie / Le ballon »", o:"exercice de souffle ludique (souffler doucement sur une plume ou un moulin à vent visuel) pendant 60 secondes",
+          p:"Crée un compagnon de retour au calme pour enfants : utilise des images parlantes (« Sentir la fleur, souffler doucement la bougie ») avec un rythme visuel lent et doux (compatible Mode calme) qui invite le corps à s'apaiser." },
+        { n:7103, aff:103, u:"f", g:711, t:"Kit Transitions Sans Cris (Quitter le Parc, Bain, Dodo)",
+          q:"Comment arrêter que chaque fin de jeu, passage au bain ou départ du parc tourne à l'épreuve de force ?",
+          i:"transition choisie + délai préventif (3 ou 5 minutes)", o:"compte à rebours visuel doux pour l'enfant + 1 astuce ludique de transition (« On y va en sautant comme un kangourou »)",
+          p:"Crée un minuteur de transition familiale bienveillant qui prévient l'enfant visuellement avant l'arrêt d'une activité et propose une petite idée de jeu pour enchaîner sans rapport de force." },
+        { n:7104, aff:104, u:"f", g:711, t:"Brise-Glace Ados & Repas (Parler Sans Braquer)",
+          q:"Que demander à mon ado ou mon enfant le soir à la place du classique \"C'était bien l'école ?\"",
+          i:"âge (Enfant / Pré-ado / Ado) + 1 tap « Une vraie question »", o:"1 question ouverte, drôle ou décalée qui déclenche vraiment la discussion autour de la table",
+          p:"Crée un tirage de questions familiales (150+ questions locales classées par âge : « Quel a été le moment le plus drôle de ta journée ? », « Si tu pouvais inventer une matière à l'école ? ») pour remplacer les interrogatoires scolaires par de vrais échanges." },
+        { n:7105, aff:105, u:"f", g:711, t:"Contrat du Premier Téléphone & Écrans",
+          q:"Quelles règles claires poser ensemble avant de confier un premier smartphone à son enfant/ado ?",
+          i:"âge + points discutés ensemble (Pas la nuit dans la chambre, Pas à table, Respect en ligne, Temps, Droit à l'erreur)", o:"contrat familial équilibré et pédagogique prêt à imprimer, signer ensemble et revoir tous les 6 mois",
+          p:"Crée un constructeur de charte premier téléphone respectueuse (qui explique le *pourquoi* de chaque règle : sommeil, vie privée, respect) et rappelle aussi les engagements des parents, imprimable en A4." },
+        { n:7106, aff:106, u:"f", g:711, t:"Préparer une Grande Première Fois",
+          q:"Comment rassurer un enfant avant la rentrée, une nuit en colo, le dentiste ou le vélo sans roulettes ?",
+          i:"événement choisi en 1 tap + prénom", o:"mini-histoire de préparation en 4 étapes (« Ce qui va se passer exactement ») + petit diplôme de courage imprimable",
+          p:"Crée un préparateur d'étapes de vie enfantines basé sur la prévisibilité rassurante : dédramatise l'inconnu en racontant concrètement le déroulé, répond aux questions classiques et imprime un petit certificat de fierté après coup." },
+        { n:7107, aff:107, u:"f", g:711, t:"Conseil de Famille en 15 Minutes",
+          q:"Comment organiser un petit point familial calme le dimanche pour écouter la voix de chacun ?",
+          i:"1 tap « Ouvrir notre conseil (15 min) »", o:"déroulé en 4 temps (1 merci chacun, 1 truc qui coince, 1 solution testée cette semaine, 1 envie commune)",
+          p:"Crée un animateur de réunion de famille bienveillante avec bâton de parole visuel et chrono doux : structure 15 minutes constructives où les enfants participent aux solutions et archivent les décisions en local." },
+        { n:7108, aff:108, u:"f", g:711, t:"Médiateur Doux entre Frères et Sœurs",
+          q:"Comment aider deux enfants qui se disputent un jouet ou une place à trouver eux-mêmes une solution juste ?",
+          i:"1 tap « Lancer la médiation en 3 étapes »", o:"minuteur de partage équitable + tirage neutre + 3 étapes de résolution guidée (« Chacun dit ce qu'il veut / On propose 2 idées / On choisit »)",
+          p:"Crée un arbitre neutre et apaisant pour fratries : intègre un minuteur de tour de rôle équitable (ex. 10 min chacun avec son doux), un pile ou face impartial et une petite méthode visuelle pour apprendre à négocier." },
+        { n:7109, aff:109, u:"f", g:711, t:"Répondre aux Grandes Questions d'Enfants",
+          q:"Comment répondre simplement à \"Pourquoi le ciel est bleu ?\", \"Comment naissent les bébés ?\" ou \"Pourquoi on meurt ?\"",
+          i:"question dictée ou choisie + âge de l'enfant (4–6, 7–9, 10–12 ans)", o:"1 réponse juste, honnête, sans tabou inutile et parfaitement dosée pour son âge",
+          p:"Crée un allié des parents face aux questions existentielles ou scientifiques des enfants : donne une explication vraie (jamais de mensonge absurde), simple et apaisante calibrée sur l'âge exact. Mistral BYOK + 50 grandes questions locales." },
+        { n:7110, aff:110, u:"f", g:711, t:"Bouclier Numérique Jeunes (Vie Privée & Cyberharcèlement)",
+          q:"Que faire tout de suite si mon enfant ou ado subit des moqueries en ligne ou reçoit un message choquant ?",
+          i:"situation en 1 tap (Moqueries/Harcèlement, Image partagée, Inconnu insistant, Arnaque jeu vidéo)", o:"protocole clair immédiat (Capturer sans supprimer, Bloquer, Signaler, En parler) + numéro officiel 3018 en accès direct",
+          p:"Crée un guide d'urgence et de prévention numérique familiale 100 % hors-ligne : explique les bons réflexes concrets pour conserver les preuves, accompagner l'enfant sans le punir en lui retirant son lien social, et accéder directement au 3018 (numéro national gratuit contre le cyberharcèlement)." },
+
+        // ── Famille · groupe 12 ──
+        { n:7111, aff:111, u:"f", g:712, t:"Adaptateur de Textes pour Élèves DYS",
+          q:"Comment rendre une page de lecture ou d'exercice immédiatement plus lisible pour un enfant dyslexique ?",
+          i:"photo de la feuille de cours ou texte collé", o:"texte aéré (police sans empattement très claire, espacement lettres/lignes réglable, alternance syllabes ou lignes colorées, lecture vocale) + impression A4",
+          p:"Crée un adaptateur scolaire d'accessibilité DYS 100 % local (Mistral Vision pour l'OCR d'une feuille + copier-coller local) : propose coloration douce des syllabes/sons complexes, règle de lecture anti-saut de ligne, synthèse vocale lente et export imprimable prêt pour la classe." },
+        { n:7112, aff:112, u:"f", g:712, t:"Time Timer Visuel Géant (Repères Temps & TDAH)",
+          q:"Comment rendre le temps qui passe vraiment visible pour un enfant qui ne se représente pas encore \"10 minutes\" ?",
+          i:"durée réglée au doigt sur un grand disque (1 à 60 minutes)", o:"secteur coloré plein écran qui diminue silencieusement jusqu'à un carillon doux à la fin",
+          p:"Crée un véritable minuteur visuel par disque décroissant (inspiré Time Timer) ultra-contrasté WCAG AAA, sans chiffres angoissants obligatoires, silencieux, avec choix de couleur douce et option Mode calme." },
+        { n:7113, aff:113, u:"f", g:712, t:"Séquences Visuelles en Pictogrammes (Autonomie)",
+          q:"Comment découper un geste du quotidien (se laver les mains, s'habiller, aller chez le coiffeur) en étapes visuelles simples ?",
+          i:"choix d'une séquence ou assemblage libre de pictogrammes clairs", o:"bande visuelle étape par étape (cochable sur écran ou imprimable à plastifier)",
+          p:"Crée un éditeur de séquences visuelles inclusives (utile pour jeunes enfants, TDAH, troubles du spectre autistique ou troubles du langage) basé sur des pictogrammes SVG sobres et explicites, sauvegardables en local et imprimables." },
+        { n:7114, aff:114, u:"f", g:712, t:"Lecteur Vocal de Consignes & Cours (Mains Libres)",
+          q:"Comment écouter un long texte scolaire ou une consigne pendant qu'on suit avec le doigt ?",
+          i:"photo d'une page ou texte collé", o:"lecture audio lente réglable (0,7× à 1,2×) avec surlignage phrase par phrase en temps réel",
+          p:"Crée un lecteur d'aide scolaire 100 % navigateur qui met en surbrillance chaque phrase au fur et à mesure de sa lecture vocale (`speechSynthesis`), avec gros boutons Pause / Reculer d'une phrase / Relire lentement." },
+        { n:7115, aff:115, u:"f", g:712, t:"Compagnon de Prise de Notes & Copie Simplifiée",
+          q:"Comment aider un élève dyspraxique ou fatigant vite à l'écrit à produire un devoir propre et structuré ?",
+          i:"dictée vocale ou saisie clavier grand confort + trame de cahier (Date, Titre, Souligné, Paragraphes)", o:"page de cahier numérique propre et aérée prête à imprimer ou coller dans le classeur",
+          p:"Crée un cahier numérique scolaire épuré pensé pour la dyspraxie/dysgraphie : zéro barre d'outils complexe type Word, mise en forme scolaire automatique (date, titre souligné, couleurs de leçon, listes), dictée vocale fiable et impression directe." },
+        { n:7116, aff:116, u:"f", g:712, t:"Cartes de Pause Sensorielle (Bruit & Surcharge)",
+          q:"Quel petit repère discret utiliser quand l'enfant est saturé par le bruit, la lumière ou l'agitation ?",
+          i:"1 tap « Trop de bruit / Trop de monde »", o:"1 carte visuelle de besoin à montrer sans parler + 1 minute de calme visuel sobre",
+          p:"Crée un jeu de cartes de communication calme pour moments de surcharge sensorielle : permet à l'enfant de désigner en 1 tap ce qui l'aide (casque anti-bruit, 2 minutes au calme, boire, s'asseoir) sans avoir à formuler de longues phrases." },
+        { n:7117, aff:117, u:"f", g:712, t:"Jeux de Sons & Articulation (Soutien Maison)",
+          q:"Comment faire 5 minutes de petits jeux rigolos de sons (`ch`/`s`, `f`/`v`, rimes) à la maison entre deux séances d'orthophonie ?",
+          i:"son ou jeu choisi (Rimes, Syllabes, Virelangues doux, Cherche l'intrus sonore)", o:"5 mini-défis ludiques avec écoute audio et zéro notation négative",
+          p:"Crée un complément ludique à la maison (rappelant qu'il complète sans remplacer le suivi orthophonique) axé sur la conscience phonologique : compter les syllabes, trouver les rimes, répéter des phrases rigolotes et entendre les paires de sons proches." },
+        { n:7118, aff:118, u:"f", g:712, t:"Mémos Scolaires Grand Contraste à Imprimer",
+          q:"Où trouver une table de Pythagore, un alphabet, un tableau de conjugaison ou une droite graduée vraiment propres à imprimer ?",
+          i:"1 tap sur la fiche outil (Tables, Alphabet 3 écritures, Droite des nombres, Fractions, Conjugaison, Horloge)", o:"planche pédagogique haute lisibilité WCAG AAA sans fioritures ni pubs, prête à imprimer en A4/A5",
+          p:"Crée une bibliothèque d'outils scolaires imprimables 100 % vectoriels (SVG + `@media print`) : tables de multiplication colorées par lignes, règle/droite graduée, horloge d'apprentissage, tableau des sons et repères de conjugaison." },
+        { n:7119, aff:119, u:"f", g:712, t:"Apprendre à Lire l'Heure (Horloge Interactive)",
+          q:"Comment comprendre enfin la petite aiguille, la grande aiguille, \"et quart\", \"moins le quart\" et l'heure numérique ?",
+          i:"aiguilles déplacées au doigt (ou défi doux « Place 15h45 »)", o:"horloge analogique ultra-lisible synchronisée en temps réel avec l'heure numérique et la phrase écrite/parlée",
+          p:"Crée une horloge pédagogique tactile bicolore (heures et minutes bien différenciées avec repères 5 en 5 optionnels), mode découverte libre + mode petits défis progressifs, avec lecture vocale de l'heure affichée." },
+        { n:7120, aff:120, u:"f", g:712, t:"Traducteur & Simplificateur de Mots d'École",
+          q:"Comment aider un parent qui maîtrise mal le français à comprendre vite un mot du carnet de liaison ?",
+          i:"photo du mot de l'école ou du mail ENT + langue souhaitée (Français très simple, Anglais, Espagnol, Arabe, Portugais, Ukrainien, etc.)", o:"résumé ultra-clair (Quoi / Quand / Quoi apporter / Faut-il signer ?) traduit proprement + modèle de réponse courte en français",
+          p:"Crée un pont inclusif école-famille 100 % respectueux de la vie privée : scanne un mot du carnet de liaison (Mistral Vision ou texte collé), extrait immédiatement date, lieu, objet et signature attendue, le traduit clairement dans la langue de la famille et prépare une courte réponse polie en français à recopier dans le cahier." },
       ];
 
       GROUPES.forEach((g) => { g.u = g.u || "d"; g.aff = g.aff || g.id; });
@@ -3975,7 +4499,7 @@
       let actif = "d";
       const sautsEl = document.getElementById("sauts");
       const groupesEl = document.getElementById("groupes");
-      const UNIV = ["d", "q", "i", "b", "r", "s", "c"];
+      const UNIV = ["d", "q", "i", "b", "r", "s", "c", "f"];
 
       for (const g of GROUPES) {
         const section = document.createElement("section");
@@ -4033,7 +4557,7 @@
           a.setAttribute("aria-label", "Famille " + g.aff + " : " + g.titre);
           sautsEl.appendChild(a);
         }
-        if (majHash) history.replaceState(null, "", u === "q" ? "#quotidien" : u === "i" ? "#informatique" : u === "b" ? "#bien-etre" : u === "r" ? "#bricolage" : u === "s" ? "#sport" : u === "c" ? "#creation" : "#devinent");
+        if (majHash) history.replaceState(null, "", u === "q" ? "#quotidien" : u === "i" ? "#informatique" : u === "b" ? "#bien-etre" : u === "r" ? "#bricolage" : u === "s" ? "#sport" : u === "c" ? "#creation" : u === "f" ? "#famille" : "#devinent");
       }
       for (const k of UNIV) {
         const t = document.getElementById("onglet-" + k);
@@ -4086,7 +4610,7 @@
       (function () {
         const h = location.hash.replace("#", "");
         const m = /^g(\d+)$/.exec(h);
-        const u = h === "quotidien" ? "q" : h === "informatique" ? "i" : h === "bien-etre" ? "b" : h === "bricolage" ? "r" : h === "sport" ? "s" : h === "creation" ? "c" : m ? (GROUPES.find((g) => g.id === Number(m[1])) || { u: "d" }).u : "d";
+        const u = h === "quotidien" ? "q" : h === "informatique" ? "i" : h === "bien-etre" ? "b" : h === "bricolage" ? "r" : h === "sport" ? "s" : h === "creation" ? "c" : h === "famille" ? "f" : m ? (GROUPES.find((g) => g.id === Number(m[1])) || { u: "d" }).u : "d";
         ouvrirOnglet(u, false);
         if (m) { const el = document.getElementById(h); if (el) setTimeout(() => el.scrollIntoView(), 50); }
       })();
@@ -4121,6 +4645,10 @@
             ? "SÉCURITÉ CHANTIER (idées de la catégorie Bricolage) : l'application affiche clairement les réflexes vitaux du métier concerné :\n" +
               "couper le disjoncteur général et vérifier l'absence de tension en électricité, fermer la vanne d'arrêt en plomberie, porter les EPI,\n" +
               "ne jamais toucher au gaz, à l'amiante ou aux murs porteurs sans professionnel qualifié.\n\n"
+            : "") +
+          (choisies.some((c) => c.u === "f")
+            ? "ÉTHIQUE ENFANT & ÉCOLE (idées de la catégorie Famille) : zéro publicité, zéro pistage de mineurs, aucune mécanique addictive manipulatrice,\n" +
+              "données 100 % en localStorage, et pédagogie active : guider vers la compréhension plutôt que donner la réponse brute d'un devoir.\n\n"
             : "");
         const contraintes =
           "CONTRAINTES ALPHABETTE\n" +
