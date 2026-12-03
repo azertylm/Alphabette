@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-03T10:16:33.614Z",
-  "empreinte_page_sha256": "17b98cc61490d5f42fdf663692fca33954ee8a2a9daf7b6f98b8583410060450",
+  "audite_le": "2026-12-03T11:05:52.496Z",
+  "empreinte_page_sha256": "399d2a0ea98333f469ee80e707aabfda7041bffb502a0f8aebb24f14a622d513",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,27 +63,18 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 1234,
-      "bloquees": 1234,
+      "requetes": 234,
+      "bloquees": 234,
       "types": [
         "image",
         "fetch"
       ]
     },
     {
-      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
-      "classe": "tierce",
-      "requetes": 4,
-      "bloquees": 4,
-      "types": [
-        "image"
-      ]
-    },
-    {
       "hote": "i.f1g.fr",
       "classe": "tierce",
-      "requetes": 3,
-      "bloquees": 3,
+      "requetes": 7,
+      "bloquees": 7,
       "types": [
         "image"
       ]
@@ -116,7 +107,7 @@
       ]
     },
     {
-      "hote": "www.franceinfo.fr",
+      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
       "classe": "tierce",
       "requetes": 1,
       "bloquees": 1,
@@ -125,7 +116,7 @@
       ]
     },
     {
-      "hote": "media.lesechos.com",
+      "hote": "www.franceinfo.fr",
       "classe": "tierce",
       "requetes": 1,
       "bloquees": 1,
@@ -141,15 +132,14 @@
     "envois_autorises": [],
     "tiers_contactes": [
       "images.unsplash.com",
-      "io-fsly-bfmtv.cdn.nextradiotv.com",
       "i.f1g.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
       "www.google.com",
-      "www.franceinfo.fr",
-      "media.lesechos.com"
+      "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "www.franceinfo.fr"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "cbf52c226bebf338b785a895823666d8d123b137773e9df8d32661fbf24efd2d"
+  "empreinte_certificat_sha256": "5ebe3b05d27a506bb23b84ed62f9b0dfe1d1de0ee3e6cba99edb02d8d568c34c"
 }
