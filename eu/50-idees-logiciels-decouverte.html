@@ -4,8 +4,8 @@
     <script src="/labo/capteur.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>480 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
-    <meta name="description" content="480 idées d'applications utiles : 120 qui devinent, 120 pour le quotidien, 120 informatique, 120 bien-être au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
+    <title>600 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
+    <meta name="description" content="600 idées d'applications utiles : 120 qui devinent, 120 pour le quotidien, 120 informatique, 120 bien-être, 120 bricolage au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
     <link rel="canonical" href="https://alphabette.fr/50-idees-logiciels-decouverte.html" />
     <style>
       :root {
@@ -56,7 +56,9 @@
       h1 em { color: var(--sang); font-style: normal; }
       [hidden] { display: none !important; }
       .sous-u { margin: -.4rem 0 1rem; font-weight: 800; color: var(--sang); font-size: 1.05rem; }
-      .onglets { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; margin: 0 0 1.4rem; }
+      .onglets { display: grid; grid-template-columns: repeat(6, 1fr); gap: .6rem; margin: 0 0 1.4rem; }
+      .onglets .onglet { grid-column: span 2; }
+      .onglets .onglet:nth-child(n+4) { grid-column: span 3; }
       .onglet {
         font: inherit; text-align: left; cursor: pointer; min-height: 64px; padding: .7rem .9rem;
         display: flex; flex-direction: column; gap: .2rem; border-radius: 14px;
@@ -70,6 +72,7 @@
       .onglet-meta b { font-weight: 800; }
       @media (max-width: 700px) {
         .onglets { grid-template-columns: 1fr; gap: .4rem; }
+        .onglets .onglet, .onglets .onglet:nth-child(n+4) { grid-column: auto; }
         .onglet { min-height: 56px; padding: .45rem .8rem; flex-direction: row; align-items: center; justify-content: space-between; gap: .6rem; }
         .onglet-nom { font-size: .9rem; }
         .onglet-meta { font-size: .72rem; text-align: right; flex-shrink: 0; }
@@ -193,14 +196,14 @@
     </style>
   </head>
   <body>
-    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="480 idées" data-accent="#7a2e22"></script>
+    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="600 idées" data-accent="#7a2e22"></script>
     <div class="page">
       <div class="marque"><span>◉</span> ALPHABETTE · atelier d'idées</div>
-      <h1>480 idées d'applications <em>utiles</em></h1>
-      <p class="sous-u">120 qui devinent · 120 quotidien · 120 informatique · 120 bien-être</p>
+      <h1>600 idées d'applications <em>utiles</em></h1>
+      <p class="sous-u">120 qui devinent · 120 quotidien · 120 informatique · 120 bien-être · 120 bricolage</p>
       <p class="sous">
         Chaque carte est une question : cliquez sur celles qui vous parlent. Vous pouvez changer d'onglet sans perdre
-        votre sélection, et mélanger les quatre univers. Le prompt de projet se construit tout seul, en bas.
+        votre sélection, et mélanger les cinq univers. Le prompt de projet se construit tout seul, en bas.
       </p>
 
       <div class="onglets" role="tablist" aria-label="Choisir l'univers d'idées">
@@ -220,6 +223,10 @@
           <span class="onglet-nom">Bien-être, sérénité &amp; équilibre</span>
           <span class="onglet-meta">120 idées · 12 familles <b id="cpt-b"></b></span>
         </button>
+        <button type="button" class="onglet" role="tab" id="onglet-r" aria-controls="panneau" aria-selected="false" tabindex="-1">
+          <span class="onglet-nom">Bricolage, travaux &amp; réparation</span>
+          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-r"></b></span>
+        </button>
       </div>
 
       <div id="panneau" role="tabpanel" aria-labelledby="onglet-d">
@@ -238,6 +245,11 @@
         <div><strong>Privé par défaut</strong> Tout reste sur l'appareil, sans compte, sans pub, sans traceur.</div>
         <div><strong>Un appui, pas un soignant</strong> Ces outils ne remplacent pas un suivi médical ou psychologique.</div>
       </div>
+      <div class="principe" id="intro-r" hidden>
+        <div><strong>Mesurer avant de couper</strong> Calculs, plans et quantités justes, sans erreur d'achat.</div>
+        <div><strong>La sécurité d'abord</strong> Courant coupé, eau fermée, protections : toujours rappelés.</div>
+        <div><strong>Sans pub, sans compte</strong> Tout reste sur l'appareil, utilisable les mains sales.</div>
+      </div>
       <div class="principe" id="intro-q" hidden>
         <div><strong>Utile tout de suite</strong> Un geste du quotidien, une réponse claire et pratique.</div>
         <div><strong>Chez vous, sans compte</strong> Les données restent sur l'appareil, sans cloud imposé.</div>
@@ -250,7 +262,7 @@
       </div>
 
       <p class="rien">
-        <span id="resume">480 idées, 4 univers, 48 familles.</span> Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
+        <span id="resume">600 idées, 5 univers, 60 familles.</span> Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
         Aperçu de la base commune : <a href="http://localhost:3000/base">localhost:3000/base</a>
       </p>
     </div>
@@ -370,6 +382,18 @@
         { id: 310, aff: 10, u: "b", titre: "Confiance, estime de soi & journal intime", desc: "Nourrir un dialogue intérieur plus juste, célébrer les vrais progrès et mieux se connaître." },
         { id: 311, aff: 11, u: "b", titre: "Relations saines, limites & écoute de soi", desc: "Dire non avec respect, désamorcer les tensions et nourrir des liens authentiques." },
         { id: 312, aff: 12, u: "b", titre: "Rituels doux, créativité apaisante & joie quotidienne", desc: "Se ressourcer par le jeu calme, la création libre, la musique et les plaisirs simples." },
+        { id: 401, aff: 1, u: "r", titre: "Mesures, calculs & plans express", desc: "Calculer vite, juste et sans erreur avant de couper une planche ou d'acheter ses matériaux." },
+        { id: 402, aff: 2, u: "r", titre: "Fixations, murs, perçage & accrochage", desc: "Percer proprement, choisir la bonne cheville et tout faire tenir solidement du premier coup." },
+        { id: 403, aff: 3, u: "r", titre: "Peinture, papiers peints & finitions", desc: "Réussir des murs nets, des joints impeccables et acheter la juste quantité de pots." },
+        { id: 404, aff: 4, u: "r", titre: "Menuiserie, bois & meubles", desc: "Réparer, régler, rénover ou fabriquer des meubles solides avec des outils simples." },
+        { id: 405, aff: 5, u: "r", titre: "Plomberie, eau & sanitaires", desc: "Stopper les fuites, déboucher sans produits corrosifs et entretenir ses installations d'eau." },
+        { id: 406, aff: 6, u: "r", titre: "Électricité domestique & éclairage (Sécurité d'abord)", desc: "Comprendre son tableau, bien éclairer chaque pièce et sécuriser les petits gestes sans jamais prendre de risque." },
+        { id: 407, aff: 7, u: "r", titre: "Sols, carrelage, parquet & maçonnerie légère", desc: "Doser le mortier sans approximation, poser droit et réparer sols et murs proprement." },
+        { id: 408, aff: 8, u: "r", titre: "Isolation, fenêtres, portes & économies d'énergie", desc: "Chasser les courants d'air, régler ses menuiseries et améliorer le confort été comme hiver." },
+        { id: 409, aff: 9, u: "r", titre: "Extérieur, terrasse, clôture & abri", desc: "Aménager son jardin, sa terrasse et ses extérieurs durablement et dans les règles." },
+        { id: 410, aff: 10, u: "r", titre: "Réparation d'objets, couture, vélo & anti-obsolescence", desc: "Réparer soi-même ce qui peut durer encore dix ans au lieu de racheter neuf." },
+        { id: 411, aff: 11, u: "r", titre: "Outillage, atelier & sécurité (EPI)", desc: "S'équiper malin sans dépenser inutilement, entretenir ses outils et travailler en sécurité." },
+        { id: 412, aff: 12, u: "r", titre: "Gestion de chantier, devis & rénovation", desc: "Planifier ses travaux dans le bon ordre, tenir son budget et dialoguer sereinement avec les artisans." },
       ];
 
       const IDEES = [
@@ -2388,6 +2412,510 @@
           q:"Comment entrer dans le mois prochain plus léger, dedans et dehors ?",
           i:"1 tap « Clôturer le mois (15 min) »", o:"check-list douce en 5 gestes (1 coin rangé, 1 merci envoyé, 1 dépense vérifiée, 1 fierté notée, 1 envie choisie)",
           p:"Crée un rituel mensuel de renouveau en 5 étapes apaisantes qui relie ordre matériel, lien humain et clarté intérieure, avec archive locale de son intention pour chaque mois de l'année." },
+
+        // ── Bricolage · groupe 1 ──
+        { n:4001, aff:1, u:"r", g:401, t:"Calculateur de Surfaces & Volumes de Pièce",
+          q:"Combien de m² font mes murs et plafonds une fois les fenêtres et portes déduites ?",
+          i:"longueur, largeur, hauteur + ouvertures en quelques taps", o:"surface sol, surface murs nette, périmètre plinthes et volume en m³ prêts à imprimer",
+          p:"Crée un calculateur géométrique de pièce 100 % local avec schéma SVG coté en direct : calcule surface au sol, surface murale nette (portes/fenêtres déduites), longueur de plinthes et volume d'air (utile pour dimensionner chauffage/VMC), avec sauvegarde par pièce en `localStorage`." },
+        { n:4002, aff:2, u:"r", g:401, t:"Optimiseur de Découpe de Planches (1D)",
+          q:"Combien de tasseaux ou plinthes acheter pour avoir le moins de chutes possible ?",
+          i:"longueur standard du magasin (ex. 2,40 m) + liste des longueurs à couper", o:"schéma visuel de coupe barre par barre + nombre exact de barres + taux de chute",
+          p:"Crée un optimiseur de découpe linéaire 100 % local (algorithme bin-packing prenant en compte l'épaisseur du trait de scie en mm) affichant un schéma SVG clair à emporter à l'établi ou imprimer." },
+        { n:4003, aff:3, u:"r", g:401, t:"Optimiseur de Découpe de Panneaux (2D)",
+          q:"Comment placer mes 8 planches d'étagère sur un grand panneau de bois 250×122 cm ?",
+          i:"dimensions du panneau brut + pièces souhaitées (+ sens du fil optionnel)", o:"plan de coupe 2D coté + liste de débit prête pour la découpe en magasin",
+          p:"Crée un calepineur de panneaux bois (MDF, contreplaqué, mélaminé) 100 % navigateur qui dessine le plan de coupe optimal sur SVG, calcule la surface utile et génère une fiche « Découpe magasin » lisible sur mobile." },
+        { n:4004, aff:4, u:"r", g:401, t:"Calculateur d'Escalier Confortable (Blondel)",
+          q:"Combien de marches, quelle hauteur et quel giron pour un escalier vraiment agréable ?",
+          i:"hauteur sol à sol + reculement disponible", o:"nombre de marches optimal, hauteur, giron, vérification loi de Blondel + profil SVG coté",
+          p:"Crée un calculateur d'escalier droit ou quart-tournant respectant la formule de Blondel ($60 \\le 2h + g \\le 64$ cm), avec dessin de coupe SVG à l'échelle, alerte échappée de tête (< 2 m) et export fiche atelier imprimable." },
+        { n:4005, aff:5, u:"r", g:401, t:"Calculateur de Pente, Rampes & Écoulements",
+          q:"Quelle hauteur rattraper sur 4 mètres pour avoir une pente de 2 % sur ma terrasse ou mon tuyau ?",
+          i:"longueur + pente souhaitée (en %, degrés ou cm/m)", o:"dénivelé exact en cm + repères pour tuyaux PVC, terrasse, toiture ou rampe PMR",
+          p:"Crée un convertisseur et calculateur de pentes 100 % local (%, degrés, cm/m) avec préréglages chantier réels (évacuation eau 1–3 %, terrasse 1,5 %, rampe PMR ≤ 5 %, toiture) et dessin triangulaire coté." },
+        { n:4006, aff:6, u:"r", g:401, t:"Règle des 3-4-5 & Équerrage Parfait",
+          q:"Comment vérifier que ma terrasse, ma cloison ou mon cadre est parfaitement d'équerre ?",
+          i:"longueur et largeur du rectangle à tracer", o:"longueur exacte de la diagonale au millimètre près + guide pas à pas au mètre ruban",
+          p:"Crée un outil d'équerrage par Pythagore instantané : calcule la diagonale exacte de n'importe quel rectangle (terrasse, pergola, meuble, mur) et affiche un schéma simple montrant où tendre le cordeau." },
+        { n:4007, aff:7, u:"r", g:401, t:"Convertisseur Bricolage & Fractions (Pouces / mm)",
+          q:"Ça fait combien en millimètres un filetage 3/8\", un tuyau 12/17 ou une planche en pouces ?",
+          i:"valeur en pouces, fractions, mm, cm, m², litres, bars ou lumens", o:"conversion instantanée + table des raccords plomberie courants (12/17, 15/21, 20/27)",
+          p:"Crée un convertisseur taillé pour l'atelier (mm ↔ pouces fractionnaires, raccords gaz/plomberie pouces ↔ mm, surfaces, volumes, couple N·m, pression bar/PSI) avec gros chiffres lisibles d'une main." },
+        { n:4008, aff:8, u:"r", g:401, t:"Calculateur d'Espacement Régulier (Barreaux & Étagères)",
+          q:"À quelle distance exacte fixer mes 5 patères, 4 étagères ou barreaux de garde-corps ?",
+          i:"largeur totale + nombre d'éléments + épaisseur d'un élément", o:"cote exacte au millimètre de chaque point de perçage cumulé depuis le bord gauche",
+          p:"Crée un répartiteur de cotes sans calcul mental : donne directement les repères cumulés à reporter au crayon sur le mètre ruban (évite les erreurs d'addition) avec aperçu visuel SVG et rappel norme garde-corps (< 11 cm)." },
+        { n:4009, aff:9, u:"r", g:401, t:"Calculateur d'Angles de Coupe d'Onglet",
+          q:"Sur quel angle régler ma boîte à onglets pour un mur qui ne fait pas 90° ?",
+          i:"angle réel mesuré du mur (ou polygone : hexagone, octogone) + moulure inclinée", o:"angle de réglage scie exact + sens de pose de la plinthe/moulure dessiné",
+          p:"Crée un guide de coupes d'onglet et coupes biaises 100 % local avec schéma visuel du placement de la baguette dans la scie (angle rentrant vs angle sortant) pour éviter les coupes à l'envers." },
+        { n:4010, aff:10, u:"r", g:401, t:"Carnet de Cotes de la Maison",
+          q:"Quelles étaient les dimensions exactes de la fenêtre du salon ou de la niche du frigo ?",
+          i:"mesures saisies par pièce (+ photo annotée optionnelle)", o:"carnet de cotes hors-ligne à sortir directement dans les allées du magasin",
+          p:"Crée un répertoire privé des mesures de son logement (`localStorage` + export JSON/imprimable) : enregistre largeur/hauteur/profondeur des niches, fenêtres, portes, tringles et meubles, avec filtre instantané par pièce." },
+
+        // ── Bricolage · groupe 2 ──
+        { n:4011, aff:11, u:"r", g:402, t:"Sélecteur Exact de Chevilles & Vis",
+          q:"Quelle cheville, quel diamètre de foret et quelle longueur de vis pour ce mur et ce poids ?",
+          i:"nature du mur (Placo, Brique creuse, Béton, Parpaing, Bois) + poids + type d'effort (cisaillement/arrachement)", o:"LA cheville exacte (Molly, nylon expansion, scellement chimique), diamètre foret et vis",
+          p:"Crée un guide expert de fixations 100 % local : croise matériau du mur, poids de l'objet et bras de levier pour recommander le couple cheville/foret/vis sûr, avec alerte charge lourde sur cloison creuse et schéma de pose." },
+        { n:4012, aff:12, u:"r", g:402, t:"Reconnaître son Type de Mur Avant de Percer",
+          q:"Est-ce que mon mur est en placo, en brique creuse, en carreau de plâtre ou en béton ?",
+          i:"3 tests simples guidés (son au toucher, épaisseur, poussière de perçage ou photo)", o:"identification fiable du support + risques à vérifier avant de percer (gaines, tuyaux)",
+          p:"Crée un arbre de diagnostic mural interactif (son creux/plein, couleur de poussière : blanche, rouge, grise, âge du bâtiment) couplé à Mistral Vision en option, rappelant les zones interdites de perçage (verticale/horizontale des prises et robinets)." },
+        { n:4013, aff:13, u:"r", g:402, t:"Compositeur de Mur de Cadres Harmonieux",
+          q:"Comment disposer mes 6 cadres au mur sans faire 20 trous inutiles ?",
+          i:"dimensions des cadres + largeur du mur (au-dessus d'un canapé ou couloir)", o:"3 agencements équilibrés dessinés + coordonnées exactes de chaque clou/vis",
+          p:"Crée un planificateur visuel de mur de cadres : permet de déplacer ou centrer automatiquement ses cadres (hauteur des yeux ~1,50 m), calcule la position exacte de chaque point d'accroche depuis le sol et le bord gauche, et imprime la feuille de repérage." },
+        { n:4014, aff:14, u:"r", g:402, t:"Fixer une TV Murale à la Bonne Hauteur",
+          q:"À quelle hauteur exacte percer mon support TV pour ne pas avoir mal au cou ?",
+          i:"diagonale TV, distance canapé, hauteur des yeux assis et type de mur", o:"hauteur exacte des trous de fixation + vérifications charge et passage de câbles",
+          p:"Crée un calculateur de pose TV murale : calcule la hauteur idéale du centre de l'écran selon la position d'assise, déduit la hauteur réelle des vis du support VESA et vérifie les exigences de fixation selon le mur (placo sur montants vs mur plein)." },
+        { n:4015, aff:15, u:"r", g:402, t:"Guide des Forets & Vitesses de Perçage",
+          q:"Quel foret choisir et est-ce que j'active la percussion ou surtout pas ?",
+          i:"matériau à percer en 1 tap (Béton, Brique creuse, Carrelage, Bois, Métal, Verre)", o:"type de foret exact, percussion OUI/NON géant, vitesse et astuce anti-éclat",
+          p:"Crée un antisèche visuel de perçage pour éviter les erreurs coûteuses (ex. JAMAIS de percussion sur brique creuse ou carrelage !), illustrant la pointe de chaque foret en SVG et les gestes clés (avant-trou, scotch sur faïence, lubrification métal)." },
+        { n:4016, aff:16, u:"r", g:402, t:"Poser une Tringle à Rideaux Droite & Solide",
+          q:"À quelle hauteur et à quelle largeur de la fenêtre placer les supports de tringle ?",
+          i:"largeur/hauteur fenêtre + distance plafond + présence d'un caisson de volet", o:"cotes exactes de perçage gauche/droite + longueur de tringle et nombre de supports",
+          p:"Crée un guide coté de pose de tringles à rideaux : calcule le débord optimal pour dégager l'ouverture des battants, la hauteur esthétique, la nécessité d'un 3e support central au-delà de 2 m et l'astuce pose sans percer si location." },
+        { n:4017, aff:17, u:"r", g:402, t:"Reboucher un Trou ou une Fissure Invisiblement",
+          q:"Quel enduit choisir entre rebouchage, lissage ou bande armée pour ce trou dans le mur ?",
+          i:"photo du trou/fissure (ou taille en 1 tap : petit clou, cheville Molly arrachée, fissure)", o:"produit exact + protocole en 4 étapes (dépoussiérer, garnir, sécher, poncer grain fin)",
+          p:"Crée un dépanneur de réparation murale : distingue trou de vis, arrachement de cheville placo (astuce cale en bois), micro-fissure et fissure active, avec temps de séchage réel et grain de papier de verre adapté. Mistral Vision + guide local." },
+        { n:4018, aff:18, u:"r", g:402, t:"Installer une Étagère Lourde Sans Fléchir",
+          q:"Mes livres vont-ils faire plier cette planche ou arracher les équerres ?",
+          i:"longueur, épaisseur, matériau de planche (pin, chêne, mélaminé) + charge estimée", o:"risque de flèche (Sûr / Attention / Ajouter un support central) + entraxe idéal des équerres",
+          p:"Crée un calculateur simplifié de portée d'étagères basé sur des abaques de flexion bois/mélaminé : évite les étagères « banane » chargées de livres ou de vaisselle et indique l'espacement maximal entre deux consoles." },
+        { n:4019, aff:19, u:"r", g:402, t:"Identifier une Vis, un Écrou ou une Empreinte",
+          q:"C'est du Torx, du Pozidriv ou du Phillips, et quel diamètre de clé faut-il ?",
+          i:"photo de la tête de vis ou sélection dans la galerie SVG d'empreintes", o:"nom exact de l'empreinte (PH, PZ, Torx, Allen/BTR), taille probable et embout correspondant",
+          p:"Crée un guide visuel de visserie et d'embouts (distingue clairement PH vs PZ pour ne plus foirer les têtes de vis !), correspondance diamètre vis ↔ clé plate (M4→7mm, M6→10mm, M8→13mm, M10→17mm) + reconnaissance photo Mistral Vision." },
+        { n:4020, aff:20, u:"r", g:402, t:"Retirer une Vis Foirée ou une Cheville Coincée",
+          q:"La tête de vis tourne dans le vide : comment la sortir sans massacrer mon meuble ou mur ?",
+          i:"type de blocage en 1 tap (Tête abîmée, Vis rouillée, Cheville Molly bloquée, Vis cassée)", o:"4 méthodes graduées du plus simple (élastique, pince) au plus efficace (extracteur, encoche)",
+          p:"Crée un kit de secours vissage 100 % local avec schémas clairs des astuces qui marchent vraiment (retirer une Molly sans arracher le placo, astuce élastique large, dégrippant, fente à la lame de scie)." },
+
+        // ── Bricolage · groupe 3 ──
+        { n:4021, aff:21, u:"r", g:403, t:"Calculateur de Peinture & Sous-Couche",
+          q:"Combien de litres de sous-couche et de peinture acheter pour 2 couches sans manquer à la fin ?",
+          i:"surface murale, rendement inscrit sur le pot (m²/L), nombre de couches, support (neuf/déjà peint)", o:"nombre exact de pots (0,5 L / 2,5 L / 10 L) optimisé au meilleur prix",
+          p:"Crée un calculateur de peinture précis qui tient compte de la porosité du support (placo brut vs mur déjà peint), du nombre de couches et propose la meilleure combinaison de conditionnements standard pour limiter le gaspillage." },
+        { n:4022, aff:22, u:"r", g:403, t:"Choisir la Bonne Peinture & le Bon Rouleau",
+          q:"Mat, velours ou satin ? Acrylique ou glycéro ? Poils courts ou moyens ?",
+          i:"pièce (Chambre, Salon, Cuisine, Salle de bain, Boiserie, Radiateur) + état du mur", o:"fini exact, type de peinture, rouleau adapté (mm de poils) et temps de séchage",
+          p:"Crée un conseiller peinture sans jargon marketing : associe chaque pièce et support à la finition la plus durable/lessivable (mat plafond, velours séjour, satin pièces d'eau) et au manchon exact (laqueur, microfibre 10–12 mm, façade)." },
+        { n:4023, aff:23, u:"r", g:403, t:"Calculateur de Rouleaux de Papier Peint (Avec Raccord)",
+          q:"Combien de rouleaux commander en tenant compte du raccord sauté de 64 cm ?",
+          i:"largeur/hauteur des murs, dimensions du rouleau (standard 10,05×0,53 m) et type de raccord", o:"nombre de lés, nombre exact de rouleaux à acheter et schéma de coupe",
+          p:"Crée un calculateur de papier peint fiable prenant en compte raccord libre, raccord droit et raccord sauté (la source n°1 d'erreurs), avec rappel de vérifier le même numéro de bain sur tous les rouleaux." },
+        { n:4024, aff:24, u:"r", g:403, t:"Ordre Parfait pour Peindre une Pièce Sans Traces",
+          q:"Par où commencer entre le plafond, les angles, les murs et les plinthes ?",
+          i:"éléments à peindre cochés en 1 tap", o:"feuille de route chronologique étape par étape + gestes anti-traces de reprise",
+          p:"Crée un conducteur de chantier peinture : guide la préparation (lessivage, protection, ruban de masquage), l'ordre exact (plafond → rechampi → murs en passes croisées → boiseries), et indique quand retirer le scotch de masquage (peinture encore fraîche !)." },
+        { n:4025, aff:25, u:"r", g:403, t:"Réussir un Joint Silicone Parfait (Douche & Évier)",
+          q:"Comment refaire un joint silicone noirci pour qu'il soit bien lisse et étanche ?",
+          i:"emplacement (Douche, Baignoire, Évier, Plan de travail)", o:"protocole en 5 étapes (gratter l'ancien, dégraisser, remplir la baignoire avant, lisser au savon)",
+          p:"Crée un tuto pas à pas illustré pour refaire un joint sanitaire durable (choix silicone neutre vs acétique anti-moisissure, coupe de la canule en biseau, astuce doigt/lisseur + eau savonneuse, temps de séchage avant douche)." },
+        { n:4026, aff:26, u:"r", g:403, t:"Rattraper un Défaut de Peinture",
+          q:"J'ai des coulures, des traces de rouleau ou la peinture cloque : comment corriger sans tout refaire ?",
+          i:"photo du défaut ou sélection en 1 tap (Coulure, Cloques, Reprises, Tache qui remonte)", o:"diagnostic de la cause + geste de rattrapage exact",
+          p:"Crée un SOS finitions peinture : explique pourquoi le défaut apparaît (tache nicotine/humidité sans bloqueur, couche trop épaisse, mur mal lessivé) et donne le protocole précis de reprise propre. Mistral Vision + guide local." },
+        { n:4027, aff:27, u:"r", g:403, t:"Accords de Couleurs & Lumière de la Pièce",
+          q:"Quelle teinte choisir pour un mur d'accent selon l'orientation Nord ou Sud de la pièce ?",
+          i:"orientation + photo de la pièce (ou couleurs du sol/meubles)", o:"règle 60-30-10 appliquée à la pièce + palette harmonieuse testée en aperçu",
+          p:"Crée un harmoniseur chromatique pour travaux intérieurs : applique la règle 60-30-10 selon la lumière naturelle (réchauffer une pièce au Nord, équilibrer un plein Sud) avec aperçu visuel immédiat. Mistral Vision + palettes locales." },
+        { n:4028, aff:28, u:"r", g:403, t:"Guide des Abrasifs & Grains de Ponçage",
+          q:"Je prends du grain 40, 80, 120 ou 240 pour poncer cet enduit, ce bois ou cette peinture ?",
+          i:"support + objectif (Décaper, Lisser enduit, Égrener entre deux couches, Finition bois)", o:"progression exacte des grains (ex. 80 → 120 → 180) + type de cale ou ponceuse",
+          p:"Crée un sélecteur de papier de verre clair et visuel qui évite de rayer irrémédiablement un placo ou un bois verni, avec échelle des grains du plus gros au plus fin et conseils dépoussiérage." },
+        { n:4029, aff:29, u:"r", g:403, t:"Protéger & Finir le Bois (Huile, Cire, Vernis, Lasure)",
+          q:"Vaut-il mieux huiler, vernir, cirer ou lasurer ce plan de travail, ce parquet ou ce volet ?",
+          i:"usage (Plan de travail cuisine, Table, Parquet, Meuble ancien, Extérieur)", o:"LA finition idéale + avantages/entretien + préparation avant pose",
+          p:"Crée un comparateur décisionnel des finitions bois : tranche clairement selon l'usage (contact alimentaire, humidité, UV extérieurs, facilité de retouche locale) et donne le mode d'application exact." },
+        { n:4030, aff:30, u:"r", g:403, t:"Nettoyer & Conserver ses Pinceaux et Rouleaux",
+          q:"Comment garder mon rouleau utilisable demain sans tout laver ce soir ?",
+          i:"type de peinture (Eau/Acrylique vs Solvant/Glycéro) + pause (24h vs Fin de chantier)", o:"astuce conservation hermétique ou protocole de lavage économe en eau",
+          p:"Crée un mémo d'entretien malin du matériel de peinture : astuce emballage hermétique entre deux couches, essorage avant rinçage pour ne pas polluer les canalisations, et rangement qui préserve les poils." },
+
+        // ── Bricolage · groupe 4 ──
+        { n:4031, aff:31, u:"r", g:404, t:"Régler une Porte de Placard qui Penche ou Frotte",
+          q:"Sur laquelle des 3 vis de la charnière invisible tourner pour redresser cette porte ?",
+          i:"1 tap sur le défaut visuel (Trop basse, Penche, Frotte au milieu, Trop écartée)", o:"schéma animé/clair pointant LA vis exacte à tourner et dans quel sens",
+          p:"Crée un guide visuel interactif des charnières invisibles (type cuisine/IKEA) : on clique sur la façon dont la porte est de travers et un schéma SVG indique exactement quelle vis (hauteur, profondeur, latéral) serrer ou desserrer." },
+        { n:4032, aff:32, u:"r", g:404, t:"Guide de Montage de Meuble en Kit Sans Nerfs",
+          q:"Comment réussir le montage d'une grande armoire sans inverser un panneau au bout d'une heure ?",
+          i:"1 photo de la page de notice qui bloque (ou check-list avant départ)", o:"explication limpide de l'étape + check-list anti-erreurs (tri visserie, sens panneau fond)",
+          p:"Crée un copilote de montage de meubles en kit : check-list de départ (trier par taille, vérifier le sens des chants bruts, équerrage du fond avant de clouer) + décodeur d'étape sur photo de notice via Mistral Vision." },
+        { n:4033, aff:33, u:"r", g:404, t:"Rénover un Meuble en Bois Ancien (Pas à Pas)",
+          q:"Comment relooker ou dévernir cette commode en bois sans la gâcher ?",
+          i:"1 photo du meuble + finition actuelle (Ciré, Verni, Peint) + rendu voulu (Bois brut, Peint)", o:"plan complet en 5 étapes (décirage/décapage, ponçage, traitement, sous-couche anti-tanins, finition)",
+          p:"Crée un coach de rénovation de meubles : identifie les pièges classiques (peindre sur de la cire = échec garanti, remontée de tanins sur le chêne/châtaignier) et génère la feuille de route exacte avec liste matériel. Mistral Vision + guide local." },
+        { n:4034, aff:34, u:"r", g:404, t:"Débloquer un Tiroir ou une Porte en Bois qui Coince",
+          q:"Ce tiroir ou cette porte gonfle avec l'humidité : comment le faire glisser sans rabot électrique ?",
+          i:"type (Tiroir bois, Coulisse métal, Porte intérieure)", o:"diagnostic du point de frottement (astuce craie) + réparation simple (savon sec/bougie, ponçage ciblé, réglage gond)",
+          p:"Crée un dépanneur rapide des ouvrants et tiroirs bois : méthode de la craie pour localiser exactement où ça frotte, lubrification propre au savon sec/paraffine, resserrage vis dans trou agrandi (astuce cure-dent + colle à bois)." },
+        { n:4035, aff:35, u:"r", g:404, t:"Choisir le Bon Bois & Panneau en Magasin",
+          q:"Contreplaqué, MDF, OSB, mélaminé ou pin massif : lequel choisir pour mon projet ?",
+          i:"projet en 1 tap (Étagère, Meuble salle de bain, Plan de travail, Extérieur, Coffrage)", o:"le matériau au meilleur rapport solidité/prix + épaisseur recommandée",
+          p:"Crée un comparateur clair des panneaux et bois massifs (résistance humidité, facilité de vissage sur chant, peinture, poids, prix indicatif) pour ne pas se tromper dans les rayons bois." },
+        { n:4036, aff:36, u:"r", g:404, t:"Quelle Colle Choisir ? (Matrice Multi-Matériaux)",
+          q:"Quelle colle fait vraiment tenir du métal sur du bois, du plastique ou de la céramique ?",
+          i:"Matériau A + Matériau B + Intérieur/Extérieur", o:"LA colle exacte (Vinylique D3, PU, Époxy bi-composant, Cyano, Néoprène, Polymère MS) + temps de serrage",
+          p:"Crée un sélecteur de colles ultra-fiable 100 % local couvrant 15 matériaux (bois, métal, verre, céramique, cuir, PVC, polystyrène, pierre, tissus), précisant préparation (dégraisser/rayer) et temps de prise réelle." },
+        { n:4037, aff:37, u:"r", g:404, t:"Concevoir une Étagère ou Bibliothèque Sur Mesure",
+          q:"Quelles dimensions de planches faire découper pour combler exactement cette niche ?",
+          i:"largeur/hauteur/profondeur de la niche + nombre de niveaux + épaisseur des planches", o:"vue de face SVG cotée + liste exacte de découpe prête pour le magasin",
+          p:"Crée un configurateur d'étagère/bibliothèque sur mesure 100 % local : calcule automatiquement les jeux de montage (-2 mm pour que ça rentre !), la liste de débit exacte des montants et tablettes, et le nombre de tourillons/équerres/vis." },
+        { n:4038, aff:38, u:"r", g:404, t:"Réparer une Chaise qui Bouge ou un Pied Fendu",
+          q:"Comment recoller solidement une chaise qui grince sans que ça relâche dans une semaine ?",
+          i:"symptôme en 1 tap (Tenon décollé, Barre cassée, Vis arrachée)", o:"protocole menuisier (nettoyer vieille colle, colle bois, serrage à sangle, 24h)",
+          p:"Crée un guide de sauvetage de chaises et tables en bois : explique pourquoi remettre de la colle sur de l'ancienne colle échoue, comment improviser un serre-joint avec une sangle à cliquet et comment consolider proprement." },
+        { n:4039, aff:39, u:"r", g:404, t:"Les 6 Assemblages Bois Faciles pour Débutants",
+          q:"Comment assembler deux planches solidement sans machine de menuisier pro ?",
+          i:"type de jonction (Angle, Té, Bout à bout, Invisible) + outils dispo", o:"assemblage conseillé (vis cachée, tourillons, équerre encastrée, collage plat-joint) + schéma pas à pas",
+          p:"Crée un mémento illustré en SVG des assemblages accessibles à la maison (avant-trou + fraisage, tourillons avec pointes de centrage, vis de biais, lamelles) avec forces et limites de chacun." },
+        { n:4040, aff:40, u:"r", g:404, t:"Traiter un Meuble ou Bois Attaqué (Vrillettes)",
+          q:"Ces petits trous dans mon meuble ancien sont-ils actifs et comment les traiter ?",
+          i:"test simple (poussière fraîche claire = actif vs ancienne) + usage du meuble", o:"verdict actif/ancien + méthode de traitement sûre et rebouchage à la cire",
+          p:"Crée un guide de diagnostic et traitement du bois piqué : méthode du papier noir dessous pour vérifier l'activité des insectes xylophages, précautions d'application ventilée/EPI et rebouchage discret à la pâte à bois ou cire à reboucher." },
+
+        // ── Bricolage · groupe 5 ──
+        { n:4041, aff:41, u:"r", g:405, t:"SOS Fuite d'Eau : Réflexes dans la Minute",
+          q:"De l'eau coule sous l'évier ou du tuyau : que faire dans les 60 premières secondes ?",
+          i:"localisation en 1 tap (Sous évier, WC, Machine à laver, Radiateur, Tuyau principal)", o:"gestes d'urgence géants (fermer vanne, couper courant si eau proche, contenir) + diagnostic premier niveau",
+          p:"Crée un assistant d'urgence plomberie ultra-lisible WCAG AAA : indique immédiatement où se trouve la vanne d'arrêt locale/générale, protège l'électricité, aide à identifier si c'est un simple joint/flexible et prépare le constat dégât des eaux si nécessaire." },
+        { n:4042, aff:42, u:"r", g:405, t:"Réparer une Chasse d'Eau qui Coule en Continu",
+          q:"Mes WC fuient un petit filet d'eau (des centaines d'euros par an) : quelle pièce changer ?",
+          i:"symptôme en 1 tap (Eau déborde par le trop-plein / Eau passe sous la cloche / Remplit sans fin)", o:"pièce exacte en cause (flotteur vs joint de mécanisme entartré) + tuto en 5 étapes",
+          p:"Crée un dépanneur de chasse d'eau visuel qui fait économiser de l'eau immédiatement : distingue problème de robinet flotteur vs joint de cloche/calcaire, montre comment couper le robinet d'arrêt WC et changer la pièce en 15 minutes." },
+        { n:4043, aff:43, u:"r", g:405, t:"Déboucher un Évier, Lavabo ou Douche Sans Soude",
+          q:"L'eau ne s'écoule plus : comment déboucher proprement sans abîmer les tuyaux ?",
+          i:"équipement bouché (Évier, Lavabo, Douche/Baignoire, WC)", o:"escalade douce illustrée (ventouse en bouchant le trop-plein, démontage siphon avec bassine, furet)",
+          p:"Crée un guide de débouchage mécanique propre (explique pourquoi éviter les déboucheurs chimiques corrosifs dangereux pour les joints et le plombier), avec schéma exact de remontage du siphon et position de son joint conique." },
+        { n:4044, aff:44, u:"r", g:405, t:"Réparer un Robinet qui Goutte",
+          q:"Mon robinet goutte toutes les deux secondes : joint clapet, cartouche céramique ou mousseur ?",
+          i:"type de robinet (2 poignées mélangeur vs 1 levier mitigeur)", o:"pièce exacte à remplacer + démontage étape par étape (couper l'eau, pastille cachée, clé Allen)",
+          p:"Crée un guide de réparation de robinetterie par type : identifie clapet caoutchouc vs cartouche céramique, rappelle d'apporter l'ancienne pièce au magasin pour avoir le modèle exact et chiffre l'eau économisée par an." },
+        { n:4045, aff:45, u:"r", g:405, t:"Guide des Joints & Étanchéité Plomberie",
+          q:"Fibre rouge, caoutchouc noir, téflon ou filasse : lequel mettre sur ce raccord ?",
+          i:"type de raccord en 1 tap (Flexible/écrou libre, Filetage fixe, Siphon plastique, Chauffage)", o:"le bon joint ou ruban + sens d'enroulement exact du téflon dessiné",
+          p:"Crée un antisèche étanchéité plomberie 100 % local avec schémas SVG : évite l'erreur classique de mettre du téflon sur un raccord à joint plat, montre dans quel sens enrouler le téflon (sens du vissage) et la table des diamètres (12/17, 15/21, 20/27)." },
+        { n:4046, aff:46, u:"r", g:405, t:"Purger ses Radiateurs & Vérifier la Pression",
+          q:"Mes radiateurs font du bruit ou restent froids en haut : comment les purger correctement ?",
+          i:"type de chauffage (Chaudière individuelle / Collectif)", o:"protocole complet dans le bon ordre (arrêter pompe, purger du bas vers le haut, remettre pression à 1–1,5 bar)",
+          p:"Crée un guide saisonnier d'entretien radiateurs : rappelle l'ordre exact de purge, les précautions anti-brûlure, comment lire le manomètre de chaudière et quand appeler un chauffagiste (boue/désembouage)." },
+        { n:4047, aff:47, u:"r", g:405, t:"Brancher un Lave-Linge ou Lave-Vaisselle",
+          q:"Comment raccorder l'arrivée d'eau et la vidange de ma nouvelle machine sans inondation ?",
+          i:"machine (Lave-linge / Lave-vaisselle)", o:"check-list étape par étape (retirer les brides de transport !, hauteur crosse vidange 60–90 cm, test fuite)",
+          p:"Crée un guide d'installation électroménager eau qui met en gros titre rouge l'étape la plus oubliée (retirer les vis/brides de bridage du tambour sur lave-linge neuf), vérifie les hauteurs anti-siphonnage et le calage à niveau." },
+        { n:4048, aff:48, u:"r", g:405, t:"Calculer le Coût d'une Fuite & Détecter une Fuite Cachée",
+          q:"Comment savoir si j'ai une fuite invisible derrière un mur ou dans le jardin ?",
+          i:"relevé compteur avant de dormir + relevé au réveil (ou débit d'un goutte-à-goutte)", o:"test fiable du compteur de nuit + volume et coût annuel estimé de la fuite",
+          p:"Crée un détecteur de fuite caché par test compteur nocturne : guide l'utilisateur le soir et le matin, calcule le litrage perdu et le coût annuel en euros, et rappelle la loi Warsmann (plafonnement de facture en cas de fuite après compteur réparée par pro)." },
+        { n:4049, aff:49, u:"r", g:405, t:"Détartrer Ballon d'Eau Chaude, Mousseurs & Pommeau",
+          q:"Pourquoi ma pression de douche baisse et comment entretenir mes équipements contre le calcaire ?",
+          i:"équipement (Mousseur, Pommeau, Groupe de sécurité chauffe-eau)", o:"geste d'entretien simple au vinaigre blanc ou manœuvre mensuelle du groupe de sécurité",
+          p:"Crée un guide anti-calcaire domestique : dévisser/détartrer les aérateurs, entretenir la pomme de douche, et comprendre le fonctionnement normal du groupe de sécurité d'un cumulus (quelques gouttes en chauffe = normal vs filet continu = à remplacer)." },
+        { n:4050, aff:50, u:"r", g:405, t:"Protéger ses Tuyaux Extérieurs Contre le Gel",
+          q:"Comment purger mon robinet de jardin avant les premières gelées pour qu'il n'éclate pas ?",
+          i:"équipements extérieurs cochés (Robinet jardin, Tuyau arrosage, Compteur regard)", o:"check-list hivernage en 4 gestes exacts (fermer vanne intérieure → ouvrir robinet extérieur pour vider)",
+          p:"Crée un mémo hivernage plomberie clair (avec rappel de laisser le robinet extérieur ouvert après fermeture intérieure, calorifugeage des tuyaux exposés et conduite à tenir si un tuyau a déjà gelé)." },
+
+        // ── Bricolage · groupe 6 ──
+        { n:4051, aff:51, u:"r", g:406, t:"Protocole Sécurité Avant Toute Intervention Électrique",
+          q:"Quelles vérifications vitales faire avant de toucher à une prise ou un luminaire ?",
+          i:"1 tap « Je démarre un geste électrique »", o:"check-list obligatoire (couper disjoncteur, condamner, vérifier absence de tension au VAT, gants/chaussures)",
+          p:"Crée un sas de sécurité électrique obligatoire en 5 cases à cocher : explique la différence entre tournevis testeur (peu fiable) et VAT/multimètre, rappelle les limites strictes du bricolage amateur (appeler un électricien qualifié pour tableau, terre, salle d'eau)." },
+        { n:4052, aff:52, u:"r", g:406, t:"Étiqueteur Propre de Tableau Électrique",
+          q:"Comment enfin savoir quel disjoncteur coupe la cuisine, le salon ou le ballon d'eau chaude ?",
+          i:"liste de ses rangées et disjoncteurs repérés pièce par pièce", o:"planche d'étiquettes pictogrammes aux dimensions exactes (module 18 mm) prête à imprimer et coller",
+          p:"Crée un générateur d'étiquettes de tableau électrique à l'échelle réelle (18 mm par module standard) avec pictogrammes clairs (prises, éclairage, four, plaques, VMC, chauffage, lave-linge), sauvegardé en local et imprimable A4 (`@media print`)." },
+        { n:4053, aff:53, u:"r", g:406, t:"Repères Norme NF C 15-100 (Fil, Disjoncteur, Puissance)",
+          q:"Quelle section de fil (1,5 / 2,5 / 6 mm²) et quel calibre de disjoncteur correspond à quel circuit ?",
+          i:"type de circuit en 1 tap (Éclairage, Prises, Four, Plaques, Lave-linge, Chauffe-eau)", o:"fiche de référence claire (section, calibre max, nombre max de points, code couleurs fils)",
+          p:"Crée un mémento pédagogique des repères usuels de la norme française NF C 15-100 (code couleurs bleu=neutre, vert/jaune=terre, rouge/marron/noir=phase ; sections 1,5/2,5/6 mm² ; volumes de sécurité salle de bain), avec mention de faire valider par un pro." },
+        { n:4054, aff:54, u:"r", g:406, t:"Diagnostic « Ça Vient de Disjoncter ! »",
+          q:"Mon courant vient de sauter : comment identifier l'appareil coupable en 3 minutes ?",
+          i:"ce qui a sauté en 1 tap (1 seul disjoncteur / Interrupteur différentiel 30 mA / Disjoncteur général)", o:"méthode d'élimination pas à pas (surcharge vs fuite à la terre/appareil défectueux)",
+          p:"Crée un arbre de diagnostic guidé en cas de coupure de courant domestique : distingue surcharge (trop d'appareils), court-circuit et défaut d'isolement (différentiel 30 mA), et guide l'isolement sécurisé de l'appareil en cause (souvent résistance chauffe-eau, four ou lave-linge)." },
+        { n:4055, aff:55, u:"r", g:406, t:"Guide des Ampoules : Lumens, Kelvins & Culots",
+          q:"Quelle ampoule LED choisir pour un éclairage chaleureux sans éblouir ni se tromper de culot ?",
+          i:"pièce + culot (photo ou galerie SVG : E27, E14, GU10, G9, GU5.3)", o:"puissance en lumens, température exacte (2700 K chaud / 4000 K neutre), CRI ≥ 90 et compatibilité variateur",
+          p:"Crée un conseiller éclairage visuel : compare en direct le rendu 2700 K / 3000 K / 4000 K, convertit anciens watts halogènes en lumens LED et identifie les culots par galerie SVG à l'échelle ou photo Mistral Vision." },
+        { n:4056, aff:56, u:"r", g:406, t:"Calculateur d'Éclairage par Pièce (Lux & Lumens)",
+          q:"Combien de spots ou quelle puissance totale faut-il pour bien éclairer mon plan de travail ou salon ?",
+          i:"surface de la pièce + usage (Salon, Cuisine/Plan de travail, Bureau, Salle de bain, Couloir)", o:"total de lumens recommandé + répartition conseillée (éclairage général + points ciblés)",
+          p:"Crée un calculateur photométrique simple (lux recommandés × m² = lumens nécessaires) qui aide à éviter les pièces trop sombres ou trop agressives façon hôpital, avec suggestion de nombre de points lumineux." },
+        { n:4057, aff:57, u:"r", g:406, t:"Installer un Plafonnier ou une Suspension (DCL)",
+          q:"Comment brancher proprement un luminaire sur un boîtier DCL ou des fils au plafond ?",
+          i:"configuration visible au plafond (Boîtier DCL avec fiche / Fils nus avec domino ou Wago)", o:"guide sécurisé pas à pas (courant coupé, raccordement fiche DCL ou bornes automatiques, crochet de charge)",
+          p:"Crée un pas-à-pas illustré pour poser une suspension ou un plafonnier : priorité sécurité (coupure + vérification), explication claire du boîtier DCL obligatoire dans le neuf et règle de poids maximal sur le crochet." },
+        { n:4058, aff:58, u:"r", g:406, t:"Comprendre un Interrupteur Simple ou Va-et-Vient",
+          q:"Comment fonctionne un va-et-vient et quels sont les fils navettes ?",
+          i:"schéma souhaité (Simple allumage, Va-et-vient, Prise de courant, Télérupteur)", o:"schéma électrique couleur interactif animé (on clique l'interrupteur et le trajet du courant s'éclaire !)",
+          p:"Crée un simulateur pédagogique interactif en SVG des schémas électriques domestiques de base : permet de cliquer sur les interrupteurs pour visualiser immédiatement le chemin phase/navettes/neutre et bien comprendre avant d'agir ou d'échanger avec un électricien." },
+        { n:4059, aff:59, u:"r", g:406, t:"Refixer une Prise ou un Interrupteur qui Sort du Mur",
+          q:"Ma prise murale s'arrache quand je débranche l'aspirateur : comment la solidifier proprement ?",
+          i:"type de mur (Placo boîte d'encastrement vs Mur ancien avec griffes)", o:"solution sûre (courant coupé, vis de boîte d'encastrement ou boîte rénovation, jamais de colle)",
+          p:"Crée un guide de réparation de boîtiers électriques desserrés : rappelle la coupure obligatoire, distingue griffes (à éviter dans le placo) et vis sur boîte d'encastrement, et explique comment remplacer une boîte abîmée proprement." },
+        { n:4060, aff:60, u:"r", g:406, t:"Calculateur d'Abonnement & Puissance (kVA / Watts)",
+          q:"Est-ce que mon compteur 6 kVA suffit ou faut-il passer à 9 kVA ?",
+          i:"appareils fonctionnant ensemble cochés en 1 tap (Four, Plaques, Lave-linge, Radiateurs, Voiture)", o:"puissance crête calculée en kW/kVA + marge restante + astuces de délestage horaire",
+          p:"Crée un simulateur de puissance électrique domestique 100 % local : additionne les consommations réelles simultanées pour aider à choisir le juste abonnement Linky (3, 6, 9, 12 kVA) sans payer un palier inutile." },
+
+        // ── Bricolage · groupe 7 ──
+        { n:4061, aff:61, u:"r", g:407, t:"Calepinage Carrelage & Plan de Pose",
+          q:"Comment démarrer mon carrelage pour éviter une minuscule coupe moche de 2 cm le long du mur ?",
+          i:"dimensions pièce + taille carreaux + largeur joint + type de pose (Droite / Décalée / Diagonale)", o:"plan visuel de pose centré + nombre exact de carreaux et boîtes (+10 % coupes)",
+          p:"Crée un calepineur visuel de carrelage 100 % local sur SVG : calcule le centrage optimal pour obtenir des coupes symétriques et larges sur les bords, compte les boîtes à acheter (marge coupes incluse) et la quantité de croisillons." },
+        { n:4062, aff:62, u:"r", g:407, t:"Calculateur Mortier-Colle & Joint de Carrelage",
+          q:"Combien de sacs de colle et de poudre à joint acheter pour mes m² de carrelage ?",
+          i:"surface, format du carreau (petit/moyen/grand > 30×30 = double encollage), largeur/profondeur joint", o:"nombre exact de sacs de colle, taille du peigne cranté (6, 8, 10 mm) et kilos de joint",
+          p:"Crée un calculateur de consommables carrelage fiable qui rappelle automatiquement le double encollage sur grands formats et le type de colle adapté (C2S1 déformable sur bois/plancher chauffant, hydrofuge en douche)." },
+        { n:4063, aff:63, u:"r", g:407, t:"Doseur Béton, Mortier & Chape (En Seaux & Pelles)",
+          q:"Combien de seaux de sable, gravier et d'eau pour 1 sac de ciment de 25 kg ?",
+          i:"usage en 1 tap (Béton fondation/poteau, Mortier maçonnerie, Chape) + volume souhaité (ou nombre de sacs)", o:"recette exacte en sacs de 25 kg, seaux de 10 L et pelles + eau recommandée",
+          p:"Crée un doseur maçonnerie ultra-pratique à consulter sur chantier les mains sales (gros chiffres AAA) : traduit automatiquement un volume (L×l×épaisseur) en sacs de ciment 25 kg, sable, gravier et litres d'eau, avec conversion en seaux de maçon." },
+        { n:4064, aff:64, u:"r", g:407, t:"Calculateur & Guide Parquet Flottant / Stratifié",
+          q:"Combien de bottes de parquet, de sous-couche et dans quel sens poser les lames ?",
+          i:"surface pièce, sens de la fenêtre principale, dimensions des lames", o:"nombre de paquets (+10 %), sens de pose conseillé (perpendiculaire à la fenêtre) et règles clés (jeu de dilatation 8 mm)",
+          p:"Crée un copilote de pose de parquet flottant/stratifié : rappelle l'acclimatation 48h dans la pièce, le sens de lumière, les cales de dilatation périphériques obligatoires et le décalage minimal des joints entre rangées." },
+        { n:4065, aff:65, u:"r", g:407, t:"Réparer un Carreau Fêlé ou Décollé",
+          q:"Comment remplacer un seul carreau cassé au milieu de la cuisine sans casser ses voisins ?",
+          i:"situation (Carreau fêlé à changer / Carreau qui sonne creux / Éclat léger)", o:"protocole précis (gratter d'abord les joints autour !, casser par le centre, nettoyer, recoller)",
+          p:"Crée un guide de réparation ponctuelle de carrelage : insiste sur l'étape cruciale de dégager intégralement les joints périphériques avant de casser le carreau au centre pour ne pas transmettre les chocs aux carreaux voisins." },
+        { n:4066, aff:66, u:"r", g:407, t:"Choisir & Poser un Ragréage de Sol",
+          q:"Mon sol a des creux de 6 mm : quel ragréage choisir et combien de sacs prévoir ?",
+          i:"surface + épaisseur moyenne à rattraper + support (Béton, Ancien carrelage, Bois)", o:"type exact (Autolissant P3, Fibré pour bois), primaire d'accrochage et nombre de sacs",
+          p:"Crée un calculateur et pas-à-pas de ragréage : calcule les kilos nécessaires (~1,5 kg/m²/mm), rappelle le primaire indispensable selon le support et le geste au platoir/rouleau débulleur." },
+        { n:4067, aff:67, u:"r", g:407, t:"Guide des Plinthes & Seuils de Porte",
+          q:"Comment poser des plinthes propres sur un mur pas tout à fait droit ?",
+          i:"type de plinthe (Bois/MDF, Carrelage, PVC) + longueur périmètre", o:"nombre de longueurs, méthode de pose (colle mastic polymère + finition acrylique peint en haut)",
+          p:"Crée un guide de finition sol/mur : explique comment gérer un mur légèrement ondulé (mastic acrylique lissé au doigt sur le dessus de la plinthe), couper les angles rentrants/sortants et choisir la bonne barre de seuil (niveau vs rattrapage de niveau)." },
+        { n:4068, aff:68, u:"r", g:407, t:"Évaluer une Fissure Murale (Esthétique vs Structure)",
+          q:"Cette fissure sur mon mur ou ma façade est-elle bénigne ou faut-il la surveiller sérieusement ?",
+          i:"photo + caractéristiques en 3 taps (Largeur < 0,2 mm / > 2 mm, Escalier/Diagonale, Intérieur/Extérieur)", o:"niveau de vigilance clair + méthode du témoin plâtre/jauge pour vérifier si elle évolue",
+          p:"Crée un guide de lecture prudente des fissures (faïençage d'enduit, micro-fissure de retrait, lézarde traversante ou en escalier) : enseigne comment poser un repère daté pour suivre son évolution et indique clairement quand consulter un expert bâtiment/structure." },
+        { n:4069, aff:69, u:"r", g:407, t:"Réussir un Scellement Chimique (Charge Très Lourde)",
+          q:"Comment fixer solidement un store banne, un portail ou un chauffe-eau dans de la brique ou du béton ?",
+          i:"matériau (Plein vs Creux) + diamètre tige filetée", o:"étapes vitales (tamis obligatoire en creux, brossage + soufflage du trou, purger le début de cartouche, temps de prise selon °C)",
+          p:"Crée un protocole de scellement chimique zéro échec : met l'accent sur le dépoussiérage complet du perçage (qui conditionne 80 % de la tenue) et affiche le tableau temps de manipulation / durcissement selon la température ambiante." },
+        { n:4070, aff:70, u:"r", g:407, t:"Rénover des Joints de Carrelage Noircis",
+          q:"Comment redonner des joints propres dans ma douche sans tout casser ?",
+          i:"état en 1 tap (Encrassé en surface / Creusé et friable)", o:"méthode adaptée (nettoyage doux bicarbonate/percarbonate vs grattage grattoir carbure + rejointoiement)",
+          p:"Crée un guide de remise à neuf des joints ciment : distingue nettoyage (en évitant la javel pure qui rend poreux) et réfection au grattoir spécial joint, avec conseils d'imperméabilisation préventive." },
+
+        // ── Bricolage · groupe 8 ──
+        { n:4071, aff:71, u:"r", g:408, t:"Chasse aux Courants d'Air Pièce par Pièce",
+          q:"Par où s'échappe vraiment la chaleur chez moi et comment boucher les fuites à petit prix ?",
+          i:"auto-inspection rapide (Fenêtres, Bas de porte, Prises sur mur extérieur, Coffre volet, Trappe combles)", o:"top 3 des points de fuite prioritaires + correctifs peu coûteux (joints mousse/silicone, boudin, boîtiers étanches)",
+          p:"Crée un audit thermique DIY concret qui cible les déperditions faciles à corriger soi-même en un week-end (astuce feuille de papier dans la fenêtre, joint de coffre de volet, isolant derrière radiateur sur mur froid)." },
+        { n:4072, aff:72, u:"r", g:408, t:"Régler une Fenêtre ou Porte-Fenêtre PVC / Alu",
+          q:"Ma fenêtre frotte en bas ou laisse passer l'air : comment la régler avec une simple clé Allen ?",
+          i:"symptôme en 1 tap (Frotte en bas, Frotte côté poignée, Laisse passer l'air, Mode hiver/été)", o:"schéma des 3 points de réglage (gond bas, gond haut, galets de compression) + clé exacte (souvent 4 mm)",
+          p:"Crée un guide visuel illustré de réglage des menuiseries oscillo-battantes : montre exactement où régler la hauteur, le déport latéral et la compression des joints sans rien forcer." },
+        { n:4073, aff:73, u:"r", g:408, t:"Choisir le Bon Joint de Fenêtre ou de Porte",
+          q:"Profilé E, P, D ou V ? Quelle épaisseur de joint adhésif acheter pour ne pas bloquer la fermeture ?",
+          i:"mesure du jeu (test simple pâte à modeler / épaisseur en mm)", o:"le profil exact (E = 1–3 mm, P = 3–5 mm, D = 3–7 mm) + longueur nécessaire et pose durable",
+          p:"Crée un sélecteur de joints d'étanchéité à l'air avec la méthode du « boudin de pâte à modeler » pour mesurer l'interstice exact avant d'aller en magasin et réussir un collage qui tient des années (dégraissage à l'alcool)." },
+        { n:4074, aff:74, u:"r", g:408, t:"Calculateur d'Isolation (Épaisseur & Résistance R)",
+          q:"Quelle épaisseur de laine de bois, roche ou verre faut-il pour atteindre R = 4 sur un mur ou R = 7 en combles ?",
+          i:"zone (Combles, Murs, Rampants, Sol) + isolant choisi ($\\lambda$ auto) + objectif confort d'été", o:"épaisseur exacte en cm, nombre de rouleaux/panneaux et note de déphasage chaleur d'été",
+          p:"Crée un calculateur thermique clair ($R = e / \\lambda$) comparant les principaux isolants (laine de bois, ouate, chanvre, laine de roche, laine de verre, PIR) sur l'isolation hiver ET le confort d'été (déphasage), avec rappel pare-vapeur." },
+        { n:4075, aff:75, u:"r", g:408, t:"Diagnostic Humidité & Condensation à la Maison",
+          q:"Cette buée ou moisissure vient-elle d'un défaut de ventilation ou d'une infiltration ?",
+          i:"indices cochés en 4 taps (Vitres mouillées matin, Angle mur froid, Test feuille papier VMC, Bas de mur salpêtre)", o:"piste principale claire (Condensation/VMC vs Infiltration vs Remontée capillaire) + premiers gestes efficaces",
+          p:"Crée un guide de diagnostic humidité concret incluant le test de la feuille de papier toilette sur la bouche VMC et le test du film plastique scotché au mur, avec conseils d'entretien VMC/entrées d'air et seuils d'alerte pro." },
+        { n:4076, aff:76, u:"r", g:408, t:"Débloquer un Volet Roulant Coincé",
+          q:"Mon volet roulant reste bloqué de travers ou la manivelle tourne dans le vide : que vérifier ?",
+          i:"type (Manuel sangle/manivelle / Électrique filaire ou radio) + symptôme", o:"diagnostic sûr (lame sortie des coulisses, attache tablier cassée, condensateur moteur) + gestes de contrôle",
+          p:"Crée un dépanneur de volets roulants pas à pas (avec rappel coupure courant avant d'ouvrir un coffre motorisé) : explique comment remettre une lame décalée, identifier une attache cassée ou un condensateur moteur fatigué (réparation à 10 € au lieu de changer tout le moteur)." },
+        { n:4077, aff:77, u:"r", g:408, t:"Changer un Cylindre de Serrure Soi-Même",
+          q:"Comment mesurer mon barillet de porte pour acheter la taille exacte au premier coup ?",
+          i:"type de porte + schéma de mesure guidée depuis l'axe de la vis centrale (ex. 30×40 mm)", o:"dimensions exactes côté intérieur / côté extérieur + protocole de remplacement en 5 minutes",
+          p:"Crée un guide illustré de remplacement de cylindre européen (super utile à l'emménagement ou perte de clé) : rappelle de ne jamais laisser dépasser le cylindre à l'extérieur (anti-casse) et montre comment tourner la clé de ~15° pour sortir le barillet." },
+        { n:4078, aff:78, u:"r", g:408, t:"Optimiser ses Radiateurs & Robinets Thermostatiques",
+          q:"Sur quel chiffre régler mes têtes thermostatiques et comment débloquer une aiguille grippée ?",
+          i:"pièce + souci éventuel (Radiateur bloqué chaud ou froid)", o:"correspondance chiffres ↔ températures réelles + tuto pour dégripper le petit pointeau en 2 minutes",
+          p:"Crée un guide pratique chauffage : explique l'équivalence des graduations (1=12°C, 2=16°C, 3=20°C), comment décoincer la petite tige d'un robinet thermostatique grippé après l'été sans jamais tirer dessus à la pince, et l'astuce de le laisser ouvert à fond l'été." },
+        { n:4079, aff:79, u:"r", g:408, t:"Préparer sa Maison aux Fortes Chaleurs (Été)",
+          q:"Quels aménagements bricolage simples font vraiment gagner 3 à 5 °C dans un logement l'été ?",
+          i:"type de logement (Sous toiture, Appartement traversant ou mono-orienté, Maison)", o:"plan d'actions hiérarchisé (protections solaires extérieures, ventilation nocturne, isolant coffre/toit)",
+          p:"Crée un conseiller confort d'été passif : explique pourquoi bloquer le soleil AVANT la vitre (voile, store extérieur, brise-soleil) est 5× plus efficace qu'un rideau intérieur, avec idées bricolage accessibles même en location." },
+        { n:4080, aff:80, u:"r", g:408, t:"Repères Aides Travaux & Rénovation (France)",
+          q:"Quels travaux donnent droit à des aides et dans quel ordre les faire pour ne rien perdre ?",
+          i:"type de travaux visés (Isolation, Fenêtres, Chauffage, Ventilation)", o:"ordre logique des travaux (isoler avant de changer le chauffage !) + check-list avant de signer un devis (RGE, France Rénov')",
+          p:"Crée un guide neutre d'orientation rénovation énergétique : rappelle la règle d'or de ne jamais signer un devis avant le dépôt de dossier d'aide, l'ordre pertinent des travaux et le réflexe gratuit France Rénov' (sans démarchage commercial)." },
+
+        // ── Bricolage · groupe 9 ──
+        { n:4081, aff:81, u:"r", g:409, t:"Calculateur de Terrasse Bois sur Plots",
+          q:"Combien de plots réglables, lambourdes, lames et vis inox acheter pour ma terrasse ?",
+          i:"longueur, largeur, essence/largeur des lames + espacement lambourdes (40–50 cm)", o:"plan de structure SVG coté + liste complète matériaux (plots, lambourdes, bande bitumineuse, vis inox A2/A4)",
+          p:"Crée un calculateur complet de terrasse bois : calcule nombre exact de plots, mètres linéaires de lambourdes, lames (+10 % coupes), vis inox (2 par croisement, en conseillant A4 en bord de mer/piscine) et bande de protection sur lambourdes." },
+        { n:4082, aff:82, u:"r", g:409, t:"Calculateur de Clôture, Poteaux & Grillage",
+          q:"Combien de poteaux, jambes de force, rouleaux et sacs de béton rapide pour clôturer mon terrain ?",
+          i:"périmètre, nombre d'angles/extrémités, type (Grillage souple / Panneaux rigides / Bois) + hauteur", o:"liste chiffrée exacte des poteaux, fixations et sacs de béton de scellement + schéma des jambes de force",
+          p:"Crée un estimateur de clôture précis : place automatiquement les poteaux tous les 2–2,5 m, ajoute les jambes de force aux angles/départs/tous les 25 m et calcule le nombre de sacs de béton par trou de scellement." },
+        { n:4083, aff:83, u:"r", g:409, t:"Installer un Récupérateur d'Eau de Pluie",
+          q:"Quelle capacité de cuve choisir selon mon toit et comment raccorder le collecteur à la gouttière ?",
+          i:"surface projetée du toit + pluviométrie régionale estimée + usage (Arrosage potager/fleurs)", o:"litres récupérables par an + volume de cuve conseillé + guide de pose avec trop-plein obligatoire",
+          p:"Crée un dimensionneur et guide de pose de récupérateur d'eau de pluie : calcule le potentiel réel (surface × pluie × rendement 0,8), rappelle la stabilité du sol (1000 L = 1 tonne !), le filtre à feuilles et la vidange hivernale." },
+        { n:4084, aff:84, u:"r", g:409, t:"Nettoyer une Terrasse Sans l'Abîmer",
+          q:"Puis-je passer le nettoyeur haute pression sur ce bois, cette pierre calcaire ou ces dalles ?",
+          i:"revêtement en 1 tap (Bois, Composite, Pierre naturelle, Béton, Carrelage extérieur)", o:"méthode sûre (brosse + savon noir/percarbonate vs pression modérée) pour éviter d'éclater les fibres ou joints",
+          p:"Crée un guide d'entretien de terrasses qui évite les dégâts classiques du Kärcher trop près (bois pelucheux, pierre rendue poreuse, joints arrachés) avec recettes douces efficaces contre la mousse." },
+        { n:4085, aff:85, u:"r", g:409, t:"Calculateur Gravier, Sable & Pavés d'Allée",
+          q:"Combien de tonnes ou de big bags de gravier commander pour cette allée de 30 m² ?",
+          i:"surface + épaisseur (ex. 5 cm piéton / 8 cm voiture) + matériau (Gravier, Sable, Terre végétale, Paillage)", o:"volume en m³, poids exact en tonnes/kg (densité incluse) et surface de géotextile nécessaire",
+          p:"Crée un calculateur de matériaux en vrac (gravier ~1,5 t/m³, sable ~1,6 t/m³, terre ~1,2 t/m³, copeaux ~0,35 t/m³) évitant les commandes deux fois trop lourdes ou insuffisantes, avec rappel du feutre géotextile anti-repousse." },
+        { n:4086, aff:86, u:"r", g:409, t:"Poser une Voile d'Ombrage ou Pergola qui Tient au Vent",
+          q:"Comment tendre une voile d'ombrage pour qu'elle ne fasse pas poche d'eau ni ne s'arrache au premier coup de vent ?",
+          i:"forme (Triangle / Rectangle) + orientation + exposition vent", o:"règles de pose illustrées (pente 20–30 %, ridoirs de tension, ancrages solides, démontage grand vent)",
+          p:"Crée un guide technique illustré pour réussir son ombrage extérieur : calcule la marge nécessaire pour les tendeurs/mousquetons (30–50 cm à chaque coin), rappelle de ne jamais se fixer dans un simple crépi léger et l'inclinaison d'évacuation de pluie." },
+        { n:4087, aff:87, u:"r", g:409, t:"Abri de Jardin & Règles d'Urbanisme Simples (France)",
+          q:"Mon abri, pergola ou cabanon a-t-il besoin d'une déclaration préalable ou d'un permis ?",
+          i:"surface d'emprise au sol + hauteur + secteur protégé (Oui/Non)", o:"seuil réglementaire clair (≤ 5 m² dispensé hors zone protégée / 5–20 m² DP / > 20 m² permis) + rappel PLU/taxe",
+          p:"Crée un repère pédagogique des seuils d'urbanisme français pour petits travaux extérieurs (abri, pergola, piscine, clôture, véranda), avec rappel systématique de vérifier le PLU en mairie avant d'acheter." },
+        { n:4088, aff:88, u:"r", g:409, t:"Entretenir ses Gouttières & Descentes",
+          q:"Comment nettoyer et réparer une gouttière qui déborde ou fuit au raccord sans danger ?",
+          i:"problème en 1 tap (Déborde feuilles / Fuite joint / Pente inversée)", o:"check-list sécurité échelle + nettoyage/réparation (mastic spécial gouttière, crapaudine)",
+          p:"Crée un mémo d'entretien de gouttières centré sur la sécurité en hauteur (angle d'échelle 75°, appui stable, ne jamais se pencher sur le côté) et les solutions rapides de colmatage ou prévention feuilles." },
+        { n:4089, aff:89, u:"r", g:409, t:"Éclairage Extérieur Étanche (Indices IP)",
+          q:"Quel indice IP choisir pour une applique sous auvent, une borne de jardin ou près d'une piscine ?",
+          i:"emplacement en 1 tap (Sous abri, Mur exposé pluie, Sol/Allée, Proche eau)", o:"indice IP minimum exact (IP44, IP65, IP67, IP68) + choix solaire vs 12V vs 230V sécurisé",
+          p:"Crée un décodeur visuel des indices de protection IP (premier chiffre poussières, second chiffre eau) pour acheter les bons luminaires extérieurs et prises étanches, avec rappel gaine TPC enterrée + grillage avertisseur rouge si 230V enterré." },
+        { n:4090, aff:90, u:"r", g:409, t:"Réparer & Régler un Portail ou une Serrure Extérieure",
+          q:"Mon portail frotte par terre ou la serrure grippe avec la pluie : que faire ?",
+          i:"type (Portail battant / Coulissant / Portillon) + symptôme", o:"gestes de réglage (gonds réglables, lubrifiant sec PTFE/graphite plutôt que huile qui colle la poussière)",
+          p:"Crée un guide d'entretien des portails et serrures extérieures : explique pourquoi utiliser du lubrifiant sec graphite/PTFE dans un barillet (pas de graisse épaisse), comment rattraper un affaissement sur gond réglable et protéger de la rouille." },
+
+        // ── Bricolage · groupe 10 ──
+        { n:4091, aff:91, u:"r", g:410, t:"Réparer une Crevaison & Entretenir son Vélo",
+          q:"Comment changer ma chambre à air, régler mes freins ou huiler ma chaîne sans salir partout ?",
+          i:"panne en 1 tap (Crevaison, Chaîne qui saute, Frein qui frotte, Pression pneus)", o:"tuto illustré en 5 étapes + calculateur de pression de pneus selon poids et largeur",
+          p:"Crée un mécano vélo de poche 100 % local : guide pas à pas crevaison (vérifier l'épine restée dans le pneu !), nettoyage/lubrification chaîne, réglage simple tension câble et calculateur de pression en bars." },
+        { n:4092, aff:92, u:"r", g:410, t:"SOS Petit Électroménager (Avant de Jeter)",
+          q:"Ma cafetière, mon aspirateur ou mon fer ne s'allume plus : quels 4 contrôles hors-tension faire ?",
+          i:"appareil en 1 tap (Aspirateur, Cafetière, Grille-pain, Bouilloire, Mixeur, Fer)", o:"les 4 causes classiques (filtre bouché, détartrage, sécurité thermique, cordon plié) + sécurité démontage",
+          p:"Crée un guide de premier diagnostic petit électroménager (appareil systématiquement débranché !) listant les pannes bénignes les plus courantes, les outils utiles (embouts de sécurité) et le rappel du Bonus Réparation si besoin d'un pro." },
+        { n:4093, aff:93, u:"r", g:410, t:"Couture Express pour Non-Couturiers",
+          q:"Comment recoudre solidement un bouton, réparer une fermeture éclair qui s'ouvre ou faire un ourlet ?",
+          i:"réparation en 1 tap (Bouton, Fermeture éclair, Accroc, Ourlet sans machine, Élastique)", o:"schémas simples en 4 étapes (faire un nœud propre, astuce pince sur curseur de zip, point invisible)",
+          p:"Crée un kit de survie couture accessible à tous (même sans machine à coudre) avec diagrammes SVG étape par étape pour sauver ses vêtements préférés en 5 minutes." },
+        { n:4094, aff:94, u:"r", g:410, t:"Affûter ses Couteaux, Ciseaux & Sécateurs",
+          q:"À quel angle affûter un couteau de cuisine, un ciseau ou un sécateur pour qu'il coupe comme neuf ?",
+          i:"outil en 1 tap (Couteau cuisine, Ciseaux, Sécateur jardin, Ciseau à bois)", o:"angle exact dessiné (~15–20°), sens du geste sur pierre ou fusil et test papier de réussite",
+          p:"Crée un guide illustré d'affûtage maison : explique la différence entre affiler (fusil) et affûter (pierre), dessine l'angle exact à maintenir et rappelle de ne jamais affûter le côté plat d'une lame de sécateur ou de ciseaux." },
+        { n:4095, aff:95, u:"r", g:410, t:"Dégripper, Dérouiller & Lubrifier sans Erreur",
+          q:"WD-40, graisse silicone, huile fine ou vinaigre blanc : quel produit pour ce mécanisme grippé ?",
+          i:"problème en 1 tap (Vis rouillée, Charnière qui grince, Serrure, Glissière plastique, Outil rouillé)", o:"LE bon produit + pourquoi éviter le mauvais (ex. dégrippant ≠ lubrifiant longue durée)",
+          p:"Crée un guide clair des dégrippants et lubrifiants : tranche nettement entre dégrippant pénétrant, silicone (plastiques/caoutchoucs), PTFE/graphite (serrures/rails secs), graisse lithium (roulements) et dérouillage doux au vinaigre/acide citrique." },
+        { n:4096, aff:96, u:"r", g:410, t:"Réparer un Cordon d'Alimentation ou une Fiche Cassée",
+          q:"Comment remplacer proprement une fiche mâle cassée sur une lampe ou une rallonge ?",
+          i:"type de câble (2 fils sans terre / 3 fils avec terre)", o:"pas-à-pas illustré (longueur dénudage, serre-câble obligatoire, fil vert/jaune au centre plus long)",
+          p:"Crée un guide sécurisé de remplacement de fiche électrique (appareil débranché !) détaillant la règle du serre-câble anti-arrachement et du fil de terre légèrement plus long pour qu'il se débranche en dernier en cas de traction." },
+        { n:4097, aff:97, u:"r", g:410, t:"Sauver un Parapluie, une Valise ou un Sac à Dos",
+          q:"Une baleine de parapluie, une roulette de valise ou une boucle de sac a lâché : comment réparer ?",
+          i:"objet + casse en 1 tap", o:"astuce de réparation durable (collier rilsan/fil de fer, boucle de rechange sans couture, roulette de remplacement)",
+          p:"Crée un recueil d'astuces de réparation d'objets du quotidien qui finissent trop vite à la poubelle, avec mesures à prendre avant de commander une pièce détachée (diamètre axe de roulette, largeur de sangle)." },
+        { n:4098, aff:98, u:"r", g:410, t:"Initiation Multimètre en 3 Minutes",
+          q:"Sur quel cran tourner mon multimètre pour tester une pile, une ampoule ou un fusible ?",
+          i:"ce qu'on veut tester (Pile/Batterie DC, Continuité/Câble coupé, Fusible, Résistance)", o:"cadran SVG pointant exactement le cran et où brancher les cordons rouge/noir + interprétation du chiffre",
+          p:"Crée un guide interactif du multimètre pour débutants (axé basse tension et tests hors-tension continus/continuité pour la sécurité) : montre un cadran clair, explique le mode « bip de continuité » magique pour trouver un câble coupé ou un fusible grillé." },
+        { n:4099, aff:99, u:"r", g:410, t:"Remplacer une Pièce Cassée par Impression 3D ou Bricole",
+          q:"Un petit clip plastique introuvable a cassé : comment prendre ses cotes pour le refaire ?",
+          i:"photo de la pièce cassée à côté d'une règle", o:"fiche de prise de cotes (pied à coulisse/règle) + pistes de réparation (pâte bi-composant, FabLab local, sites de modèles STL)",
+          p:"Crée un guide de sauvetage de pièces plastiques introuvables : explique comment relever les 5 cotes critiques (épaisseur, entraxe, diamètre d'axe), quand réparer à la pâte époxy/colle + bicarbonate et comment solliciter un FabLab ou Repair Café local." },
+        { n:4100, aff:100, u:"r", g:410, t:"Estimer s'il Vaut Mieux Réparer ou Remplacer",
+          q:"Est-ce que ça vaut vraiment le coup de payer 90 € de réparation sur cet appareil de 6 ans ?",
+          i:"prix neuf équivalent, âge de l'appareil, coût réparation (bonus réparation déduit)", o:"verdict chiffré honnête (économique + écologique) pour décider sans regret",
+          p:"Crée un outil de décision rationnel Réparer vs Remplacer : intègre la durée de vie moyenne par catégorie d'appareil, le Bonus Réparation français applicable et le coût annualisé pour trancher objectivement." },
+
+        // ── Bricolage · groupe 11 ──
+        { n:4101, aff:101, u:"r", g:411, t:"La Caisse à Outils Essentielle (Sans Superflu)",
+          q:"Quels sont les 15 seuls vrais outils indispensables pour 90 % des travaux chez soi ?",
+          i:"profil en 1 tap (Appartement locataire / Maison / Premier emménagement)", o:"check-list progressive en 3 niveaux (Essentiel 60 € / Confort / Avancé) cochable en local",
+          p:"Crée un guide d'équipement anti-gadgets qui évite les mallettes premier prix fragiles : coche ce que l'utilisateur possède déjà en local et pointe uniquement le prochain outil vraiment rentable à acheter." },
+        { n:4102, aff:102, u:"r", g:411, t:"Choisir sa Perceuse, Visseuse ou Perforateur",
+          q:"Quelle différence entre visseuse, perceuse à percussion et perforateur SDS ?",
+          i:"types de murs et travaux cochés en 2 taps", o:"la machine exacte adaptée (couple N·m, batterie 12V vs 18V, mandrin) sans surpayer",
+          p:"Crée un comparateur pédagogique d'outils électroportatifs (perceuse-visseuse, visseuse à chocs, percussion, perforateur SDS) : explique simplement pourquoi une perceuse classique souffre dans le béton armé alors qu'un perforateur loué 1 journée perce comme dans du beurre." },
+        { n:4103, aff:103, u:"r", g:411, t:"Guide des Scies, Lames & Disques",
+          q:"Scie sauteuse, circulaire, japonaise ou multifonction ? Et quelle lame pour ne pas éclater le mélaminé ?",
+          i:"matériau + type de coupe (Droite longue, Courbe, Coupe à ras, Métal, Carrelage)", o:"outil idéal + lame exacte (denture fine/inversée, disque diamant plein/segmenté)",
+          p:"Crée un sélecteur visuel d'outils de coupe et de consommables : explique les codes de lames (bois rapide, finition sans éclat, bi-métal, carrelage diamant continu) et l'astuce du scotch sur trait de coupe pour un chant net." },
+        { n:4104, aff:104, u:"r", g:411, t:"Check-List Sécurité & EPI par Chantier",
+          q:"Quelles protections (lunettes, masque FFP2/FFP3, bouchons, gants) sont vraiment nécessaires pour cette tâche ?",
+          i:"tâche en 1 tap (Ponçage placo/bois, Meulage métal, Perçage plafond, Peinture solvant, Tronçonneuse, Laine de verre)", o:"liste claire des EPI exacts + alerte risques spécifiques (poussières fines, rebond, bruit > 85 dB, amiante avant 1997)",
+          p:"Crée un vérificateur de sécurité chantier rapide : associe chaque opération aux protections indispensables (distingue masque FFP2 vs FFP3 vs cartouche vapeurs) et rappelle le réflexe amiante/plomb dans les logements anciens." },
+        { n:4105, aff:105, u:"r", g:411, t:"Louer, Emprunter ou Acheter cet Outil ?",
+          q:"Est-ce plus malin d'acheter cette ponceuse girafe ou de la louer pour le week-end ?",
+          i:"prix d'achat, tarif location/jour et nombre d'utilisations prévues sur 5 ans", o:"verdict chiffré clair (Louer / Occasion / Acheter) + coût réel par utilisation",
+          p:"Crée un simulateur anti-accumulation d'outils qui dorment au garage : compare achat neuf, occasion, prêt entre voisins et location pro (souvent bien plus performante et rapide sur un gros week-end)." },
+        { n:4106, aff:106, u:"r", g:411, t:"Inventaire de mon Atelier & Prêts d'Outils",
+          q:"Est-ce que j'ai déjà des vis 4×40 ou une lame bois, et à qui j'ai prêté ma ponceuse ?",
+          i:"ajout rapide d'outils, consommables et prêts en local", o:"inventaire de poche consultable en magasin + suivi des prêts entre proches",
+          p:"Crée un gestionnaire d'atelier 100 % local (`localStorage` + export JSON) : recense outils, tension/marque des batteries, tailles de forets/chevilles en stock et un onglet « Prêté à… » pour ne plus rien racheter en double." },
+        { n:4107, aff:107, u:"r", g:411, t:"Entretenir ses Outils & Batteries Sans fil",
+          q:"Comment éviter que mes batteries 18V ne meurent dans le garage froid cet hiver ?",
+          i:"type d'outils (Batteries Lithium, Outils main acier, Scies, Électroportatif)", o:"5 règles d'or (stockage batteries à 40–60 % hors gel, soufflage poussières, huilage lames)",
+          p:"Crée un guide d'entretien durable de l'outillage avec rappels simples (ne jamais stocker une batterie vide ou dans un abri qui gèle, nettoyer la résine sur les lames de scie, enlever la rouille légère)." },
+        { n:4108, aff:108, u:"r", g:411, t:"Règles de Bruit & Horaires de Travaux (France)",
+          q:"Ai-je le droit de passer la perceuse ou la tondeuse samedi à 19h ou dimanche midi ?",
+          i:"jour de la semaine + type (Bricolage bruyant / Jardinage)", o:"plages horaires usuelles françaises (semaine, samedi, dimanche matin) + mot poli prêt à afficher pour les voisins",
+          p:"Crée un repère de bon voisinage travaux rappelant les créneaux courants des arrêtés municipaux/préfectoraux (avec invitation à vérifier l'arrêté local de sa commune) + générateur d'affichette prévenante pour le hall d'immeuble." },
+        { n:4109, aff:109, u:"r", g:411, t:"Gérer ses Gravats & Déchets de Chantier",
+          q:"Où emmener du placo, des gravats, des pots de peinture secs ou des vieux câbles ?",
+          i:"type de déchet en 1 tap (Gravats inertes, Plâtre/Placo, Bois, Peinture/Solvants, Métal, DEEE)", o:"filière exacte (benne gravats vs plâtre séparé, déchèterie DDS, reprise gratuite REP bâtiment)",
+          p:"Crée un guide de tri spécial chantier (très différent des poubelles classiques : le plâtre ne va PAS dans les gravats inertes !) incluant les points de reprise gratuite des matériaux (filière REP PMCB) et estimation du poids/volume de sacs à gravats." },
+        { n:4110, aff:110, u:"r", g:411, t:"Aménager un Coin Bricolage dans un Petit Espace",
+          q:"Comment organiser un vrai coin bricolage pratique dans un placard, un balcon ou un petit garage ?",
+          i:"espace dispo (Placard, Sous-escalier, Petit garage, Établi pliant)", o:"plan d'organisation malin (panneau perforé, bacs transparents par famille, hauteur établis)",
+          p:"Crée un conseiller d'organisation d'atelier compact : recommande la hauteur d'établi idéale selon sa taille (hauteur du poignet bras tendu), le tri par familles (mesurer, couper, fixer, coller, protéger) et des astuces rangement économiques." },
+
+        // ── Bricolage · groupe 12 ──
+        { n:4111, aff:111, u:"r", g:412, t:"Dans Quel Ordre Faire une Rénovation ?",
+          q:"Je refais toute une pièce : est-ce que je pose le parquet avant ou après la peinture et les plinthes ?",
+          i:"travaux prévus cochés en 1 tap (Démolition, Élec/Plomberie, Isolation/Placo, Enduit, Peinture, Sol, Plinthes, Finitions)", o:"chronologie exacte du gros œuvre aux finitions (jamais de mauvaise surprise !)",
+          p:"Crée un ordonnanceur de travaux de rénovation 100 % local qui trie automatiquement les tâches sélectionnées dans le vrai ordre métier (du plus sale/lourd au plus propre/fragile) et signale les dépendances critiques (ex. passer les gaines avant de fermer le placo)." },
+        { n:4112, aff:112, u:"r", g:412, t:"Budget Travaux & Marge d'Imprévus",
+          q:"Combien va réellement me coûter la rénovation de cette pièce une fois les petits consommables ajoutés ?",
+          i:"postes ajoutés (matériaux principaux, outillage, location, livraison)", o:"budget détaillé incluant automatiquement les « frais invisibles » (vis, colle, bâches, primaire) + réserve 15 %",
+          p:"Crée un tableur budget chantier accessible en `localStorage` : compare Prévu vs Dépensé poste par poste, rappelle les postes toujours oubliés (consommables, déchèterie, livraison) et exporte un récapitulatif CSV/imprimable." },
+        { n:4113, aff:113, u:"r", g:412, t:"Comparateur de Devis Artisans",
+          q:"Entre ces deux devis qui n'ont pas le même prix, qu'est-ce qui manque vraiment dans le moins cher ?",
+          i:"2 ou 3 devis résumés (ou photos de devis via Mistral Vision)", o:"tableau comparatif poste par poste + check-list légale (SIRET, décennale, TVA 5,5/10/20 %, acompte, délais)",
+          p:"Crée un auditeur de devis travaux : vérifie les mentions obligatoires avant signature (assurance décennale à jour, taux de TVA travaux en logement > 2 ans, détail fourniture/pose, évacuation gravats) et compare objectivement 2 offres." },
+        { n:4114, aff:114, u:"r", g:412, t:"Carte Mémoire des Gaines & Tuyaux Avant de Refermer",
+          q:"Dans 3 ans, comment savoir où passent les tuyaux et câbles derrière ce mur fraîchement peint ?",
+          i:"photos des murs/sols ouverts avant fermeture + mesures repères (ex. 45 cm du coin gauche)", o:"dossier « Radiographie de ma maison » archivé par pièce en local et exportable en PDF/HTML",
+          p:"Crée un carnet « Avant fermeture » indispensable en rénovation : associe chaque photo de saignée/cloison ouverte à la pièce et à 2 cotes repères depuis le sol ou un angle, pour ne plus jamais percer un tuyau ou un câble plus tard." },
+        { n:4115, aff:115, u:"r", g:412, t:"Liste de Courses Magasin de Bricolage par Rayon",
+          q:"Comment faire un seul aller-retour au magasin de bricolage au lieu de trois dans la même journée ?",
+          i:"projet en cours (ou besoins dictés à la voix)", o:"liste triée par rayon (Bois, Quincaillerie, Peinture, Plomberie, Élec, Protection) + rappel des oublis classiques",
+          p:"Crée une liste de courses spéciale bricolage à la voix qui range automatiquement par allée de grande surface de bricolage et suggère les petits consommables qu'on oublie toujours (ruban de masquage, bâche, chiffons, embout adapté)." },
+        { n:4116, aff:116, u:"r", g:412, t:"Estimer le Vrai Temps d'un Chantier (Débutant vs Habitué)",
+          q:"Ce chantier peinture + sol va-t-il vraiment me prendre un week-end ou plutôt quatre jours ?",
+          i:"tâches + surface + niveau (Débutant / Intermédiaire / Habitué)", o:"durée réaliste incluant préparation, temps de séchage obligatoires et nettoyage",
+          p:"Crée un estimateur réaliste de durée de travaux qui intègre ce qu'on sous-estime toujours (protection, dépose, temps de séchage entre 2 couches, nettoyage des outils) pour planifier un week-end sans finir à minuit." },
+        { n:4117, aff:117, u:"r", g:412, t:"Locataire ou Propriétaire : Qui Paie Quelle Réparation ?",
+          q:"Ce robinet qui fuit, ce volet cassé ou cette chaudière, c'est à ma charge ou au propriétaire ?",
+          i:"panne choisie ou dictée (Joint, Chaudière, Chasse d'eau, Peinture, Volet, Prise, Toiture)", o:"repère clair (Décret réparations locatives 1987 : entretien courant vs vétusté/gros œuvre) + message courtois prêt",
+          p:"Crée un guide pratique locataire/propriétaire basé sur les grands principes du décret français des réparations locatives : distingue entretien courant/petites pièces (locataire) et vétusté/remplacement complet/structure (bailleur), avec modèle de mail factuel prêt à envoyer." },
+        { n:4118, aff:118, u:"r", g:412, t:"Check-List Réception de Chantier & Réserves",
+          q:"Que vérifier méthodiquement avant de signer le procès-verbal de fin de travaux et payer le solde ?",
+          i:"corps de métier (Peinture, Carrelage, Plomberie, Élec, Fenêtres, Cuisine)", o:"grille d'inspection point par point (lumière rasante, écoulements, ouvrants, nettoyage) + PV de réserves prêt",
+          p:"Crée un assistant de réception de travaux qui guide une inspection calme et objective (vérifier les niveaux, l'ouverture de chaque fenêtre, l'absence de fuite sous évier, la remise des notices/garanties) et aide à rédiger proprement d'éventuelles réserves." },
+        { n:4119, aff:119, u:"r", g:412, t:"Préparer un Brief Clair pour un Artisan",
+          q:"Quelles infos et photos envoyer à un artisan pour obtenir un devis sérieux rapidement ?",
+          i:"nature du besoin, cotes clés, 2–3 photos, accès/étage, souhait de calendrier", o:"message complet, structuré et respectueux prêt à envoyer par mail ou SMS",
+          p:"Crée un générateur de demande de devis pro qui rassemble exactement ce dont un artisan a besoin (localisation, accès/stationnement, dimensions, photos contextuelles, contrainte de date) pour éviter les allers-retours inutiles." },
+        { n:4120, aff:120, u:"r", g:412, t:"Carnet Historique des Travaux de mon Logement",
+          q:"Qu'a-t-on refait dans cette maison depuis 5 ans (factures, dates, peintures, artisans) ?",
+          i:"ajout daté de chaque chantier avec matériaux utilisés et références de teintes", o:"dossier complet de valorisation du logement (super utile en cas de revente ou d'entretien futur) imprimable/exportable",
+          p:"Crée un carnet de vie du bâtiment 100 % local (`localStorage` + export HTML/PDF/JSON) regroupant par pièce l'historique des travaux, garanties décennales, références exactes de peintures/carrelages et contacts d'artisans fiables." },
       ];
 
       GROUPES.forEach((g) => { g.u = g.u || "d"; g.aff = g.aff || g.id; });
@@ -2397,7 +2925,7 @@
       let actif = "d";
       const sautsEl = document.getElementById("sauts");
       const groupesEl = document.getElementById("groupes");
-      const UNIV = ["d", "q", "i", "b"];
+      const UNIV = ["d", "q", "i", "b", "r"];
 
       for (const g of GROUPES) {
         const section = document.createElement("section");
@@ -2455,7 +2983,7 @@
           a.setAttribute("aria-label", "Famille " + g.aff + " : " + g.titre);
           sautsEl.appendChild(a);
         }
-        if (majHash) history.replaceState(null, "", u === "q" ? "#quotidien" : u === "i" ? "#informatique" : u === "b" ? "#bien-etre" : "#devinent");
+        if (majHash) history.replaceState(null, "", u === "q" ? "#quotidien" : u === "i" ? "#informatique" : u === "b" ? "#bien-etre" : u === "r" ? "#bricolage" : "#devinent");
       }
       for (const k of UNIV) {
         const t = document.getElementById("onglet-" + k);
@@ -2508,7 +3036,7 @@
       (function () {
         const h = location.hash.replace("#", "");
         const m = /^g(\d+)$/.exec(h);
-        const u = h === "quotidien" ? "q" : h === "informatique" ? "i" : h === "bien-etre" ? "b" : m ? (GROUPES.find((g) => g.id === Number(m[1])) || { u: "d" }).u : "d";
+        const u = h === "quotidien" ? "q" : h === "informatique" ? "i" : h === "bien-etre" ? "b" : h === "bricolage" ? "r" : m ? (GROUPES.find((g) => g.id === Number(m[1])) || { u: "d" }).u : "d";
         ouvrirOnglet(u, false);
         if (m) { const el = document.getElementById(h); if (el) setTimeout(() => el.scrollIntoView(), 50); }
       })();
@@ -2538,6 +3066,11 @@
           (choisies.some((c) => c.u === "b")
             ? "ÉTHIQUE BIEN-ÊTRE (idées de la catégorie Bien-être) : ton bienveillant et non culpabilisant, données 100 % privées\n" +
               "(localStorage), et rappel sobre qu'un outil de bien-être ne remplace pas un suivi médical ou psychologique professionnel si besoin.\n\n"
+            : "") +
+          (choisies.some((c) => c.u === "r")
+            ? "SÉCURITÉ CHANTIER (idées de la catégorie Bricolage) : l'application affiche clairement les réflexes vitaux du métier concerné :\n" +
+              "couper le disjoncteur général et vérifier l'absence de tension en électricité, fermer la vanne d'arrêt en plomberie, porter les EPI,\n" +
+              "ne jamais toucher au gaz, à l'amiante ou aux murs porteurs sans professionnel qualifié.\n\n"
             : "");
         const contraintes =
           "CONTRAINTES ALPHABETTE\n" +
