@@ -4,8 +4,8 @@
     <script src="/labo/capteur.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>240 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
-    <meta name="description" content="240 idées d'applications utiles : 120 qui devinent, 120 qui aident au quotidien au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
+    <title>360 idées — des logiciels qui devinent au lieu de demander · ALPHABETTE</title>
+    <meta name="description" content="360 idées d'applications utiles : 120 qui devinent, 120 pour le quotidien, 120 informatique et numérique au lieu de demander : cliquez sur les cartes qui vous parlent, le prompt de projet se construit tout seul." />
     <link rel="canonical" href="https://alphabette.fr/50-idees-logiciels-decouverte.html" />
     <style>
       :root {
@@ -56,7 +56,7 @@
       h1 em { color: var(--sang); font-style: normal; }
       [hidden] { display: none !important; }
       .sous-u { margin: -.4rem 0 1rem; font-weight: 800; color: var(--sang); font-size: 1.05rem; }
-      .onglets { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 0 0 1.4rem; }
+      .onglets { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: 0 0 1.4rem; }
       .onglet {
         font: inherit; text-align: left; cursor: pointer; min-height: 64px; padding: .7rem .9rem;
         display: flex; flex-direction: column; gap: .2rem; border-radius: 14px;
@@ -68,7 +68,12 @@
       .onglet-nom { font-weight: 800; font-size: .98rem; line-height: 1.25; }
       .onglet-meta { font-size: .78rem; font-weight: 600; }
       .onglet-meta b { font-weight: 800; }
-      @media (max-width: 520px) { .onglets { gap: .4rem; } .onglet { padding: .6rem .6rem; } .onglet-nom { font-size: .88rem; } .onglet-meta { font-size: .72rem; } }
+      @media (max-width: 700px) {
+        .onglets { grid-template-columns: 1fr; gap: .4rem; }
+        .onglet { min-height: 56px; padding: .45rem .8rem; flex-direction: row; align-items: center; justify-content: space-between; gap: .6rem; }
+        .onglet-nom { font-size: .9rem; }
+        .onglet-meta { font-size: .72rem; text-align: right; flex-shrink: 0; }
+      }
       .sous { color: var(--gris); margin: 0 0 1.4rem; max-width: 62ch; }
       .principe {
         display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -188,14 +193,14 @@
     </style>
   </head>
   <body>
-    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="240 idées" data-accent="#7a2e22"></script>
+    <script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="atelier-idees" data-nom="Atelier" data-sous-titre="360 idées" data-accent="#7a2e22"></script>
     <div class="page">
       <div class="marque"><span>◉</span> ALPHABETTE · atelier d'idées</div>
-      <h1>240 idées d'applications <em>utiles</em></h1>
-      <p class="sous-u">120 qui devinent · 120 qui aident au quotidien</p>
+      <h1>360 idées d'applications <em>utiles</em></h1>
+      <p class="sous-u">120 qui devinent · 120 pour le quotidien · 120 informatique &amp; numérique</p>
       <p class="sous">
         Chaque carte est une question : cliquez sur celles qui vous parlent. Vous pouvez changer d'onglet sans perdre
-        votre sélection, et mélanger les deux univers. Le prompt de projet se construit tout seul, en bas.
+        votre sélection, et mélanger les trois univers. Le prompt de projet se construit tout seul, en bas.
       </p>
 
       <div class="onglets" role="tablist" aria-label="Choisir l'univers d'idées">
@@ -207,6 +212,10 @@
           <span class="onglet-nom">Les applications qui aident dans le quotidien</span>
           <span class="onglet-meta">120 idées · 12 familles <b id="cpt-q"></b></span>
         </button>
+        <button type="button" class="onglet" role="tab" id="onglet-i" aria-controls="panneau" aria-selected="false" tabindex="-1">
+          <span class="onglet-nom">Informatique, numérique &amp; outils tech</span>
+          <span class="onglet-meta">120 idées · 12 familles <b id="cpt-i"></b></span>
+        </button>
       </div>
 
       <div id="panneau" role="tabpanel" aria-labelledby="onglet-d">
@@ -214,6 +223,11 @@
         <div><strong>Zéro saisie</strong> Photo, voix, un tap, un swipe. Jamais un formulaire.</div>
         <div><strong>Une seule réponse</strong> L'app tranche. Pas de liste de 40 résultats.</div>
         <div><strong>Le goût révélé</strong> Elle dit à l'utilisateur ce qu'il aime avant qu'il le sache.</div>
+      </div>
+      <div class="principe" id="intro-i" hidden>
+        <div><strong>Tout reste chez vous</strong> Fichiers, photos et textes traités dans le navigateur, rien d'envoyé.</div>
+        <div><strong>Sans jargon</strong> Chaque outil explique simplement, étape par étape.</div>
+        <div><strong>Sans abonnement caché</strong> Zéro pub, zéro compte, zéro traceur.</div>
       </div>
       <div class="principe" id="intro-q" hidden>
         <div><strong>Utile tout de suite</strong> Un geste du quotidien, une réponse claire et pratique.</div>
@@ -227,7 +241,7 @@
       </div>
 
       <p class="rien">
-        <span id="resume">120 idées, 12 familles.</span> Sélectionnez-en une (ou plusieurs, des deux univers) puis <b>Construire le prompt</b>.<br />
+        <span id="resume">360 idées, 3 univers, 36 familles.</span> Sélectionnez-en une (ou plusieurs) puis <b>Construire le prompt</b>.<br />
         Aperçu de la base commune : <a href="http://localhost:3000/base">localhost:3000/base</a>
       </p>
     </div>
@@ -323,6 +337,18 @@
         { id: 110, aff: 10, u: "q", titre: "Santé douce, seniors & autonomie", desc: "Des repères clairs, lisibles et rassurants pour soi ou ses parents, sans traçage." },
         { id: 111, aff: 11, u: "q", titre: "Concentration, études & habitudes calmes", desc: "Travailler, réviser ou lâcher son écran avec douceur, sans pression ni culpabilité." },
         { id: 112, aff: 12, u: "q", titre: "Mobilité, voiture & vie pratique", desc: "Gagner du temps sur la route, dans les transports et dans les imprévus du quotidien." },
+        { id: 201, aff: 1, u: "i", titre: "Fichiers, PDF & bureautique sans prise de tête", desc: "Manipuler ses PDF, documents et tableurs directement dans le navigateur, sans rien envoyer sur un serveur inconnu." },
+        { id: 202, aff: 2, u: "i", titre: "Photos, images, audio & vidéo (100 % local)", desc: "Retoucher, alléger, nettoyer et formater ses médias en quelques secondes sans compte ni filigrane." },
+        { id: 203, aff: 3, u: "i", titre: "Smartphone, ordinateur & dépannage facile", desc: "Résoudre les pannes courantes, libérer de l'espace et comprendre son matériel sans jargon." },
+        { id: 204, aff: 4, u: "i", titre: "Sécurité, mots de passe & vie privée", desc: "Se protéger concrètement contre le piratage, les fuites de données et le pistage, 100 % en local." },
+        { id: 205, aff: 5, u: "i", titre: "Premiers pas numériques & autonomie seniors", desc: "Rendre le numérique accueillant, lisible et sans peur pour les débutants et les aînés." },
+        { id: 206, aff: 6, u: "i", titre: "Intelligence artificielle pratique & souveraine", desc: "Maîtriser les IA modernes avec lucidité, confidentialité et contrôle de ses coûts." },
+        { id: 207, aff: 7, u: "i", titre: "Développement web & création de sites", desc: "Des outils rapides, propres et accessibles pour concevoir des interfaces web sans dépendances lourdes." },
+        { id: 208, aff: 8, u: "i", titre: "Code, Git, terminal & automatisation", desc: "Gagner du temps au quotidien dans le terminal, Git, les API et les scripts." },
+        { id: 209, aff: 9, u: "i", titre: "Réseau, noms de domaine & hébergement", desc: "Comprendre les DNS, mettre un site en ligne proprement et éviter les erreurs qui cassent les mails." },
+        { id: 210, aff: 10, u: "i", titre: "Matériel, montage PC & stockage", desc: "Bien choisir, entretenir, comparer et rentabiliser son équipement informatique." },
+        { id: 211, aff: 11, u: "i", titre: "E-mails, communication & organisation numérique", desc: "Garder sa boîte mail légère, ses notes claires et ses journées numériques sous contrôle." },
+        { id: 212, aff: 12, u: "i", titre: "Indépendants, assos & petits commerces en ligne", desc: "Des outils numériques concrets et sans abonnement caché pour travailler, facturer et se faire connaître." },
       ];
 
       const IDEES = [
@@ -1333,6 +1359,510 @@
           q:"Comment rédiger vite un préavis de logement, une attestation d'hébergement ou une réclamation ?",
           i:"1 tap sur le modèle + 4 infos clés dictées ou saisies", o:"courrier conforme juridiquement, mis en page et prêt à imprimer ou envoyer",
           p:"Crée un générateur local de courriers essentiels de la vie courante (attestation sur l'honneur, hébergement, préavis location zone tendue/non tendue, contestation colis non reçu, demande de délai paiement, résiliation) avec mise en page officielle imprimable A4 et ajustement sur mesure par Mistral." },
+
+        // ── Informatique · groupe 1 ──
+        { n:2001, aff:1, u:"i", g:201, t:"Fusion & Découpe PDF Local",
+          q:"Comment assembler ou extraire des pages d'un PDF sans l'envoyer sur un site bourré de pubs ?",
+          i:"1 ou plusieurs fichiers PDF déposés localement", o:"1 PDF final réordonné ou découpé, téléchargé instantanément",
+          p:"Crée un outil PDF 100 % côté client (`pdf-lib` dans le navigateur, zéro upload serveur) pour fusionner plusieurs PDF, supprimer ou réordonner des pages par glisser-déposer/taps accessibles et exporter le nouveau PDF en 1 clic. WCAG AAA + indicateur clair « Vos fichiers ne quittent jamais votre appareil »." },
+        { n:2002, aff:2, u:"i", g:201, t:"Compresseur PDF pour Pièces Jointes",
+          q:"Comment faire passer ce dossier PDF de 14 Mo sous la limite de 2 Mo d'un site administratif ?",
+          i:"1 PDF trop lourd + taille cible en 1 tap (2 Mo, 5 Mo, 10 Mo)", o:"1 PDF allégé et lisible + pourcentage économisé",
+          p:"Crée un réducteur de poids PDF entièrement local qui ré-échantillonne proprement les pages/images selon la taille maximale exigée (impôts, CAF, bailleur, mail) en conservant la lisibilité du texte, avec aperçu avant/après et téléchargement direct." },
+        { n:2003, aff:3, u:"i", g:201, t:"Scanner de Documents Propre",
+          q:"Comment transformer une photo de papier prise sur la table en vrai PDF net ?",
+          i:"1 ou plusieurs photos prises au téléphone", o:"1 PDF multipage redressé, recadré et contrasté (noir & blanc propre ou couleur)",
+          p:"Crée un scanner de poche 100 % local (Canvas) : importe des photos de papiers, corrige contraste et luminosité en mode « Document net », permet de pivoter/ordonner les pages et génère un PDF léger prêt à envoyer ou archiver." },
+        { n:2004, aff:4, u:"i", g:201, t:"Convertisseur Universel Local",
+          q:"Comment convertir une photo iPhone HEIC, un WebP ou un JSON en format standard ?",
+          i:"1 ou plusieurs fichiers glissés localement", o:"fichiers convertis (JPG, PNG, WebP, CSV, JSON, TXT) prêts à télécharger",
+          p:"Crée un convertisseur multi-formats 100 % navigateur (zéro serveur) gérant les conversions les plus courantes du quotidien : images (WebP/PNG/JPG/BMP/SVG vers PNG/JPG) et données (CSV ↔ JSON ↔ tableau Markdown), avec conversion par lot et téléchargement ZIP." },
+        { n:2005, aff:5, u:"i", g:201, t:"Comparateur de Deux Documents",
+          q:"Qu'est-ce qui a vraiment changé entre la version 1 et la version 2 de ce contrat ou texte ?",
+          i:"2 textes collés ou 2 fichiers (TXT, MD, DOCX/PDF texte)", o:"vue côte à côte mettant en évidence chaque ajout, suppression et modification",
+          p:"Crée un comparateur de documents grand public (diff mot à mot accessible, pas seulement par code) qui surligne clairement ce qui a été ajouté ou retiré entre deux versions d'un contrat, devis ou article, avec résumé des écarts clés via Mistral BYOK en option." },
+        { n:2006, aff:6, u:"i", g:201, t:"Signer & Remplir un PDF Sans Imprimer",
+          q:"Comment dater et signer ce formulaire PDF sans imprimante ni scanner ?",
+          i:"1 PDF + signature tracée au doigt/souris + texte libre", o:"le PDF signé, daté et prêt à renvoyer",
+          p:"Crée un outil local de signature manuscrite sur PDF : trace sa signature au doigt/stylet (mémorisable uniquement en local si souhaité), place la date, le « Lu et approuvé » et la signature à l'endroit exact sur le PDF, puis télécharge le fichier aplati." },
+        { n:2007, aff:7, u:"i", g:201, t:"Renommeur de Fichiers en Lot",
+          q:"Comment renommer proprement 150 fichiers `IMG_4829.jpg` en `2026-Vacances-001.jpg` ?",
+          i:"lot de fichiers locaux + règle simple (préfixe, date, numérotation)", o:"aperçu instantané avant/après + archive ZIP renommée ou script prêt",
+          p:"Crée un utilitaire de renommage par lot sans ligne de commande : enlève accents/espaces, ajoute date/préfixe/numéro séquentiel, affiche en direct l'ancien et le nouveau nom, et exporte les fichiers renommés (ZIP ou File System Access API sur navigateurs compatibles)." },
+        { n:2008, aff:8, u:"i", g:201, t:"Extracteur de Texte d'Image (OCR)",
+          q:"Comment récupérer le texte modifiable d'une capture d'écran ou d'une page photographiée ?",
+          i:"1 photo ou capture d'écran", o:"texte propre, ponctué et prêt à copier-coller ou exporter en TXT/Word",
+          p:"Crée un extracteur de texte depuis image combinant Mistral Vision (Pixtral, haute précision tableaux et manuscrits) et repli OCR local léger (`tesseract.js` ou saisie assistée), avec mise en page propre et bouton Copier en 1 tap." },
+        { n:2009, aff:9, u:"i", g:201, t:"Générateur de CV Propre & Gratuit",
+          q:"Comment créer un beau CV lisible sans tomber dans un abonnement caché au moment du téléchargement ?",
+          i:"parcours dicté ou rempli simplement (sauvegardé en local)", o:"1 CV sobre, compatible ATS, exportable en PDF/impression A4 sans filigrane",
+          p:"Crée un éditeur de CV éthique 100 % gratuit et local (`localStorage`) : 3 mises en page sobres et lisibles, mode amélioration des formulations par Mistral BYOK (repli local complet), export PDF A4 propre (`@media print`) et sauvegarde JSON pour le mettre à jour plus tard." },
+        { n:2010, aff:10, u:"i", g:201, t:"Nettoyeur de Tableur CSV & Excel",
+          q:"Comment supprimer les doublons, colonnes vides et accents cassés d'un fichier CSV ?",
+          i:"1 fichier CSV/TSV déposé localement", o:"tableau propre vérifié + export CSV UTF-8 compatible Excel français (`;`)",
+          p:"Crée un nettoyeur de fichiers CSV 100 % local : détecte automatiquement le séparateur (`,` ou `;`) et l'encodage (fixe les `Ã©` cassés), supprime doublons et lignes vides en 1 clic, harmonise les dates/téléphones et réexporte un CSV propre prêt pour Excel." },
+
+        // ── Informatique · groupe 2 ──
+        { n:2011, aff:11, u:"i", g:202, t:"Compresseur d'Images Sans Perte Visible",
+          q:"Comment alléger 30 photos de 6 Mo chacune pour les envoyer par mail ou sur un site ?",
+          i:"1 à 50 images déposées localement + usage en 1 tap (Mail, Web, Haute qualité)", o:"images allégées + poids économisé + téléchargement groupé",
+          p:"Crée un compresseur d'images 100 % client (Canvas API) avec curseur visuel avant/après, choix de largeur max (800, 1280, 1920 px), conversion optionnelle en WebP/JPEG et téléchargement individuel ou en lot." },
+        { n:2012, aff:12, u:"i", g:202, t:"Recadrage Multi-Formats Instantané",
+          q:"Comment préparer la même photo aux bonnes dimensions pour un CV, Instagram ou une bannière ?",
+          i:"1 photo + format en 1 tap (1:1, 16:9, 9:16, 4:5, guide Photo d'identité)", o:"image recadrée aux pixels exacts avec repères de centrage",
+          p:"Crée un studio de recadrage tactile précis : grilles de règle des tiers et gabarit visage, préréglages réseaux/web/impression, rotation fine et export haute qualité sans aucune compression destructrice inutile." },
+        { n:2013, aff:13, u:"i", g:202, t:"Effaceur de Métadonnées EXIF & GPS",
+          q:"Comment retirer ma position GPS et mon modèle de téléphone d'une photo avant de la publier ?",
+          i:"1 ou plusieurs photos", o:"liste des données cachées détectées + copie nettoyée garantie sans EXIF",
+          p:"Crée un inspecteur et nettoyeur de vie privée photo 100 % local : lit et affiche les métadonnées cachées (coordonnées GPS, date exacte, appareil photo) puis génère en 1 tap une copie propre totalement dépourvue d'EXIF avant partage sur Leboncoin ou les réseaux." },
+        { n:2014, aff:14, u:"i", g:202, t:"Préparateur de Photo Produit & Portrait",
+          q:"Comment rendre nette, droite et lumineuse une photo d'objet à vendre ou un portrait ?",
+          i:"1 photo brute", o:"version équilibrée (exposition, contraste, horizon droit, fond adouci) prête à publier",
+          p:"Crée un mini-labo photo instantané dans le navigateur (filtres Canvas/CSS non destructifs) avec 1 bouton « Amélioration auto équilibrée », réglage horizon, noir & blanc studio contrasté et export instantané." },
+        { n:2015, aff:15, u:"i", g:202, t:"Montage Avant / Après Interactif",
+          q:"Comment montrer clairement une rénovation, une retouche ou une évolution en un seul visuel ?",
+          i:"2 photos (Avant + Après)", o:"comparateur interactif à rideau + image côte à côte légendée prête à partager",
+          p:"Crée un générateur de visuel Avant/Après : aligne automatiquement deux photos, permet de les explorer avec un curseur tactile fluide et d'exporter une image composite propre (côte à côte ou haut/bas avec étiquettes Avant/Après)." },
+        { n:2016, aff:16, u:"i", g:202, t:"Découpeur Audio & Sonnerie Express",
+          q:"Comment couper juste les 20 bonnes secondes d'un enregistrement ou d'un morceau ?",
+          i:"1 fichier audio (MP3, WAV, M4A) ou enregistrement micro", o:"extrait découpé avec fondu doux d'entrée/sortie en WAV/MP3 local",
+          p:"Crée un éditeur audio minimaliste 100 % Web Audio API : affiche la forme d'onde claire, deux poignées tactiles Début/Fin, option fondu enchaîné (fade in/out), écoute immédiate et export local sans serveur." },
+        { n:2017, aff:17, u:"i", g:202, t:"Dictaphone Intelligent & Transcription Propre",
+          q:"Comment dicter un long texte ou une interview et le récupérer ponctué et structuré ?",
+          i:"enregistrement vocal libre (Web Speech API)", o:"texte propre avec paragraphes, ponctuation et résumé optionnel",
+          p:"Crée un outil de dictée longue ultra-fiable : transcrit en direct en français, sauvegarde en continu en `localStorage` pour ne rien perdre sur mobile, puis nettoie les hésitations et ajoute la ponctuation (Mistral BYOK + nettoyage local de repli)." },
+        { n:2018, aff:18, u:"i", g:202, t:"Sous-Titreur Rapide de Vidéo Courte",
+          q:"Comment créer facilement un fichier de sous-titres `.srt` bien calé pour une vidéo ?",
+          i:"1 vidéo courte locale + texte dicté/collé", o:"fichier `.srt` / `.vtt` synchronisé prêt à importer sur YouTube, LinkedIn ou VLC",
+          p:"Crée un atelier de sous-titrage simple dans le navigateur : lit la vidéo en local, permet de marquer le début/fin de chaque phrase en 1 tap sur la barre espace ou à l'écran, prévisualise les sous-titres en gros caractères et exporte le fichier `.srt` standard." },
+        { n:2019, aff:19, u:"i", g:202, t:"Enregistreur d'Écran & Tuto Express",
+          q:"Comment montrer un bug ou expliquer une manip sur mon ordi en 30 secondes ?",
+          i:"1 tap « Enregistrer l'écran » (`getDisplayMedia` + micro optionnel)", o:"vidéo locale légère prête à télécharger et envoyer",
+          p:"Crée un enregistreur d'écran sans installation ni filigrane (`MediaRecorder API`) : choisit fenêtre ou onglet, ajoute ou coupe le micro, affiche un chrono clair et télécharge immédiatement la vidéo en WebM/MP4 local." },
+        { n:2020, aff:20, u:"i", g:202, t:"Planche Contact & Album PDF",
+          q:"Comment mettre 6 ou 12 photos proprement sur une page A4 prête à imprimer ?",
+          i:"sélection de photos locales + grille (2×2, 3×3, 3×4)", o:"planche contact élégante avec légendes optionnelles prête à imprimer en A4",
+          p:"Crée un générateur de planches photo imprimables 100 % local : dispose automatiquement un lot d'images en grille harmonieuse avec marges propres, nom/date optionnels sous chaque cliché et impression A4 haute qualité (`@media print`)." },
+
+        // ── Informatique · groupe 3 ──
+        { n:2021, aff:21, u:"i", g:203, t:"Dépanneur PC & Mobile en Français Simple",
+          q:"Ce message d'erreur vient de s'afficher : c'est grave et comment je débloque ça ?",
+          i:"1 photo de l'écran d'erreur ou problème expliqué à la voix", o:"explication rassurante + les 3 gestes exacts dans l'ordre",
+          p:"Crée un dépanneur informatique bienveillant (Windows, Mac, Android, iPhone) : analyse une photo d'écran d'erreur (Mistral Vision) ou un symptôme dicté, élimine le jargon et donne exactement 3 étapes sûres à tester avant d'appeler un réparateur. Repli local avec les 40 pannes les plus fréquentes." },
+        { n:2022, aff:22, u:"i", g:203, t:"Pourquoi Mon Téléphone Est Plein ?",
+          q:"Comment libérer 10 Go sur mon téléphone sans effacer mes souvenirs par erreur ?",
+          i:"système choisi en 1 tap (Android / iPhone)", o:"parcours guidé en 5 vérifications sûres (cache, doublons WhatsApp, corbeille)",
+          p:"Crée un coach de nettoyage de stockage mobile 100 % pédagogique (sans installer d'appli « nettoyeur » douteuse) : guide étape par étape vers les vrais réglages qui libèrent des gigaoctets sans risque pour les photos importantes." },
+        { n:2023, aff:23, u:"i", g:203, t:"Changer de Téléphone Sans Rien Perdre",
+          q:"Qu'est-ce qu'il faut vérifier avant de transférer toutes mes données sur un nouveau téléphone ?",
+          i:"ancien système + nouveau système en 2 taps (Android ↔ iPhone)", o:"check-list chronologique (photos, WhatsApp, banque, double authentification, eSIM)",
+          p:"Crée un guide de migration smartphone zéro oubli : coche chaque étape critique avant la réinitialisation (sauvegarde photos, transfert clé d'accès bancaire, codes 2FA, contacts, WhatsApp) pour ne jamais se retrouver bloqué hors de ses comptes." },
+        { n:2024, aff:24, u:"i", g:203, t:"Testeur Express PC & Smartphone d'Occasion",
+          q:"Comment vérifier en 3 minutes que cet ordi ou téléphone d'occasion fonctionne parfaitement ?",
+          i:"ouvrir l'app sur l'appareil à tester", o:"batterie de 6 tests interactifs (écran pixels morts, tactile, clavier, micro, haut-parleurs, webcam)",
+          p:"Crée une suite de diagnostic matériel dans le navigateur pour vérifier un appareil neuf ou reconditionné : mire couleurs plein écran (pixels morts), test zone tactile/clavier touche par touche, VU-mètre micro, test stéréo gauche/droite et aperçu webcam, avec bilan final imprimable." },
+        { n:2025, aff:25, u:"i", g:203, t:"SOS Wi-Fi & Box Internet",
+          q:"Pourquoi internet rame ou coupe dans le salon alors que la box est allumée ?",
+          i:"symptôme en 1 tap + test de latence local", o:"diagnostic pas à pas + placement idéal de la box et réflexes utiles",
+          p:"Crée un assistant dépannage Wi-Fi accessible : mesure la réactivité locale, aide à distinguer un souci d'appareil, de Wi-Fi ou de ligne opérateur, donne des conseils concrets de placement/fréquence (2,4 vs 5 GHz) et prépare les infos utiles si appel au SAV." },
+        { n:2026, aff:26, u:"i", g:203, t:"Antisèche Raccourcis Clavier",
+          q:"Quels 10 raccourcis clavier me feraient gagner un temps fou chaque jour ?",
+          i:"système (Windows / Mac) + usage (Bureautique, Navigateur, Capture d'écran)", o:"fiche visuelle imprimable des 10 raccourcis essentiels + mini-entraînement interactif",
+          p:"Crée un mémo interactif de raccourcis clavier où l'on peut réellement tester les combinaisons à l'écran pour les mémoriser (capture partielle, rouvrir onglet fermé, copier sans mise en forme, basculer de fenêtre), avec fiche A4 à coller près du bureau." },
+        { n:2027, aff:27, u:"i", g:203, t:"Réveiller un Ordinateur Lent (Sans Logiciel Piège)",
+          q:"Comment accélérer mon PC qui met 5 minutes à démarrer sans payer un faux antivirus ?",
+          i:"système (Windows / Mac) + ancienneté", o:"plan d'action en 4 étapes natives sûres + diagnostic disque dur vs SSD / RAM",
+          p:"Crée un guide de remise en forme d'ordinateur qui n'utilise que les outils intégrés du système (programmes au démarrage, espace libre, mises à jour, navigateur surchargé) et indique honnêtement quand un simple ajout de SSD ou de RAM suffit à sauver la machine." },
+        { n:2028, aff:28, u:"i", g:203, t:"Dompter son Imprimante Récalcitrante",
+          q:"Pourquoi l'imprimante est allumée mais refuse d'imprimer ma feuille ?",
+          i:"connexion (Wi-Fi / USB) + symptôme en 1 tap", o:"arbre de dépannage ultra-court en 3 minutes (file d'attente, IP, cartouche, papier)",
+          p:"Crée un dépanneur dédié aux imprimantes (le fléau informatique n°1) : guide étape par étape selon le symptôme exact (hors connexion, bourrage fantôme, couleurs absentes, file bloquée) avec schémas clairs et bouton « Toujours bloqué ? Étape suivante »." },
+        { n:2029, aff:29, u:"i", g:203, t:"Choisir son Nouvel Appareil Sans se Faire Avoir",
+          q:"De quoi ai-je vraiment besoin pour un PC ou un téléphone qui dure 6 ans ?",
+          i:"3 taps d'usage (Web/Mail, Photo/Vidéo, Jeux, IA locale) + budget", o:"fiche des caractéristiques minimales à exiger en magasin (RAM, SSD, écran, réparabilité)",
+          p:"Crée un conseiller neutre et sans affiliation qui traduit un usage réel en fiche technique lisible à montrer en boutique ou vérifier en ligne (RAM minimale, type de stockage, indice de réparabilité, pièges marketing à éviter). Mistral + grille experte locale." },
+        { n:2030, aff:30, u:"i", g:203, t:"Effacer un Appareil Avant Vente ou Don",
+          q:"Comment être sûr qu'aucune de mes photos ou mots de passe ne reste avant de le donner ?",
+          i:"type d'appareil (Android, iPhone, Windows, Mac)", o:"procédure complète dans le bon ordre (déconnexion comptes, retrait SIM/SD, réinitialisation usine)",
+          p:"Crée une check-list sécurisée de cession d'appareil qui rappelle d'abord de dissocier les protections antivol (compte Google/iCloud, Localiser) pour ne pas bloquer l'acheteur, puis guide vers l'effacement complet vérifié." },
+
+        // ── Informatique · groupe 4 ──
+        { n:2031, aff:31, u:"i", g:204, t:"Générateur de Phrases de Passe Mémorisables",
+          q:"Comment créer un mot de passe incassable que j'arrive quand même à retenir ?",
+          i:"1 tap sur le niveau (Standard, Très fort, PIN)", o:"1 phrase de passe aléatoire en français (`crypto.getRandomValues`) + temps de cassage estimé",
+          p:"Crée un générateur cryptographique 100 % hors-ligne basé sur une vraie liste de mots français (méthode Diceware, ex. `4-mots-simples-et-un-chiffre`) avec mesure d'entropie claire, option prononçable et copie en 1 tap sans rien stocker." },
+        { n:2032, aff:32, u:"i", g:204, t:"Inspecteur de Liens & URL Suspectes",
+          q:"Où mène vraiment ce lien étrange reçu par mail ou SMS ?",
+          i:"lien collé (sans jamais cliquer dessus)", o:"décorticage clair du vrai nom de domaine + alertes d'usurpation (sous-domaine piège, fautes)",
+          p:"Crée un analyseur d'URL local qui découpe visuellement protocole, sous-domaine piège, vrai domaine racine et paramètres de suivi, repère les ruses classiques (ex. `ameli-remboursement.xyz` vs `ameli.fr`, caractères homoglyphes) et explique le verdict en français simple." },
+        { n:2033, aff:33, u:"i", g:204, t:"Coffre Local de Notes Chiffrées",
+          q:"Où conserver une note sensible hors-ligne, chiffrée sur mon propre appareil ?",
+          i:"note + phrase secrète choisie par l'utilisateur", o:"fichier chiffré AES-GCM 256 bits (`Web Crypto API`) lisible uniquement avec sa phrase",
+          p:"Crée un coffre-fort de texte 100 % navigateur basé sur `SubtleCrypto` (PBKDF2 + AES-GCM) : chiffre et déchiffre localement sans aucun serveur, permet d'exporter le bloc chiffré en fichier `.vault` à garder sur clé USB ou mail, avec avertissement clair qu'aucune récupération n'est possible sans la phrase." },
+        { n:2034, aff:34, u:"i", g:204, t:"Check-up Vie Privée en 10 Minutes",
+          q:"Quels 5 réglages couper tout de suite pour être beaucoup moins pisté en ligne ?",
+          i:"appareils et services cochés en 1 tap", o:"parcours guidé des 5 réglages les plus efficaces + score de sérénité local",
+          p:"Crée un bilan d'hygiène numérique sans paranoïa : coche les réglages à fort impact (double authentification sur l'email principal, refus cookies/pub ciblée, autorisations micro/GPS inutiles, gestionnaire de mots de passe) avec liens directs vers les pages officielles de paramètres." },
+        { n:2035, aff:35, u:"i", g:204, t:"Générateur de Demande RGPD (Droit à l'Oubli)",
+          q:"Comment obliger un site ou un démarcheur à supprimer mes données personnelles ?",
+          i:"nom de l'entreprise + demande en 1 tap (Suppression / Accès / Stop démarchage)", o:"e-mail juridique RGPD prêt à envoyer + suivi du délai légal d'1 mois",
+          p:"Crée un générateur de courriers RGPD conformes au cadre CNIL français : produit un message ferme et précis citant les bons articles, suit localement la date d'envoi et indique comment saisir la CNIL si aucune réponse sous 30 jours." },
+        { n:2036, aff:36, u:"i", g:204, t:"Plan de Sauvegarde 3-2-1 pour Particuliers",
+          q:"Si mon ordinateur ou téléphone tombe en panne demain, est-ce que je perds mes photos ?",
+          i:"où sont tes fichiers aujourd'hui (Téléphone, PC, Clé USB, Cloud) en 3 taps", o:"diagnostic de vulnérabilité + plan simple de sauvegarde 3-2-1 à ta portée",
+          p:"Crée un planificateur de sauvegarde anti-catastrophe : évalue le risque actuel (ex. tout sur un seul appareil = danger élevé), propose une routine réaliste trimestrielle (disque externe + double copie) et garde la date de la dernière sauvegarde en local." },
+        { n:2037, aff:37, u:"i", g:204, t:"Générateur de QR Code Propre & Hors-Ligne",
+          q:"Comment créer un QR code pour mon Wi-Fi invité ou mon site sans lien piégé ni expiration ?",
+          i:"réseau Wi-Fi, lien web, contact ou texte simple", o:"QR code SVG/PNG pur (sans redirection tierce) prêt à imprimer",
+          p:"Crée un générateur de QR codes 100 % local et éternel (aucun raccourcisseur tiers payant) : mode spécial « Affichette Wi-Fi maison/gîte » prête à imprimer en A5, carte contact vCard et lien web, avec contraste vérifié pour scan fiable." },
+        { n:2038, aff:38, u:"i", g:204, t:"Nettoyeur de Liens Avant Partage",
+          q:"Comment partager un article ou un produit sans envoyer tous les traceurs collés dans l'URL ?",
+          i:"lien à rallonge copié depuis un site ou réseau social", o:"lien court, propre et identique, débarrassé des `utm_`, `fbclid`, `gclid`, `si=`...",
+          p:"Crée un purificateur d'URL instantané : supprime automatiquement tous les paramètres de pistage connus (Amazon, YouTube, Instagram, Facebook, newsletters, Google Ads), montre ce qui a été retiré et copie le lien propre en 1 tap." },
+        { n:2039, aff:39, u:"i", g:204, t:"Testeur de Solidité de Mot de Passe (Hors-Ligne)",
+          q:"Mon mot de passe actuel résisterait-il 3 secondes ou 3 siècles à une attaque ?",
+          i:"saisie locale (jamais transmise sur internet)", o:"estimation honnête du temps de cassage + faiblesses repérées (motif clavier, année, prénom)",
+          p:"Crée un évaluateur pédagogique de robustesse de mot de passe entièrement hors-ligne (algorithme local type entropie + détection motifs courants `azerty`, `1234`, dates de naissance), qui explique concrètement comment le renforcer sans le rendre impossible à taper." },
+        { n:2040, aff:40, u:"i", g:204, t:"Plan d'Urgence « Compte Piraté »",
+          q:"Quelqu'un vient de pirater mon mail ou mon réseau social : je fais quoi dans la minute ?",
+          i:"type de compte touché en 1 tap (Email, Réseau social, Banque, Téléphone volé)", o:"protocole d'urgence numéroté dans l'ordre exact + liens officiels de secours",
+          p:"Crée un kit de crise cyber grand public : guide calmement dans l'ordre vital (déconnecter sessions actives, changer mot de passe depuis un appareil sain, vérifier règles de transfert mail, activer 2FA, prévenir ses proches, liens officiels Cybermalveillance.gouv.fr / Perceval)." },
+
+        // ── Informatique · groupe 5 ──
+        { n:2041, aff:41, u:"i", g:205, t:"Dictionnaire Numérique Sans Jargon",
+          q:"Ça veut dire quoi exactement le cloud, le cache, un cookie, le Bluetooth ou la fibre ?",
+          i:"mot choisi ou dicté à la voix", o:"1 définition en 2 phrases de la vie quotidienne + 1 image mentale concrète",
+          p:"Crée un lexique illustré du numérique pensé pour les débutants et seniors (150+ termes courants en local + Mistral pour les questions libres), avec lecture vocale intégrée, gros caractères WCAG AAA et exemples tirés du quotidien (ex. le cache = le bloc-notes sur le bureau)." },
+        { n:2042, aff:42, u:"i", g:205, t:"Terrain d'Entraînement Smartphone Sans Risque",
+          q:"Comment m'exercer à copier-coller, agrandir une photo ou envoyer une pièce jointe sans rien casser ?",
+          i:"1 tap sur l'exercice voulu", o:"mini-atelier guidé interactif avec félicitations douces à chaque réussite",
+          p:"Crée un bac à sable pédagogique sans stress pour apprendre les gestes fondamentaux (appui long, copier-coller, zoomer, joindre une image, scanner un QR code, fermer une pub) dans un environnement factice où aucune erreur n'a de conséquence." },
+        { n:2043, aff:43, u:"i", g:205, t:"Créateur de Mini-Tuto Visuel pour un Proche",
+          q:"Comment expliquer à distance à mes parents sur quel bouton appuyer ?",
+          i:"1 à 3 captures d'écran + 1 cercle/flèche posé au doigt + 1 phrase courte", o:"fiche pas à pas illustrée à envoyer par SMS/WhatsApp ou imprimer",
+          p:"Crée un annotateur express de captures d'écran pensé pour l'entraide familiale : pose un grand rond numéroté (1, 2, 3) et une légende géante sur une capture, puis exporte une seule image verticale ultra-lisible prête à envoyer à un proche." },
+        { n:2044, aff:44, u:"i", g:205, t:"Régler un Téléphone en Mode Confort",
+          q:"Quels réglages activer sur un smartphone pour qu'il soit facile à lire et à entendre ?",
+          i:"Android ou iPhone en 1 tap", o:"guide illustré en 5 réglages clés (taille police, contraste, sonnerie, fiche médicale SOS, clavier)",
+          p:"Crée une check-list d'adaptation d'un smartphone pour seniors ou personnes malvoyantes : indique le chemin exact dans les réglages pour grossir les caractères, activer le contraste élevé, simplifier l'écran d'accueil, activer la dictée vocale et configurer l'appel d'urgence." },
+        { n:2045, aff:45, u:"i", g:205, t:"Que Veut Dire Cette Icône ?",
+          q:"À quoi sert ce petit symbole bizarre en haut ou en bas de mon écran ?",
+          i:"sélection dans une galerie visuelle claire (ou photo de l'écran)", o:"nom de l'icône, ce qu'elle fait quand on clique dessus et si on peut y toucher sans risque",
+          p:"Crée un guide visuel des 60 icônes universelles du numérique (partager, paramètres, menu 3 barres, téléchargement, mode avion, Bluetooth, NFC, cadenas, filtre, nuage...) avec recherche par forme/photo (Mistral Vision) et explication audio simple." },
+        { n:2046, aff:46, u:"i", g:205, t:"Réussir sa Pièce Jointe du Premier Coup",
+          q:"Comment envoyer cette photo ou ce papier administratif par mail sans message d'erreur ?",
+          i:"fichier sélectionné en local", o:"vérification taille/format + conversion automatique si nécessaire + guide d'envoi",
+          p:"Crée un préparateur de pièce jointe anti-blocage : vérifie si le fichier est trop gros ou dans un format exotique (ex. HEIC), le convertit et l'allège en 1 tap au format JPG/PDF accepté partout, et propose le texte d'accompagnement prêt à copier." },
+        { n:2047, aff:47, u:"i", g:205, t:"Entraînement : Vrai Bouton ou Fausse Pub ?",
+          q:"Comment ne plus jamais cliquer sur un faux bouton \"Télécharger\" ou une fausse alerte virus ?",
+          i:"quiz visuel de 5 écrans réalistes simulés", o:"réflexes visuels acquis + 3 règles d'or imprimables",
+          p:"Crée un petit atelier ludique et rassurant qui montre des simulations de pages web piégées (fausses alertes « Votre PC est infecté », faux boutons verts clignotants, liens sponsorisés) pour apprendre à repérer le vrai contenu en 2 secondes." },
+        { n:2048, aff:48, u:"i", g:205, t:"Carnet Papier de mes Comptes (Hors-Ligne)",
+          q:"Comment organiser proprement mes identifiants sur papier chez moi sans rien stocker sur internet ?",
+          i:"catégories choisies (Banque, Santé, Impôts, Mail, Wi-Fi)", o:"beau carnet vierge structuré prêt à imprimer en A4/A5 et à remplir au stylo",
+          p:"Crée un générateur de carnet d'accès imprimable (strictement vierge à l'écran, aucune donnée saisie en ligne) avec grands espaces lisibles, conseils de rangement sûr à la maison et astuce d'indices au lieu d'écrire les codes en clair." },
+        { n:2049, aff:49, u:"i", g:205, t:"Ranger ses Favoris & Sites Utiles en 1 Page",
+          q:"Comment retrouver mes 12 sites préférés (Ameli, Impôts, météo, journaux) en gros boutons ?",
+          i:"choix parmi les grands sites officiels + ajout de ses propres liens", o:"page d'accueil personnelle géante, ultra-lisible, sans pub, sauvegardée en local",
+          p:"Crée une page de démarrage simplifiée façon tableau de bord senior/minimaliste : 8 à 16 gros boutons contrastés vers ses vrais sites officiels (évite les faux sites sponsorisés dans Google), sauvegardée en `localStorage` et exportable en fichier HTML autonome." },
+        { n:2050, aff:50, u:"i", g:205, t:"Vérifier sa Visio 1 Minute Avant l'Appel",
+          q:"Est-ce qu'on m'entend bien et est-ce qu'on me voit correctement avant ma visio ?",
+          i:"1 tap « Tester ma caméra et mon micro »", o:"retour vidéo miroir + jauge micro + 3 conseils rapides (lumière, cadrage, bruit)",
+          p:"Crée un sas de préparation visio 100 % local : vérifie les autorisations caméra/micro, détecte le contre-jour basique (luminosité Canvas), permet d'écouter un test micro de 3 secondes et affiche 3 repères simples pour un appel fluide avec la famille ou un médecin." },
+
+        // ── Informatique · groupe 6 ──
+        { n:2051, aff:51, u:"i", g:206, t:"Atelier de Prompts Clairs",
+          q:"Comment formuler ma demande à une IA pour obtenir exactement ce que je veux du premier coup ?",
+          i:"idée brute dictée ou écrite en 1 phrase + objectif en 1 tap", o:"1 prompt structuré (rôle, contexte, contraintes, format) prêt à copier ou tester",
+          p:"Crée un raffineur de prompts : transforme une demande vague en instruction précise et réutilisable, explique les 3 améliorations apportées pour progresser soi-même, et permet de l'exécuter directement sur Mistral BYOK (repli structuration locale inclus)." },
+        { n:2052, aff:52, u:"i", g:206, t:"Banc d'Essai IA Côte à Côte (BYOK)",
+          q:"Quelle IA répond le mieux à ma question précise entre Mistral et un autre modèle ?",
+          i:"1 question + 2 fournisseurs BYOK configurés", o:"2 réponses affichées en parallèle + temps de réponse et nombre de mots",
+          p:"Crée un comparateur transparent multi-IA 100 % côté client (clés API stockées uniquement en local) avec Mistral en référence par défaut, mesurant latence, concision et clarté, plus mode repli local de démonstration." },
+        { n:2053, aff:53, u:"i", g:206, t:"Résumeur de Longs Textes & Articles",
+          q:"Quel est l'essentiel de ce rapport ou article de 15 pages en 60 secondes ?",
+          i:"texte collé ou fichier TXT/PDF texte + format (3 puces / 1 paragraphe / Audio)", o:"synthèse fidèle sans inventer + points de vigilance + lecture vocale",
+          p:"Crée un condensateur de lecture intelligent qui extrait les idées clés, les chiffres cités et les questions ouvertes d'un long document, avec lecture vocale intégrée. Mistral BYOK + extracteur local de phrases clés en repli autonome." },
+        { n:2054, aff:54, u:"i", g:206, t:"Relecteur & Correcteur de Texte Respectueux",
+          q:"Comment corriger les fautes et fluidifier ce texte sans lui donner un ton robotique ?",
+          i:"texte collé ou dicté + niveau (Orthographe seule / Plus clair / Plus concis)", o:"texte corrigé avec les modifications surlignées une par une",
+          p:"Crée un relecteur qui respecte la voix de l'auteur : corrige orthographe, grammaire et répétitions en affichant un diff clair mot par mot pour accepter ou refuser les changements, sans jamais remplacer le style par du jargon IA artificiel." },
+        { n:2055, aff:55, u:"i", g:206, t:"Calculateur de Tokens & Coût API IA",
+          q:"Combien va vraiment me coûter l'utilisation de ma clé API Mistral ou autre ce mois-ci ?",
+          i:"texte exemple ou nombre de requêtes/jour + modèle choisi", o:"compteur de tokens précis + coût mensuel estimé en euros",
+          p:"Crée un estimateur transparent de coûts API IA (Mistral Small/Large/Pixtral, Gemini, Claude, GPT) : compte les tokens d'un texte en direct, simule un usage quotidien/mensuel et aide à choisir le modèle au meilleur rapport qualité/prix." },
+        { n:2056, aff:56, u:"i", g:206, t:"Mon Ordinateur Peut-il Faire Tourner une IA Locale ?",
+          q:"Quels modèles Mistral ou open-weight peuvent tourner hors-ligne sur mon PC ou Mac ?",
+          i:"RAM / mémoire unifiée + carte graphique (VRAM) choisies en 2 taps", o:"modèles recommandés (quantisation Q4/Q8), vitesse estimée et commande Ollama prête",
+          p:"Crée un calculateur de compatibilité IA locale (100 % hors-ligne) : calcule la mémoire requise selon la taille du modèle (3B, 7B, 12B, 24B, 70B, 123B) et la quantisation, recommande les meilleurs modèles Mistral/open-weight adaptés à la machine et génère la commande de lancement." },
+        { n:2057, aff:57, u:"i", g:206, t:"Constructeur d'Assistant Personnel Réutilisable",
+          q:"Comment créer et sauvegarder mes propres instructions système pour mes tâches répétitives ?",
+          i:"métier/besoin + règles + exemples de ton", o:"bibliothèque locale de profils système prêts à exporter ou lancer avec Mistral",
+          p:"Crée un gestionnaire de « personas » et prompts système en local (`localStorage`) : permet de créer, tester, versionner et exporter en Markdown/JSON ses propres assistants spécialisés (relecture, pédagogie, synthèse, code)." },
+        { n:2058, aff:58, u:"i", g:206, t:"Traducteur Nuancé avec Contexte",
+          q:"Comment traduire ce message en gardant le bon niveau de politesse et les expressions naturelles ?",
+          i:"texte + langue cible + contexte (Amical / Formel / Technique / Voyage)", o:"1 traduction naturelle + note sur 1 nuance culturelle importante",
+          p:"Crée un traducteur contextuel orienté justesse (tutoiement/vouvoiement, idiomes, ton naturel) avec lecture audio dans la langue cible pour vérifier la prononciation. Mistral BYOK + phrases clés locales en repli." },
+        { n:2059, aff:59, u:"i", g:206, t:"Extracteur de Tableau depuis Texte en Vrac",
+          q:"Comment transformer cette liste désordonnée d'un mail en vrai tableau Excel/CSV ?",
+          i:"texte en vrac (noms, dates, montants, emails)", o:"tableau propre éditable + export CSV / Markdown / Copier pour tableur",
+          p:"Crée un outil de structuration instantanée : extrait automatiquement colonnes et lignes à partir de notes brouillon ou d'un mail copié (Mistral BYOK + parseur local intelligent de motifs), affiche un tableau vérifiable et exporte en CSV." },
+        { n:2060, aff:60, u:"i", g:206, t:"Guide Lucide : Vérifier une Réponse d'IA",
+          q:"Comment repérer vite si une IA vient d'inventer un chiffre, une loi ou une source ?",
+          i:"réponse d'IA collée", o:"liste des affirmations factuelles à vérifier (dates, lois, citations, calculs) + check-list critique",
+          p:"Crée un outil d'esprit critique face à l'IA : surligne automatiquement dans un texte tous les chiffres, pourcentages, articles de loi, noms propres et URL susceptibles d'hallucination, et guide une vérification rapide en 3 points." },
+
+        // ── Informatique · groupe 7 ──
+        { n:2061, aff:61, u:"i", g:207, t:"Vérificateur de Contraste WCAG AA / AAA",
+          q:"Mes couleurs de texte et de fond sont-elles vraiment lisibles par tout le monde ?",
+          i:"couleur de texte + couleur de fond (ou pipettes)", o:"ratio exact (ex. 8.4:1), verdicts AA/AAA normal & grand texte + suggestion automatique conforme",
+          p:"Crée un auditeur de contraste WCAG 2.1/2.2 complet (100 % local) : calcule le ratio exact en direct, teste à la fois le mode clair et le mode sombre, simule les principaux daltonismes et propose en 1 clic la teinte la plus proche atteignant strictement ≥ 7:1 (AAA)." },
+        { n:2062, aff:62, u:"i", g:207, t:"Générateur de Thème Clarté & Onyx depuis 1 Accent",
+          q:"Comment dériver toute une palette CSS cohérente et accessible à partir d'une seule couleur ?",
+          i:"1 couleur `accent` hexadécimale", o:"aperçu en direct Clarté/Onyx + bloc `:root` de variables CSS / Tailwind prêt à copier",
+          p:"Crée un générateur de design tokens accessible (dans l'esprit Alphabette) : à partir d'une seule couleur `accent`, calcule automatiquement surfaces, bordures, états survol/actif et textes à contraste garanti ≥ 7:1 pour les deux thèmes, avec export CSS prêt à l'emploi." },
+        { n:2063, aff:63, u:"i", g:207, t:"Testeur Responsive & Tailles Tactiles",
+          q:"Mon interface ou mon code HTML reste-t-il propre sur un petit mobile et avec des boutons ≥ 48 px ?",
+          i:"extrait HTML/CSS collé (ou maquette locale)", o:"aperçu simultané Mobile 360px / Tablette 768px / Desktop 1280px + repérage des cibles trop petites",
+          p:"Crée un bac à sable d'aperçu responsive 100 % navigateur (iframe sandboxée) qui affiche un composant sur plusieurs largeurs d'écran, vérifie le débordement horizontal et met en rouge les boutons inférieurs à 48×48 px." },
+        { n:2064, aff:64, u:"i", g:207, t:"Formateur & Validateur JSON / YAML / XML",
+          q:"Où est la virgule en trop qui fait planter mon fichier JSON ?",
+          i:"JSON, YAML ou XML collé/déposé", o:"erreur pointée à la ligne exacte + vue arbre pliable + formatage/minification",
+          p:"Crée un atelier JSON/YAML/XML ultra-rapide 100 % local : indique précisément la ligne et le caractère fautif, permet de convertir JSON ↔ YAML, trier les clés, minifier ou indenter proprement et copier le chemin d'une clé en 1 clic." },
+        { n:2065, aff:65, u:"i", g:207, t:"Atelier Regex en Français Clair",
+          q:"Que fait vraiment cette expression régulière et comment écrire la mienne sans m'arracher les cheveux ?",
+          i:"Regex + texte de test (ou besoin décrit en français)", o:"correspondances surlignées en direct + explication morceau par morceau en français",
+          p:"Crée un testeur d'expressions régulières pédagogique (100 % local avec bibliothèque des motifs courants : email, téléphone FR, code postal, date, URL) + assistant Mistral BYOK pour générer ou expliquer une regex complexe." },
+        { n:2066, aff:66, u:"i", g:207, t:"Générateur Meta, OpenGraph & Favicon",
+          q:"À quoi ressemblera mon site quand quelqu'un partagera le lien sur WhatsApp ou LinkedIn ?",
+          i:"titre, description, URL, image/emoji de favicon", o:"aperçu réaliste du lien partagé + balises HTML `<head>` + favicon SVG prêt à télécharger",
+          p:"Crée un préparateur d'en-tête HTML complet : vérifie la longueur optimale du titre/description SEO, prévisualise la carte de partage réseaux/messageries, génère un favicon SVG propre et fournit le bloc `<head>` prêt à coller." },
+        { n:2067, aff:67, u:"i", g:207, t:"Constructeur Visuel CSS Grid & Flexbox",
+          q:"Comment obtenir cette mise en page CSS en 10 secondes sans tâtonner ?",
+          i:"colonnes, espacements, alignement et comportement mobile réglés visuellement", o:"aperçu en direct + code CSS pur et classes Tailwind prêts à copier",
+          p:"Crée un générateur interactif Flexbox et CSS Grid : on ajuste visuellement le nombre de colonnes, `gap`, alignements et passage en 1 colonne sur mobile, et l'app sort immédiatement le CSS propre et son équivalent Tailwind." },
+        { n:2068, aff:68, u:"i", g:207, t:"Éditeur & Convertisseur Markdown ↔ HTML",
+          q:"Comment convertir proprement un texte Markdown en HTML propre (ou l'inverse) sans balises inutiles ?",
+          i:"texte Markdown ou HTML collé", o:"aperçu rendu fidèle + code propre prêt à copier ou exporter en `.md`/`.html`",
+          p:"Crée un convertisseur bidirectionnel Markdown ↔ HTML 100 % local qui nettoie les styles parasites de Word/Google Docs au collage, gère tableaux et blocs de code et permet l'export instantané." },
+        { n:2069, aff:69, u:"i", g:207, t:"Labo Typographie & Lisibilité Web",
+          q:"Quelle paire de polices, taille et interligne rendent mon texte vraiment agréable à lire ?",
+          i:"choix de taille base, interligne, largeur de colonne et contraste", o:"aperçu réaliste article mobile/desktop + code CSS typographique complet",
+          p:"Crée un banc de test typographique centré sur le confort de lecture (longueur de ligne 60-75 caractères, interligne 1.5+, hiérarchie H1/H2/corps fluide avec `clamp()`) qui génère directement la feuille de styles typographique." },
+        { n:2070, aff:70, u:"i", g:207, t:"Générateur de Pages Légales Site Français",
+          q:"Quelles mentions légales et politique de confidentialité mettre sur mon petit site ou asso ?",
+          i:"statut (Particulier, Asso, Auto-entrepreneur, SASU), hébergeur, contact, politique zéro-cookie", o:"pages Mentions légales + Confidentialité propres en HTML/Markdown (trame conforme droit FR)",
+          p:"Crée un générateur clair de pages obligatoires pour un site français (LCEN + RGPD, avec variante spécifique « Zéro cookie, zéro traceur, localStorage uniquement ») prêt à exporter en HTML ou Markdown, avec rappel de validation juridique si activité réglementée." },
+
+        // ── Informatique · groupe 8 ──
+        { n:2071, aff:71, u:"i", g:208, t:"Traducteur d'Erreurs de Code & Terminal",
+          q:"Que signifie cette pile d'erreur rouge incompréhensible et par où commencer ?",
+          i:"message d'erreur collé (JS/TS, Python, Bun/Node, Git, Bash)", o:"cause la plus probable en 2 phrases + commande ou correctif précis",
+          p:"Crée un décodeur de messages d'erreur techniques : isole la ligne utile dans une stacktrace bruyante, explique la cause réelle sans détour et propose le correctif exact. Mistral BYOK + base locale des 50 erreurs courantes (CORS, EADDRINUSE, module introuvable, TS, permissions)." },
+        { n:2072, aff:72, u:"i", g:208, t:"SOS Git Sans Panique",
+          q:"Je viens de faire un commit sur la mauvaise branche ou j'ai un conflit : quelle commande exacte taper ?",
+          i:"situation choisie en 1 tap (« J'ai commité sur main », « Annuler sans perdre mes modifs », « Conflit merge »)", o:"la séquence de commandes Git sûres expliquée ligne par ligne + option filet de sécurité",
+          p:"Crée un guide d'urgence Git 100 % local (inspiré des arbres de décision Git) qui privilégie toujours les commandes non destructives, explique clairement la différence entre `revert`, `reset --soft` et `stash` et permet de copier la commande exacte." },
+        { n:2073, aff:73, u:"i", g:208, t:"Constructeur & Traducteur Cron",
+          q:"Comment planifier une tâche chaque mercredi et dimanche à 3h du matin sans me tromper ?",
+          i:"choix visuel (jours, heure, fréquence) ou expression cron collée (`0 3 * * 3,0`)", o:"expression cron exacte + traduction en français + les 5 prochaines dates d'exécution réelles",
+          p:"Crée un éditeur bidirectionnel d'expressions Cron 100 % local : traduit instantanément toute syntaxe cron en phrase française limpide, calcule les 5 prochains déclenchements dans le fuseau local et évite les erreurs classiques jour/mois." },
+        { n:2074, aff:74, u:"i", g:208, t:"Comparateur de Code Diff Propre",
+          q:"Quelles lignes ont été modifiées entre mon ancien script et celui proposé par un agent ?",
+          i:"code Avant + code Après collés localement", o:"vue diff ligne par ligne et mot par mot + compteur lignes ajoutées/supprimées + export `.patch`",
+          p:"Crée un outil de diff de code 100 % navigateur (zéro envoi de code propriétaire en ligne) avec bascule vue unifiée / côte à côte, saut rapide au changement suivant et détection rapide des troncatures accidentelles." },
+        { n:2075, aff:75, u:"i", g:208, t:"Générateur de README & Changelog Propre",
+          q:"Comment documenter proprement mon dépôt GitHub en 2 minutes ?",
+          i:"nom du projet, stack, commandes (`bun run dev`, `build`), capture/objectif", o:"fichier `README.md` clair, structuré et sans blabla, prêt à télécharger",
+          p:"Crée un atelier de documentation technique minimaliste qui génère un `README.md` propre (installation, variables d'environnement, architecture, licence) ou un `CHANGELOG.md` lisible à partir d'une liste de commits." },
+        { n:2076, aff:76, u:"i", g:208, t:"Testeur d'API REST Léger",
+          q:"Comment tester vite une route API JSON sans installer un client lourd de 500 Mo ?",
+          i:"URL, méthode (GET, POST, PUT, DELETE), en-têtes et corps JSON", o:"statut HTTP, temps de réponse, JSON formaté + commande `curl` équivalente",
+          p:"Crée un mini-client REST dans le navigateur avec historique local (`localStorage`), collections exportables en JSON, formatage de la réponse et génération instantanée de la commande `curl` ou du `fetch()` JavaScript correspondant." },
+        { n:2077, aff:77, u:"i", g:208, t:"Planificateur de Base de Données Visuel",
+          q:"Comment dessiner mes tables et relations avant d'écrire la première ligne de SQL ?",
+          i:"tables, colonnes et liens ajoutés visuellement", o:"schéma relationnel propre + script SQL (SQLite / PostgreSQL) et types TypeScript générés",
+          p:"Crée un concepteur de schéma de base de données 100 % local : définit tables, clés primaires/étrangères et types, affiche un diagramme clair en SVG et génère en 1 clic le `CREATE TABLE` SQL ainsi que les interfaces TypeScript." },
+        { n:2078, aff:78, u:"i", g:208, t:"Couteau Suisse Encode / Décode Dev",
+          q:"Comment inspecter un token JWT, un Base64, une URL encodée ou un timestamp Unix en 2 secondes ?",
+          i:"valeur collée (détection automatique du format)", o:"décodage instantané 100 % hors-ligne (en-tête/payload JWT, date lisible, UUID, hash SHA-256)",
+          p:"Crée une boîte à outils développeur sur 1 seul écran 100 % locale (jamais de token envoyé sur internet) : détection auto Base64, JWT, URL-encode, Timestamp Unix ↔ date locale, générateur UUID v4 et calcul de hash SHA-256 via Web Crypto API." },
+        { n:2079, aff:79, u:"i", g:208, t:"Tableau de Bord de Scripts & Prompts Agents",
+          q:"Comment organiser mes commandes slash, routines nocturnes et prompts récurrents sans m'y perdre ?",
+          i:"nom de commande, rôle, périmètre autorisé, fréquence et prompt", o:"bibliothèque locale organisée avec export Markdown / JSON prêt pour Claude Code",
+          p:"Crée un gestionnaire local de workflows et d'agents de code : organise ses commandes par catégorie, vérifie les garde-fous (fichiers autorisés/interdits, lint/build requis) et exporte des fichiers `.md` propres prêts à déposer dans `.claude/commands/`." },
+        { n:2080, aff:80, u:"i", g:208, t:"Calculateur Données, Débit & Stockage",
+          q:"Combien de temps pour envoyer 15 Go avec ma connexion et quelle différence entre Go et Gio ?",
+          i:"taille de fichier + débit descendant/montant (Mbps)", o:"durée réelle exacte + conversions Ko/Mo/Go/To et Mbps/Mo/s claires",
+          p:"Crée un convertisseur réseau et stockage sans ambiguïté (distingue bits `Mb/s` et octets `Mo/s`, décimal vs binaire) calculant le temps réel d'un téléchargement ou d'une sauvegarde cloud/USB." },
+
+        // ── Informatique · groupe 9 ──
+        { n:2081, aff:81, u:"i", g:209, t:"Décodeur DNS en Français Simple",
+          q:"Quelle différence entre un enregistrement A, CNAME, MX et TXT chez mon hébergeur ?",
+          i:"type d'enregistrement ou zone DNS collée", o:"explication limpide de chaque ligne + erreurs évidentes repérées",
+          p:"Crée un traducteur de zone DNS pédagogique : explique visuellement le rôle de chaque entrée (site web, sous-domaine, boîte mail, validation Google Search Console), signale les conflits classiques (CNAME à la racine, doublon SPF) et propose des exemples prêts à adapter." },
+        { n:2082, aff:82, u:"i", g:209, t:"Check-List Mise en Production d'un Site",
+          q:"Qu'est-ce qu'il faut absolument vérifier avant d'annoncer mon site web au public ?",
+          i:"type de site en 1 tap (Vitrine, Web app, Boutique, Labo)", o:"check-list interactive en 15 points vitaux (HTTPS, mobile, 404, SEO, mentions légales, sauvegarde)",
+          p:"Crée une liste de contrôle de lancement web sauvegardée par projet en local : couvre sécurité HTTPS, redirections `www`, titres/OpenGraph, vitesse mobile, accessibilité contraste, formulaire/contact testé et Google Search Console." },
+        { n:2083, aff:83, u:"i", g:209, t:"Calculateur IP & Sous-Réseaux (CIDR)",
+          q:"Combien d'appareils tiennent dans `192.168.1.0/24` et quelle est la plage exacte ?",
+          i:"adresse IP + masque (`/24`, `255.255.255.0`)", o:"adresse réseau, broadcast, plage utilisable, nombre d'hôtes et vue binaire claire",
+          p:"Crée un calculateur de sous-réseaux IPv4/IPv6 pédagogique et 100 % local pour étudiants, techniciens et curieux réseau, avec découpage rapide d'un réseau en sous-réseaux égaux." },
+        { n:2084, aff:84, u:"i", g:209, t:"Générateur `robots.txt` & `sitemap.xml`",
+          q:"Comment dire proprement à Google quelles pages indexer et lesquelles ignorer ?",
+          i:"domaine + liste d'URL principales + dossiers privés à exclure", o:"fichiers `robots.txt` et `sitemap.xml` valides prêts à télécharger et déposer à la racine",
+          p:"Crée un générateur propre de fichiers d'indexation web : évite l'erreur fatale de bloquer tout le site en production, permet d'autoriser ou bloquer certains robots et exporte les deux fichiers prêts à l'emploi." },
+        { n:2085, aff:85, u:"i", g:209, t:"Guide de Migration de Domaine Sans Coupure",
+          q:"Comment changer d'hébergeur ou de domaine sans perdre mes mails ni mon référencement ?",
+          i:"situation (Changement d'hébergeur / Nouveau domaine)", o:"chronologie exacte (baisser le TTL 48h avant, sauvegarder mails, basculer, redirections 301)",
+          p:"Crée un conducteur de migration web sans stress : égrène dans le bon ordre les étapes à J-7, J-2, Jour J et J+7 (TTL DNS, export boîte mail IMAP, certificat SSL, redirections 301) avec cases à cocher datées en local." },
+        { n:2086, aff:86, u:"i", g:209, t:"Calculateur de Poids & Écoconception Web",
+          q:"Mon site est-il léger et rapide même en 4G faible, ou trop lourd en images et scripts ?",
+          i:"poids des ressources (HTML, CSS, JS, images, polices) ou dossier de build local", o:"note de sobriété (A à E), temps estimé en 3G/4G et les 2 optimisations les plus rentables",
+          p:"Crée un auditeur local de sobriété numérique : analyse un dossier de build/fichiers déposés localement, repère les images non compressées ou scripts géants et calcule le gain exact en Ko et en énergie." },
+        { n:2087, aff:87, u:"i", g:209, t:"Assistant Mails Pro Sans Spam (SPF / DKIM / DMARC)",
+          q:"Pourquoi les mails envoyés avec mon nom de domaine arrivent-ils dans les spams ?",
+          i:"fournisseur mail (OVH, Google Workspace, Proton, Infomaniak, Brevo) + domaine", o:"enregistrements TXT exacts (SPF, DMARC) générés + guide pas à pas de vérification",
+          p:"Crée un configurateur de délivrabilité e-mail accessible : génère la syntaxe exacte des entrées DNS SPF et DMARC sans risque de faute de frappe et explique clairement comment tester ses envois." },
+        { n:2088, aff:88, u:"i", g:209, t:"Générateur de Redirections `.htaccess` & Nginx",
+          q:"Quelle règle copier pour forcer le HTTPS, rediriger une ancienne page ou activer une SPA ?",
+          i:"serveur (Apache `.htaccess` / Nginx / Caddy) + règles cochées", o:"fichier de configuration propre, commenté et prêt à copier",
+          p:"Crée un générateur sûr de règles serveur courantes : redirection HTTP → HTTPS, redirection 301 d'anciennes URL, gestion des routes React/Vue (fallback `index.html`), compression Gzip/Brotli et en-têtes de sécurité de base." },
+        { n:2089, aff:89, u:"i", g:209, t:"Carnet de mes Domaines & Hébergements",
+          q:"Quand expirent mes noms de domaine, certificats et hébergements pour ne jamais en perdre un ?",
+          i:"nom de domaine, registrar (OVH, etc.), date d'expiration, coût annuel", o:"vue chronologique des renouvellements + coût annuel total en local",
+          p:"Crée un registre privé d'actifs numériques (`localStorage` + export JSON/ICS calendrier) qui recense domaines, hébergements, licences et dates d'expiration, avec alertes visuelles 60 et 30 jours avant échéance." },
+        { n:2090, aff:90, u:"i", g:209, t:"Diagnostic Rapide de Disponibilité & Codes HTTP",
+          q:"Quelle différence entre une erreur 403, 404, 500, 502 et 504 sur mon site ?",
+          i:"code HTTP saisi ou choisi", o:"signification claire côté visiteur et côté serveur + première piste de résolution",
+          p:"Crée un guide de référence interactif des codes HTTP (2xx, 3xx, 4xx, 5xx) en français concret, orienté résolution immédiate (ex. 502 = serveur applicatif planté, 403 = droits fichier/index manquant)." },
+
+        // ── Informatique · groupe 10 ──
+        { n:2091, aff:91, u:"i", g:210, t:"Vérificateur de Compatibilité PC",
+          q:"Est-ce que ce processeur, cette carte mère, cette RAM et cette carte graphique vont bien ensemble ?",
+          i:"socket CPU, type RAM (DDR4/DDR5), longueur GPU, format boîtier", o:"check-list de compatibilité claire + points d'attention (hauteur ventirad, BIOS, alim)",
+          p:"Crée un vérificateur d'assemblage PC pédagogique qui contrôle les points de blocage classiques (socket, norme RAM, format ATX/mATX/ITX, longueur carte graphique, connecteurs alimentation) et génère une fiche de montage. Mistral + matrice locale." },
+        { n:2092, aff:92, u:"i", g:210, t:"Calculateur d'Alimentation & Facture Électrique PC",
+          q:"Quelle puissance d'alimentation choisir et combien me coûte ce PC ou serveur en électricité par an ?",
+          i:"CPU + GPU (ou watts mesurés) + heures d'usage par jour + prix du kWh", o:"alimentation recommandée (avec marge silence/rendement) + coût annuel réel en euros",
+          p:"Crée un calculateur de consommation informatique 100 % local : estime la puissance en charge et au repos d'un PC, Mac Studio, NAS ou mini-PC 24h/24, recommande l'alimentation adaptée et chiffre la facture électrique annuelle réelle." },
+        { n:2093, aff:93, u:"i", g:210, t:"Guide Visuel des Câbles, Ports & Adaptateurs",
+          q:"C'est quoi cette prise à l'arrière de mon écran ou de mon ordinateur ?",
+          i:"1 photo du port/câble ou sélection dans la galerie de formes SVG", o:"nom exact (USB-C, DisplayPort, HDMI, RJ45, Jack, Thunderbolt) + ce qu'il transporte (vidéo, charge, données)",
+          p:"Crée un identificateur illustré de connectique informatique : galerie SVG à l'échelle + reconnaissance photo Mistral Vision pour ne plus jamais acheter le mauvais adaptateur, avec distinction claire des normes USB-C (charge seule vs vidéo/données rapides)." },
+        { n:2094, aff:94, u:"i", g:210, t:"Calculateur d'Espace Photo, Vidéo & Sauvegarde",
+          q:"Combien de photos RAW ou d'heures de vidéo 4K tiennent vraiment sur cette carte SD ou ce disque de 2 To ?",
+          i:"capacité du support + type de média (JPG, RAW, 1080p, 4K, audio FLAC)", o:"estimation réaliste tenant compte de la capacité formatée réelle (ex. 2 To = ~1,81 Tio)",
+          p:"Crée un estimateur de stockage pensé pour photographes, vidéastes et particuliers : calcule exactement combien de clichés ou minutes de tournage tiennent sur une carte SD/SSD selon le débit ou le poids moyen, en rappelant la capacité utilisable réelle." },
+        { n:2095, aff:95, u:"i", g:210, t:"Comparateur de Machines pour IA Locale",
+          q:"Vaut-il mieux un Mac à mémoire unifiée (64/128 Go) ou un PC multi-GPU NVIDIA pour mes modèles locaux ?",
+          i:"modèles visés (Mistral 24B, 123B, Vision) + budget + priorité (silence, vitesse, mobilité)", o:"comparatif chiffré bande passante mémoire, VRAM, consommation et tokens/seconde estimés",
+          p:"Crée un comparateur spécialisé matériel IA locale (100 % local avec base des principales puces Apple Silicon M2/M3/M4/M5 et NVIDIA RTX) qui calcule la vitesse théorique liée à la bande passante mémoire et aide à choisir la configuration la plus rationnelle." },
+        { n:2096, aff:96, u:"i", g:210, t:"Coach Santé & Longévité de Batterie",
+          q:"Comment éviter que la batterie de mon portable ou téléphone ne lâche au bout de 2 ans ?",
+          i:"appareil + habitudes de charge en 2 taps", o:"4 réglages concrets (limite 80 %, chaleur, stockage long) + suivi local de capacité",
+          p:"Crée un guide pratique et un carnet local de suivi de batterie lithium-ion (cycles, santé %) qui démonte les mythes (non, il ne faut plus décharger à 0 %) et indique comment activer la limite de charge sur son appareil." },
+        { n:2097, aff:97, u:"i", g:210, t:"Comparateur d'Écrans & Confort Visuel",
+          q:"Un écran 27 pouces 4K ou 1440p est-il plus confortable pour mes yeux à ma distance de bureau ?",
+          i:"diagonale, définition et distance yeux-écran", o:"densité PPI exacte, aperçu taille comparative + conseil mise à l'échelle et ergonomie",
+          p:"Crée un comparateur géométrique d'écrans (100 % local avec dessin SVG proportionnel de deux écrans superposés) calculant PPI, confort texte sans lunettes fatiguées et réglage d'échelle optimal Windows/Mac." },
+        { n:2098, aff:98, u:"i", g:210, t:"Carnet d'Entretien & Suivi de mon Matériel",
+          q:"Quand ai-je dépoussiéré mon PC, changé la pâte thermique ou vérifié mon disque dur ?",
+          i:"liste de ses appareils (PC, portable, NAS, imprimante)", o:"carnet matériel local (numéros de série, garanties, rappels nettoyage doux)",
+          p:"Crée un gestionnaire de parc matériel personnel/familial en local : conserve modèle, date d'achat, garantie, configuration exacte et rappels d'entretien préventif (dépoussiérage filtres, test SMART disque, sauvegarde)." },
+        { n:2099, aff:99, u:"i", g:210, t:"Guide Stockage & RAID Sans Jargon",
+          q:"Quelle différence entre un SSD externe, un NAS, RAID 1 et une vraie sauvegarde ?",
+          i:"volume de données + budget + nombre de disques", o:"schéma visuel clair de l'espace utilisable, tolérance de panne et coût au To",
+          p:"Crée un simulateur visuel de stockage/RAID (0, 1, 5, 6, 10) qui montre graphiquement combien d'espace reste utilisable selon la taille des disques et rappelle clairement pourquoi « le RAID n'est pas une sauvegarde »." },
+        { n:2100, aff:100, u:"i", g:210, t:"Check-List Achat Matériel Reconditionné / Occasion",
+          q:"Quels 8 points contrôler sur place avant de payer un PC portable ou smartphone d'occasion ?",
+          i:"catégorie (PC portable, Mac, Smartphone, Tablette, Appareil photo)", o:"check-list rapide à cocher face au vendeur (compte déverrouillé, batterie, ports, facture)",
+          p:"Crée un compagnon d'achat d'occasion anti-mauvaise surprise : liste les vérifications exactes à faire en 5 minutes devant le vendeur (IMEI/blocage iCloud ou FRP, cycles batterie, charnières, chargeur, pixels) et calcule un score de confiance immédiat." },
+
+        // ── Informatique · groupe 11 ──
+        { n:2101, aff:101, u:"i", g:211, t:"Détox Boîte Mail en 15 Minutes",
+          q:"Comment passer de 4 000 mails non lus à une boîte propre sans effacer un papier important ?",
+          i:"messagerie utilisée en 1 tap (Gmail, Outlook, Orange, Apple Mail)", o:"plan d'attaque chronométré en 4 recherches magiques à copier-coller + règles de tri",
+          p:"Crée un coach de nettoyage de boîte mail 100 % local (sans jamais demander accès à la boîte mail) : fournit les requêtes exactes à coller dans son webmail (gros fichiers > 10 Mo, newsletters anciennes, pubs non lues) avec chrono de 15 minutes pour un grand ménage sans risque." },
+        { n:2102, aff:102, u:"i", g:211, t:"Générateur de Signature E-mail Propre",
+          q:"Comment créer une belle signature mail qui ne casse pas sur téléphone et ne finit pas en pièce jointe ?",
+          i:"nom, rôle, site, téléphone, couleur accent", o:"aperçu clair/sombre + bouton « Copier la signature rendue » prête à coller dans Gmail/Outlook/Apple Mail",
+          p:"Crée un générateur de signatures HTML sobres et compatibles tous clients mail (tableaux propres, zéro image lourde cassée, contraste lisible en mode clair et sombre) avec copie directe en texte riche + code HTML." },
+        { n:2103, aff:103, u:"i", g:211, t:"Rédacteur d'E-mail Court & Efficace",
+          q:"Comment écrire un mail pro clair qui obtient une réponse rapide sans faire 30 lignes ?",
+          i:"objectif dicté en 15 secondes + destinataire (Client, Administration, Collègue, Relance)", o:"objet précis + mail court et humain prêt à copier ou ouvrir dans sa messagerie (`mailto:`)",
+          p:"Crée un assistant de rédaction d'e-mails anti-blabla : propose 1 objet limpide et un message structuré en 5 à 8 lignes maximum, avec ajustement 1 tap (Plus formel / Plus direct / Relance douce). Mistral BYOK + 20 trames locales prêtes." },
+        { n:2104, aff:104, u:"i", g:211, t:"Planificateur Multi-Fuseaux Horaires",
+          q:"Quelle heure commune proposer à un contact à Montréal, Tokyo ou New York sans erreur d'heure d'été ?",
+          i:"2 à 4 villes choisies", o:"frise visuelle 24h colorée montrant immédiatement la fenêtre horaire confortable pour tous",
+          p:"Crée un convertisseur visuel de fuseaux horaires 100 % local (`Intl.DateTimeFormat`, gestion automatique heures d'été/hiver) qui met en vert les créneaux de journée communs et copie l'invitation avec les heures exactes de chaque ville." },
+        { n:2105, aff:105, u:"i", g:211, t:"Compteur de Mots, Temps de Parole & Lisibilité",
+          q:"Combien de minutes va durer ce discours et mon texte est-il trop dense ?",
+          i:"texte collé ou saisi en direct", o:"mots, caractères, temps de lecture/parole exact, phrases trop longues surlignées",
+          p:"Crée un analyseur éditorial instantané 100 % local : calcule temps de lecture silencieuse et temps de discours oral (rythme réglable), vérifie les limites de caractères (SMS, LinkedIn, méta SEO) et signale les phrases de plus de 30 mots." },
+        { n:2106, aff:106, u:"i", g:211, t:"Générateur de Liens Directs & Fichiers Calendrier `.ics`",
+          q:"Comment créer un bouton \"Ajouter à mon agenda\" ou un lien SMS/WhatsApp pré-rempli ?",
+          i:"événement (titre, date, lieu) ou message pré-rempli", o:"fichier `.ics` universel (Apple/Google/Outlook) ou lien direct prêt à partager",
+          p:"Crée un générateur universel de liens d'action : fabrique en 100 % local des invitations calendrier `.ics` téléchargeables, des liens `mailto:`/`tel:`/`sms:`/`wa.me` propres et encodés correctement pour site web ou newsletter." },
+        { n:2107, aff:107, u:"i", g:211, t:"Tableau Kanban Minimaliste 100 % Local",
+          q:"Comment suivre mes tâches de la semaine en 3 colonnes sans m'inscrire sur un outil usine à gaz ?",
+          i:"tâches ajoutées au clavier ou à la voix", o:"3 colonnes claires (À faire / En cours / Fait), sauvegarde locale + export Markdown/JSON",
+          p:"Crée un tableau Kanban ultra-léger et accessible au clavier/tactile (boutons déplacer en plus du glisser-déposer pour l'accessibilité mobile/seniors), zéro compte, zéro chargement, avec filtre priorité et archivage propre." },
+        { n:2108, aff:108, u:"i", g:211, t:"Bloc-Notes Rapide Hors-Ligne & Imprimable",
+          q:"Où prendre des notes instantanément sur n'importe quel écran avec export propre ?",
+          i:"prise de notes clavier ou dictée vocale", o:"carnet multi-notes sauvegardé en local avec recherche instantanée et export `.md`/`.txt`/PDF",
+          p:"Crée un carnet de notes souverain instantané (`localStorage`) : ouverture en 0 ms, mode plein écran sans distraction, dictée vocale continue, étiquettes simples, sauvegarde/restauration de toutes ses notes en 1 fichier JSON." },
+        { n:2109, aff:109, u:"i", g:211, t:"Cadenceur de Réunion Efficace",
+          q:"Comment éviter qu'une visio de 30 minutes ne déborde sur une heure et demie ?",
+          i:"3 à 5 sujets + durée en minutes par point", o:"ordre du jour chronométré visuel + zone de décisions à copier en fin de séance",
+          p:"Crée un minuteur d'ordre du jour calme : affiche le sujet en cours, le temps restant sans stress sonore agressif, permet de noter 1 décision par point et génère en fin de réunion le compte-rendu court prêt à coller." },
+        { n:2110, aff:110, u:"i", g:211, t:"Mes Favoris Visuels par Projet (Local)",
+          q:"Comment regrouper les 15 liens utiles d'un projet sur une seule planche claire et partageable ?",
+          i:"titre du projet + liens ajoutés avec 1 courte note", o:"planche de cartes propres exportable en fichier HTML autonome ou JSON",
+          p:"Crée un organisateur de ressources par dossier 100 % local : classe ses liens par projet (travaux, voyage, dev, veille) avec étiquettes, recherche instantanée et export d'une page HTML propre partageable par mail." },
+
+        // ── Informatique · groupe 12 ──
+        { n:2111, aff:111, u:"i", g:212, t:"Générateur de Devis & Factures Conformes (Local)",
+          q:"Comment éditer une facture propre en 2 minutes sans abonnement mensuel ni pub ?",
+          i:"coordonnées émetteur (mémorisées en local), client, lignes, TVA (ou franchise art. 293 B)", o:"devis ou facture PDF/A4 conforme aux mentions légales françaises + numérotation auto",
+          p:"Crée un outil de facturation 100 % local pour micro-entrepreneurs, SASU et associations : calcule HT/TVA/TTC sans erreur, intègre les mentions obligatoires (SIRET, délais, pénalités, franchise TVA optionnelle), sauvegarde l'historique en local et imprime en PDF A4 impeccable. (Note : aucun IBAN codé en dur, l'utilisateur saisit le sien en local.)" },
+        { n:2112, aff:112, u:"i", g:212, t:"Check-List Visibilité Locale (Commerce & Artisan)",
+          q:"Comment apparaître proprement sur les cartes et moteurs de recherche autour de ma ville ?",
+          i:"type d'activité + ville", o:"plan d'action concret en 10 points (Google Business, OpenStreetMap, horaires, photos, avis)",
+          p:"Crée un guide pratique de présence locale pour artisans, commerçants et assos : vérifie la cohérence Nom/Adresse/Téléphone, génère une description claire et une petite carte d'invitation aux avis clients (avec QR code généré localement)." },
+        { n:2113, aff:113, u:"i", g:212, t:"Carte de Visite Numérique & QR Code (`vCard`)",
+          q:"Comment partager mes coordonnées en 1 scan sans carte papier perdue ni abonnement NFC ?",
+          i:"nom, métier, téléphone, email, site web", o:"QR code `vCard` direct + fichier `.vcf` + modèle de carte papier imprimable",
+          p:"Crée un générateur de carte de visite hybride 100 % autonome : le scan du QR code enregistre directement le contact dans le téléphone du client sans passer par aucun serveur tiers, avec possibilité d'imprimer une planche de cartes propres." },
+        { n:2114, aff:114, u:"i", g:212, t:"Studio Visuels & Affiches Sans Abonnement",
+          q:"Comment créer une annonce propre pour mon commerce ou asso au bon format sans Canva payant ?",
+          i:"titre, date/promo, photo optionnelle + format (A4, Carré, Story)", o:"visuel typographié contrasté exporté en PNG haute résolution 100 % local",
+          p:"Crée un studio graphique minimaliste sur Canvas : 6 mises en page propres (événement, horaires, promo, recrutement, annonce asso), palette harmonieuse accessible, ajout de logo/photo et export PNG net prêt à poster ou imprimer." },
+        { n:2115, aff:115, u:"i", g:212, t:"Calculateur TJM, Marge & Net Réel (Indépendant)",
+          q:"Combien facturer par jour ou par mission pour obtenir le revenu net souhaité après charges ?",
+          i:"revenu net mensuel visé + statut (Micro-entreprise, SASU/EURL) + jours facturables/an", o:"TJM et taux horaire recommandés + détail transparent (cotisations, congés, frais fixes)",
+          p:"Crée un simulateur clair pour freelances et créateurs d'entreprise en France : déduit les jours non facturés (prospection, administratif, congés), applique des taux de charges paramétrables et affiche le tarif juste à facturer." },
+        { n:2116, aff:116, u:"i", g:212, t:"Mini-Site Vitrine en 1 Seul Fichier HTML",
+          q:"Comment générer un mini-site propre, rapide et accessible pour mon activité en 5 minutes ?",
+          i:"nom, activité, 3 services, horaires, contact, couleur accent", o:"aperçu en direct + 1 fichier `index.html` autonome ultra-léger prêt à déposer sur OVH ou GitHub Pages",
+          p:"Crée un générateur de page vitrine 100 % autonome : produit un unique fichier `index.html` responsive, WCAG AAA, sans dépendance externe ni cookie, avec balises SEO propres et bouton Télécharger le site prêt à héberger." },
+        { n:2117, aff:117, u:"i", g:212, t:"Micro-CRM Privé & Suivi de Relances",
+          q:"Comment suivre mes 20 devis et prospects en cours sans payer un CRM complexe ?",
+          i:"nom, besoin, statut (Contact / Devis envoyé / Signé / À relancer), date", o:"tableau clair des relances du jour + message de suivi doux prêt à envoyer",
+          p:"Crée un gestionnaire de contacts pro minimaliste 100 % `localStorage` (export/import CSV et JSON) : met en tête les 3 personnes à relancer cette semaine, garde un petit historique de notes par client et propose un texte de relance courtois." },
+        { n:2118, aff:118, u:"i", g:212, t:"Générateur de Menu ou Grille Tarifaire QR",
+          q:"Comment publier mes tarifs ou la carte de mon restaurant en page mobile lisible et imprimable ?",
+          i:"catégories, articles, descriptions courtes et prix", o:"carte élégante imprimable A4 + page HTML mobile + QR code de table",
+          p:"Crée un éditeur de carte/tarifs pour commerces, restaurants ou prestataires : saisie rapide par catégories, allergènes ou durées optionnels, aperçu mobile grand format sans PDF illisible à zoomer, impression papier et QR code prêt à poser sur le comptoir." },
+        { n:2119, aff:119, u:"i", g:212, t:"Rédacteur de Bulletin & Newsletter d'Association",
+          q:"Comment préparer la lettre mensuelle de notre association en 10 minutes ?",
+          i:"3 nouvelles clés + prochaine date dictées ou saisies", o:"bulletin clair en format mail HTML léger + version A4 imprimable pour les membres sans mail",
+          p:"Crée un atelier de bulletin associatif inclusif : met en forme les actualités, prochaines dates et appels à bénévoles en une version e-mail propre ET une version papier gros caractères prête à distribuer. Mistral BYOK + mise en page locale complète." },
+        { n:2120, aff:120, u:"i", g:212, t:"Audit Express d'un Site Vitrine (Indépendant / Asso)",
+          q:"Qu'est-ce qui manque sur mon site pour que mes visiteurs m'appellent ou me trouvent facilement ?",
+          i:"auto-audit guidé en 10 questions visuelles (ou capture d'écran de sa page d'accueil)", o:"note de clarté + les 3 corrections prioritaires à faire en premier",
+          p:"Crée un auditeur pragmatique de site vitrine : vérifie ce qui compte vraiment pour un client (activité comprise en 5 secondes, téléphone/adresse visibles sur mobile, horaires clairs, lisibilité contraste, mentions légales) par capture (Mistral Vision) ou check-list locale, et livre un plan d'action en 3 priorités." },
       ];
 
       GROUPES.forEach((g) => { g.u = g.u || "d"; g.aff = g.aff || g.id; });
@@ -1342,7 +1872,7 @@
       let actif = "d";
       const sautsEl = document.getElementById("sauts");
       const groupesEl = document.getElementById("groupes");
-      const NOMS = { d: "qui devinent", q: "qui aident au quotidien" };
+      const UNIV = ["d", "q", "i"];
 
       for (const g of GROUPES) {
         const section = document.createElement("section");
@@ -1384,7 +1914,7 @@
 
       function ouvrirOnglet(u, majHash) {
         actif = u;
-        for (const k of ["d", "q"]) {
+        for (const k of UNIV) {
           const t = document.getElementById("onglet-" + k);
           t.setAttribute("aria-selected", String(k === u));
           t.tabIndex = k === u ? 0 : -1;
@@ -1400,16 +1930,15 @@
           a.setAttribute("aria-label", "Famille " + g.aff + " : " + g.titre);
           sautsEl.appendChild(a);
         }
-        document.getElementById("resume").textContent =
-          "120 idées, 12 familles dans l'onglet « " + NOMS[u] + " » (240 au total).";
-        if (majHash) history.replaceState(null, "", u === "q" ? "#quotidien" : "#devinent");
+        if (majHash) history.replaceState(null, "", u === "q" ? "#quotidien" : u === "i" ? "#informatique" : "#devinent");
       }
-      for (const k of ["d", "q"]) {
+      for (const k of UNIV) {
         const t = document.getElementById("onglet-" + k);
         t.addEventListener("click", () => ouvrirOnglet(k, true));
         t.addEventListener("keydown", (e) => {
           if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-            const autre = k === "d" ? "q" : "d";
+            const pas = e.key === "ArrowRight" ? 1 : UNIV.length - 1;
+            const autre = UNIV[(UNIV.indexOf(k) + pas) % UNIV.length];
             ouvrirOnglet(autre, true);
             document.getElementById("onglet-" + autre).focus();
           }
@@ -1444,7 +1973,7 @@
       function majBarre() {
         document.getElementById("compte").textContent = selection.size;
         document.getElementById("barre").classList.toggle("visible", selection.size > 0);
-        for (const k of ["d", "q"]) {
+        for (const k of UNIV) {
           const c = IDEES.filter((x) => x.u === k && selection.has(x.n)).length;
           document.getElementById("cpt-" + k).textContent = c ? "· " + c + " choisie" + (c > 1 ? "s" : "") : "";
         }
@@ -1454,7 +1983,7 @@
       (function () {
         const h = location.hash.replace("#", "");
         const m = /^g(\d+)$/.exec(h);
-        const u = h === "quotidien" ? "q" : m ? (GROUPES.find((g) => g.id === Number(m[1])) || { u: "d" }).u : "d";
+        const u = h === "quotidien" ? "q" : h === "informatique" ? "i" : m ? (GROUPES.find((g) => g.id === Number(m[1])) || { u: "d" }).u : "d";
         ouvrirOnglet(u, false);
         if (m) { const el = document.getElementById(h); if (el) setTimeout(() => el.scrollIntoView(), 50); }
       })();
@@ -1472,8 +2001,9 @@
           "Lis BRIEFING-ALPHABETTE.md (sinon AGENTS.md) avant de coder.\n" +
           "AUTORISATION D'ÉCRITURE : tu es pleinement autorisé à lire, créer, modifier et enregistrer\n" +
           "tous les fichiers nécessaires dans le dépôt de l'application. Ne touche à aucune application tierce.\n\n" +
-          (choisies.length && choisies.every((c) => c.u === "q")
+          (choisies.length && choisies.every((c) => c.u !== "d")
             ? "PRINCIPE DIRECTEUR : utile tout de suite, sobre et privé par défaut.\n" +
+              "Traitement local dans le navigateur dès que possible (rien n'est envoyé à un serveur inconnu).\n" +
               "Un geste simple = un résultat clair. Les données restent sur l'appareil (stockage local),\n" +
               "sans compte, sans pub, sans traceur. Aucune culpabilité, aucune pression.\n\n"
             : "PRINCIPE DIRECTEUR : zéro effort. L'utilisateur ne décrit rien et ne cherche rien.\n" +
