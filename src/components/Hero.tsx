@@ -95,10 +95,10 @@ export const Hero: React.FC<HeroProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold text-xs sm:text-sm transition-all border border-amber-300"
-              title="960 idées d'applications — choisissez celles qui vous parlent, le prompt se construit tout seul"
+              title="1080 idées d'applications — choisissez celles qui vous parlent, le prompt se construit tout seul"
             >
               <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
-              <span>960 idées à explorer</span>
+              <span>1080 idées à explorer</span>
             </a>
           </div>
         </div>
