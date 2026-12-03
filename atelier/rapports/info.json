@@ -4,48 +4,48 @@
   "url": "https://alphabette.eu/info.html",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-01T19:09:26.758Z",
+  "date": "2026-12-03T00:18:54.079Z",
   "scores": {
     "douanier": 100,
-    "pouce": 60,
+    "pouce": 90,
     "opticien": 87,
-    "poids_plume": 70,
-    "phare": 63,
+    "poids_plume": 69,
+    "phare": 68,
     "parapluie": 88
   },
-  "controle_technique": 72,
-  "note": 78,
+  "controle_technique": 82,
+  "note": 84,
   "apte": false,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
-    "important": 2,
-    "conseil": 10
+    "important": 1,
+    "conseil": 11
   },
   "problemes": [
     {
-      "agent": "pouce",
-      "gravite": "important",
-      "titre": "11 zones à toucher trop petites (moins de 44 px)",
-      "detail": "button#sourcesBtn.icon-btn « ⛭ » (34×34 px) ; button#themeBtn.icon-btn « ◑ » (34×34 px) ; input#searchInput « Rechercher un mot-clé, une source, un su » (308×19 px) ; button.cat-btn « Toutes » (69×39 px) ; button.cat-btn « Actualité » (80×39 px) ; button.cat-btn « International » (106×39 px)",
-      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
-      "prompt": "Mon application web « ALPHABETTE INFO » a ce problème, relevé par un contrôle automatique : 11 zones à toucher trop petites (moins de 44 px) (button#sourcesBtn.icon-btn « ⛭ » (34×34 px) ; button#themeBtn.icon-btn « ◑ » (34×34 px) ; input#searchInput « Rechercher un mot-clé, une source, un su » (308×19 px) ; button.cat-btn « Toutes » (69×39 px) ; button.cat-btn « Actualité » (80×39 px) ; button.cat-btn « International » (106×39 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
-    },
-    {
       "agent": "opticien",
       "gravite": "important",
-      "titre": "256 textes plus petits que 12 px",
-      "detail": "span.ab-new « NEW » (11 px) ; div#editionDate.edition-date « mardi 1 décembre 2026 » (11.52 px) ; span.tag « Économie » (10.88 px)",
+      "titre": "243 textes plus petits que 12 px",
+      "detail": "span.ab-new « NEW » (11 px) ; div#editionDate.edition-date « jeudi 3 décembre 2026 » (11.52 px) ; span.tag « Actualité » (10.88 px)",
       "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
-      "prompt": "Mon application web « ALPHABETTE INFO » a ce problème, relevé par un contrôle automatique : 256 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; div#editionDate.edition-date « mardi 1 décembre 2026 » (11.52 px) ; span.tag « Économie » (10.88 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « ALPHABETTE INFO » a ce problème, relevé par un contrôle automatique : 243 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; div#editionDate.edition-date « jeudi 3 décembre 2026 » (11.52 px) ; span.tag « Actualité » (10.88 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
       "gravite": "conseil",
-      "titre": "8 boutons trop serrés (moins de 8 px d'écart)",
-      "detail": "button#sourcesBtn.icon-btn « ⛭ » ↔ button#themeBtn.icon-btn « ◑ » ; button.cat-btn « Toutes » ↔ button.cat-btn « Actualité » ; button.cat-btn « Actualité » ↔ button.cat-btn « International »",
+      "titre": "2 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px) ; input#searchInput « Rechercher un mot-clé, une source, un su » (308×19 px)",
+      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
+      "prompt": "Mon application web « ALPHABETTE INFO » a ce problème, relevé par un contrôle automatique : 2 zones à toucher trop petites (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px) ; input#searchInput « Rechercher un mot-clé, une source, un su » (308×19 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "2 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »",
       "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
-      "prompt": "Mon application web « ALPHABETTE INFO » a ce problème, relevé par un contrôle automatique : 8 boutons trop serrés (moins de 8 px d'écart) (button#sourcesBtn.icon-btn « ⛭ » ↔ button#themeBtn.icon-btn « ◑ » ; button.cat-btn « Toutes » ↔ button.cat-btn « Actualité » ; button.cat-btn « Actualité » ↔ button.cat-btn « International »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « ALPHABETTE INFO » a ce problème, relevé par un contrôle automatique : 2 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
@@ -121,19 +121,19 @@
     }
   ],
   "mesures": {
-    "poids_ko": 466,
-    "js_ko": 56,
-    "requetes": 23,
-    "dom": 1531,
-    "ecoindex": 49,
-    "chargement_ms": 1172,
+    "poids_ko": 362,
+    "js_ko": 73,
+    "requetes": 28,
+    "dom": 1598,
+    "ecoindex": 48.2,
+    "chargement_ms": 1266,
     "tiers": [
       "fonts.googleapis.com",
       "fonts.gstatic.com"
     ],
     "traceurs": [],
     "contraste_ok_pct": 100,
-    "contraste_aaa_pct": 19,
+    "contraste_aaa_pct": 22,
     "accessibilite": {
       "sans_alt": 0,
       "sans_etiquette": 1,
@@ -144,12 +144,15 @@
   "plume": {
     "titre": "Alphabette Info — vos actualités, à creuser",
     "h1": "",
-    "h2": [],
+    "h2": [
+      "Ma revue du jour"
+    ],
     "boutons": [
-      "αalphabette",
+      "alphabette",
       "▦",
       "NEW",
       "Laboratoire",
+      "💬Avis",
       "⭐ S’abonner",
       "♥",
       "Partager cette appli",
@@ -164,14 +167,13 @@
       "International",
       "Économie",
       "Science",
-      "Technologie",
-      "Culture"
+      "Technologie"
     ],
-    "debut": "α alphabette ▦ NEW ⭐ S’abonner Alphabette Info VOS ACTUALITÉS, À CREUSER ♥ BIG ☀️ 🔊 ⋯ AlphabetteInfo mardi 1 décembre 2026 ⛭ ◑ ⌕ Toutes Actualité International Économie Science Technologie Culture Sport Actualités du jour · mises à jour à 07 h 43 · 7 médias · titres et résumés publiés par les médias, article complet sur leur site. Économie · franceinfo · il y a 11 h DIRECT. Grève du 1er décembre : des mobilisations prévues dans plus de 150 villes de France, à l'appel notamment de la CGT et de la CFDT L'appel à la grève concerne initialement les agents de la fonction publique, mais plusieurs syndicats ont appelé les salariés du privé à s'y joindre. L'objectif est de maintenir la pression sur"
+    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner Alphabette Info VOS ACTUALITÉS, À CREUSER ♥ BIG ☀️ 🔊 ⋯ AlphabetteInfo jeudi 3 décembre 2026 ⛭ ◑ ⌕ Toutes Actualité International Économie Science Technologie Culture Ma revue du jour Écoutez les actualités du jour en quelques minutes, sans compte ni clé. ▶ Lancer ma revue du jour Mes thèmes et sources Audio et minuteur Synthèse IA (clé libre, optionnelle) Actualités du jour · mises à jour le 2 décembre à 21 h 26 · 7 médias · titres et résumés publiés par les médias, article complet sur leur site. Actualité · BFM TV · il y a 2 h Résultats Loto FDJ: le tirage du mercredi 2 décembre 2026 Ce mercredi 2 décembre 2026, le deuxième tirage du Loto de la semaine "
   },
   "temoin": {
     "capture": "captures/info.jpg",
-    "changement": 10,
+    "changement": 17,
     "blanc": false
   }
 }

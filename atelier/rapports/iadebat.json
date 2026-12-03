@@ -4,7 +4,7 @@
   "url": "https://alphabette.eu/apps/iadebat/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-01T19:09:58.904Z",
+  "date": "2026-12-03T00:19:26.618Z",
   "scores": {
     "douanier": 92,
     "pouce": 50,
@@ -27,17 +27,17 @@
       "agent": "pouce",
       "gravite": "important",
       "titre": "21 zones à toucher trop petites (moins de 44 px)",
-      "detail": "button.flex « Clés API » (50×35 px) ; button.flex « S'abonner » (128×35 px) ; button.flex « AMon Compte » (57×42 px) ; button.border-none « STUDIO DÉBAT » (136×30 px) ; button.border-none « ARCHIVES (0) » (125×30 px) ; button.flex « Fichier HTMLHTML » (97×32 px)",
+      "detail": "button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px) ; button.flex « Clés API » (50×35 px) ; button.flex « S'abonner » (128×35 px) ; button.flex « AMon Compte » (57×42 px) ; button.border-none « STUDIO DÉBAT » (136×30 px) ; button.border-none « ARCHIVES (0) » (125×30 px)",
       "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
-      "prompt": "Mon application web « IADÉBAT » a ce problème, relevé par un contrôle automatique : 21 zones à toucher trop petites (moins de 44 px) (button.flex « Clés API » (50×35 px) ; button.flex « S'abonner » (128×35 px) ; button.flex « AMon Compte » (57×42 px) ; button.border-none « STUDIO DÉBAT » (136×30 px) ; button.border-none « ARCHIVES (0) » (125×30 px) ; button.flex « Fichier HTMLHTML » (97×32 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « IADÉBAT » a ce problème, relevé par un contrôle automatique : 21 zones à toucher trop petites (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px) ; button.flex « Clés API » (50×35 px) ; button.flex « S'abonner » (128×35 px) ; button.flex « AMon Compte » (57×42 px) ; button.border-none « STUDIO DÉBAT » (136×30 px) ; button.border-none « ARCHIVES (0) » (125×30 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "douanier",
       "gravite": "conseil",
       "titre": "Clé publique à restreindre (clé Google)",
-      "detail": "index-FVsaC6EL.js",
+      "detail": "index-BM2SwwVr.js",
       "correction": "Cette clé est faite pour être visible, mais limite-la à ton nom de domaine dans la console du fournisseur (restrictions HTTP referrer).",
-      "prompt": "Mon application web « IADÉBAT » a ce problème, relevé par un contrôle automatique : Clé publique à restreindre (clé Google) (index-FVsaC6EL.js). Cette clé est faite pour être visible, mais limite-la à ton nom de domaine dans la console du fournisseur (restrictions HTTP referrer). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « IADÉBAT » a ce problème, relevé par un contrôle automatique : Clé publique à restreindre (clé Google) (index-BM2SwwVr.js). Cette clé est faite pour être visible, mais limite-la à ton nom de domaine dans la console du fournisseur (restrictions HTTP referrer). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "douanier",
@@ -50,18 +50,18 @@
     {
       "agent": "pouce",
       "gravite": "conseil",
-      "titre": "9 boutons trop serrés (moins de 8 px d'écart)",
-      "detail": "button.border-none « STUDIO DÉBAT » ↔ button.border-none « ARCHIVES (0) » ; button.flex « Fichier HTMLHTML » ↔ button.flex « Partager » ; button.flex « Partager » ↔ a.flex « S'inscrire »",
+      "titre": "13 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner » ; button.border-none « STUDIO DÉBAT » ↔ button.border-none « ARCHIVES (0) »",
       "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
-      "prompt": "Mon application web « IADÉBAT » a ce problème, relevé par un contrôle automatique : 9 boutons trop serrés (moins de 8 px d'écart) (button.border-none « STUDIO DÉBAT » ↔ button.border-none « ARCHIVES (0) » ; button.flex « Fichier HTMLHTML » ↔ button.flex « Partager » ; button.flex « Partager » ↔ a.flex « S'inscrire »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « IADÉBAT » a ce problème, relevé par un contrôle automatique : 13 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner » ; button.border-none « STUDIO DÉBAT » ↔ button.border-none « ARCHIVES (0) »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
       "gravite": "conseil",
-      "titre": "Les bandeaux fixes cachent 53 % de l'écran",
+      "titre": "Les bandeaux fixes cachent 49 % de l'écran",
       "detail": "",
       "correction": "Réduis les barres fixes ou masque-les quand on fait défiler la page, pour laisser la place au contenu.",
-      "prompt": "Mon application web « IADÉBAT » a ce problème, relevé par un contrôle automatique : Les bandeaux fixes cachent 53 % de l'écran. Réduis les barres fixes ou masque-les quand on fait défiler la page, pour laisser la place au contenu. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « IADÉBAT » a ce problème, relevé par un contrôle automatique : Les bandeaux fixes cachent 49 % de l'écran. Réduis les barres fixes ou masque-les quand on fait défiler la page, pour laisser la place au contenu. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
@@ -75,9 +75,9 @@
       "agent": "opticien",
       "gravite": "conseil",
       "titre": "1 champ de saisie sans étiquette",
-      "detail": "input.flex-1 « Recentrez, posez une question piège… (En »",
+      "detail": "input.flex-1 « Intervenez dans le débat, recadrez ou po »",
       "correction": "Ajoute une étiquette <label> (ou aria-label) à chaque champ ; un texte gris dans le champ ne suffit pas.",
-      "prompt": "Mon application web « IADÉBAT » a ce problème, relevé par un contrôle automatique : 1 champ de saisie sans étiquette (input.flex-1 « Recentrez, posez une question piège… (En »). Ajoute une étiquette <label> (ou aria-label) à chaque champ ; un texte gris dans le champ ne suffit pas. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « IADÉBAT » a ce problème, relevé par un contrôle automatique : 1 champ de saisie sans étiquette (input.flex-1 « Intervenez dans le débat, recadrez ou po »). Ajoute une étiquette <label> (ou aria-label) à chaque champ ; un texte gris dans le champ ne suffit pas. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "phare",
@@ -105,12 +105,12 @@
     }
   ],
   "mesures": {
-    "poids_ko": 505,
-    "js_ko": 471,
-    "requetes": 25,
-    "dom": 499,
-    "ecoindex": 70.6,
-    "chargement_ms": 1673,
+    "poids_ko": 526,
+    "js_ko": 489,
+    "requetes": 31,
+    "dom": 506,
+    "ecoindex": 69.1,
+    "chargement_ms": 1527,
     "tiers": [
       "apis.google.com",
       "gen-lang-client-0692358943.firebaseapp.com",
@@ -128,13 +128,14 @@
   },
   "plume": {
     "titre": "Iadébat — Table Ronde d'Intelligences Artificielles",
-    "h1": "L'IA peut-elle mettre fin aux guerres et aux conflits armés ?",
+    "h1": "Comment l'IA peut-elle éradiquer la pauvreté mondiale d'ici 2050 ?",
     "h2": [],
     "boutons": [
-      "αalphabette",
+      "alphabette",
       "▦",
       "NEW",
       "Laboratoire",
+      "💬Avis",
       "⭐ S’abonner",
       "♥",
       "Partager cette appli",
@@ -147,16 +148,15 @@
       "AMon Compte",
       "STUDIO DÉBAT",
       "ARCHIVES (0)",
+      "Confort & Avis",
       "Fichier HTMLHTML",
-      "Partager",
-      "S'inscrire",
-      "Tarifs & BouquetTarifs15 € · 40 €"
+      "Partager"
     ],
-    "debut": "α alphabette ▦ NEW ⭐ S’abonner IA Débat DÉBATS EN DIRECT ENTRE IA ♥ BIG ☀️ 🔊 ⋯ S'abonner A IADÉBAT DIRECT STUDIO DÉBAT ARCHIVES (0) HTML PARTAGER S'INSCRIRE TARIFS 15 € · 40 € PAIX & SÉCURITÉ • SESSION 5 • Ton : Incisif COMPACTER LE SUJET DU DÉBAT L'IA peut-elle mettre fin aux guerres et aux conflits armés ? Prédiction des crises, diplomatie augmentée, désescalade algorithmique en temps réel. Peut-on confier la sécurité mondiale à des intelligences non humaines ? GRATUIT Accès immédiat · 0 € ✦ PREMIUM ChatGPT, Claude, Gemini… Modèles gratuits d'OpenRouter, sans clé ni compte · 10 débat(s) gratuit(s) restant(s) aujourd'hui. Chaque réplique indique le modèle qui l'a écrite. LANCER LE DÉBAT LA"
+    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner IA Débat DÉBATS EN DIRECT ENTRE IA ♥ BIG ☀️ 🔊 ⋯ S'abonner A IADÉBAT DIRECT STUDIO DÉBAT ARCHIVES (0) Confort & Avis HTML PARTAGER S'INSCRIRE ÉCONOMIE & SOCIÉTÉ • SESSION 1 • Ton : Incisif COMPACTER LE SUJET DU DÉBAT Comment l'IA peut-elle éradiquer la pauvreté mondiale d'ici 2050 ? Optimisation de la distribution alimentaire, micro-finance algorithmique, agriculture de précision… L'IA dispose-t-elle des clés pour mettre fin à la misère humaine ? GRATUIT Accès immédiat · 0 € ✦ PREMIUM ChatGPT, Claude, Gemini… Modèles gratuits d'OpenRouter, sans clé ni compte · 10 débat(s) gratuit(s) restant(s) aujourd'hui. Chaque réplique indique le modèle qui l'a écrite."
   },
   "temoin": {
     "capture": "captures/iadebat.jpg",
-    "changement": 4,
+    "changement": 21,
     "blanc": false
   }
 }

@@ -4,23 +4,23 @@
   "url": "https://alphabette.eu/podcasts/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-01T19:11:03.830Z",
+  "date": "2026-12-03T00:20:30.515Z",
   "scores": {
     "douanier": 96,
-    "pouce": 100,
+    "pouce": 93,
     "opticien": 99,
     "poids_plume": 88,
     "phare": 73,
     "parapluie": 92
   },
-  "controle_technique": 96,
-  "note": 91,
+  "controle_technique": 93,
+  "note": 90,
   "apte": true,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
     "important": 0,
-    "conseil": 6
+    "conseil": 8
   },
   "problemes": [
     {
@@ -30,6 +30,22 @@
       "detail": "is1-ssl.mzstatic.com",
       "correction": "Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle.",
       "prompt": "Mon application web « PODCASTS » a ce problème, relevé par un contrôle automatique : Appels vers 1 service tiers non déclaré (is1-ssl.mzstatic.com). Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "1 zone à toucher trop petite (moins de 44 px)",
+      "detail": "button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)",
+      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
+      "prompt": "Mon application web « PODCASTS » a ce problème, relevé par un contrôle automatique : 1 zone à toucher trop petite (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "2 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »",
+      "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
+      "prompt": "Mon application web « PODCASTS » a ce problème, relevé par un contrôle automatique : 2 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
@@ -73,12 +89,12 @@
     }
   ],
   "mesures": {
-    "poids_ko": 267,
-    "js_ko": 56,
-    "requetes": 20,
-    "dom": 544,
-    "ecoindex": 70.8,
-    "chargement_ms": 1101,
+    "poids_ko": 281,
+    "js_ko": 67,
+    "requetes": 26,
+    "dom": 557,
+    "ecoindex": 69.2,
+    "chargement_ms": 1107,
     "tiers": [
       "is1-ssl.mzstatic.com"
     ],
@@ -103,10 +119,11 @@
       "Culture et ARTE"
     ],
     "boutons": [
-      "αalphabette",
+      "alphabette",
       "▦",
       "NEW",
       "Laboratoire",
+      "💬Avis",
       "⭐ S’abonner",
       "♥",
       "Partager cette appli",
@@ -121,14 +138,13 @@
       "Réglages",
       "Chercher un podcast",
       "S'abonner",
-      "Voir les épisodes",
-      "Octet, votre guide"
+      "Voir les épisodes"
     ],
-    "debut": "α alphabette ▦ NEW ⭐ S’abonner Podcasts ÉCOUTEZ, SANS PUB NI COMPTE ♥ BIG ☀️ 🔊 ⋯ Podcasts. Écoutez ce qui vous plaît. Sans publicité, sans compte. Vos abonnements restent sur votre appareil. 🎙️ Le Podcast du Labo Le Podcast du Labo — semaine du 30 novembre · environ 1 min Chaque dimanche : ce qui a vraiment changé au Laboratoire cette semaine, en 3 minutes au plus. Lu par la voix de synthèse de votre appareil. ▶ Écouter Lire le texte Épisodes précédents Mes podcasts Chercher Réglages Vous n'avez pas encore de podcast. Cherchez un sujet qui vous plaît, puis touchez « S'abonner ». Chercher un podcast Notre sélection À la une Radio et actualités du jour. Radio Nova La radio des musiques et de"
+    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner Podcasts ÉCOUTEZ, SANS PUB NI COMPTE ♥ BIG ☀️ 🔊 ⋯ Podcasts. Écoutez ce qui vous plaît. Sans publicité, sans compte. Vos abonnements restent sur votre appareil. 🎙️ Le Podcast du Labo Le Podcast du Labo — semaine du 30 novembre · environ 1 min Chaque dimanche : ce qui a vraiment changé au Laboratoire cette semaine, en 3 minutes au plus. Lu par la voix de synthèse de votre appareil. ▶ Écouter Lire le texte Épisodes précédents Mes podcasts Chercher Réglages Vous n'avez pas encore de podcast. Cherchez un sujet qui vous plaît, puis touchez « S'abonner ». Chercher un podcast Notre sélection À la une Radio et actualités du jour. Radio Nova La radio des musiques"
   },
   "temoin": {
     "capture": "captures/podcasts.jpg",
-    "changement": 0,
+    "changement": 8,
     "blanc": false
   }
 }

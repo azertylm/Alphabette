@@ -4,56 +4,48 @@
   "url": "https://alphabette.eu/wikicom/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-01T19:11:43.123Z",
+  "date": "2026-12-03T00:21:08.281Z",
   "scores": {
     "douanier": 100,
-    "pouce": 64,
-    "opticien": 84,
-    "poids_plume": 93,
+    "pouce": 87,
+    "opticien": 99,
+    "poids_plume": 92,
     "phare": 80,
-    "parapluie": 92
+    "parapluie": 96
   },
-  "controle_technique": 80,
-  "note": 86,
-  "apte": false,
+  "controle_technique": 93,
+  "note": 92,
+  "apte": true,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
-    "important": 2,
-    "conseil": 5
+    "important": 1,
+    "conseil": 4
   },
   "problemes": [
     {
       "agent": "pouce",
       "gravite": "important",
-      "titre": "16 zones à toucher trop petites (moins de 44 px)",
-      "detail": "input#q « Rechercher une ressource » (254×18 px) ; button.action-pill-btn « 🎲 Pépite Aléatoire » (169×32 px) ; button.action-pill-btn « 📦 Créateur de Pack » (176×32 px) ; button.action-pill-btn « ＋ Ajouter un lien » (156×34 px) ; button.view-toggle-btn « ☰ » (26×24 px) ; button.view-toggle-btn « ⊞ » (25×24 px)",
+      "titre": "3 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px) ; button « ▦ Grille » (83×40 px) ; button « ☰ Liste » (78×40 px)",
       "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
-      "prompt": "Mon application web « WIKICOM » a ce problème, relevé par un contrôle automatique : 16 zones à toucher trop petites (moins de 44 px) (input#q « Rechercher une ressource » (254×18 px) ; button.action-pill-btn « 🎲 Pépite Aléatoire » (169×32 px) ; button.action-pill-btn « 📦 Créateur de Pack » (176×32 px) ; button.action-pill-btn « ＋ Ajouter un lien » (156×34 px) ; button.view-toggle-btn « ☰ » (26×24 px) ; button.view-toggle-btn « ⊞ » (25×24 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
-    },
-    {
-      "agent": "opticien",
-      "gravite": "important",
-      "titre": "12 textes plus petits que 12 px",
-      "detail": "span.ab-new « NEW » (11 px) ; span.cat-count-badge « 10 liens » (11 px) ; span.cat-count-badge « 8 liens » (11 px)",
-      "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
-      "prompt": "Mon application web « WIKICOM » a ce problème, relevé par un contrôle automatique : 12 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span.cat-count-badge « 10 liens » (11 px) ; span.cat-count-badge « 8 liens » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « WIKICOM » a ce problème, relevé par un contrôle automatique : 3 zones à toucher trop petites (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px) ; button « ▦ Grille » (83×40 px) ; button « ☰ Liste » (78×40 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
       "gravite": "conseil",
-      "titre": "3 boutons trop serrés (moins de 8 px d'écart)",
-      "detail": "input#q « Rechercher une ressource » ↔ select#n-cat ; button.action-pill-btn « 🎲 Pépite Aléatoire » ↔ button.action-pill-btn « 📦 Créateur de Pack » ; button.action-pill-btn « 📦 Créateur de Pack » ↔ button.action-pill-btn « ＋ Ajouter un lien »",
+      "titre": "2 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »",
       "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
-      "prompt": "Mon application web « WIKICOM » a ce problème, relevé par un contrôle automatique : 3 boutons trop serrés (moins de 8 px d'écart) (input#q « Rechercher une ressource » ↔ select#n-cat ; button.action-pill-btn « 🎲 Pépite Aléatoire » ↔ button.action-pill-btn « 📦 Créateur de Pack » ; button.action-pill-btn « 📦 Créateur de Pack » ↔ button.action-pill-btn « ＋ Ajouter un lien »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « WIKICOM » a ce problème, relevé par un contrôle automatique : 2 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
       "gravite": "conseil",
-      "titre": "Textes peu contrastés (14 % des textes)",
-      "detail": "span.cat-count-badge « 10 liens » (1.9:1) ; span.cat-count-badge « 8 liens » (3.1:1) ; span.cat-count-badge « 3 liens » (2.6:1) ; span.cat-count-badge « 3 liens » (1.7:1) ; span.cat-count-badge « 3 liens » (1.5:1)",
-      "correction": "Fonce le texte ou éclaircis le fond : au moins 4,5:1 pour le texte courant et 3:1 pour les grands titres (règle WCAG AA).",
-      "prompt": "Mon application web « WIKICOM » a ce problème, relevé par un contrôle automatique : Textes peu contrastés (14 % des textes) (span.cat-count-badge « 10 liens » (1.9:1) ; span.cat-count-badge « 8 liens » (3.1:1) ; span.cat-count-badge « 3 liens » (2.6:1) ; span.cat-count-badge « 3 liens » (1.7:1) ; span.cat-count-badge « 3 liens » (1.5:1)). Fonce le texte ou éclaircis le fond : au moins 4,5:1 pour le texte courant et 3:1 pour les grands titres (règle WCAG AA). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "titre": "1 texte plus petit que 12 px",
+      "detail": "span.ab-new « NEW » (11 px)",
+      "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
+      "prompt": "Mon application web « WIKICOM » a ce problème, relevé par un contrôle automatique : 1 texte plus petit que 12 px (span.ab-new « NEW » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "phare",
@@ -66,14 +58,6 @@
     {
       "agent": "parapluie",
       "gravite": "conseil",
-      "titre": "Aucun lien vers les mentions légales ni la confidentialité",
-      "detail": "",
-      "correction": "Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont).",
-      "prompt": "Mon application web « WIKICOM » a ce problème, relevé par un contrôle automatique : Aucun lien vers les mentions légales ni la confidentialité. Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont). Fais le plus petit changement possible et ne modifie rien d'autre."
-    },
-    {
-      "agent": "parapluie",
-      "gravite": "conseil",
       "titre": "Pas d'avertissement sur les réponses de l'IA",
       "detail": "",
       "correction": "Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. »",
@@ -81,34 +65,35 @@
     }
   ],
   "mesures": {
-    "poids_ko": 91,
-    "js_ko": 56,
-    "requetes": 16,
-    "dom": 326,
-    "ecoindex": 81.5,
-    "chargement_ms": 1039,
+    "poids_ko": 119,
+    "js_ko": 67,
+    "requetes": 22,
+    "dom": 346,
+    "ecoindex": 79.5,
+    "chargement_ms": 1110,
     "tiers": [],
     "traceurs": [],
-    "contraste_ok_pct": 86,
-    "contraste_aaa_pct": 86,
+    "contraste_ok_pct": 100,
+    "contraste_aaa_pct": 100,
     "accessibilite": {
       "sans_alt": 0,
       "sans_etiquette": 0,
       "sans_nom": 0,
-      "focus_visible": 0.92
+      "focus_visible": 1
     }
   },
   "plume": {
-    "titre": "Wikicom · l'annuaire des bons outils du web",
+    "titre": "Wikicom · l'annuaire communautaire",
     "h1": "Bienvenue sur wikicom",
     "h2": [
       "Parcourir les catégories"
     ],
     "boutons": [
-      "αalphabette",
+      "alphabette",
       "▦",
       "NEW",
       "Laboratoire",
+      "💬Avis",
       "⭐ S’abonner",
       "♥",
       "Partager cette appli",
@@ -116,21 +101,20 @@
       "☀️",
       "🔊",
       "⋯",
+      "Wwikicom",
+      "Accueil",
+      "Guide",
+      "Contribuer",
+      "Octet, la mascotte : tirer une pépite aléatoire",
+      "Rechercher",
       "🎲 Pépite Aléatoire",
-      "📦 Créateur de Pack",
-      "＋ Ajouter un lien",
-      "☰",
-      "⊞",
-      "Annuler",
-      "Ajouter",
-      "Enregistrer",
-      "Alphabette"
+      "📦 Créateur de Pack"
     ],
-    "debut": "α alphabette ▦ NEW ⭐ S’abonner Wikicom L'ANNUAIRE DES BONS OUTILS DU WEB ♥ BIG ☀️ 🔊 ⋯ W wikicom Bienvenue sur wikicom L'annuaire des bons outils du web : des sites et des logiciels utiles, libres et légaux. 🎲 Pépite Aléatoire 📦 Créateur de Pack ＋ Ajouter un lien ⭐ Incontournables Open Source Gratuit Android Local Parcourir les catégories 11 catégories ☰ ⊞ Blocage de pub / Vie privée Bloqueurs de publicités, anti-traçage, DNS, VPN et navigateurs pour protéger votre vie privée. Bloqueurs de publicités Outils anti-traçage & Vie privée Navigateurs axés confidentialité 10 liens → Intelligence artificielle Assistants IA, LLM locaux, génération d'images/audio et outils de productivité. Assistant"
+    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner Wikicom L'ANNUAIRE COMMUNAUTAIRE ♥ BIG ☀️ 🔊 ⋯ W wikicom Accueil Guide Contribuer Bienvenue sur wikicom L'annuaire communautaire : explorez 13 catégories et recherchez instantanément parmi 283 liens et outils sélectionnés. Rechercher 🎲 Pépite Aléatoire 📦 Créateur de Pack ＋ Ajouter un lien ★ Favoris ↗ Partager ⭐ Incontournables Open Source Gratuit Android Local Parcourir les catégories 13 catégories ▦ Grille ☰ Liste Blocage de pub / Vie privée Bloqueurs de publicités, anti-traçage, DNS, VPN et navigateurs pour protéger votre vie privée. Bloqueurs de publicités Outils anti-traçage & Vie privée Navigateurs axés confidentialité 25 liens → Intelligence artif"
   },
   "temoin": {
     "capture": "captures/wikicom.jpg",
-    "changement": 0,
+    "changement": 19,
     "blanc": false
   }
 }

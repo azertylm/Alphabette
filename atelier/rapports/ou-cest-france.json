@@ -4,25 +4,41 @@
   "url": "https://alphabette.eu/ou-cest-france/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-01T19:10:54.327Z",
+  "date": "2026-12-03T00:20:21.023Z",
   "scores": {
     "douanier": 100,
-    "pouce": 100,
+    "pouce": 93,
     "opticien": 99,
-    "poids_plume": 96,
+    "poids_plume": 95,
     "phare": 80,
     "parapluie": 96
   },
-  "controle_technique": 98,
-  "note": 95,
+  "controle_technique": 96,
+  "note": 94,
   "apte": true,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
     "important": 0,
-    "conseil": 3
+    "conseil": 5
   },
   "problemes": [
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "1 zone à toucher trop petite (moins de 44 px)",
+      "detail": "button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)",
+      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
+      "prompt": "Mon application web « OÙ C'EST EN FRANCE ? » a ce problème, relevé par un contrôle automatique : 1 zone à toucher trop petite (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "2 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »",
+      "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
+      "prompt": "Mon application web « OÙ C'EST EN FRANCE ? » a ce problème, relevé par un contrôle automatique : 2 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
     {
       "agent": "opticien",
       "gravite": "conseil",
@@ -49,16 +65,16 @@
     }
   ],
   "mesures": {
-    "poids_ko": 112,
-    "js_ko": 56,
-    "requetes": 16,
-    "dom": 108,
-    "ecoindex": 89,
-    "chargement_ms": 1084,
+    "poids_ko": 126,
+    "js_ko": 67,
+    "requetes": 22,
+    "dom": 122,
+    "ecoindex": 87.5,
+    "chargement_ms": 1224,
     "tiers": [],
     "traceurs": [],
     "contraste_ok_pct": 100,
-    "contraste_aaa_pct": 89,
+    "contraste_aaa_pct": 90,
     "accessibilite": {
       "sans_alt": 0,
       "sans_etiquette": 0,
@@ -71,10 +87,11 @@
     "h1": "Où c'est en France ?",
     "h2": [],
     "boutons": [
-      "αalphabette",
+      "alphabette",
       "▦",
       "NEW",
       "Laboratoire",
+      "💬Avis",
       "⭐ S’abonner",
       "♥",
       "Partager cette appli",
@@ -86,14 +103,13 @@
       "−",
       "Posez d’abord votre repère",
       "← Tous les petits jeux",
-      "Version monde",
-      "Octet, votre guide"
+      "Version monde"
     ],
-    "debut": "α alphabette ▦ NEW ⭐ S’abonner Où c'est en France ? PLACEZ-LE SUR LA CARTE ♥ BIG ☀️ 🔊 ⋯ Où c'est en France ? Dix lieux de France, célèbres ou savoureux. Touchez l'endroit où vous pensez qu'ils se trouvent. Les fautes de géographie sont pardonnées. Lieu 1 sur 10 0 point Un grand port tout à l'ouest, où il pleut… parfois par surprise. + − Astuce : glissez pour déplacer la carte, « + » pour viser plus précisément. Posez d’abord votre repère ← Tous les petits jeux · Fonds de carte : Natural Earth (domaine public). Version monde"
+    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner Où c'est en France ? PLACEZ-LE SUR LA CARTE ♥ BIG ☀️ 🔊 ⋯ Où c'est en France ? Dix lieux de France, célèbres ou savoureux. Touchez l'endroit où vous pensez qu'ils se trouvent. Les fautes de géographie sont pardonnées. Lieu 1 sur 10 0 point Un bout de terre battu par les vagues, tout à l'ouest de la Bretagne. + − Astuce : glissez pour déplacer la carte, « + » pour viser plus précisément. Posez d’abord votre repère ← Tous les petits jeux · Fonds de carte : Natural Earth (domaine public). Version monde"
   },
   "temoin": {
     "capture": "captures/ou-cest-france.jpg",
-    "changement": 15,
+    "changement": 13,
     "blanc": false
   }
 }

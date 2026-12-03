@@ -4,25 +4,41 @@
   "url": "https://alphabette.eu/juste-chiffre/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-01T19:10:26.039Z",
+  "date": "2026-12-03T00:19:52.568Z",
   "scores": {
     "douanier": 100,
-    "pouce": 100,
+    "pouce": 93,
     "opticien": 99,
-    "poids_plume": 96,
+    "poids_plume": 95,
     "phare": 80,
     "parapluie": 96
   },
-  "controle_technique": 98,
-  "note": 95,
+  "controle_technique": 96,
+  "note": 94,
   "apte": true,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
     "important": 0,
-    "conseil": 3
+    "conseil": 5
   },
   "problemes": [
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "1 zone à toucher trop petite (moins de 44 px)",
+      "detail": "button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)",
+      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
+      "prompt": "Mon application web « LE JUSTE CHIFFRE » a ce problème, relevé par un contrôle automatique : 1 zone à toucher trop petite (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "2 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »",
+      "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
+      "prompt": "Mon application web « LE JUSTE CHIFFRE » a ce problème, relevé par un contrôle automatique : 2 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
     {
       "agent": "opticien",
       "gravite": "conseil",
@@ -49,16 +65,16 @@
     }
   ],
   "mesures": {
-    "poids_ko": 79,
-    "js_ko": 56,
-    "requetes": 16,
-    "dom": 113,
-    "ecoindex": 89.1,
-    "chargement_ms": 1230,
+    "poids_ko": 93,
+    "js_ko": 67,
+    "requetes": 22,
+    "dom": 127,
+    "ecoindex": 87.6,
+    "chargement_ms": 1246,
     "tiers": [],
     "traceurs": [],
     "contraste_ok_pct": 100,
-    "contraste_aaa_pct": 88,
+    "contraste_aaa_pct": 89,
     "accessibilite": {
       "sans_alt": 0,
       "sans_etiquette": 0,
@@ -71,10 +87,11 @@
     "h1": "Devinez le chiffre, au plus près.",
     "h2": [],
     "boutons": [
-      "αalphabette",
+      "alphabette",
       "▦",
       "NEW",
       "Laboratoire",
+      "💬Avis",
       "⭐ S’abonner",
       "♥",
       "Partager cette appli",
@@ -84,14 +101,13 @@
       "⋯",
       "Jouer",
       "← Tous les Petits Jeux",
-      "Alphabette",
-      "Octet, votre guide"
+      "Alphabette"
     ],
-    "debut": "α alphabette ▦ NEW ⭐ S’abonner Le Juste Chiffre DEVINEZ AU PLUS PRÈS ♥ BIG ☀️ 🔊 ⋯ Devinez le chiffre, au plus près. Une hauteur, une date, une distance… Réglez le curseur sur votre meilleure estimation. Plus vous êtes proche, plus vous marquez de points. 8 questions par partie, 100 points par question. Jouer Chaque réponse indique sa source. Certaines valeurs sont arrondies ou évoluent avec le temps : la date est alors précisée. ← Tous les Petits Jeux · Écosystème Alphabette."
+    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner Le Juste Chiffre DEVINEZ AU PLUS PRÈS ♥ BIG ☀️ 🔊 ⋯ Devinez le chiffre, au plus près. Une hauteur, une date, une distance… Réglez le curseur sur votre meilleure estimation. Plus vous êtes proche, plus vous marquez de points. 8 questions par partie, 100 points par question. Jouer Chaque réponse indique sa source. Certaines valeurs sont arrondies ou évoluent avec le temps : la date est alors précisée. ← Tous les Petits Jeux · Écosystème Alphabette."
   },
   "temoin": {
     "capture": "captures/juste-chiffre.jpg",
-    "changement": 0,
+    "changement": 7,
     "blanc": false
   }
 }

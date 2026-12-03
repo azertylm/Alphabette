@@ -4,12 +4,12 @@
   "url": "https://alphabette.eu/apps/bonplan/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-01T19:09:31.465Z",
+  "date": "2026-12-03T00:18:58.729Z",
   "scores": {
     "douanier": 100,
     "pouce": 60,
     "opticien": 83,
-    "poids_plume": 83,
+    "poids_plume": 82,
     "phare": 80,
     "parapluie": 88
   },
@@ -26,10 +26,10 @@
     {
       "agent": "pouce",
       "gravite": "important",
-      "titre": "17 zones à toucher trop petites (moins de 44 px)",
-      "detail": "button#accountBtn.btn-modo « 👤 Mon Compte » (109×30 px) ; button.btn-modo « ⚙️ Réglages » (91×30 px) ; button.modal-close « ✕ » (30×30 px) ; input#li-pseudo « Votre pseudo » (235×42 px) ; button.btn « Entrer sur BonPlan → » (297×42 px) ; button.login-skip « Continuer sans pseudo → » (297×16 px)",
+      "titre": "18 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px) ; button#accountBtn.btn-modo « 👤 Mon Compte » (109×30 px) ; button.btn-modo « ⚙️ Réglages » (91×30 px) ; button.modal-close « ✕ » (30×30 px) ; input#li-pseudo « Votre pseudo » (235×42 px) ; button.btn « Entrer sur BonPlan → » (297×42 px)",
       "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
-      "prompt": "Mon application web « BON PLAN » a ce problème, relevé par un contrôle automatique : 17 zones à toucher trop petites (moins de 44 px) (button#accountBtn.btn-modo « 👤 Mon Compte » (109×30 px) ; button.btn-modo « ⚙️ Réglages » (91×30 px) ; button.modal-close « ✕ » (30×30 px) ; input#li-pseudo « Votre pseudo » (235×42 px) ; button.btn « Entrer sur BonPlan → » (297×42 px) ; button.login-skip « Continuer sans pseudo → » (297×16 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « BON PLAN » a ce problème, relevé par un contrôle automatique : 18 zones à toucher trop petites (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px) ; button#accountBtn.btn-modo « 👤 Mon Compte » (109×30 px) ; button.btn-modo « ⚙️ Réglages » (91×30 px) ; button.modal-close « ✕ » (30×30 px) ; input#li-pseudo « Votre pseudo » (235×42 px) ; button.btn « Entrer sur BonPlan → » (297×42 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
@@ -42,10 +42,10 @@
     {
       "agent": "pouce",
       "gravite": "conseil",
-      "titre": "12 boutons trop serrés (moins de 8 px d'écart)",
-      "detail": "button.ab-pico « Faire un don » ↔ input#nc-name « Nom de la catégorie » ; button#ab-partage.ab-pico « Partager cette appli » ↔ input#nc-name « Nom de la catégorie » ; button#ab-big.ab-pico « BIG, Taille du texte : Normale » ↔ input#nc-name « Nom de la catégorie »",
+      "titre": "14 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner » ; button.ab-pico « Faire un don » ↔ input#nc-name « Nom de la catégorie »",
       "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
-      "prompt": "Mon application web « BON PLAN » a ce problème, relevé par un contrôle automatique : 12 boutons trop serrés (moins de 8 px d'écart) (button.ab-pico « Faire un don » ↔ input#nc-name « Nom de la catégorie » ; button#ab-partage.ab-pico « Partager cette appli » ↔ input#nc-name « Nom de la catégorie » ; button#ab-big.ab-pico « BIG, Taille du texte : Normale » ↔ input#nc-name « Nom de la catégorie »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « BON PLAN » a ce problème, relevé par un contrôle automatique : 14 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner » ; button.ab-pico « Faire un don » ↔ input#nc-name « Nom de la catégorie »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
@@ -97,12 +97,12 @@
     }
   ],
   "mesures": {
-    "poids_ko": 213,
-    "js_ko": 56,
-    "requetes": 18,
-    "dom": 600,
-    "ecoindex": 69.3,
-    "chargement_ms": 1161,
+    "poids_ko": 227,
+    "js_ko": 67,
+    "requetes": 24,
+    "dom": 613,
+    "ecoindex": 67.8,
+    "chargement_ms": 1356,
     "tiers": [
       "fonts.googleapis.com",
       "fonts.gstatic.com"
@@ -122,10 +122,11 @@
     "h1": "Les meilleurs conseilsdu quotidien",
     "h2": [],
     "boutons": [
-      "αalphabette",
+      "alphabette",
       "▦",
       "NEW",
       "Laboratoire",
+      "💬Avis",
       "⭐ S’abonner",
       "♥",
       "Partager cette appli",
@@ -140,14 +141,13 @@
       "Continuer sans pseudo →",
       "Enregistrer",
       "📤 Exporter mes données (JSON)",
-      "📥 Importer un fichier JSON",
-      "🗑️ Réinitialiser toutes les données"
+      "📥 Importer un fichier JSON"
     ],
-    "debut": "α alphabette ▦ NEW ⭐ S’abonner BonPlan LES MEILLEURS CONSEILS DU QUOTIDIEN ♥ BIG ☀️ 🔊 ⋯ BonPlan 👤 Mon Compte ⚙️ Réglages GRATUIT · SANS PUB Les meilleurs conseils du quotidien Des trouvailles utiles sélectionnées par l'équipe BON PLAN. Votez pour celles qui vous servent, ajoutez les vôtres : vos votes et vos conseils restent sur cet appareil. 🔍 💡 268 CONSEILS 🔥 0 VOTES POSITIFS 📂 40 CATÉGORIES TOUTES LES CATÉGORIES 🛒 7 Alimentation 🍳 7 Cuisine & Recettes 🏠 7 Maison & Déco 🧹 6 Entretien & Ménage 👗 7 Mode 💆 7 Beauté ❤️ 7 Santé 🏃 7 Sport 📱 7 High-Tech ⚡ 6 Électroménager 🌿 6 Écologie 👶 6 Enfants 🐶 6 Animaux 📚 6 Culture 🎮 6 Jeux 🚗 6 Auto ✈️ 6 Voyage 💰 6 Bons Plans 🍽️ 6 Resta"
+    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner BonPlan LES MEILLEURS CONSEILS DU QUOTIDIEN ♥ BIG ☀️ 🔊 ⋯ BonPlan 👤 Mon Compte ⚙️ Réglages GRATUIT · SANS PUB Les meilleurs conseils du quotidien Des trouvailles utiles sélectionnées par l'équipe BON PLAN. Votez pour celles qui vous servent, ajoutez les vôtres : vos votes et vos conseils restent sur cet appareil. 🔍 💡 268 CONSEILS 🔥 0 VOTES POSITIFS 📂 40 CATÉGORIES TOUTES LES CATÉGORIES 🛒 7 Alimentation 🍳 7 Cuisine & Recettes 🏠 7 Maison & Déco 🧹 6 Entretien & Ménage 👗 7 Mode 💆 7 Beauté ❤️ 7 Santé 🏃 7 Sport 📱 7 High-Tech ⚡ 6 Électroménager 🌿 6 Écologie 👶 6 Enfants 🐶 6 Animaux 📚 6 Culture 🎮 6 Jeux 🚗 6 Auto ✈️ 6 Voyage 💰 6 Bons Plans 🍽️ 6"
   },
   "temoin": {
     "capture": "captures/bonplan.jpg",
-    "changement": 0,
+    "changement": 1,
     "blanc": false
   }
 }

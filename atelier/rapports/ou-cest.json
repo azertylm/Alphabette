@@ -4,25 +4,41 @@
   "url": "https://alphabette.eu/ou-cest/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-01T19:10:50.107Z",
+  "date": "2026-12-03T00:20:16.834Z",
   "scores": {
     "douanier": 100,
-    "pouce": 100,
+    "pouce": 93,
     "opticien": 99,
-    "poids_plume": 96,
+    "poids_plume": 95,
     "phare": 80,
     "parapluie": 96
   },
-  "controle_technique": 98,
-  "note": 95,
+  "controle_technique": 96,
+  "note": 94,
   "apte": true,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
     "important": 0,
-    "conseil": 3
+    "conseil": 5
   },
   "problemes": [
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "1 zone à toucher trop petite (moins de 44 px)",
+      "detail": "button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)",
+      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
+      "prompt": "Mon application web « OÙ C'EST ? » a ce problème, relevé par un contrôle automatique : 1 zone à toucher trop petite (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "2 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »",
+      "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
+      "prompt": "Mon application web « OÙ C'EST ? » a ce problème, relevé par un contrôle automatique : 2 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
     {
       "agent": "opticien",
       "gravite": "conseil",
@@ -49,16 +65,16 @@
     }
   ],
   "mesures": {
-    "poids_ko": 106,
-    "js_ko": 56,
-    "requetes": 16,
-    "dom": 107,
-    "ecoindex": 89.1,
-    "chargement_ms": 1106,
+    "poids_ko": 120,
+    "js_ko": 67,
+    "requetes": 22,
+    "dom": 121,
+    "ecoindex": 87.6,
+    "chargement_ms": 1105,
     "tiers": [],
     "traceurs": [],
     "contraste_ok_pct": 100,
-    "contraste_aaa_pct": 89,
+    "contraste_aaa_pct": 90,
     "accessibilite": {
       "sans_alt": 0,
       "sans_etiquette": 0,
@@ -71,10 +87,11 @@
     "h1": "Où c'est ? Posez le doigt sur la carte.",
     "h2": [],
     "boutons": [
-      "αalphabette",
+      "alphabette",
       "▦",
       "NEW",
       "Laboratoire",
+      "💬Avis",
       "⭐ S’abonner",
       "♥",
       "Partager cette appli",
@@ -86,14 +103,13 @@
       "−",
       "Posez d’abord votre repère",
       "← Tous les petits jeux",
-      "Version France",
-      "Octet, votre guide"
+      "Version France"
     ],
-    "debut": "α alphabette ▦ NEW ⭐ S’abonner Où c'est ? PLACEZ-LE SUR LA CARTE ♥ BIG ☀️ 🔊 ⋯ Où c'est ? Posez le doigt sur la carte. Dix lieux étonnants, un peu loufoques. Touchez l'endroit où vous pensez qu'ils se trouvent. Les fautes de géographie sont pardonnées. Lieu 1 sur 10 0 point Un nom qui ressemble à un éternuement, au bord de l'océan Arctique, au bout d'une route. + − Astuce : glissez pour déplacer la carte, « + » pour viser plus précisément. Posez d’abord votre repère ← Tous les petits jeux · Fonds de carte : Natural Earth (domaine public). Version France"
+    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner Où c'est ? PLACEZ-LE SUR LA CARTE ♥ BIG ☀️ 🔊 ⋯ Où c'est ? Posez le doigt sur la carte. Dix lieux étonnants, un peu loufoques. Touchez l'endroit où vous pensez qu'ils se trouvent. Les fautes de géographie sont pardonnées. Lieu 1 sur 10 0 point Une grande pyramide maya, où un battement de mains fait « chanter » l'escalier. + − Astuce : glissez pour déplacer la carte, « + » pour viser plus précisément. Posez d’abord votre repère ← Tous les petits jeux · Fonds de carte : Natural Earth (domaine public). Version France"
   },
   "temoin": {
     "capture": "captures/ou-cest.jpg",
-    "changement": 2,
+    "changement": 9,
     "blanc": false
   }
 }

@@ -4,25 +4,41 @@
   "url": "https://alphabette.eu/memo-meninges/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-01T19:10:30.370Z",
+  "date": "2026-12-03T00:19:56.910Z",
   "scores": {
     "douanier": 100,
-    "pouce": 100,
+    "pouce": 93,
     "opticien": 99,
     "poids_plume": 95,
     "phare": 80,
     "parapluie": 96
   },
-  "controle_technique": 98,
-  "note": 95,
+  "controle_technique": 96,
+  "note": 94,
   "apte": true,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
     "important": 0,
-    "conseil": 3
+    "conseil": 5
   },
   "problemes": [
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "1 zone à toucher trop petite (moins de 44 px)",
+      "detail": "button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)",
+      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
+      "prompt": "Mon application web « MÉMO-MÉNINGES » a ce problème, relevé par un contrôle automatique : 1 zone à toucher trop petite (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "2 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »",
+      "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
+      "prompt": "Mon application web « MÉMO-MÉNINGES » a ce problème, relevé par un contrôle automatique : 2 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
     {
       "agent": "opticien",
       "gravite": "conseil",
@@ -49,16 +65,16 @@
     }
   ],
   "mesures": {
-    "poids_ko": 79,
-    "js_ko": 56,
-    "requetes": 16,
-    "dom": 144,
-    "ecoindex": 88.2,
-    "chargement_ms": 1045,
+    "poids_ko": 93,
+    "js_ko": 67,
+    "requetes": 22,
+    "dom": 158,
+    "ecoindex": 86.7,
+    "chargement_ms": 1205,
     "tiers": [],
     "traceurs": [],
     "contraste_ok_pct": 100,
-    "contraste_aaa_pct": 92,
+    "contraste_aaa_pct": 93,
     "accessibilite": {
       "sans_alt": 0,
       "sans_etiquette": 0,
@@ -71,10 +87,11 @@
     "h1": "Cinq minutes de jeux, pour garder l'esprit vif.",
     "h2": [],
     "boutons": [
-      "αalphabette",
+      "alphabette",
       "▦",
       "NEW",
       "Laboratoire",
+      "💬Avis",
       "⭐ S’abonner",
       "♥",
       "Partager cette appli",
@@ -87,14 +104,13 @@
       "🔢La suiteRépétez une suite de plus en plus longue",
       "➕Le calculHuit petites opérations de tête.",
       "← Tous les Petits Jeux",
-      "Alphabette",
-      "Octet, votre guide"
+      "Alphabette"
     ],
-    "debut": "α alphabette ▦ NEW ⭐ S’abonner Mémo-Méninges CINQ MINUTES DE JEUX POUR LA MÉMOIRE ♥ BIG ☀️ 🔊 ⋯ Cinq minutes de jeux, pour garder l'esprit vif. Trois petits jeux, de gros boutons, pas de chronomètre. Prenez votre temps. Prêt pour votre séance du jour ? Commencer la séance du jour Ou choisissez un seul jeu : 🃏 Les paires Retrouvez les cartes identiques. 🔢 La suite Répétez une suite de plus en plus longue. ➕ Le calcul Huit petites opérations de tête. Un moment de jeu, pas un test médical : ces exercices ne mesurent pas votre santé. Vos résultats restent sur cet appareil. ← Tous les Petits Jeux · Écosystème Alphabette."
+    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner Mémo-Méninges CINQ MINUTES DE JEUX POUR LA MÉMOIRE ♥ BIG ☀️ 🔊 ⋯ Cinq minutes de jeux, pour garder l'esprit vif. Trois petits jeux, de gros boutons, pas de chronomètre. Prenez votre temps. Prêt pour votre séance du jour ? Commencer la séance du jour Ou choisissez un seul jeu : 🃏 Les paires Retrouvez les cartes identiques. 🔢 La suite Répétez une suite de plus en plus longue. ➕ Le calcul Huit petites opérations de tête. Un moment de jeu, pas un test médical : ces exercices ne mesurent pas votre santé. Vos résultats restent sur cet appareil. ← Tous les Petits Jeux · Écosystème Alphabette."
   },
   "temoin": {
     "capture": "captures/memo-meninges.jpg",
-    "changement": 0,
+    "changement": 8,
     "blanc": false
   }
 }
