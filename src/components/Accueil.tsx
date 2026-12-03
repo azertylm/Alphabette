@@ -201,6 +201,14 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
               </a>
               <a className="labo__bouton" href="/rejoindre/">Rejoindre le réseau (badge)</a>
             </div>
+            <a className="atelier-une" href="/50-idees-logiciels-decouverte.html">
+              <span className="atelier-une__icone" aria-hidden="true">💡</span>
+              <span className="atelier-une__texte">
+                <strong>Atelier d'idées : 120 logiciels qui devinent</strong>
+                <span>Cliquez sur les idées qui vous parlent, le prompt de votre projet se construit tout seul.</span>
+              </span>
+              <span className="atelier-une__fleche" aria-hidden="true">→</span>
+            </a>
             <p className="collectif-raccourcis">
               <a href="#tableau-honneur">🏆 Tableau d'Honneur</a>
               <a href="#idees">💡 Quelle prochaine appli ?</a>
