@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-04T17:01:28.380Z",
-  "empreinte_page_sha256": "a050a909a8ff56912008b49dbe7d5552559a957d0903c7fa4a34258c8abaf923",
+  "audite_le": "2026-12-04T20:19:32.087Z",
+  "empreinte_page_sha256": "41508e3b47bfbd75e1a1a327a0d012a2ec55643884c434be8f701339219c4907",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,24 +63,24 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 1003,
-      "bloquees": 1003,
+      "requetes": 681,
+      "bloquees": 681,
       "types": [
         "image",
         "fetch"
       ]
     },
     {
-      "hote": "www.franceinfo.fr",
+      "hote": "i.f1g.fr",
       "classe": "tierce",
-      "requetes": 4,
-      "bloquees": 4,
+      "requetes": 6,
+      "bloquees": 6,
       "types": [
         "image"
       ]
     },
     {
-      "hote": "i.f1g.fr",
+      "hote": "www.franceinfo.fr",
       "classe": "tierce",
       "requetes": 2,
       "bloquees": 2,
@@ -116,25 +116,7 @@
       ]
     },
     {
-      "hote": "media.lesechos.com",
-      "classe": "tierce",
-      "requetes": 1,
-      "bloquees": 1,
-      "types": [
-        "image"
-      ]
-    },
-    {
       "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
-      "classe": "tierce",
-      "requetes": 1,
-      "bloquees": 1,
-      "types": [
-        "image"
-      ]
-    },
-    {
-      "hote": "img.lemde.fr",
       "classe": "tierce",
       "requetes": 1,
       "bloquees": 1,
@@ -150,16 +132,14 @@
     "envois_autorises": [],
     "tiers_contactes": [
       "images.unsplash.com",
-      "www.franceinfo.fr",
       "i.f1g.fr",
+      "www.franceinfo.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
       "www.google.com",
-      "media.lesechos.com",
-      "io-fsly-bfmtv.cdn.nextradiotv.com",
-      "img.lemde.fr"
+      "io-fsly-bfmtv.cdn.nextradiotv.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "11dac01e39d55205c11908125282d94f7c38052bdc88d886779550a31d57f120"
+  "empreinte_certificat_sha256": "5a921bda6e8e0e976da88c84a023fa89a4da5b50198990d4b8cb23a9d9e0a26a"
 }
