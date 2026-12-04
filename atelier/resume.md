@@ -4,13 +4,13 @@
 |---|---|---|---|---|
 | ALPHABETTE INFO | 84/100 | 82/100 | 0 | 1 |
 | BON PLAN | 82/100 | 75/100 | 0 | 2 |
-| ÉCOBÂTISOL | 88/100 | 82/100 | 0 | 2 |
+| ÉCOBÂTISOL | 88/100 | 83/100 | 0 | 1 |
 | FEMMES EXTRAORDINAIRES | 93/100 | 96/100 | 0 | 0 |
 | FRIGO-PLACARD | 85/100 | 83/100 | 0 | 1 |
 | GENS EXTRAORDINAIRES | 92/100 | 96/100 | 0 | 0 |
 | Goat Chèvre The King | 83/100 | 74/100 | 0 | 2 |
 | IADÉBAT | 84/100 | 77/100 | 0 | 1 |
-| INFOS PERSO | 72/100 | 54/100 | 0 | 4 |
+| INFOS PERSO | 72/100 | 54/100 | 0 | 5 |
 | L'ŒIL DE L'ATELIER | 87/100 | 80/100 | 0 | 2 |
 | LE DICO LOUFOQUE | 94/100 | 96/100 | 0 | 0 |
 | LE JUSTE CHIFFRE | 94/100 | 96/100 | 0 | 0 |
@@ -28,6 +28,6 @@
 | RÉVOLUTION | 85/100 | 79/100 | 0 | 2 |
 | SENIOR BON PLAN | 87/100 | 81/100 | 0 | 1 |
 | SERVICE FRANCE | 80/100 | 66/100 | 0 | 3 |
-| WIKICOM | 92/100 | 93/100 | 0 | 1 |
-| Le Crash-Testeur | 91/100 | 92/100 | 0 | 2 |
+| WIKICOM | 93/100 | 95/100 | 0 | 0 |
+| Le Crash-Testeur | 94/100 | 92/100 | 0 | 1 |
 | Tranche-Vite | 100/100 | 99/100 | 0 | 0 |

@@ -4,22 +4,22 @@
   "url": "https://alphabette.eu/crash-testeur/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-03T00:21:12.474Z",
+  "date": "2026-12-04T03:07:36.170Z",
   "scores": {
     "douanier": 100,
     "pouce": 84,
     "opticien": 99,
     "poids_plume": 94,
     "phare": 88,
-    "parapluie": 81
+    "parapluie": 96
   },
   "controle_technique": 92,
-  "note": 91,
-  "apte": false,
+  "note": 94,
+  "apte": true,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
-    "important": 2,
+    "important": 1,
     "conseil": 5
   },
   "problemes": [
@@ -30,14 +30,6 @@
       "detail": "button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px) ; input#audit-robot (185×21 px) ; input#fichier.cache « Choisir une capture d'écran » (1×1 px) ; a.lien « Collectif Alphabette » (256×37 px)",
       "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
       "prompt": "Mon application web « Le Crash-Testeur » a ce problème, relevé par un contrôle automatique : 4 zones à toucher trop petites (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px) ; input#audit-robot (185×21 px) ; input#fichier.cache « Choisir une capture d'écran » (1×1 px) ; a.lien « Collectif Alphabette » (256×37 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
-    },
-    {
-      "agent": "parapluie",
-      "gravite": "important",
-      "titre": "Pas d'avertissement sur les réponses de l'IA",
-      "detail": "",
-      "correction": "Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. »",
-      "prompt": "Mon application web « Le Crash-Testeur » a ce problème, relevé par un contrôle automatique : Pas d'avertissement sur les réponses de l'IA. Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. » Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
@@ -84,13 +76,13 @@
     "poids_ko": 99,
     "js_ko": 67,
     "requetes": 23,
-    "dom": 216,
-    "ecoindex": 84.5,
-    "chargement_ms": 1190,
+    "dom": 218,
+    "ecoindex": 84.4,
+    "chargement_ms": 1442,
     "tiers": [],
     "traceurs": [],
     "contraste_ok_pct": 100,
-    "contraste_aaa_pct": 76,
+    "contraste_aaa_pct": 77,
     "accessibilite": {
       "sans_alt": 0,
       "sans_etiquette": 0,
@@ -132,7 +124,7 @@
   },
   "temoin": {
     "capture": "captures/crash-testeur.jpg",
-    "changement": 8,
+    "changement": 0,
     "blanc": false
   }
 }

@@ -4,32 +4,32 @@
   "url": "https://alphabette.eu/wikicom/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-03T00:21:08.281Z",
+  "date": "2026-12-04T03:07:31.634Z",
   "scores": {
     "douanier": 100,
-    "pouce": 87,
+    "pouce": 93,
     "opticien": 99,
     "poids_plume": 92,
     "phare": 80,
     "parapluie": 96
   },
-  "controle_technique": 93,
-  "note": 92,
+  "controle_technique": 95,
+  "note": 93,
   "apte": true,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
-    "important": 1,
-    "conseil": 4
+    "important": 0,
+    "conseil": 5
   },
   "problemes": [
     {
       "agent": "pouce",
-      "gravite": "important",
-      "titre": "3 zones à toucher trop petites (moins de 44 px)",
-      "detail": "button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px) ; button « ▦ Grille » (83×40 px) ; button « ☰ Liste » (78×40 px)",
+      "gravite": "conseil",
+      "titre": "1 zone à toucher trop petite (moins de 44 px)",
+      "detail": "button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)",
       "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
-      "prompt": "Mon application web « WIKICOM » a ce problème, relevé par un contrôle automatique : 3 zones à toucher trop petites (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px) ; button « ▦ Grille » (83×40 px) ; button « ☰ Liste » (78×40 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « WIKICOM » a ce problème, relevé par un contrôle automatique : 1 zone à toucher trop petite (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
@@ -70,7 +70,7 @@
     "requetes": 22,
     "dom": 346,
     "ecoindex": 79.5,
-    "chargement_ms": 1110,
+    "chargement_ms": 1332,
     "tiers": [],
     "traceurs": [],
     "contraste_ok_pct": 100,
@@ -114,7 +114,7 @@
   },
   "temoin": {
     "capture": "captures/wikicom.jpg",
-    "changement": 19,
+    "changement": 0,
     "blanc": false
   }
 }
