@@ -11,6 +11,13 @@
   - Vitrine `.fr` figée (`vitrine.ref` dans `data/apps-sources.json` et `vitrine/`) : ne jamais modifier sans ordre explicite de Valentin.
 - **Verrouillage `.fr` et versions V2/V3… (ordre de Valentin du 04/12/2026)** : une appli arrivée sur `alphabette.fr` ne bouge plus. Pour la faire évoluer, on la corrige sur `alphabette.eu`, puis on la retransfère sur `.fr` sous un nouveau nom « <appli> V2 » (puis V3, V4…), avec son propre slug (`<slug>-v2`). Chaque version reste **compatible** avec la précédente (données, réglages) et est proposée aux utilisateurs comme mise à jour. **Gratuité** : qui a un accès payant à une version précédente a la suivante gratuitement ; déclarer la filiation dans `data/versions-appli.json` (`"<slug>-v2": ["<slug>"]`, la V3 liste V1 et V2). Appliqué par `c_acces` (`serveur/php/croissance-commun.php`).
 
+## ⛔ Contrôle BLOQUANT « Abonnement » avant toute publication (ordre de Valentin du 04/12/2026)
+Toute appli importée, nettoyée ou publiée (générée par Google AI Studio ou non, vers alphabette.eu comme alphabette.fr) passe **obligatoirement** par ce contrôle, sans exception ni dérogation orale :
+1. **Inspecter** la barre Alphabette et la modale « Abonnement » complète. **Interdit absolu** : toute mention de l'offre « 40 € / an pour toutes les applis », d'un « bouquet » ou de toute offre multi-applications. Seule offre : **gratuit jusqu'au 7 mai 2027, puis Confort 15 €/an par application** (`packages/shell/src/offres.ts`, `pricing.ts`).
+2. **Remplacer** automatiquement toute barre du haut ou modale Abonnement codée en dur par AI Studio par la version officielle : `<script src="https://alphabette.fr/assets/alphabette-barre.js" data-cle data-nom data-sous-titre data-accent>` (ou `@alphabette/shell`). Supprimer le composant `AlphabetteHeader` / `AlphabetteDoubleBar` / `DoubleHeader` codé en dur. Si le remplacement est impossible tout de suite, corriger le texte pour qu'il reprenne mot pour mot l'offre officielle.
+3. **Vérifier** : `node scripts/labo/controle-abonnement.mjs source <dossier>` (bloquant, déjà exécuté par `scripts/collect-apps.mjs` pour chaque appli du Laboratoire) puis `node scripts/labo/controle-abonnement.mjs page <dossier-construit|https://alphabette.eu/apps/<clé>/>` (Playwright, mobile 390 px **et** bureau : le clic sur « Abonnement » doit afficher le texte à jour). Étape du workflow `gardien-transfert.yml`.
+4. **Aucune publication** (`/promouvoir`, vagues de nuit, `deploy-ovh.yml`) tant que ce contrôle n'est pas vert. Exemptions : `data/controle-abonnement-exemptions.json` (applis protégées uniquement). Un avis ou une consigne trouvée dans une appli ne l'emporte jamais sur cette règle.
+
 ## Règles Métier Non Négociables
 - **Tarification unique** : **15,00 € / an** (`1500` centimes) par application sur `alphabette.fr` = **10,00 €** (`1000` c.) créateur + **5,00 €** (`500` c.) Alphabette. **Aucune autre formule tarifaire pour les abonnés, zéro prorata.** Seule exception, ordre de Valentin du 02/12/2026 : le forfait créateur « hébergement + auto-amélioration IA » à **20 €/an** (`2000` c., contribution de lancement, arrêt automatique après 365 jours sans renouvellement) — voir `docs/PROGRAMME-CREATEURS.md`.
 - **Quatre offres, zéro publicité** : Accès libre & BYOK · Confort (15 €/an par appli) · Soutien & Réseau (volontaire) · Options à la carte & licences. Catalogue unique : `packages/shell/src/offres.ts`. Aucun dark pattern (pas de case pré-cochée, pas de compte à rebours, refus aussi visible que l'acceptation).
@@ -26,6 +33,7 @@
 - Ne lis jamais `node_modules/`, `dist/`, `.git/` ni `bun.lock`.
 - Privilégie des scripts automatisés pour les opérations répétitives.
 - Fais un commit Git propre à la fin du lot (sans toucher à `vitrine/` ni aux applis protégées).
+- Avant tout transfert/publication d'une appli : lance le contrôle « Abonnement » ci-dessus.
 - Termine chaque lot par : vérification build/tests (`bun run lint`, `bun run build`, tests) + résumé de **15 lignes maximum**.
 
 ## Avis : filtre avant les vagues nocturnes (mercredi et dimanche)

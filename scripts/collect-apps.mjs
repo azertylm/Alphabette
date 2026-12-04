@@ -48,7 +48,7 @@ const echecs = [];
 const echecsVitrine = [];
 
 /** Récupère `ref` (branche ou commit) du dépôt, le construit, renvoie { dossier, sha }. */
-async function construire(cle, src, ref, nomDossier) {
+async function construire(cle, src, ref, nomDossier, controler = false) {
   const depot = path.join(tmp, nomDossier);
   const jeton = process.env.APPS_TOKEN ? `x-access-token:${process.env.APPS_TOKEN}@` : '';
   const url = `https://${jeton}github.com/${src.repo}.git`;
@@ -64,6 +64,13 @@ async function construire(cle, src, ref, nomDossier) {
     run('git', [...args, url, depot]);
   }
   const sha = lire('git', ['rev-parse', 'HEAD'], depot);
+
+  // CONTRÔLE BLOQUANT « Abonnement » (CLAUDE.md) : ni offre 40 €, ni « toutes les applis » à prix, ni ancien texte
+  // hérité d'AI Studio. Jamais appliqué à la vitrine figée (.fr ne bouge pas) : on corrige sur .eu puis on retransfère.
+  if (controler) {
+    try { run('node', [path.join(racine, 'scripts', 'labo', 'controle-abonnement.mjs'), 'source', depot, '--app', cle], racine); }
+    catch { throw new Error('contrôle « Abonnement » : publication bloquée (voir ci-dessus)'); }
+  }
 
   let dossier = depot;
   if (await existe(path.join(depot, 'package.json'))) {
@@ -162,7 +169,7 @@ for (const [cle, src] of Object.entries(apps)) {
   // 1. Laboratoire (.eu) : dernière version.
   let principal = null;
   try {
-    principal = await construire(cle, src, src.branch, cle);
+    principal = await construire(cle, src, src.branch, cle, true);
     await publier(principal.dossier, path.join(sortieEu, cle));
     await injecterCapteur(path.join(sortieEu, cle, 'index.html'));
     console.log(`✔ .eu  ${cle}  ←  ${src.repo} (${principal.sha.slice(0, 7)})`);
@@ -174,7 +181,7 @@ for (const [cle, src] of Object.entries(apps)) {
   // 2. Bêta (.eu/apps/<clé>/beta/) : variante proposée par les agents.
   if (src.beta?.branch) {
     try {
-      const beta = await construire(cle, src, src.beta.branch, `${cle}--beta`);
+      const beta = await construire(cle, src, src.beta.branch, `${cle}--beta`, true);
       await publier(beta.dossier, path.join(sortieEu, cle, 'beta'));
       await injecterCapteur(path.join(sortieEu, cle, 'beta', 'index.html'));
       console.log(`✔ .eu  ${cle}/beta  ←  ${src.beta.branch} (${beta.sha.slice(0, 7)})`);

@@ -22,7 +22,7 @@
     "test": "bun run test:passeport && bun run test:gouvernance && bun run test:pipeline && bun run test:atelier && bun run test:lot6 && bun run test:covers && bun run test:laboratoire && bun run test:octet && bun run test:offres && bun run test:ui && bun run test:secrets && bun run test:info && bun run test:communaute && bun run test:filtre && bun run test:programme && bun tests/labo/test_tiroir_avis.ts",
     "test:laboratoire": "node tests/laboratoire/test_laboratoire.mjs",
     "test:info": "node tests/info-actualites/test_actualites.mjs",
-    "test:offres": "bun tests/offres/test_offres.mjs",
+    "test:offres": "bun tests/offres/test_offres.mjs && node tests/offres/test_controle_abonnement.mjs",
     "test:octet": "bun tests/octet/test_octet.mjs && bun tests/octet/test_compagnon.mjs",
     "test:octet-marcheur": "python3 tests/octet-marcheur/test_octet_marcheur.py",
     "test:socle": "python3 tests/socle/test_socle.py",
