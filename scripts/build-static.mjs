@@ -572,6 +572,7 @@ async function preparerLaboratoire() {
   await mkdir(path.join(sortie, 'proposer'), { recursive: true });
   await cp(path.join(racine, 'labo', 'pages', 'proposer.html'), path.join(sortie, 'proposer', 'index.html'));
   await cp(path.join(racine, 'data', 'programme-createurs.json'), path.join(eu, 'api', 'programme-createurs.json'));
+  await cp(path.join(racine, 'data', 'versions-appli.json'), path.join(eu, 'api', 'versions-appli.json'));
   // Lot 4 : /soumettre/ = la Salle d'embarquement (avec son Scanner Magique), même page, même formulaire.
   await mkdir(path.join(eu, 'soumettre'), { recursive: true });
   await cp(path.join(racine, 'labo', 'pages', 'embarquement.html'), path.join(eu, 'soumettre', 'index.html'));
