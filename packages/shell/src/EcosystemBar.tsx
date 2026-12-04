@@ -3,7 +3,6 @@ import type { AlphaAppConfig, AlphaSite } from './config';
 import type { EcosystemApp } from './apps';
 import { useShell } from './ShellContext';
 import { lireMembre, type Membre } from './membre';
-import { MeteoPastille } from './MeteoPastille';
 import { cheminCourant, surLeLaboratoire } from './labo/confidentialite';
 import { ouvrirTiroirAvis } from './labo/tiroirAvis';
 
@@ -127,8 +126,6 @@ export function EcosystemBar({ app, hubUrl, apps }: EcosystemBarProps) {
             <span className="ab-eco__avis-txt">Avis</span>
           </button>
         )}
-        {/* Météo du Labo : uniquement sur alphabette.eu (jamais sur alphabette.fr). */}
-        {surLeLaboratoire() && <MeteoPastille />}
         {membre ? (
           <button
             type="button"
