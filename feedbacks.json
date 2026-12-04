@@ -139,11 +139,11 @@
           "labo_sondages_v1"
         ]
       },
-      "status": "pending",
+      "status": "rejected",
       "ai_analysis": {
-        "relevance_score": null,
+        "relevance_score": 5,
         "intervention_level": null,
-        "reasoning": null,
+        "reasoning": "Doublon de fb_1796232261_3e9d : même auteur (Tintoon), même appareil (Android/Chrome 406x816), même demande (statistiques des joueurs) formulée 5 h plus tôt, en moins précis (catégorie Autre, sans précision). Le plus récent et le plus précis reste le principal et porte l'analyse complète (Niveau 2). Le « +1 » de cet avis est conservé comme soutien de l'avis principal, sans le compter deux fois (même personne). Sa note de 3 étoiles reste comptée dans la moyenne d'OmniStats. Aucune erreur console jointe.",
         "proposed_fix": null
       },
       "changelog_public_message": null
@@ -190,12 +190,12 @@
           "labo_sondages_v1"
         ]
       },
-      "status": "pending",
+      "status": "needs_human_review",
       "ai_analysis": {
-        "relevance_score": null,
-        "intervention_level": null,
-        "reasoning": null,
-        "proposed_fix": null
+        "relevance_score": 6,
+        "intervention_level": 2,
+        "reasoning": "Demande claire et réelle (Tintoon, Android/Chrome 406x816) : OmniStats ne couvre que les clubs et les nations (F1, football, NBA, NHL), il veut la même chose pour les joueurs. C'est une nouvelle fonctionnalité, donc Niveau 2 par nature. Elle touche seulement alphabette.eu (OmniStats n'est pas une appli vitrine), mais elle n'est pas un petit réglage : des données joueurs pour 4 sports multiplient le volume de données, les sources à vérifier (droits, exactitude) et la mise à jour de chaque nuit, sur un hébergement statique OVH sans serveur ; risque d'alourdir l'appli et de publier des chiffres faux (règle d'honnêteté). Le code d'OmniStats n'était pas lisible pendant ce passage (dépôt azertylm/Omnistat inaccessible à la tâche planifiée) : rien n'est affirmé sur sa structure actuelle. Avis jumeau fb_1796213832_862b (même auteur, même appareil, 5 h plus tôt) classé doublon de celui-ci : une seule voix, pas deux. Erreur console jointe (« Transition was aborted because of invalid state. ViewTransition opt-in disabled ») : bruit bénin de la base commune, sans lien avec la demande ni avec les joueurs. Le capteur labo_erreurs_v1 est partagé par toute l'origine alphabette.eu et garde les 10 dernières erreurs de n'importe quelle page ; l'autre avis du même appareil, 5 h plus tôt, n'en porte aucune ; les View Transitions viennent de packages/shell (definirMode appelle startViewTransition sans intercepter la promesse, pop.css active @view-transition navigation: auto). Aucun correctif sur ce point (packages/shell sert aussi alphabette.fr : correctif seulement sur ordre de Valentin, priorité basse). Soutien : 1 « +1 », pas de priorité haute.",
+        "proposed_fix": "Ne pas se lancer dans toutes les statistiques de tous les joueurs. Version minimale à étudier une fois le code d'OmniStats relu : un classement « meilleurs joueurs » par sport (une poignée de leaders par catégorie), produit par la mise à jour de nuit existante dans un fichier statique léger, chargé seulement quand on ouvre l'onglet Joueurs, chaque donnée avec sa source et sa date. À vérifier avant : source de données joueurs gratuite, autorisée et stable pour F1, football, NBA et NHL ; poids du fichier ; zéro appel tiers à l'ouverture. Si aucune source fiable : refuser avec une réponse honnête au visiteur. Contrôle qa-verifier : 360 px et 280 px en BIG très grande taille, aucune erreur console, hors ligne correct."
       },
       "changelog_public_message": null
     }
