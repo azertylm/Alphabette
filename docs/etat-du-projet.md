@@ -1,5 +1,11 @@
 # État du projet Alphabette — 11 novembre 2026
 
+## 04/12/2026 : « A réflexion I » installée sur le Laboratoire alphabette.eu
+- **Source** : dépôt `azertylm/Ar-flexioni` (Google AI Studio). Déclarée dans `data/apps-sources.json` (clé `a-reflexion-i`) : publiée sur `https://alphabette.eu/apps/a-reflexion-i/`. Pas de copie du code dans le hub (règle multi-dépôts). Construction 100 % statique (`bun run build:static`, aucune dépendance).
+- **Registre** : `actif` sur `.eu`, badge `Nouveau`, couverture « Codex de Vinci » `public/covers/a-reflexion-i.svg` (sans `coverCustom` : une image personnelle déposée plus tard la remplace sans conflit). Hors vitrine `.fr` (verrouillée, intouchée).
+- **Branchements** : Double Barre officielle (`alphabette-barre.js`, modale Abonnement officielle : gratuit jusqu'au 7 mai 2027, puis 15 € TTC/an, aucune trace du « bouquet 40 € »), Don = RIB de la barre, voix unique `alphabetteAudio` + relais `api/tts.php` (Gemini « Kore », clé côté serveur, repli voix fr-FR), relais IA gratuit `api/ai-proxy.php` (clé OpenRouter d'IA Débat réutilisée, modèles `:free` seulement, vrai modèle affiché), BYOK conservé, code secret d'Octet → inscription officielle. `data/boutique.json` : entrée `abonnement.a-reflexion-i` prête, vide (paiement ouvert le 7 mai 2027).
+- **À faire côté serveur OVH (une fois)** : variable `GEMINI_API_KEY` (ou fichier `~/alphabette-iadebat/gemini.json`) pour la voix Kore en direct ; sans elle la voix retombe proprement sur la bibliothèque Kore puis la voix de l'appareil.
+
 ## Retirée (14/11/2026)
 - **Accord** retirée à la demande de Valentin (pas assez efficace ni fonctionnelle) : statut `brouillon` dans `data/apps-registry.json`, plus dans `data/apps-sources.json`, texte promo supprimé. `accord.alphabette.fr` et `/apps/accord/` affichent « Accord n'est plus disponible » (`public/apps/accord/index.html`). Le dépôt `azertylm/accord-alphabette.fr` est conservé. Pour la remettre : statut `actif`, ligne dans `apps-sources.json`, supprimer `public/apps/accord/`.
 

@@ -634,6 +634,8 @@ async function preparerLaboratoire() {
     // Réglages publics des Pass et crédits (aucune clé) : lus par le relais et par paiement.php.
     await cp(path.join(racine, 'data', 'paiements.json'), path.join(cible, 'paiements.json'));
   }
+  // A réflexion I (alphabette.eu uniquement) : relais IA gratuit (clé OpenRouter d'IA Débat, jamais côté navigateur) et voix Gemini « Kore » (clé côté serveur).
+  for (const nom of ['ai-proxy.php', 'tts.php']) await cp(path.join(racine, 'serveur', 'php', nom), path.join(eu, 'api', nom));
   {
     const sources = JSON.parse(await readFile(path.join(racine, 'data', 'apps-sources.json'), 'utf8'));
     const versions = Object.fromEntries(Object.entries(sources.apps ?? {}).filter(([, s]) => s.vitrine?.ref).map(([c, s]) => [c, s.vitrine.ref]));
