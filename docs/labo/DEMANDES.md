@@ -5,7 +5,7 @@ alphabette.fr. Réponse dans n'importe quelle conversation : « oui pour fb_… 
 
 ## 03/12/2026 — Passage quotidien : 3 corrections de l'Atelier qualité, barre de l'accueil trop large sur petit téléphone (correctif prêt, ton ordre)
 
-### ⏳ Attend ton ordre — Accueil d'alphabette.fr et .eu : la barre du haut sort de l'écran sur petit téléphone
+### ✅ Appliqué le 04/12 sur ton ordre — Accueil d'alphabette.fr et .eu : la barre du haut sort de l'écran sur petit téléphone
 - **Résumé** : il existe deux barres du haut : celle des pages du Labo (réparée hier sur ton ordre) et celle de la
   page d'accueil, écrite autrement. Celle de l'accueil a 6 boutons trop larges : elle dépasse de 13 px sur un
   téléphone de 280 px, et en grande taille (BIG « Très grande ») de 19 px à 320 px et 25 px à 360 px.
@@ -14,7 +14,8 @@ alphabette.fr. Réponse dans n'importe quelle conversation : « oui pour fb_… 
   très petits écrans, tous visibles. Cette barre sert alphabette.fr : je ne publie pas sans toi.
 - **Ce que j'ai fait** : correctif préparé et mesuré (barre dans l'écran de 280 à 390 px, 3 tailles BIG, menu ⋯ compris),
   « OK correctif prêt » de qa-verifier : [docs/labo/correctifs/](https://github.com/azertylm/alphabette/tree/main/docs/labo/correctifs).
-  **Pour l'appliquer, dis-moi : « OK pour appliquer le correctif de la barre de l'accueil du 03/12 ».**
+  **Appliqué sur ton ordre (« Oui, applique-le », 04/12)** : lint, tests et build verts, barre dans l'écran de 280 à 390 px
+  dans les 3 tailles BIG, publié sur alphabette.fr et alphabette.eu.
 
 ### ⏸️ Niveau 2 bloqué — OmniStats : les statistiques des joueurs (avis fb_1796232261_3e9d, 1 « +1 »)
 - **Résumé** : Tintoon voudrait dans OmniStats les statistiques des joueurs, en plus des clubs et des nations
