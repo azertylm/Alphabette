@@ -231,11 +231,24 @@ function c_donner_acces(PDO $db, string $benef_hash, string $app, int $jours, st
     return $fin;
 }
 
+/** Versions précédentes d'une appli (V2 → V1, V3 → V1 + V2) : data/versions-appli.json. Fichier absent ou vide = aucune. */
+function c_versions_precedentes(string $app): array {
+    foreach (array(__DIR__ . '/versions-appli.json', dirname(__DIR__) . '/versions-appli.json', dirname(__DIR__, 2) . '/data/versions-appli.json') as $f) {
+        if (!is_file($f)) continue;
+        $j = json_decode((string) file_get_contents($f), true);
+        $l = is_array($j) && isset($j['versions'][$app]) && is_array($j['versions'][$app]) ? $j['versions'][$app] : array();
+        return array_values(array_filter($l, function ($x) { return is_string($x) && preg_match('/^[a-z0-9][a-z0-9-]{0,62}$/', $x); }));
+    }
+    return array();
+}
+
 /** Accès en cours d'un e-mail à une appli : abonnement, essai, licence, cadeau, jours offerts. */
 function c_acces(string $benef_hash, string $app, ?int $compte_id = null): array {
     $db = c_db(); $t = f_maintenant();
     $q = $db->prepare("SELECT MAX(fin) FROM abonnements WHERE abonne_hash = ? AND app_slug = ? AND statut = 'actif' AND debut <= ?"); $q->execute(array($benef_hash, $app, $t));
     $abo = (int) $q->fetchColumn();
+    // Mise à jour V2, V3… : gratuite pour qui a payé une version précédente (aucune écriture comptable, rien n'est encaissé).
+    foreach (c_versions_precedentes($app) as $prec) { $q->execute(array($benef_hash, $prec, $t)); $abo = max($abo, (int) $q->fetchColumn()); }
     $q = $db->prepare('SELECT source, MAX(fin) AS fin FROM droits WHERE beneficiaire_hash = ? AND app_slug = ? AND debut <= ? AND fin > ? GROUP BY source ORDER BY fin DESC LIMIT 1');
     $q->execute(array($benef_hash, $app, $t, $t));
     $d = $q->fetch() ?: null;
