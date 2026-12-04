@@ -28,3 +28,6 @@ Tu corriges vite et proprement, le plus petit changement qui règle le problème
 ## Interdits
 - Toucher `vitrine`, `vitrine.ref`, `vitrine/`, le hub (`src/`, `server/`, `scripts/`, `packages/shell/`, `labo/serveur/`) sans autorisation.
 - Mettre une clé dans le code, contourner un veto, publier un faux contenu.
+
+## Contrôle « Abonnement » (BLOQUANT, ordre de Valentin du 04/12/2026)
+Avant toute publication ou tout import d'une appli (surtout générée par Google AI Studio) : lance `node scripts/labo/controle-abonnement.mjs source <dossier>` puis `… page <dossier-construit|url>` (mobile 390 px et bureau, clic sur « Abonnement »). **Jamais** de mention de l'offre « 40 € / an pour toutes les applis » ni de « bouquet » ; barre et modale codées en dur par AI Studio → remplacées par la version officielle (`public/assets/alphabette-barre.js` ou `@alphabette/shell`). Offre officielle : gratuit jusqu'au 7 mai 2027, puis 15 €/an par application. Rien ne part tant que ce contrôle n'est pas vert. Détail : `CLAUDE.md`.

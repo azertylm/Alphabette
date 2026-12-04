@@ -49,6 +49,18 @@ jobs:
           if [ -n "${{ inputs.app_id }}" ]; then echo "${{ inputs.app_id }}" > /tmp/apps.txt
           else node scripts/labo/gardien-transferts.mjs "origin/${{ github.base_ref }}" > /tmp/apps.txt; fi
           echo "Applis à auditer :"; cat /tmp/apps.txt
+      - name: Contrôle « Abonnement » en navigateur (mobile 390 px et bureau) — BLOQUANT
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+        run: |
+          echo "## Contrôle « Abonnement » (15 €/an, aucune offre 40 €)" >> "$GITHUB_STEP_SUMMARY"
+          bloque=0
+          while read -r app; do
+            [ -z "$app" ] && continue
+            if node scripts/labo/controle-abonnement.mjs page "https://alphabette.eu/apps/$app/" --app "$app" 2>&1 | tee /tmp/abo-$app.txt; then echo "- ✅ $app" >> "$GITHUB_STEP_SUMMARY"
+            else echo "- ⛔ $app" >> "$GITHUB_STEP_SUMMARY"; sed 's/^/  /' /tmp/abo-$app.txt >> "$GITHUB_STEP_SUMMARY"; bloque=1; fi
+          done < /tmp/apps.txt
+          exit $bloque
       - name: Audit et verrou anti-régression
         env:
           NODE_PATH: /tmp/pw/node_modules

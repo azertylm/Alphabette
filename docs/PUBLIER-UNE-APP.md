@@ -24,6 +24,9 @@ Notes : une appli Vite/React est construite automatiquement (`vite build --base=
 une appli HTML simple est copiée telle quelle. Dépôt privé : ajouter le secret
 GitHub `APPS_TOKEN` (jeton en lecture) au dépôt du hub.
 
+## Contrôle « Abonnement » (bloquant)
+`scripts/collect-apps.mjs` exécute `scripts/labo/controle-abonnement.mjs source` sur chaque appli du Laboratoire : une appli qui affiche l'ancienne offre « 40 € / an pour toutes les applis », un « bouquet » ou un texte de lancement périmé **n'est pas publiée** (les autres le sont). Corriger l'appli : remplacer la barre et la modale codées en dur par `alphabette-barre.js` (ou `@alphabette/shell`). Le workflow `gardien-transfert.yml` vérifie aussi, en navigateur (mobile et bureau), que le clic sur « Abonnement » affiche le texte à jour. Exemptions : `data/controle-abonnement-exemptions.json`.
+
 ## Donner à une application son propre nom de domaine (proxilien.fr…)
 
 Sans consommer de place de multisite (l'offre Perso en compte 15) :
