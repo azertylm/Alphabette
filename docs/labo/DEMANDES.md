@@ -5,6 +5,14 @@ alphabette.fr. Réponse dans n'importe quelle conversation : « oui pour fb_… 
 
 ## 03/12/2026 — Passage quotidien : 3 corrections de l'Atelier qualité, barre de l'accueil trop large sur petit téléphone (correctif prêt, ton ordre)
 
+### ✅ Fait le 04/12 sur ton ordre (« tu peux le coder ») — Accueil : le bas de page ne déborde plus à 280 px en « Très grande »
+- **Résumé** : en grande taille sur un téléphone de 280 px, le bas de l'accueil (prix, engagements, soutien, pied de page)
+  dépassait de 34 px : grilles sans largeur minimale et gros titres en un seul mot plus larges que l'écran.
+- **Mon avis critique** : défaut réel pour ceux qui agrandissent le texte. La bulle d'Octet n'était pas en cause (elle
+  suivait seulement la page élargie) : je n'y ai pas touché.
+- **Ce que j'ai fait** : `src/index.css` seulement (grilles en `minmax(0, 1fr)`, mots qui passent à la ligne). Page
+  d'accueil mesurée de 280 à 390 px dans les 3 tailles BIG : 0 débordement ; 768 et 1280 px inchangés ; lint, tests, build verts.
+
 ### ✅ Appliqué le 04/12 sur ton ordre — Accueil d'alphabette.fr et .eu : la barre du haut sort de l'écran sur petit téléphone
 - **Résumé** : il existe deux barres du haut : celle des pages du Labo (réparée hier sur ton ordre) et celle de la
   page d'accueil, écrite autrement. Celle de l'accueil a 6 boutons trop larges : elle dépasse de 13 px sur un
