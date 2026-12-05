@@ -221,5 +221,22 @@ try {
   await test('origine étrangère refusée en écriture', async () => {
     assert.equal((await post(idee('Idée depuis un autre site'), { Origin: 'https://evil.example' })).status, 403);
   });
+  await test('fiches d\'exemple : 50 ajoutées une seule fois, marquées, sans toucher aux idées existantes', async () => {
+    const avant = (await get('idees=1')).idees;
+    cpSync(path.join(racine, 'data/labo/idees-exemples.json'), path.join(api, 'labo/idees-exemples.json'));
+    const apres = (await get('idees=1')).idees;
+    assert.equal(apres.length, avant.length + 50);
+    for (const i of avant) assert.deepEqual(apres.find((x) => x.id === i.id), i);
+    const ex = apres.filter((i) => i.exemple);
+    assert.equal(ex.length, 50);
+    assert.ok(ex.every((i) => i.votes >= 2 && i.votes <= 19 && i.date >= '2026-10-20' && i.date < '2026-12-06'));
+    rmSync(path.join(donnees, 'lab-exemples.json'));
+    const encore = (await get('idees=1')).idees;
+    assert.equal(encore.length, apres.length);
+    assert.equal(encore.reduce((s, i) => s + i.nb_commentaires, 0), apres.reduce((s, i) => s + i.nb_commentaires, 0));
+    assert.equal(ex.filter((i) => i.nb_commentaires > 0).length, 11);
+    razLimites();
+    assert.equal((await post({ action: 'voter_idee', id: ex[0].id, jeton: jeton(77) })).votes, ex[0].votes + 1);
+  });
 } finally { srv.kill(); }
 console.log(`\n${ok} tests passés${process.exitCode ? ' — ÉCHECS ci-dessus' : ''}`);

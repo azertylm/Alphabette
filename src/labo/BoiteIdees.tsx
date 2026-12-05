@@ -104,6 +104,7 @@ const Discussion: React.FC<{ idee: Idee; onChange: (i: Partial<Idee>) => void }>
 
   return (
     <div className="octet__detail">
+      {d.idee.exemple && <p className="labo__petit">Fiche d'exemple préparée par l'équipe pour lancer le Laboratoire : le prénom, les soutiens et les messages de départ sont fictifs. Vos soutiens et vos messages, eux, sont bien réels.</p>}
       {d.idee.probleme && <p><strong>Le problème :</strong> {d.idee.probleme}</p>}
       <p><strong>La solution imaginée :</strong> {d.idee.phrase}</p>
       {d.idee.public_cible && <p><strong>Pour qui :</strong> {d.idee.public_cible}</p>}
@@ -267,6 +268,7 @@ export const BoiteIdees: React.FC = () => {
         <summary>Comment ça marche ?</summary>
         <ul>
           <li><strong>Soutenir une idée</strong> signifie « j'en ai besoin ». Les soutiens aident l'équipe à choisir quoi examiner en premier ; ils ne promettent pas de développement.</li>
+          <li><strong>« Exemple de l'équipe »</strong> : fiche rédigée pour lancer le Laboratoire ; son prénom, ses soutiens et ses messages de départ sont fictifs.</li>
           <li><strong>Noter un prototype</strong> (de 1 à 5 étoiles) ne se fait qu'après l'avoir réellement essayé. Une simple idée n'a pas de note.</li>
           <li>Le parcours : {ETAPES.slice(0, 7).map((e) => e.libelle).join(' → ')}. Une idée peut aussi être mise en pause, refusée ou archivée, avec une explication.</li>
           <li>{MESSAGES.progression.texte}</li>
@@ -332,9 +334,10 @@ export const BoiteIdees: React.FC = () => {
             const est = ouverte === i.id;
             return (
               <li key={i.id} className="idees__idee octet__carte">
-                <div className="idees__texte">
+                <div className="idees__texte" data-octet-eviter>
                   <strong>{i.titre}</strong>
                   <span className={`collectif-statut${e === 'disponible_fr' ? ' collectif-statut--validee' : ''}`}>{libelleEtape(e)}</span>
+                  {i.exemple && <span className="collectif-statut">Exemple de l'équipe</span>}
                   <span>{i.phrase}</span>
                   <span className="labo__petit">
                     Par {auteur(i)} · {dateCourte(i.date)} · {pluriel(i.nb_commentaires ?? 0, 'commentaire', 'commentaires')}

@@ -39,3 +39,7 @@ Hors périmètre : prix, paiements, abonnements, partage des revenus (inchangés
 
 ## Octet dans toutes les applications (présentes et futures)
 L'icône d'Octet (`public/assets/octet/octet-icone.webp`) est dans la barre commune : `alphabette-barre.js` (pages HTML, se met à jour toute seule au prochain déploiement du hub), `@alphabette/shell` (applications React : `bun run sync:shell <dépôt>` pour propager la nouvelle version, et toute nouvelle appli créée par `bun run new:app` l'a d'office) et `labo/createurs/cadre.html` (applications de la communauté). Ne jamais recoder cette icône dans une application : elle vient de la base commune.
+
+## Fiches d'exemple (05/12/2026)
+
+`data/labo/idees-exemples.json` contient 50 idées rédigées par l'équipe. `collectif.php` les ajoute une seule fois à la première lecture (repère `lab-exemples.json`, contrôle par identifiant et par titre), sans modifier les idées existantes. Elles portent `exemple: true` et l'interface l'indique : prénoms, soutiens et messages de départ sont fictifs ; elles ne comptent pas comme signal de priorité. Pour en retirer une : la masquer dans l'administration.

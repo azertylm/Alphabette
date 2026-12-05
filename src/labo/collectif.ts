@@ -148,6 +148,8 @@ export interface Idee {
   derniere_activite?: string;
   prototype?: PrototypeIdee | null;
   note_decision?: string | null;
+  /** Fiche d'exemple rédigée par l'équipe (data/labo/idees-exemples.json). */
+  exemple?: boolean;
 }
 
 export interface CommentaireIdee { id: string; parent: string | null; texte: string; pseudo: string | null; date: string }
