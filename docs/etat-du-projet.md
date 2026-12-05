@@ -1,3 +1,5 @@
+> ⚠️ Historique détaillé, arrêté au 20 novembre 2026. Pour l'état actuel : bilan du 5 décembre (projet Claude, `claude/bilan-ecosysteme-2026-12-05.md`) et `docs/CARTE-DU-DEPOT.md`.
+
 # État du projet Alphabette — 11 novembre 2026
 
 ## 04/12/2026 : « A réflexion I » installée sur le Laboratoire alphabette.eu

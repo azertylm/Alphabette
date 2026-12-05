@@ -11,7 +11,7 @@ Pour retrouver quoi est où sans tout scanner. Règles du projet : `CLAUDE.md` (
 | `pages-fr/` | Pages de présentation de la vitrine |
 | `labo/` | Pages et cadres alphabette.eu (`createurs/`, `collectif/`, `pages/`, `serveur/`) |
 | `serveur/php/`, `labo/serveur/` | Back-end PHP léger pour OVH Perso (zéro Node en production) |
-| `server/`, `server.ts` | Anciens services Node (pour le développement local, pas la production) |
+| `server.ts`, `server/` | API du hub (registre, prix des Pass, console `/admin`, prompts IA) : utilisés par `bun run dev` et le build. **À garder.** Pas déployés sur OVH Perso (zéro Node en production) |
 | `data/` | Registres (`apps-registry`, `apps-sources`, `apps-communaute`), `data/labo/` = états des agents |
 | `scripts/` | Build (`build-static.mjs`) et agents du Labo (`scripts/labo/`) |
 | `.claude/agents`, `.claude/commands` | Les agents et commandes (`/cycle-labo`, `/jury-premier-visiteur`, `/filtre-evolution`, `/promouvoir`, `/cafe-lundi`) |
