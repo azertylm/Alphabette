@@ -55,7 +55,7 @@ function serveur(dossier) {
 /** État d'Octet relevé dans la page. */
 const etat = () => {
   const o = window.octet, c = window.octetInstance, h = document.getElementById('octet-v2-hitbox'), a = document.getElementById('octet-actor');
-  const cv = document.getElementById('octet-v3-canvas');
+  const cv = document.getElementById('octet-v4-canvas');
   const r = h?.getBoundingClientRect();
   const efface = !a || a.classList.contains('octet-efface');
   const collisions = [];
@@ -92,9 +92,9 @@ async function ouvrir(site, vue, options = {}) {
   const page = await ctx.newPage();
   page.erreurs = []; page.tiers = new Set(); page.manquants = [];
   page.on('pageerror', (e) => page.erreurs.push(e.message.slice(0, 160)));
-  page.atlas = null;
+  page.atlas = {};
   page.on('response', (r) => { if (r.status() === 404 && /octet/i.test(r.url())) page.manquants.push(r.url()); });
-  page.on('requestfinished', async (q) => { if (/octet-atlas.webp/.test(q.url())) { const rep = await q.response(); const t = await q.sizes().catch(() => null); page.atlas = { statut: rep && rep.status(), octets: t ? t.responseBodySize : -1 }; } });
+  page.on('requestfinished', async (q) => { const a = q.url().match(/octet-(core|extras-1|extras-2).webp/); if (a) { const rep = await q.response(); const t = await q.sizes().catch(() => null); page.atlas[a[1]] = { statut: rep && rep.status(), octets: t ? t.responseBodySize : -1 }; } });
   /* La page est servie sous son vrai nom (alphabette.fr / .eu) : Octet s'y comporte comme en ligne. Rien ne sort du poste. */
   await page.route('**/*', async (r) => {
     const u = new URL(r.request().url());
@@ -128,13 +128,15 @@ for (const site of Object.keys(SITES)) {
     const e0 = await page.evaluate(etat);
     verifier(e0.moteur, 'moteur', tag, 'window.octetInstance absent');
     verifier(e0.w >= 48 && e0.h >= 48, 'tactile', tag, `${e0.w}x${e0.h}`);
-    verifier(page.atlas && page.atlas.statut === 200 && page.atlas.octets > 0 && page.atlas.octets < 150 * 1024, 'atlas', tag, JSON.stringify(page.atlas));
+    const ok = (a, max) => a && a.statut === 200 && a.octets > 0 && a.octets < max * 1024;
+    verifier(ok(page.atlas.core, 120), 'atlas', tag, 'base : ' + JSON.stringify(page.atlas.core));
 
     /* Vie réelle et collisions, sur une dizaine de secondes. */
     const releves = [e0];
     for (let i = 0; i < 24; i++) { await page.waitForTimeout(400); releves.push(await page.evaluate(etat)); }
     const vies = new Set(releves.slice(0, 6).map((r) => `${Math.round(r.x)},${Math.round(r.y)},${r.empreinte}`));
     verifier(vies.size > 1, 'vie', tag, 'figée sur 2 secondes');
+    for (const e of ['extras-1', 'extras-2']) verifier(ok(page.atlas[e], 200), 'atlas', tag, e + ' : ' + JSON.stringify(page.atlas[e]));
     const collisions = releves.flatMap((r) => r.collisions);
     verifier(collisions.length === 0, 'collision', tag, [...new Set(collisions)].join(' | '));
     const visibles = releves.filter((r) => !r.efface).length / releves.length;
@@ -197,43 +199,64 @@ for (const site of Object.keys(SITES)) {
   await ctx.close();
 }
 
+/* La table des poses est servie et cohérente (le moteur la porte aussi en lui). */
+{
+  const r = await fetch(`http://127.0.0.1:${serveurs.fr.address().port}/assets/img/octet-atlas.json`);
+  verifier(r.status === 200, 'atlas', 'json', r.status);
+}
+
 /* Studio photo. */
 for (const f of fs.readdirSync(PHOTOS)) if (f.endsWith('.png')) fs.rmSync(path.join(PHOTOS, f));
-/** Pose figée sur le bord supérieur d'une vraie carte de la page (.fr), photo serrée. */
-async function photo(fichier, pose, { nuit = false, enLAir = 0 } = {}) {
-  const { ctx, page } = await ouvrir('fr', { width: 1280, height: 800 }, { deviceScaleFactor: 2 });
+/** Planche-contact jour et nuit : toutes les poses découpées, côte à côte. */
+{
+  const p = await navigateur.newPage({ viewport: { width: 1344, height: 1600 } });
+  const u = (n) => 'data:image/webp;base64,' + fs.readFileSync(path.join(SITES.fr, 'assets/img', n)).toString('base64');
+  for (const [nom, fond] of [['planche-contact-jour.png', '#fbf1dc'], ['planche-contact-nuit.png', '#1f1510']]) {
+    await p.setContent(`<body style="margin:0;background:${fond}"><img src="${u('octet-core.webp')}" style="display:block"><img src="${u('octet-extras-1.webp')}" style="display:block"><img src="${u('octet-extras-2.webp')}" style="display:block">`);
+    await p.waitForTimeout(400);
+    await p.screenshot({ path: path.join(PHOTOS, nom), fullPage: true });
+  }
+  await p.close();
+}
+/** Pose figée sur le bord supérieur d'une vraie carte de la page, photo serrée. */
+async function photo(fichier, state, { nuit = false, enLAir = 0, pose = null, site = 'fr' } = {}) {
+  const { ctx, page } = await ouvrir(site, { width: 1280, height: 800 }, { deviceScaleFactor: 2 });
   if (nuit) { await page.locator('button[aria-label*="mode nuit" i]').first().click(); await page.waitForTimeout(800); }
-  await page.evaluate(() => { const c = document.querySelector('[data-octet-perch="card"], [data-octet-card]'); c && c.scrollIntoView({ block: 'center' }); });
-  await page.waitForTimeout(700);
-  const pos = await page.evaluate(({ pose, enLAir }) => {
-    const r = document.querySelector('[data-octet-perch="card"], [data-octet-card]').getBoundingClientRect();
+  await page.evaluate(() => { const c = document.querySelector('[data-octet-perch="card"], [data-octet-card], article'); c && c.scrollIntoView({ block: 'center' }); });
+  await page.waitForTimeout(2200); // les extras sont chargés
+  const pos = await page.evaluate(({ state, enLAir, pose }) => {
+    const r = document.querySelector('[data-octet-perch="card"], [data-octet-card], article').getBoundingClientRect();
     const x = r.left + Math.min(r.width * 0.35, 150), y = r.top;
     document.querySelectorAll('.octet-toast, .octet-pill').forEach((e) => e.remove());
     document.activeElement?.blur();
-    window.octetInstance.debugSetPose(pose, x, y - enLAir, { groundY: y, taille: 104 });
+    window.octetInstance.debugSetPose(state, x, y - enLAir, { groundY: y, taille: 104, pose, extras: true });
     return { x, y };
-  }, { pose, enLAir });
-  await page.waitForTimeout(300);
+  }, { state, enLAir, pose });
+  await page.waitForTimeout(500);
+  await page.evaluate(() => window.octetInstance._draw());
   await page.screenshot({ path: path.join(PHOTOS, fichier), clip: { x: Math.max(0, pos.x - 150), y: Math.max(0, pos.y - 190 - enLAir), width: 300, height: 260 + enLAir } });
   await ctx.close();
 }
-{
-  const { ctx, page } = await ouvrir('fr', { width: 1280, height: 800 });
+for (const site of ['fr', 'eu']) {
+  const { ctx, page } = await ouvrir(site, { width: 1280, height: 800 });
   await page.waitForTimeout(2500);
-  await page.screenshot({ path: path.join(PHOTOS, 'v3-desktop-context.png') });
+  await page.screenshot({ path: path.join(PHOTOS, `v4-${site}-bureau.png`) });
   await ctx.close();
 }
-await photo('v3-sit-edge.png', 'SIT_EDGE');
-await photo('v3-jump-arc.png', 'JUMP', { enLAir: 45 });
-await photo('v3-night-mode.png', 'IDLE', { nuit: true });
-await photo('v3-walk.png', 'WALK');
+await photo('v4-sit-edge.png', 'SIT_EDGE', { pose: 'sit_edge' });
+await photo('v4-peek-ledge.png', 'SIT_EDGE', { pose: 'peek_ledge' });
+await photo('v4-hang-ledge.png', 'CLIMB', { pose: 'hang_ledge' });
+await photo('v4-jump-ombre.png', 'JUMP', { enLAir: 45 });
+await photo('v4-lanterne-nuit.png', 'IDLE', { nuit: true, pose: 'lantern_night' });
+await photo('v4-eu-spyglass.png', 'IDLE', { pose: 'spyglass', site: 'eu' });
 {
   const { ctx, page } = await ouvrir('eu', { width: 375, height: 812 }, { deviceScaleFactor: 2 });
   await page.evaluate(() => document.getElementById('octet-actor')?.classList.remove('octet-efface'));
   await page.waitForTimeout(1500);
-  await page.screenshot({ path: path.join(PHOTOS, 'v3-mobile-context.png') });
+  await page.screenshot({ path: path.join(PHOTOS, 'v4-eu-mobile.png') });
   await ouvrirMenu(page);
-  await page.screenshot({ path: path.join(PHOTOS, 'v3-mobile-menu.png') });
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: path.join(PHOTOS, 'v4-eu-mobile-carnet.png') });
   await ctx.close();
 }
 

@@ -118,3 +118,11 @@ Le dessin géométrique des passes 1 et 2 ne ressemblait pas à Octet : il est r
 - Alignement : même échelle pour les 8 poses (0,401) ; pieds à y = 242, saut centré à y = 135, assise : bassin à y = 192 (et non 205 : à 205 les pattes et la queue n'auraient pas tenu dans la case sans réduire toute la souris de moitié).
 - Rendu (`public/shared/octet-engine-v3.js`) : marche 10 images/s, course 13, rebond, respiration ±1,8 %, accroupie avant et après le saut, saut penché selon la trajectoire, assise pattes pendantes devant le bord des cartes, demi-tour rapide, halo parchemin la nuit, ombre posée sur la carte même en vol.
 - Vérifié sur captures : pieds posés sur le bord de la carte (moins d'1 px d'écart), aucun reste de damier, aucune pose voisine coupée.
+
+## V4 : 48 poses illustrées et chorégraphie sur la page (05/12/2026)
+
+- Planches : 11 planches différentes reçues (sur 17 envois, 6 doublons), rangées dans `assets/img/octet-raw/` (jamais chargées par le navigateur). 48 poses nommées une à une ; 4 poses tournées à gauche retournées (pancarte, pouce, clin d'œil, accroupie).
+- Atlas : `octet-core.webp` 97 Ko (12 poses chargées tout de suite) et `octet-extras-1.webp` + `octet-extras-2.webp` (36 poses chargées après 1,2 s, coupées en deux : le dépôt refuse les images de plus de 200 Ko). Cases de 224 px, pieds à y = 210, même taille de souris d'une planche à l'autre.
+- Détourage vérifié sur planches-contact jour et nuit : aucun reste de damier ; ventre crème et yeux intacts (une zone n'est retirée que si elle a des cases blanches ET grises) ; halo peint de la lanterne remplacé par une lueur transparente.
+- Absentes des planches (non inventées) : `bow`, `hero_land`, `inspect_loupe`, `peek_paws`, `groom`, `sleep`. Remplacées par : salut de la main, accroupie, réflexion ou longue-vue, coucou derrière le rebord, café / lecture / détente, assise détendue avec les « z ».
+- Comportements : agrippée puis hissée sur un rebord plus haut, coucou derrière le haut d'une carte, funambule sur le bord, salto sur les grands sauts et les chutes, dérapage puis essoufflement, esquive quand le curseur fonce sur elle, lanterne et halo doré la nuit, écoute pendant la lecture à voix haute, applaudissements ou pouce levé après un avis sur .eu, salut ou clin d'œil à l'ouverture du carnet, poses d'accueil sur .fr et de recherche sur .eu.

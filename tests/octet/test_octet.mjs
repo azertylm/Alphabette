@@ -106,13 +106,16 @@ test('documentation de voix présente et liée au composant', () => {
 
 test('Octet : moteur sur le hub, corps illustré (planche WebP), aucune fausse confirmation, voix unique, Mode Calme', () => {
   assert.match(lire('index.html'), /<script src="\/shared\/octet-widget\.js" data-app="alphabette" data-site="auto" defer><\/script>/);
-  assert.match(lire('index.html'), /<script src="\/shared\/octet-engine-v3\.js" defer><\/script>/);
-  const corps = lire('public/shared/octet-engine-v3.js');
-  assert.ok(!existsSync(path.join(racine, 'public/shared/octet-engine-v2.js')), 'ancien moteur dessiné retiré');
+  assert.match(lire('index.html'), /<script src="\/shared\/octet-engine-v4\.js" defer><\/script>/);
+  const corps = lire('public/shared/octet-engine-v4.js');
+  for (const v of ['v2', 'v3']) assert.ok(!existsSync(path.join(racine, 'public/shared/octet-engine-' + v + '.js')), 'ancien moteur ' + v + ' retiré');
   assert.doesNotMatch(corps, /fetch\(|localStorage|document\.cookie|https?:\/\//, 'corps illustré : aucune requête ni stockage');
   const atlas = JSON.parse(lire('public/assets/img/octet-atlas.json'));
-  assert.ok(statSync(path.join(racine, 'public/assets/img/octet-atlas.webp')).size < 150 * 1024, 'atlas < 150 Ko');
-  for (const [nom, f] of Object.entries(atlas.frames)) assert.ok(corps.includes(`${nom}: [${[f.x, f.y, ...f.ancre].join(', ')}]`),'pose ' + nom + ' alignée sur l’atlas');
+  assert.ok(Object.keys(atlas.frames).length >= 40, 'au moins 40 poses');
+  assert.ok(statSync(path.join(racine, 'public/assets/img/octet-core.webp')).size < 120 * 1024, 'base < 120 Ko');
+  for (const n of [1, 2]) assert.ok(statSync(path.join(racine, 'public/assets/img/octet-extras-' + n + '.webp')).size < 200 * 1024, 'extras ' + n + ' < 200 Ko');
+  assert.ok(corps.includes('const FRAMES = ' + JSON.stringify(atlas.frames) + ';'), 'table du moteur identique à octet-atlas.json');
+  for (const m of corps.matchAll(/'([a-z_0-9]+)'/g)) if (/^(walk_\d|idle|crouch|jump|wave|sit_edge|peek_ledge|hang_ledge|climb_ledge|lantern_night|listen_ear|somersault|brake|panting|dash)$/.test(m[1])) assert.ok(atlas.frames[m[1]], 'pose ' + m[1]);
   const js = lire('public/shared/octet-widget.js');
   const code = js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
   assert.doesNotMatch(code, /speechSynthesis/, 'voix unique : alphabetteAudio');

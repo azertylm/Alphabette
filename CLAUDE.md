@@ -30,7 +30,7 @@ Toute appli importée, nettoyée ou publiée (générée par Google AI Studio ou
 - Invariants : 0 cookie, 0 requête tierce, BIG, mode nuit, lecture à voix haute, Octet sans collision, vrais 404, en-têtes de sécurité.
 - Garde-fou : `.git/hooks/pre-commit` lance `node scripts/precommit-guard.mjs` (à réinstaller après un clone). Après 2 échecs face au veto : restaurer les fichiers de la tâche et noter dans `ACTION_HUMAINE_REQUISE.md`.
 
-- **Studio Octet actif** : dessin `public/shared/octet-engine-v3.js` (planche `public/assets/img/octet-atlas.webp`, faite par `scripts/build-octet-atlas.mjs` depuis `assets/img/octet-sheet-source.jpg`), comportement `public/shared/octet-widget.js`, agents `.claude/agents/octet-*.md`, journal `OCTET_STUDIO_LOG.md`.
+- **Studio Octet actif** : dessin `public/shared/octet-engine-v4.js` (48 poses : `public/assets/img/octet-core.webp` + `octet-extras-1.webp` / `-2.webp`, faites par `node scripts/build-octet-atlas.mjs` depuis les planches `assets/img/octet-raw/`), comportement `public/shared/octet-widget.js`, agents `.claude/agents/octet-*.md`, journal `OCTET_STUDIO_LOG.md`.
 - Contrôle et captures : `bun run build && node scripts/build-static.mjs && node scripts/nutri-meta.mjs && node scripts/qa-octet.mjs` (images dans `.claude/octet-shots/`).
 
 ## Règles Métier Non Négociables
