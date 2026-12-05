@@ -31,7 +31,33 @@
       if (typeof m.jusquau === 'string' && !isNaN(Date.parse(m.jusquau))) propre.jusquau = m.jusquau.slice(0, 40);
       return propre;
     }
-    // 1) Retour de https://alphabette.fr/sso/ : #ab_sso=<inscription>&ab_n=<jeton>[&ab_x=<ancre>]
+    // Pass 12 mois partagé entre alphabette.fr et alphabette.eu (voir /sso/index.html) : un Pass reçu n'est
+    // gardé qu'après vérification de son jeton signé par api/paiement.php, et n'écrase jamais le Pass encore
+    // actif d'une autre application.
+    function passLocal() {
+      var p = null;
+      try { var c = document.cookie.match(/(?:^|; )ab_pass=([^;]*)/); if (c) p = JSON.parse(decodeURIComponent(c[1])); } catch (e) { p = null; }
+      if (!p) { try { p = JSON.parse(localStorage.getItem('alphabette_pass') || 'null'); } catch (e) { p = null; } }
+      return p && typeof p.jeton === 'string' && typeof p.fin === 'number' && p.fin > Date.now() ? p : null;
+    }
+    function recevoirPass(p) {
+      if (!p || typeof p.jeton !== 'string' || p.jeton.length > 600 || !/^[\w-]+\.[\w-]+$/.test(p.jeton)) return;
+      var actuel = passLocal();
+      if (actuel && actuel.jeton === p.jeton) return;
+      fetch('https://alphabette.eu/api/paiement.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit', body: JSON.stringify({ action: 'verifier', jeton: p.jeton }) })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || d.valide !== true || typeof d.fin !== 'number' || d.fin <= Date.now() || d.offre === 'decouverte') return;
+          var v = { jeton: p.jeton, offre: String(d.offre || 'app'), app: d.app || null, app_nom: typeof p.app_nom === 'string' ? p.app_nom.replace(/[<>\u0000-\u001f]/g, '').slice(0, 60) : null, debut: Number(p.debut) || null, fin: d.fin };
+          if (actuel && actuel.app && v.app && actuel.app !== v.app) return;
+          var json = JSON.stringify(v);
+          try { localStorage.setItem('alphabette_pass', json); } catch (e) {}
+          try { document.cookie = 'ab_pass=' + encodeURIComponent(json) + '; Path=/; Max-Age=' + Math.max(60, Math.floor((v.fin - Date.now()) / 1000)) + '; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '') + (dom ? '; Domain=.' + dom : ''); } catch (e) {}
+          window.dispatchEvent(new CustomEvent('alphabette:pass'));
+        })
+        .catch(function () {});
+    }
+    // 1) Retour de https://alphabette.fr/sso/ : #ab_sso=<inscription>&ab_n=<jeton>[&ab_pass=<Pass>][&ab_x=<ancre>]
     if (/[#&]ab_sso=/.test(location.hash)) {
       try {
         var f = new URLSearchParams(location.hash.slice(1));
@@ -39,6 +65,7 @@
         sessionStorage.removeItem(NONCE);
         var m = f.get('ab_sso') && f.get('ab_sso') !== 'none' ? assainir(decoder(f.get('ab_sso'))) : null;
         if (attendu && f.get('ab_n') === attendu && m) { ecrireMembre(m); window.dispatchEvent(new CustomEvent('alphabette:membre')); }
+        if (f.get('ab_pass')) { try { recevoirPass(decoder(f.get('ab_pass'))); } catch (e) {} }
         var x = f.get('ab_x') || '';
         history.replaceState(null, '', location.pathname + location.search + (/^#[\w\-\/.%=&]*$/.test(x) ? x : ''));
       } catch (e) {}

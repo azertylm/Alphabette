@@ -1,5 +1,9 @@
 /*! Pass Alphabette — petit module partagé des pages du Laboratoire (alphabette.eu/labo/pass.js).
- * Service : /api/paiement.php. Aucune ressource externe, aucun cookie.
+ * Service : /api/paiement.php. Aucune ressource externe. Un seul cookie, sans suivi : ab_pass (le Pass 12 mois,
+ * pour les applis en sous-domaine), comme ab_membre pour l'inscription.
+ * Pass valable sur alphabette.fr ET alphabette.eu (ordre de Valentin du 05/12/2026) : dès qu'un Pass est activé ici,
+ * la page passe une fois par https://alphabette.fr/sso/ (#ab_pass=…), qui vérifie le jeton signé auprès de
+ * paiement.php et le range côté .fr, puis revient. Le Pass Découverte (48 h) reste lié à l'appareil.
  * Rangé dans ce navigateur (localStorage, même adresse que les applis de alphabette.eu) :
  *   alphabette_pass             { jeton, offre:"app", app, app_nom, debut, fin }   Pass 12 mois (achat ou cadeau)
  *   alphabette_decouverte       { jeton, debut, fin }   Pass Découverte 48 h (gardé après la fin : pas de remise à zéro)
@@ -9,8 +13,42 @@
   var API = '/api/paiement.php';
   var CLES = { pass: 'alphabette_pass', decouverte: 'alphabette_decouverte', credits: 'alphabette_credits_iadebat' };
 
-  function lire(k) { try { var v = JSON.parse(localStorage.getItem(CLES[k]) || 'null'); return v && typeof v === 'object' ? v : null; } catch (e) { return null; } }
-  function ecrire(k, v) { try { localStorage.setItem(CLES[k], JSON.stringify(v)); } catch (e) { /* stockage indisponible */ } }
+  function lire(k) {
+    var v = null;
+    try { v = JSON.parse(localStorage.getItem(CLES[k]) || 'null'); } catch (e) { v = null; }
+    if (!v && k === 'pass') { try { var c = document.cookie.match(/(?:^|; )ab_pass=([^;]*)/); if (c) v = JSON.parse(decodeURIComponent(c[1])); } catch (e) { v = null; } }
+    return v && typeof v === 'object' ? v : null;
+  }
+  function ecrire(k, v) {
+    try { localStorage.setItem(CLES[k], JSON.stringify(v)); } catch (e) { /* stockage indisponible */ }
+    if (k === 'pass' && v && typeof v.fin === 'number') {
+      var dom = (location.hostname.toLowerCase().match(/(?:^|\.)(alphabette\.(?:fr|eu))$/) || [])[1];
+      try { document.cookie = 'ab_pass=' + encodeURIComponent(JSON.stringify(v)) + '; Path=/; Max-Age=' + Math.max(60, Math.floor((v.fin - Date.now()) / 1000)) + '; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '') + (dom ? '; Domain=.' + dom : ''); } catch (e) { /* cookies refusés */ }
+    }
+  }
+
+  /** Retour de la passerelle alphabette.fr/sso/ : on retire le fragment (#ab_sso=…&ab_pass=…) de l'adresse. */
+  if (/[#&]ab_(?:sso|pass)=/.test(location.hash) && !window.__abSso) {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+
+  /**
+   * Envoie le Pass qui vient d'être activé à alphabette.fr (une seule fois par Pass), pour qu'il y soit aussi actif.
+   * Seulement depuis alphabette.eu : la passerelle vérifie le jeton auprès de paiement.php avant de le ranger.
+   */
+  function partager(p) {
+    if (!p || !p.jeton || !/(?:^|\.)alphabette\.eu$/i.test(location.hostname)) return;
+    try {
+      if (localStorage.getItem('alphabette_pass_partage') === p.jeton) return;
+      localStorage.setItem('alphabette_pass_partage', p.jeton); // posé avant de partir : jamais de boucle
+      var n = '', a = new Uint8Array(12); crypto.getRandomValues(a);
+      for (var i = 0; i < a.length; i++) n += ('0' + a[i].toString(16)).slice(-2);
+      var corps = btoa(unescape(encodeURIComponent(JSON.stringify(p)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      setTimeout(function () {
+        location.replace('https://alphabette.fr/sso/?r=' + encodeURIComponent(location.origin + location.pathname + location.search) + '&n=' + n + '#ab_pass=' + corps);
+      }, 1500); // le temps de lire « Pass activé » avant l'aller-retour
+    } catch (e) { /* stockage indisponible : le Pass reste valable ici */ }
+  }
 
   async function appeler(corps, options) {
     try {
@@ -59,7 +97,7 @@
     var r = await appeler({ action: 'activer', code: code });
     if (!r.ok) return { ok: false, message: r.d.erreur || 'Code refusé.' };
     if (r.d.type === 'credits') ecrire('credits', { porte_monnaie: r.d.porte_monnaie, solde: r.d.solde, maj: Date.now() });
-    if (r.d.type === 'pass') ecrire('pass', { jeton: r.d.jeton, offre: r.d.offre, app: r.d.app, app_nom: r.d.app_nom, debut: r.d.debut, fin: r.d.fin });
+    if (r.d.type === 'pass') { ecrire('pass', { jeton: r.d.jeton, offre: r.d.offre, app: r.d.app, app_nom: r.d.app_nom, debut: r.d.debut, fin: r.d.fin }); partager(lire('pass')); }
     return { ok: true, d: r.d };
   }
 
@@ -76,7 +114,7 @@
 
   async function confirmer(sessionId, app) {
     var r = await appeler({ action: 'confirmer', session_id: sessionId, app: app || undefined });
-    if (r.ok && r.d.type === 'pass') ecrire('pass', { jeton: r.d.jeton, offre: r.d.offre, app: r.d.app, app_nom: r.d.app_nom, debut: r.d.debut, fin: r.d.fin });
+    if (r.ok && r.d.type === 'pass') { ecrire('pass', { jeton: r.d.jeton, offre: r.d.offre, app: r.d.app, app_nom: r.d.app_nom, debut: r.d.debut, fin: r.d.fin }); partager(lire('pass')); }
     if (r.ok && r.d.type === 'credits') {
       var c = lire('credits');
       ecrire('credits', { porte_monnaie: r.d.porte_monnaie || (c && c.porte_monnaie), solde: r.d.solde, maj: Date.now() });

@@ -124,6 +124,9 @@
   Object.keys(e.applis_pass || {}).forEach(function (slug) { var o = document.createElement('option'); o.value = slug; o.textContent = e.applis_pass[slug]; sel.appendChild(o); });
   if (!sel.options.length) { var o = document.createElement('option'); o.textContent = 'Liste indisponible'; sel.appendChild(o); }
   if (e.applis_pass && e.applis_pass.iadebat) sel.value = 'iadebat';
+  // Arrivée depuis le panneau Pass d'une appli (/pass/?app=<clé>) : cette appli est présélectionnée.
+  var appDemandee = new URLSearchParams(location.search).get('app');
+  if (appDemandee && e.applis_pass && Object.prototype.hasOwnProperty.call(e.applis_pass, appDemandee)) sel.value = appDemandee;
 
   // Boutons de paiement : seulement si le lien Stripe et la vérification sont branchés.
   var ferme = false;

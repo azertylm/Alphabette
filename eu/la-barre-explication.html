@@ -508,7 +508,7 @@
     <div class="droite">
       <button class="compteur" onclick="Shell.openModal('modal-registre')" title="Voir les applications de l'écosystème">
         <span id="shell-counter-text">3/16</span>
-        <span class="essai" id="shell-trial-text">(7j essai)</span>
+        <span class="essai" id="shell-trial-text">(gratuit)</span>
       </button>
       <button class="btn pass-btn" onclick="Shell.openModal('modal-pass')">
         ⭐ Abonnement 15 €/an
@@ -645,19 +645,19 @@
 <div class="modal-backdrop" id="modal-pass" onclick="Shell.backdropClose(event, 'modal-pass')">
   <div class="modal-card">
     <div class="modal-header">
-      <h3>⭐ Pass Écosystème ALPHABETTE</h3>
+      <h3>⭐ Pass ALPHABETTE</h3>
       <button class="close-btn" onclick="Shell.closeModal('modal-pass')">✕</button>
     </div>
     <div class="rib-box">
-      <p style="margin:0 0 0.5rem;font-weight:700;font-size:1.05rem;">Un seul abonnement pour toutes les applications</p>
+      <p style="margin:0 0 0.5rem;font-weight:700;font-size:1.05rem;">Tout est gratuit jusqu'au 7 mai 2027</p>
       <ul style="margin:0;padding-left:1.2rem;color:var(--sourds);font-size:0.9rem;">
-        <li><strong>App à l'unité : 15 € / an</strong> pour une seule application.</li>
-        <li><strong>Essai gratuit : 7 jours</strong> complets sans engagement.</li>
+        <li><strong>Ensuite, Confort : 15 € / an par application</strong>, dont 10 € pour son créateur.</li>
+        <li><strong>Sans renouvellement automatique</strong> : le Pass dure 12 mois et se termine seul.</li>
       </ul>
     </div>
     <div style="display:flex;gap:0.6rem;justify-content:flex-end;margin-top:1rem;">
-      <button class="btn" onclick="Shell.closeModal('modal-pass');Shell.openModal('modal-don')">Payer par virement SEPA</button>
-      <a class="btn pass-btn" href="https://alphabette.fr/pass" style="text-decoration:none;">S'abonner sur le Hub →</a>
+      <button class="btn" onclick="Shell.closeModal('modal-pass')">Continuer gratuitement</button>
+      <a class="btn pass-btn" href="https://alphabette.eu/pass/" style="text-decoration:none;">Voir les Pass →</a>
     </div>
   </div>
 </div>
@@ -672,7 +672,7 @@
     <div class="rib-box">
       <div class="rib-row">
         <span class="rib-label">Statut Session</span>
-        <span class="rib-val" style="color:var(--vert);">● Connecté (Essai 7 jours actif)</span>
+        <span class="rib-val" style="color:var(--vert);">● Accès gratuit (offre de lancement)</span>
       </div>
       <div class="rib-row">
         <span class="rib-label">Application active</span>
@@ -680,7 +680,7 @@
       </div>
       <div class="rib-row">
         <span class="rib-label">Licence</span>
-        <span class="rib-val">Pass Découverte — Écosystème</span>
+        <span class="rib-val">Accès libre</span>
       </div>
     </div>
     <div style="display:flex;justify-content:space-between;margin-top:1rem;">
@@ -806,7 +806,7 @@ const ALPHABETTE_CONFIG = {
   },
   ecosystem: {
     totalPlanned: 16,
-    trialDays: 7,
+    gratuitJusquAu: "7 mai 2027",
     sites: [
       { id: "proxilien", name: "Proxilien", icon: "📍", url: "https://proxilien.alphabette.fr", status: "online" },
       { id: "iadebat", name: "IA Débat", icon: "⚖️", url: "https://iadebat.alphabette.fr", status: "draft" },
@@ -878,7 +878,7 @@ const Shell = {
 
     // Mettre à jour le compteur automatiquement
     document.getElementById('shell-counter-text').textContent = `${onlineCount}/${ecosystem.totalPlanned}`;
-    document.getElementById('shell-trial-text').textContent = `(${ecosystem.trialDays}j essai)`;
+    document.getElementById('shell-trial-text').textContent = "(gratuit)"; document.getElementById("shell-trial-text").title = `Gratuit jusqu’au ${ecosystem.gratuitJusquAu}`;
 
     // Restaurer les préférences utilisateur (Thème, Taille, API)
     const savedTheme = localStorage.getItem('alphabette_theme') || 'dark';
