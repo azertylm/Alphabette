@@ -13,7 +13,7 @@
   :root[data-ab-theme="nuit"] { --fond:#1a110a; --carte:#2a1c10; --encre:#f4e8cf; --doux:#d8c4a2; --trait:#5a432a; --acc:#ecd09c; --sur-acc:#2c1a0e; --ok:#bbf7d0; --okf:#14532d; --non:#fecaca; --nonf:#7f1d1d; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fond); color: var(--encre); font-size: 19px; line-height: 1.5; }
-  main { max-width: 620px; margin: 0 auto; padding: 22px 10px 48px; overflow-wrap: break-word; }
+  main { max-width: 620px; margin: 0 auto; padding: 22px 10px 104px; overflow-wrap: break-word; }
   /* Les deux barres et la page partagent les mêmes bords gauche et droit. */
   @media (min-width: 620px) { #ab-barres .ab-eco, #ab-barres .ab-bar { padding-inline: calc((100% - 600px) / 2); } }
   h1 { font-size: clamp(26px, 8vw, 32px); line-height: 1.1; font-weight: 900; letter-spacing: -.02em; }
@@ -43,6 +43,8 @@
   .rangee > div { flex: 1 1 15rem; min-width: 0; }
   .rangee .gros { flex: 1 0 auto; width: auto; margin-top: 0; padding: 14px 16px; font-size: 17px; }
   [hidden] { display: none !important; }
+  /* Les pastilles flottantes (Octet, Confort) s'effacent tant qu'elles passeraient sur un bouton ou un champ. */
+  html body .ab-octet__bouton.efface, html body .ab-socle-bouton.efface { visibility: hidden; }
 </style>
 </head>
 <body>
@@ -205,6 +207,23 @@
   });
 
   afficher();
+
+  function degagerOctet() {
+    var controles = document.querySelectorAll('main .gros, main input, main .lien');
+    Array.prototype.forEach.call(document.querySelectorAll('.ab-octet__bouton, .ab-socle-bouton'), function (b) {
+      var o = b.getBoundingClientRect();
+      var gene = b.getAttribute('aria-expanded') !== 'true' && document.activeElement !== b &&
+        Array.prototype.some.call(controles, function (e) {
+          var r = e.getBoundingClientRect();
+          return r.width > 0 && o.left < r.right && o.right > r.left && o.top < r.bottom && o.bottom > r.top;
+        });
+      b.classList.toggle('efface', gene);
+    });
+  }
+  window.addEventListener('scroll', degagerOctet, { passive: true });
+  window.addEventListener('resize', degagerOctet);
+  // Les pastilles arrivent après le chargement et la page change de hauteur (formulaire, accueil) : contrôle régulier et léger.
+  setInterval(degagerOctet, 400);
 })();
 </script>
 </body>
