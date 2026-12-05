@@ -7,6 +7,7 @@ const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures/pr
 export function demarrer(port = 0) {
   const s = http.createServer((q, r) => {
     const u = q.url.split('?')[0];
+    if (u === '/api/infini') return; // la requête ne se termine jamais (test du délai de sécurité)
     const f = u === '/api/apps.json' ? path.join(dir, 'apps.json') : path.join(dir, u.replace(/^\/apps\//, ''), u.endsWith('/') ? 'index.html' : '');
     if (!existsSync(f)) { r.writeHead(404); return r.end('non'); }
     r.writeHead(200, { 'content-type': f.endsWith('.json') ? 'application/json' : 'text/html; charset=utf-8' }); r.end(readFileSync(f));

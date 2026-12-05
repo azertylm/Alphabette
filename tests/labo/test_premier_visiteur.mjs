@@ -45,6 +45,10 @@ ok('calme 7 jours, 1 ticket par appli et par nuit', () => {
 });
 
 // Bout en bout, en vrai navigateur, sur 4 pages locales (info, outil, jeu, page vide).
+import { mkdirSync } from 'node:fs';
+mkdirSync(process.env.JURY_DONNEES, { recursive: true });
+// Le Jury est ici en mode actif (le mode observation est testé dans test_jury_chantier1.mjs).
+writeFileSync(path.join(process.env.JURY_DONNEES, 'jury-config.json'), JSON.stringify({ mode: 'actif', nuits_observation: 3, nuits_observees: 3 }));
 const serveur = await demarrer();
 const base = `http://127.0.0.1:${serveur.address().port}`;
 // Asynchrone : le serveur de test vit dans ce processus, un spawnSync le bloquerait.
@@ -72,14 +76,14 @@ const r2 = await cli('preparer', base, '--max', '3');
 assert.equal(r2.status, 0, r2.stderr);
 ok('2e passage : la rotation avance (la page jamais vue passe en premier)', () => assert.equal(lot().apps[0].app_id, 't-vide'));
 await (async () => {
-  const f = path.join(tmp, 'v.json'); writeFileSync(f, JSON.stringify({ ...bon, app_id: 't-info' }));
+  const f = path.join(tmp, 'v.json'); writeFileSync(f, JSON.stringify({ ...bon, app_id: 't-vide' }));
   const v1 = await cli('verdict', f); assert.equal(v1.status, 0, v1.stdout + v1.stderr);
   const t = JSON.parse(readFileSync(path.join(process.env.JURY_SORTIE, 'tickets.json'), 'utf8'));
-  assert.match(t.apps[0].anomalies[0].ticket, /^\[Jury Premier Visiteur\] Test Info — contenu/);
+  assert.match(t.apps[0].anomalies[0].ticket, /^\[Jury Premier Visiteur\] Test Vide — contenu/);
   const v2 = await cli('verdict', f); assert.match(v2.stdout, /au_calme/);
   const t2 = JSON.parse(readFileSync(path.join(process.env.JURY_SORTIE, 'tickets.json'), 'utf8'));
   assert.equal(t2.apps[0].anomalies.length, 1);
-  const mauvais = path.join(tmp, 'm.json'); writeFileSync(mauvais, JSON.stringify({ ...bon, app_id: 't-info', verdict: 'JE_SAIS_PAS' }));
+  const mauvais = path.join(tmp, 'm.json'); writeFileSync(mauvais, JSON.stringify({ ...bon, app_id: 't-vide', verdict: 'JE_SAIS_PAS' }));
   assert.equal((await cli('verdict', mauvais)).status, 1);
   const cand = JSON.parse(execFileSync('node', ['scripts/labo/correcteur.mjs', 'candidats', path.join(tmp, 'rien.json'), path.join(tmp, 'rien.json'), path.join(process.env.JURY_SORTIE, 'tickets.json')], { encoding: 'utf8' }));
   assert.ok(cand.bugs.some((b) => b.source === 'premier_visiteur' && /Jury Premier Visiteur/.test(b.description)), 'le Correcteur lit le ticket');
