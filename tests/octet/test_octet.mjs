@@ -104,16 +104,14 @@ test('documentation de voix présente et liée au composant', () => {
   assert.match(d, /OctetMessage/); assert.match(d, /OctetHelp/); assert.match(d, /Aucun stockage/);
 });
 
-test('Octet v3 : une balise sur le hub, poses transparentes + manifeste, aucune fausse confirmation, voix unique, Mode Calme', () => {
-  assert.match(lire('index.html'), /<script src="\/shared\/octet-widget\.js" data-app="alphabette" data-site="auto" data-assets="\/assets\/octet\/dist" defer><\/script>/);
-  const manifeste = JSON.parse(lire('public/assets/octet/dist/manifest.json'));
-  for (const m of ['boussole', 'cle', 'fiole', 'carnet', 'sablier', 'loupe', 'arrosoir']) {
-    assert.ok(manifeste.poses.includes(`octet-${m}`), m);
-    assert.ok(existsSync(path.join(racine, `public/assets/octet/dist/octet-${m}.webp`)), m);
-  }
-  for (const g of ['course', 'grand-saut', 'escalade', 'chute', 'glissade', 'sieste', 'saut-joie', 'port-engrenage', 'lecture-carte', 'cadenas', 'bouclier', 'dossiers', 'balance']) assert.ok(manifeste.poses.includes(`octet-${g}`), `geste ${g}`);
-  for (const g of ['bonjour', 'etourdi', 'surprise', 'pouce', 'parapluie', 'pissenlit', 'meditation', 'cadeau', 'clochette']) assert.ok(manifeste.poses.includes(`octet-${g}`), `réaction ${g}`);
-  for (const p of manifeste.poses) assert.ok(existsSync(path.join(racine, `public/assets/octet/dist/${p}.webp`)), `manifeste : ${p}`);
+test('Octet : moteur sur le hub, corps dessiné sans image, aucune fausse confirmation, voix unique, Mode Calme', () => {
+  assert.match(lire('index.html'), /<script src="\/shared\/octet-widget\.js" data-app="alphabette" data-site="auto" defer><\/script>/);
+  assert.match(lire('index.html'), /<script src="\/shared\/octet-engine-v2\.js" defer><\/script>/);
+  const corps = lire('public/shared/octet-engine-v2.js');
+  assert.doesNotMatch(corps + lire('public/shared/octet-widget.js'), /assets\/octet\/dist|new Image\(/, 'plus aucune pose en image');
+  assert.doesNotMatch(corps, /fetch\(|localStorage|document\.cookie|https?:\/\//, 'corps dessiné : aucune requête ni stockage');
+  assert.doesNotMatch(corps.toLowerCase(), /case 'crayon'|_crayon\(/, 'aucun crayon');
+  assert.equal((corps.match(/this\._queue\(/g) || []).length, 1, 'une seule queue dessinée');
   const js = lire('public/shared/octet-widget.js');
   const code = js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
   assert.doesNotMatch(code, /speechSynthesis/, 'voix unique : alphabetteAudio');
@@ -136,7 +134,7 @@ test('Octet v3 : une balise sur le hub, poses transparentes + manifeste, aucune 
   assert.match(lire('src/components/Accueil.tsx'), /data-octet-card=""/);
 });
 
-test('pipeline des poses : script Python présent et images sources rangées', () => {
+test('poses d’origine : script Python et images sources archivés', () => {
   assert.ok(existsSync(path.join(racine, 'scripts/process_octet_assets.py')));
   assert.ok(existsSync(path.join(racine, 'assets/octet/raw/octet-fiole.png')));
   assert.ok(existsSync(path.join(racine, 'public/shared/octet-demo.html')));

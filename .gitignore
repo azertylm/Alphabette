@@ -25,5 +25,7 @@ coverage/
 /veilleur/
 /concierge/
 
-# Poses d’Octet générées par scripts/process_octet_assets.py : à publier
-!public/assets/octet/dist/
+# Octet est dessinée par public/shared/octet-engine-v2.js : les anciennes poses restent en source dans assets/octet/raw/
+/public/assets/octet/dist/
+# Captures du Studio Octet (scripts/qa-octet.mjs)
+.claude/octet-shots/
