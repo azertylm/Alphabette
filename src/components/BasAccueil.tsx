@@ -123,7 +123,7 @@ export const BasAccueil: React.FC<BasAccueilProps> = ({ gratuites }) => {
 
       <footer className="accueil__pied">
         <p>
-          © {new Date().getFullYear()} Alphabette SASU ·{' '}
+          © {new Date().getFullYear()} Alphabette ·{' '}
           <a href="mailto:contact@alphabette.fr">contact@alphabette.fr</a>
         </p>
         <p>

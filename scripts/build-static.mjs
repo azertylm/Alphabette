@@ -99,6 +99,12 @@ AddType application/manifest+json .webmanifest
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
+  # Anciennes pages légales : renvoi vers les pages à jour
+  RewriteCond %{HTTP_HOST} ^(www\\.)?alphabette\\.fr$ [NC]
+  RewriteRule ^(mentions-legales|confidentialite)\\.html$ /$1 [R=301,L]
+  RewriteCond %{HTTP_HOST} ^(www\\.)?alphabette\\.fr$ [NC]
+  RewriteRule ^cgv\\.html$ /conditions-de-vente [R=301,L]
+
   # Une seule adresse pour le Laboratoire (référencement) : www.alphabette.eu → alphabette.eu
   RewriteCond %{HTTP_HOST} ^www\\.alphabette\\.eu$ [NC]
   RewriteRule ^(.*)$ https://alphabette.eu/$1 [R=301,L]
@@ -193,6 +199,12 @@ AddType application/manifest+json .webmanifest
   # Le dossier eu/ n'est servi que sous le nom alphabette.eu
   RewriteCond %{HTTP_HOST} !^(www\\.)?alphabette\\.eu$ [NC]
   RewriteRule ^(.*)$ https://alphabette.eu/$1 [R=302,L]
+
+  # Anciennes pages légales : renvoi vers les pages à jour
+  RewriteCond %{HTTP_HOST} ^(www\\.)?alphabette\\.eu$ [NC]
+  RewriteRule ^(mentions-legales|confidentialite)\\.html$ /$1 [R=301,L]
+  RewriteCond %{HTTP_HOST} ^(www\\.)?alphabette\\.eu$ [NC]
+  RewriteRule ^cgv\\.html$ /conditions-de-vente [R=301,L]
 
   # Données privées éventuelles du service des avis : jamais servies
   RewriteRule ^api/donnees-privees - [F,L]

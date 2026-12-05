@@ -3,7 +3,7 @@ import { MODE_LABO } from '../labo/labo';
 
 /**
  * Texte des pages légales d'alphabette.fr et alphabette.eu.
- * Version du 19 novembre 2026 fournie par Valentin Richaud (Alphabette SASU),
+ * Version du 19 novembre 2026 fournie par Valentin Richaud. 5 décembre 2026 : société pas encore immatriculée,
  * complétée par ce que fait réellement le code (relais IA Débat, dictée vocale,
  * Google Fonts, GitHub, Firebase, inscription par code, dons par virement).
  * Ce n'est pas un avis juridique : à faire relire avant l'ouverture du paiement.
@@ -15,7 +15,7 @@ const AC: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <mark className="legal__completer">[{children}]</mark>
 );
 
-const MAJ = 'Dernière mise à jour : 25 novembre 2026';
+const MAJ = 'Dernière mise à jour : 5 décembre 2026';
 const MAIL = 'contact@alphabette.fr';
 const Mail = () => <a href={`mailto:${MAIL}`}>{MAIL}</a>;
 
@@ -40,14 +40,9 @@ export const MentionsLegales: React.FC = () => (
       (laboratoire de test et d'amélioration continue) sont édités par :
     </p>
     <ul>
-      <li><strong>Dénomination :</strong> Alphabette SASU</li>
-      <li><strong>Forme juridique :</strong> Société par actions simplifiée unipersonnelle (SASU)</li>
-      <li><strong>Adresse du siège social :</strong> <AC>À COMPLÉTER : Adresse complète du siège social</AC></li>
-      <li><strong>Capital social :</strong> <AC>à compléter</AC></li>
-      <li><strong>SIRET :</strong> <AC>À COMPLÉTER : N° SIRET</AC></li>
-      <li><strong>Immatriculation :</strong> <AC>À COMPLÉTER : RCS / Ville</AC></li>
-      <li><strong>TVA intracommunautaire :</strong> en cours d'attribution</li>
-      <li><strong>Président et directeur de la publication :</strong> Valentin Richaud</li>
+      <li><strong>Projet :</strong> Alphabette (société pas encore immatriculée)</li>
+      <li><strong>Éditeur :</strong> Valentin Richaud, porteur du projet</li>
+      <li><strong>Directeur de la publication :</strong> Valentin Richaud</li>
       <li><strong>Contact :</strong> <Mail /></li>
     </ul>
 
@@ -63,7 +58,7 @@ export const MentionsLegales: React.FC = () => (
     <h2>Propriété intellectuelle</h2>
     <p>
       L'ensemble des contenus des sites alphabette.fr et alphabette.eu (textes, interfaces, graphismes, logos, sons,
-      logiciels, codes sources et architecture) est la propriété exclusive d'Alphabette SASU ou fait l'objet d'une
+      logiciels, codes sources et architecture) est la propriété exclusive d'Alphabette ou fait l'objet d'une
       autorisation d'utilisation. Toute reproduction, représentation, modification ou exploitation, totale ou partielle,
       sans autorisation écrite préalable est interdite.
     </p>
@@ -103,8 +98,8 @@ export const ConditionsVente: React.FC = () => (
     <h2>Article 1 — Objet et champ d'application</h2>
     <p>
       Les présentes conditions générales de vente (CGV) régissent les ventes de services numériques, d'abonnements, de
-      crédits d'utilisation et de prestations web proposés par <strong>Alphabette SASU</strong> (en cours
-      d'immatriculation, La Grande-Motte, France, ci-après « le Vendeur ») à tout client consommateur ou professionnel
+      crédits d'utilisation et de prestations web proposés par <strong>Valentin Richaud</strong>, porteur du projet
+      Alphabette (société pas encore immatriculée, ci-après « le Vendeur ») à tout client consommateur ou professionnel
       (ci-après « le Client ») via les sites alphabette.fr et alphabette.eu.
     </p>
     <p>Toute commande implique l'acceptation pleine et entière des présentes CGV.</p>
@@ -142,7 +137,7 @@ export const ConditionsVente: React.FC = () => (
     </p>
     <p>
       Le paiement se fera en ligne par carte bancaire via le prestataire sécurisé <strong>Stripe</strong> (Stripe
-      Payments Europe, Ltd.). Alphabette SASU ne conserve aucune donnée bancaire.
+      Payments Europe, Ltd.). Alphabette ne conserve aucune donnée bancaire.
     </p>
     <p>
       La commande est définitive dès validation du paiement. Pour la prestation Site Vitrine à 390 €, le règlement peut
@@ -183,14 +178,14 @@ export const ConditionsVente: React.FC = () => (
       L224-25-12 et suivants du Code de la consommation).
     </p>
     <p>
-      Alphabette SASU met en œuvre tous les moyens raisonnables pour assurer la continuité de ses services. Des
+      Alphabette met en œuvre tous les moyens raisonnables pour assurer la continuité de ses services. Des
       interruptions ponctuelles liées à la maintenance, à l'hébergeur ou à des fournisseurs tiers (notamment les API
       d'intelligence artificielle) ne sauraient engager sa responsabilité.
     </p>
 
     <h2>Article 8 — Responsabilité</h2>
     <p>
-      Alphabette SASU ne pourra être tenue responsable des dommages indirects ou résultant d'une mauvaise utilisation des
+      Alphabette ne pourra être tenue responsable des dommages indirects ou résultant d'une mauvaise utilisation des
       outils, d'une coupure des fournisseurs d'API tiers, ou de décisions prises par le Client sur la base de textes ou
       analyses produits par une intelligence artificielle.
     </p>
@@ -198,12 +193,11 @@ export const ConditionsVente: React.FC = () => (
     <h2>Article 9 — Réclamations, médiation et droit applicable</h2>
     <p>
       Les présentes CGV sont soumises au <strong>droit français</strong>. En cas de litige ou de réclamation, le Client
-      est invité à contacter d'abord Alphabette SASU pour trouver une solution amiable :
+      est invité à contacter d'abord Alphabette pour trouver une solution amiable :
     </p>
     <ul>
-      <li><strong>Service réclamations :</strong> Valentin Richaud — Alphabette SASU</li>
+      <li><strong>Service réclamations :</strong> Valentin Richaud — Alphabette</li>
       <li><strong>E-mail :</strong> <Mail /></li>
-      <li><strong>Adresse :</strong> La Grande-Motte (34280), France</li>
     </ul>
     <p>
       À défaut d'accord amiable, le Client consommateur peut recourir gratuitement à un médiateur de la consommation
@@ -349,7 +343,7 @@ export const Confidentialite: React.FC = () => (
 
     <h2>1. Responsable du traitement</h2>
     <p>
-      Alphabette SASU (La Grande-Motte, France), représentée par Valentin Richaud. Contact RGPD : <Mail />.
+      Valentin Richaud, porteur du projet Alphabette (société pas encore immatriculée). Contact RGPD : <Mail />.
     </p>
 
     <h2>2. Données traitées et finalités</h2>
@@ -500,22 +494,22 @@ export const Cookies: React.FC = () => (
 export const CGU: React.FC = () => (
   <>
     <p className="legal__maj">Dernière mise à jour : 29 novembre 2026</p>
-    <p>Ces conditions décrivent comment utiliser les sites <strong>alphabette.fr</strong> et <strong>alphabette.eu</strong>, édités par Alphabette SASU.</p>
+    <p>Ces conditions décrivent comment utiliser les sites <strong>alphabette.fr</strong> et <strong>alphabette.eu</strong>, édités par Alphabette.</p>
 
     <h2>1. Deux espaces, deux rôles</h2>
     <ul>
-      <li><strong>alphabette.fr</strong> héberge exclusivement les applications éditées et maintenues par <strong>Alphabette SASU</strong>.</li>
-      <li><strong>alphabette.eu</strong> accueille les applications en test d'Alphabette SASU ainsi que des applications proposées par des <strong>créateurs tiers indépendants</strong> (voir la <a href="/charte-createurs">charte des créateurs</a>). Ces dernières restent sous la responsabilité de leur créateur.</li>
+      <li><strong>alphabette.fr</strong> héberge exclusivement les applications éditées et maintenues par <strong>Alphabette</strong>.</li>
+      <li><strong>alphabette.eu</strong> accueille les applications en test d'Alphabette ainsi que des applications proposées par des <strong>créateurs tiers indépendants</strong> (voir la <a href="/charte-createurs">charte des créateurs</a>). Ces dernières restent sous la responsabilité de leur créateur.</li>
     </ul>
 
     <h2>2. Utilisation</h2>
     <p>Les outils sont gratuits d'accès, sans publicité. Vous vous engagez à ne pas détourner le service (envoi massif, contournement des limites, contenu illicite). Les résultats des outils d'IA sont indicatifs et ne remplacent pas un professionnel.</p>
 
     <h2>3. Propriété intellectuelle des créateurs tiers</h2>
-    <p>Chaque créateur tiers conserve l'intégralité de ses droits sur son application. En la soumettant sur alphabette.eu, il accorde à Alphabette SASU une <strong>licence non exclusive</strong> d'hébergement, de test communautaire et d'amélioration assistée par les agents IA de l'atelier. Cette licence est <strong>révocable à tout moment</strong> sur simple demande de retrait adressée à <Mail />.</p>
+    <p>Chaque créateur tiers conserve l'intégralité de ses droits sur son application. En la soumettant sur alphabette.eu, il accorde à Alphabette une <strong>licence non exclusive</strong> d'hébergement, de test communautaire et d'amélioration assistée par les agents IA de l'atelier. Cette licence est <strong>révocable à tout moment</strong> sur simple demande de retrait adressée à <Mail />.</p>
 
     <h2>4. Responsabilité et signalement (LCEN)</h2>
-    <p>Alphabette SASU agit comme hébergeur des applications de créateurs tiers au sens de la loi du 21 juin 2004 (LCEN). Pour signaler un contenu illicite, une faille de sécurité ou une atteinte au droit d'auteur :</p>
+    <p>Alphabette agit comme hébergeur des applications de créateurs tiers au sens de la loi du 21 juin 2004 (LCEN). Pour signaler un contenu illicite, une faille de sécurité ou une atteinte au droit d'auteur :</p>
     <ul>
       <li>utilisez le bouton « Signaler » présent sous chaque application sur alphabette.eu, ou écrivez à <Mail /> en indiquant l'adresse de l'application, le motif et, si possible, vos coordonnées ;</li>
       <li>nous examinons chaque signalement dans les meilleurs délais et pouvons <strong>dépublier immédiatement</strong> une application en attendant la vérification.</li>
@@ -617,6 +611,6 @@ export const CharteCreateurs: React.FC = () => (
     </ul>
 
     <h2>Contact</h2>
-    <p>Alphabette SASU — <Mail />. Voir aussi les <a href="/mentions-legales">mentions légales</a> et la <a href="/confidentialite">politique de confidentialité</a>.</p>
+    <p>Alphabette — <Mail />. Voir aussi les <a href="/mentions-legales">mentions légales</a> et la <a href="/confidentialite">politique de confidentialité</a>.</p>
   </>
 );

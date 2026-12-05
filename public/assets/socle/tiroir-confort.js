@@ -128,7 +128,7 @@
       avis,
       el('p', { class: 'ab-socle-liens' }, [
         el('a', { href: HUB + '/', texte: 'Retour au portail ' + HUB.replace('https://', '') }), document.createTextNode(' · '),
-        el('a', { href: HUB + '/mentions-legales.html', texte: 'Mentions légales — Alphabette SASU' }),
+        el('a', { href: HUB + '/mentions-legales.html', texte: 'Mentions légales — Alphabette' }),
       ]),
     ]);
   }

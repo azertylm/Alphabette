@@ -68,7 +68,7 @@ export async function referencerVitrine({ sortie, vitrine, pagesFr, jour = new D
   ].filter(([p]) => pagesFr.includes(p));
   await writeFile(
     path.join(sortie, 'llms.txt'),
-    `# Alphabette\n\n> Alphabette réunit des applications utiles en français : pas de publicité, pas de revente de données, pas de compte quand on peut s'en passer. Éditeur indépendant basé à La Grande-Motte (Hérault). Les nouveautés sont testées en public sur alphabette.eu avant d'arriver sur alphabette.fr.\n\n## Applications\n\n` +
+    `# Alphabette\n\n> Alphabette réunit des applications utiles en français : pas de publicité, pas de revente de données, pas de compte quand on peut s'en passer. Éditeur indépendant. Les nouveautés sont testées en public sur alphabette.eu avant d'arriver sur alphabette.fr.\n\n## Applications\n\n` +
       listeApps.map((a) => `- [${nomLisible(a.name)}](${a.url})${a.description ? `: ${a.description}` : ''}`).join('\n') +
       `\n\n## Pages\n\n` +
       pagesTexte.map(([p, t]) => `- [${t}](${ORIGINE}/${p}/)`).join('\n') +
