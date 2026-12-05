@@ -1,88 +1,448 @@
 {
- "image": "octet-atlas.webp",
- "frameW": 256,
- "frameH": 256,
- "echelle": 0.4014,
+ "frameW": 224,
+ "frameH": 224,
+ "sol": 210,
+ "atlas": {
+  "core": "octet-core.webp",
+  "extras1": "octet-extras-1.webp",
+  "extras2": "octet-extras-2.webp"
+ },
  "frames": {
   "walk_0": {
+   "atlas": "core",
    "x": 0,
    "y": 0,
-   "w": 256,
-   "h": 256,
-   "ancre": [
-    128,
-    242
-   ]
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
   },
   "walk_1": {
-   "x": 256,
+   "atlas": "core",
+   "x": 224,
    "y": 0,
-   "w": 256,
-   "h": 256,
-   "ancre": [
-    128,
-    242
-   ]
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
   },
   "walk_2": {
-   "x": 512,
+   "atlas": "core",
+   "x": 448,
    "y": 0,
-   "w": 256,
-   "h": 256,
-   "ancre": [
-    128,
-    242
-   ]
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
   },
   "walk_3": {
-   "x": 768,
+   "atlas": "core",
+   "x": 672,
    "y": 0,
-   "w": 256,
-   "h": 256,
-   "ancre": [
-    128,
-    242
-   ]
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "sprint": {
+   "atlas": "core",
+   "x": 0,
+   "y": 224,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 0.998,
+   "type": "sol"
+  },
+  "brake": {
+   "atlas": "core",
+   "x": 224,
+   "y": 224,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
   },
   "idle": {
-   "x": 0,
-   "y": 256,
-   "w": 256,
-   "h": 256,
-   "ancre": [
-    128,
-    242
-   ]
+   "atlas": "core",
+   "x": 448,
+   "y": 224,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
   },
   "crouch": {
-   "x": 256,
-   "y": 256,
-   "w": 256,
-   "h": 256,
-   "ancre": [
-    128,
-    242
-   ]
+   "atlas": "core",
+   "x": 672,
+   "y": 224,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
   },
   "jump": {
-   "x": 512,
-   "y": 256,
-   "w": 256,
-   "h": 256,
-   "ancre": [
-    128,
-    135
-   ]
+   "atlas": "core",
+   "x": 0,
+   "y": 448,
+   "anchorX": 112,
+   "anchorY": 112,
+   "scaleComp": 0.912,
+   "type": "air"
+  },
+  "wave": {
+   "atlas": "core",
+   "x": 224,
+   "y": 448,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
   },
   "sit_edge": {
-   "x": 768,
-   "y": 256,
-   "w": 256,
-   "h": 256,
-   "ancre": [
-    128,
-    192
+   "atlas": "core",
+   "x": 448,
+   "y": 448,
+   "anchorX": 112,
+   "anchorY": 150,
+   "scaleComp": 1,
+   "type": "assise"
+  },
+  "panting": {
+   "atlas": "core",
+   "x": 672,
+   "y": 448,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "applause": {
+   "atlas": "extras1",
+   "x": 0,
+   "y": 0,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "sign_blank": {
+   "atlas": "extras1",
+   "x": 224,
+   "y": 0,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "proud_hips": {
+   "atlas": "extras1",
+   "x": 448,
+   "y": 0,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "puzzled": {
+   "atlas": "extras1",
+   "x": 672,
+   "y": 0,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "tiptoe": {
+   "atlas": "extras1",
+   "x": 896,
+   "y": 0,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "duck": {
+   "atlas": "extras1",
+   "x": 1120,
+   "y": 0,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "wave_both": {
+   "atlas": "extras1",
+   "x": 0,
+   "y": 224,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "startled": {
+   "atlas": "extras1",
+   "x": 224,
+   "y": 224,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "stretch_yawn": {
+   "atlas": "extras1",
+   "x": 448,
+   "y": 224,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "coffee_mug": {
+   "atlas": "extras1",
+   "x": 672,
+   "y": 224,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "tummy_kick": {
+   "atlas": "extras1",
+   "x": 896,
+   "y": 224,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "sit_relaxed": {
+   "atlas": "extras1",
+   "x": 1120,
+   "y": 224,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "thumbs_up": {
+   "atlas": "extras1",
+   "x": 0,
+   "y": 448,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "shy": {
+   "atlas": "extras1",
+   "x": 224,
+   "y": 448,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "wink": {
+   "atlas": "extras1",
+   "x": 448,
+   "y": 448,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "cogwheel": {
+   "atlas": "extras1",
+   "x": 672,
+   "y": 448,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "spyglass": {
+   "atlas": "extras1",
+   "x": 896,
+   "y": 448,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "present": {
+   "atlas": "extras1",
+   "x": 1120,
+   "y": 448,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "push_card": {
+   "atlas": "extras2",
+   "x": 0,
+   "y": 0,
+   "anchorX": 204,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "pousse"
+  },
+  "somersault": {
+   "atlas": "extras2",
+   "x": 224,
+   "y": 0,
+   "anchorX": 112,
+   "anchorY": 112,
+   "scaleComp": 1,
+   "type": "air"
+  },
+  "dash": {
+   "atlas": "extras2",
+   "x": 448,
+   "y": 0,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "victory_jump": {
+   "atlas": "extras2",
+   "x": 672,
+   "y": 0,
+   "anchorX": 112,
+   "anchorY": 112,
+   "scaleComp": 1,
+   "type": "air"
+  },
+  "dizzy": {
+   "atlas": "extras2",
+   "x": 896,
+   "y": 0,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "read_book": {
+   "atlas": "extras2",
+   "x": 1120,
+   "y": 0,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "listen_ear": {
+   "atlas": "extras2",
+   "x": 0,
+   "y": 224,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "lantern_night": {
+   "atlas": "extras2",
+   "x": 224,
+   "y": 224,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol",
+   "lumiere": [
+    142,
+    146
    ]
+  },
+  "write_quill": {
+   "atlas": "extras2",
+   "x": 448,
+   "y": 224,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "surprised_run": {
+   "atlas": "extras2",
+   "x": 672,
+   "y": 224,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "laugh": {
+   "atlas": "extras2",
+   "x": 896,
+   "y": 224,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "think": {
+   "atlas": "extras2",
+   "x": 1120,
+   "y": 224,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "eureka": {
+   "atlas": "extras2",
+   "x": 0,
+   "y": 448,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "hang_ledge": {
+   "atlas": "extras2",
+   "x": 224,
+   "y": 448,
+   "anchorX": 112,
+   "anchorY": 12,
+   "scaleComp": 1,
+   "type": "suspendu"
+  },
+  "climb_ledge": {
+   "atlas": "extras2",
+   "x": 448,
+   "y": 448,
+   "anchorX": 112,
+   "anchorY": 70,
+   "scaleComp": 1,
+   "type": "grimpe"
+  },
+  "peek_ledge": {
+   "atlas": "extras2",
+   "x": 672,
+   "y": 448,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "tightrope": {
+   "atlas": "extras2",
+   "x": 896,
+   "y": 448,
+   "anchorX": 112,
+   "anchorY": 210,
+   "scaleComp": 1,
+   "type": "sol"
+  },
+  "leap": {
+   "atlas": "extras2",
+   "x": 1120,
+   "y": 448,
+   "anchorX": 112,
+   "anchorY": 112,
+   "scaleComp": 0.991,
+   "type": "air"
   }
  }
 }

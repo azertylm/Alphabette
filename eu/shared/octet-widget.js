@@ -1,6 +1,6 @@
 /* ============================================================================
    OctetEngine v3 — Octet, la souris mécanicienne d'Alphabette
-   Une seule balise suffit (le corps illustré, octet-engine-v3.js, est chargé à côté) :
+   Une seule balise suffit (le corps illustré, octet-engine-v4.js, est chargé à côté) :
      <script src="/shared/octet-widget.js" data-app="hub" data-site="auto" defer></script>
    Personnalisation par application (facultatif, avant la balise) :
      window.OCTET_APP_CONTEXT = { appName, defaultMood, tips: [...], actions: [...], feedbackEndpoint, repoIssuesUrl };
@@ -75,11 +75,11 @@
   };
   const SIESTE_MS = 35000;
 
-  /* Humeurs reconnues par le carnet (le corps illustré : octet-engine-v3.js). */
+  /* Humeurs reconnues par le carnet (le corps illustré : octet-engine-v4.js). */
   const ATTITUDES = new Set(("compass wrench flask notebook hourglass loupe watering lock shield files scales walk jump climb fall slide sleep " +
     "joy carry map snack hello idea surprise peek push rope lantern spyglass tiptoe zen dizzy flag hammer paint saw toolbox spool " +
     "bigkey bell plan candle coil umbrella watch tea scarf point book plane acorns thumb shrug flute dandelion stretch gift").split(" "));
-  const MOTEUR = new URL("octet-engine-v3.js", (SCRIPT && SCRIPT.src) || `${location.origin}/shared/octet-widget.js`).href;
+  const MOTEUR = new URL("octet-engine-v4.js", (SCRIPT && SCRIPT.src) || `${location.origin}/shared/octet-widget.js`).href;
 
   const lireJSON = (cle, defaut) => {
     try { const v = localStorage.getItem(cle); return v ? { ...defaut, ...JSON.parse(v) } : { ...defaut }; }
@@ -602,14 +602,15 @@
     }
 
     /* -------------------------------------------------------------------------
-       Rendu : le corps illustré (octet-engine-v3.js, planche /assets/img/octet-atlas.webp) suit ce que décide ce moteur
+       Rendu : le corps illustré (octet-engine-v4.js, planches /assets/img/octet-core.webp et octet-extras-1/-2.webp) suit ce que décide ce moteur
        ------------------------------------------------------------------------- */
     _chargerCorps() {
       const creer = () => {
-        if (this.destroyed || this.corps || !window.OctetEngineV3) return;
-        this.corps = new window.OctetEngineV3({
+        if (this.destroyed || this.corps || !window.OctetEngineV4) return;
+        this.corps = new window.OctetEngineV4({
           parent: this.stageEl,
-          atlas: new URL("/assets/img/octet-atlas.webp", MOTEUR).href,
+          atlas: { core: new URL("/assets/img/octet-core.webp", MOTEUR).href, extras1: new URL("/assets/img/octet-extras-1.webp", MOTEUR).href, extras2: new URL("/assets/img/octet-extras-2.webp", MOTEUR).href },
+          site: this.site,
           hitbox: this.actorEl,
           onToggleMenu: () => this.openMenu(),
           onCloseMenu: () => this.closeMenu(false),
@@ -617,7 +618,7 @@
         });
         window.octetInstance = this.corps;
       };
-      if (window.OctetEngineV3) { creer(); return; }
+      if (window.OctetEngineV4) { creer(); return; }
       const sc = document.createElement("script");
       sc.src = MOTEUR;
       sc.onload = creer;
@@ -627,6 +628,7 @@
       const s = this.state;
       if (s === "WALKING_ON_TEXT") return this.freinage > 0 ? "BRAKE" : this.course ? "RUN" : "WALK";
       if (s === "IDLE") return this.attitude === "assise" ? "SIT_EDGE" : this.attitude === "toilette" ? "GROOM" : "IDLE";
+      if (s === "LANDING" && this.grimpe) return "CLIMB";
       return { ANTICIPATION: "ANTICIPATE", JUMPING: "JUMP", LANDING: "LAND", MENU_OPEN: "MENU_OPEN", SLEEPING: "SLEEP", DRAGGED: "DRAG", CELEBRATING: "CHEER", WAKING: "STRETCH", REPAIRING: "WORK" }[s] || "IDLE";
     }
     _dessinerCorps() {
@@ -643,7 +645,11 @@
         groundY: Math.max(sol, this.y), scale: (m.isCompact ? 0.92 : 1.14) * gros,
         visible: !this.prefs.hidden && !this.actorEl.classList.contains("octet-efface"),
         calme: this._calme() || this.state === "PAUSED",
-        chute: this.state === "JUMPING" && !!this.fallJump && this.fallMood !== "dandelion"
+        chute: this.state === "JUMPING" && !!this.fallJump && this.fallMood !== "dandelion",
+        grandSaut: !!j && Math.hypot(j.endX - j.startX, j.endY - j.startY) > 320,
+        progression: j ? Math.min(1, j.elapsed / j.duration) : 0,
+        esquive: performance.now() < (this.esquiveJusqua || 0),
+        surCarte: !!(this.currentPlatform && this.currentPlatform.el && this.currentPlatform.el.closest("[data-octet-card], [data-octet-perch], article, .card"))
       });
     }
     _dispo(m) { return ATTITUDES.has(m); }
@@ -720,6 +726,7 @@
     _setState(next) {
       this.state = next;
       if (next !== "IDLE") this.attitude = null;
+      if (next !== "LANDING") this.grimpe = false;
       if (next !== "WALKING_ON_TEXT") { this.freinage = 0; this.course = false; }
       if (this.actorEl) this.actorEl.dataset.state = next;
       this._renderVisual();
@@ -1019,6 +1026,7 @@
       const dt = Math.min(0.05, (now - this.lastFrameTime) / 1000);
       this.lastFrameTime = now;
       this.dtImage = Math.max(0, dt);
+      if (document.visibilityState === "hidden") { this.rafId = requestAnimationFrame(this._bound.tick); return; }
       if (!(this.corps && this.corps.debugFrozen)) {
         if (!this.prefs.hidden) {
           this._updateFSM(dt, now);
@@ -1130,6 +1138,9 @@
             this.fallJump = false;
             this.fallMood = null;
             this.stateTimer = this.landedFromFall ? 0.75 : 0.13;
+            /* Saut vers un rebord plus haut : elle s'agrippe, se balance, puis se hisse. */
+            this.grimpe = !this.landedFromFall && !this._calme() && j.startY - j.endY > 110 && Math.random() < 0.6;
+            if (this.grimpe) this.stateTimer = 1.15;
             this.sound.playLand();
             const onLand = j.onLand;
             this.jump = null;
@@ -1175,10 +1186,23 @@
       if (this.state === "SLEEPING") this._wake();
     }
     _onPointerMove(e) {
-      const p = this.lastPointer;
-      this.lastPointer = { x: e.clientX, y: e.clientY };
+      const p = this.lastPointer, now = performance.now();
+      this.lastPointer = { x: e.clientX, y: e.clientY, t: now };
+      if (p && p.t && e.pointerType === "mouse") this._esquiverCurseur(p, e, now);
       if (p && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 15) return;
       this._onActivity();
+    }
+    /* Le curseur fonce sur elle : petit sursaut, puis elle file sur un autre support (jamais en Mode Calme). */
+    _esquiverCurseur(p, e, now) {
+      const dt = (now - p.t) / 1000;
+      if (dt <= 0 || dt > 0.1 || now < (this.prochaineEsquive || 0) || this._calme() || !["IDLE", "WALKING_ON_TEXT"].includes(this.state)) return;
+      const vx = (e.clientX - p.x) / dt, vy = (e.clientY - p.y) / dt, v = Math.hypot(vx, vy);
+      const cx = this.x, cy = this.y - this._getMetrics().size * 0.5, d = Math.hypot(cx - e.clientX, cy - e.clientY);
+      if (v < 1500 || d > 150 || d < 20 || ((cx - e.clientX) * vx + (cy - e.clientY) * vy) / (d * v) < 0.75) return;
+      this.prochaineEsquive = now + 6000;
+      this.esquiveJusqua = now + 400;
+      if (this.corps) this.corps.surprise();
+      this.jumpTo(this._pickNextPlatform());
     }
     _wake() {
       this.stateTimer = 1.3;
@@ -2188,7 +2212,7 @@
       const jour = new Date().getDate(), mois = new Date().getMonth() + 1;
       let dernier = "";
       try { dernier = localStorage.getItem(CLE_BONJOUR) || ""; } catch { /* ignoré */ }
-      if (dernier === auj) return;
+      if (dernier === auj) { this._later(() => this.reagir("hello", 1.4, null, { force: true }), 900); return; }
       try { localStorage.setItem(CLE_BONJOUR, auj); } catch { /* ignoré */ }
       const h = new Date().getHours();
       let texte = h < 12 ? "Bonjour ! Belle matinée à l'atelier." : h < 18 ? "Bonjour ! Bienvenue à l'atelier." : "Bonsoir ! L'atelier est encore ouvert.";
@@ -2340,6 +2364,11 @@
       const chemin = e.composedPath ? e.composedPath() : [e.target];
       const dedans = chemin.includes(this.bubbleEl) || chemin.includes(this.actorEl) || (e.target && !e.target.isConnected);
       if (this.state === "MENU_OPEN" && !dedans) this.closeMenu(false);
+      /* Laboratoire : un avis ou un vote, Octet applaudit ou lève le pouce. */
+      const b = !dedans && e.target && e.target.closest && e.target.closest("button, [role='button']");
+      if (this.site === "eu" && b && !b.closest("[data-octet-ignore], #octet-controls") && /avis|vote|j.aime|merci|envoyer|👍|❤/i.test((b.getAttribute("aria-label") || "") + " " + b.textContent)) {
+        this._later(() => this.reagir(Math.random() < 0.5 ? "thumb" : "bell", 1.6, null, { force: true }), 250);
+      }
     }
     _onKeyDown(e) {
       this._onActivity(e);
