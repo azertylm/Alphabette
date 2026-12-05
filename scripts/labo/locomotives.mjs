@@ -21,7 +21,7 @@ function pageOutil(l, o, jour) {
   const ld = [
     { '@context': 'https://schema.org', '@type': 'WebApplication', name: l.name, url: l.domain_url, description: l.tagline, applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'All', isAccessibleForFree: true, inLanguage: 'fr', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-      publisher: { '@type': 'Organization', name: 'Alphabette SASU', url: 'https://alphabette.fr/' } },
+      publisher: { '@type': 'Organization', name: 'Alphabette', url: 'https://alphabette.fr/' } },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: l.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
   ];
   return `<!doctype html>
@@ -58,7 +58,7 @@ function pageOutil(l, o, jour) {
   <h2>Questions fréquentes</h2>
   ${l.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n  ')}
   <p><a href="${esc(o)}/partager/${esc(l.slug)}/">Imprimer une fiche à afficher ou à donner (A4 / A5)</a></p>
-  <p><small>Alphabette SASU — atelier indépendant : sans publicité, sans revente de données. Mis à jour le ${jour}.</small></p>
+  <p><small>Alphabette — atelier indépendant : sans publicité, sans revente de données. Mis à jour le ${jour}.</small></p>
 </main>
 </body>
 </html>

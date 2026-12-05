@@ -76,7 +76,7 @@ with sync_playwright() as p:
                 ok(page.locator('[data-octet-perch="card"]').count() >= 1, f'{tag} cartes avec perchoir')
                 txt = page.inner_text('body')
                 ok(re.search(r'bouquet', txt, re.I) is None, f'{tag} aucun mot « bouquet »')
-                ok('Alphabette SASU' in txt and 'contact@alphabette.fr' in txt, f'{tag} mentions Alphabette SASU + contact')
+                ok('Alphabette' in txt and 'SASU' not in txt and 'contact@alphabette.fr' in txt, f'{tag} mentions Alphabette sans SASU + contact')
                 ok(re.search(r'ORBITE', txt) is None and re.search(r'papierpapier\.FR|Papier ?Papier\.fr', txt) is None or 'PapierPapier.fr' in txt, f'{tag} orthographe ORBIT / PapierPapier.fr')
                 tiers = [a['id'] for a in json.loads(json_api('fr'))['apps'] if a.get('communaute')]
                 ok(not tiers, f'{tag} aucune app de créateur tiers dans la liste .fr ({tiers[:3]})')
