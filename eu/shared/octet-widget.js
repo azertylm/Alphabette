@@ -1,7 +1,7 @@
 /* ============================================================================
    OctetEngine v3 — Octet, la souris mécanicienne d'Alphabette
-   Une seule balise suffit :
-     <script src="/shared/octet-widget.js" data-app="hub" data-site="auto" data-assets="/assets/octet/dist" defer></script>
+   Une seule balise suffit (le corps illustré, octet-engine-v3.js, est chargé à côté) :
+     <script src="/shared/octet-widget.js" data-app="hub" data-site="auto" defer></script>
    Personnalisation par application (facultatif, avant la balise) :
      window.OCTET_APP_CONTEXT = { appName, defaultMood, tips: [...], actions: [...], feedbackEndpoint, repoIssuesUrl };
    - Aucune dépendance, aucun traceur, aucun cookie : préférences et progression dans localStorage seulement.
@@ -75,28 +75,11 @@
   };
   const SIESTE_MS = 35000;
 
-  const FICHIERS = {
-    // accessoires (data-octet-mood="…" sur une section)
-    compass: "octet-boussole", wrench: "octet-cle", flask: "octet-fiole", notebook: "octet-carnet",
-    hourglass: "octet-sablier", loupe: "octet-loupe", watering: "octet-arrosoir",
-    lock: "octet-cadenas", shield: "octet-bouclier", files: "octet-dossiers", scales: "octet-balance",
-    // gestes
-    walk: "octet-course", jump: "octet-grand-saut", climb: "octet-escalade", fall: "octet-chute", slide: "octet-glissade",
-    sleep: "octet-sieste", joy: "octet-saut-joie", carry: "octet-port-engrenage", map: "octet-lecture-carte", snack: "octet-pause-gouter",
-    // réactions et activités
-    hello: "octet-bonjour", idea: "octet-idee", surprise: "octet-surprise", peek: "octet-curieux", push: "octet-pousse-caisse",
-    rope: "octet-tire-corde", lantern: "octet-lanterne", spyglass: "octet-longue-vue", tiptoe: "octet-pointe-pieds",
-    zen: "octet-meditation", dizzy: "octet-etourdi", flag: "octet-drapeau", hammer: "octet-marteau", paint: "octet-pinceau",
-    saw: "octet-scie", toolbox: "octet-boite-outils", spool: "octet-bobine", bigkey: "octet-grande-cle", bell: "octet-clochette",
-    plan: "octet-plan", candle: "octet-bougie", coil: "octet-corde", umbrella: "octet-parapluie", watch: "octet-montre",
-    tea: "octet-the", scarf: "octet-echarpe", point: "octet-direction", book: "octet-livre", plane: "octet-avion",
-    acorns: "octet-glands", thumb: "octet-pouce", shrug: "octet-haussement", flute: "octet-flute", dandelion: "octet-pissenlit",
-    stretch: "octet-etirement", gift: "octet-cadeau"
-  };
-  // Accessoires que le dessin SVG de secours sait représenter ; les autres se replient sur l'un d'eux
-  const SVG_MOODS = ["compass", "wrench", "flask", "notebook", "hourglass", "loupe", "watering"];
-  const REPLI_SVG = { sleep: "hourglass", map: "compass", files: "notebook", lock: "wrench", shield: "wrench", scales: "compass" };
-  const PLANCHE = "octet-walk-jump-sheet";
+  /* Humeurs reconnues par le carnet (le corps illustré : octet-engine-v3.js). */
+  const ATTITUDES = new Set(("compass wrench flask notebook hourglass loupe watering lock shield files scales walk jump climb fall slide sleep " +
+    "joy carry map snack hello idea surprise peek push rope lantern spyglass tiptoe zen dizzy flag hammer paint saw toolbox spool " +
+    "bigkey bell plan candle coil umbrella watch tea scarf point book plane acorns thumb shrug flute dandelion stretch gift").split(" "));
+  const MOTEUR = new URL("octet-engine-v3.js", (SCRIPT && SCRIPT.src) || `${location.origin}/shared/octet-widget.js`).href;
 
   const lireJSON = (cle, defaut) => {
     try { const v = localStorage.getItem(cle); return v ? { ...defaut, ...JSON.parse(v) } : { ...defaut }; }
@@ -192,11 +175,9 @@
       const site = (userConfig.site || ATTR("data-site", "auto")).toLowerCase();
       this.site = site === "eu" || site === "fr" ? site
         : (/(^|\.)alphabette\.eu$/i.test(location.hostname) || document.documentElement.dataset.univers === "labo" ? "eu" : "fr");
-      const assets = (userConfig.assets || ATTR("data-assets", "/assets/octet/dist")).replace(/\/$/, "");
 
       this.config = {
         appName: ctx.appName || ATTR("data-app", "alphabette"),
-        assets,
         defaultMood: ctx.defaultMood || (this.site === "eu" ? "flask" : "compass"),
         selector: "auto",
         ignoreSelector: "[data-octet-ignore], header, nav, dialog, [role='dialog'], [aria-modal='true'], .ab-barre, .ab-shell-bar",
@@ -204,7 +185,6 @@
         walkSpeed: 74,
         topSafeMargin: 112,
         bottomSafeMargin: 22,
-        spriteDefaultFacing: 1,
         tips: ctx.tips || [
           "Je change d'objet selon l'endroit de la page où je me pose : boussole, clé, carnet, arrosoir, fiole…",
           ...(SUR_FR ? [] : ["Je vous gêne ? « Pause » en bas à droite m'arrête, « Masquer » me cache. Je m'en souviens à votre prochaine visite."]),
@@ -251,21 +231,20 @@
       this.sectionMood = this.config.defaultMood;
       this.menuMoodOverride = null;
       this.x = 120; this.y = 200; this.facing = 1;
-      this.scaleX = 1; this.scaleY = 1; this.tiltDeg = 0;
       this.platforms = [];
       this.currentPlatform = null;
       this.lastPlatformId = null;
       this.walkTargetX = 120;
       this.stateTimer = 0;
       this.jump = null;
-      this.sheetTimer = 0; this.sheetWalkIdx = 0; this.tipIndex = 0;
+      this.attitude = null; this.course = false; this.freinage = 0; this.corps = null; this.prochainEcart = 0; this.dtImage = 0;
+      this.tipIndex = 0;
       this.lastScrollY = window.scrollY;
       this.lastFrameTime = performance.now();
       this.lastActivity = performance.now();
       this.lastPointer = null;
       this.scrollHistory = [];
       this.lastSelectionText = "";
-      this.available = new Set();
       this.timers = new Set();
       this.cardTimers = new Map();
       this.injectedGears = [];
@@ -303,7 +282,7 @@
       this._initPositionAndState();
       this._scanGears();
       this._scanCards();
-      this.preloadAssets();
+      this._chargerCorps();
       if (!this.prefs.paused && !this.prefs.hidden && !this._calme()) this._bonjourDuJour();
     }
 
@@ -326,31 +305,6 @@
     _bloque() { return this.state === "CELEBRATING" || this._enMission() || this.prefs.hidden || this.state === "PAUSED" || this.state === "MENU_OPEN" || this.state === "REPAIRING"; }
 
     /* -------------------------------------------------------------------------
-       Module A — préchargement réel des images (bascule SVG → WebP seulement si l'image charge)
-       ------------------------------------------------------------------------- */
-    preloadAssets() {
-      const charger = (noms) => {
-        noms.forEach((nom) => {
-          const im = new Image();
-          im.decoding = "async";
-          im.onload = () => { if (this.destroyed) return; this.available.add(nom); this._renderVisual(true); };
-          im.onerror = () => { /* pose absente : le dessin SVG reste affiché */ };
-          im.src = `${this.config.assets}/${nom}.webp`;
-        });
-      };
-      // manifest.json (écrit par scripts/process_octet_assets.py) liste les poses présentes
-      const lancer = () => {
-        fetch(`${this.config.assets}/manifest.json`, { cache: "no-cache" })
-          .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-          .then((m) => { if (!this.destroyed) charger((m.poses || []).filter((n) => /^octet-[a-z-]+$/.test(n))); })
-          .catch(() => { if (!this.destroyed) charger(["octet-boussole", "octet-cle", "octet-fiole", "octet-carnet", "octet-sablier", "octet-loupe", "octet-arrosoir"]); });
-      };
-      if ("requestIdleCallback" in window) this.idleId = window.requestIdleCallback(lancer, { timeout: 2000 });
-      else this._later(lancer, 400);
-    }
-    _url(nom) { return this.available.has(nom) ? `${this.config.assets}/${nom}.webp` : null; }
-
-    /* -------------------------------------------------------------------------
        Styles et DOM
        ------------------------------------------------------------------------- */
     _injectStyles() {
@@ -358,8 +312,8 @@
       const style = document.createElement("style");
       style.id = OctetEngine.STYLE_ID;
       style.textContent = `
-        :root { --octet-size: 92px; }
-        @media (max-width: 639px) { :root { --octet-size: 70px; } }
+        :root { --octet-size: 80px; }
+        @media (max-width: 639px) { :root { --octet-size: 60px; } }
 
         #octet-debug-layer {
           position: fixed; inset: 0; pointer-events: none; z-index: 9985; display: none;
@@ -384,124 +338,11 @@
           outline: none; -webkit-tap-highlight-color: transparent;
         }
         #octet-actor:focus-visible {
-          filter: drop-shadow(0 0 6px #a86829);
+          outline: 3px solid #a86829; outline-offset: 2px; border-radius: 50%;
         }
         #octet-actor.hidden-mascot { display: none; }
 
-        .octet-rig {
-          width: 100%; height: 100%; transform-origin: 50% 96%;
-          transition: filter 0.2s ease;
-        }
-        #octet-actor:hover .octet-rig {
-          filter: drop-shadow(0 4px 8px rgba(44, 26, 14, 0.28));
-        }
-
-        /* Sprites externes / Spritesheet */
-        .octet-sprite-img {
-          width: 100%; height: 100%; object-fit: contain; display: block;
-          user-select: none; pointer-events: none;
-        }
-        #octet-actor[data-state="IDLE"] .octet-sprite-img,
-        #octet-actor[data-state="PAUSED"] .octet-sprite-img {
-          transform-origin: 50% 100%; animation: octetBreathe 2.8s ease-in-out infinite;
-        }
-        #octet-actor[data-state="WALKING_ON_TEXT"] .octet-sprite-img {
-          transform-origin: 50% 100%; animation: octetWalkBob 0.34s ease-in-out infinite;
-        }
-        #octet-actor[data-state="MENU_OPEN"] .octet-sprite-img {
-          transform-origin: 50% 100%; animation: octetGreet 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1;
-        }
-        .octet-sheet {
-          width: 100%; height: 100%; background-repeat: no-repeat;
-          pointer-events: none;
-        }
-
-        /* Animations SVG internes */
-        .octet-svg { width: 100%; height: 100%; overflow: visible; display: block; }
-        .octet-body-group { transform-origin: 55px 86px; }
-        .octet-tail       { transform-origin: 36px 86px; }
-        .octet-paw-left   { transform-origin: 48px 94px; }
-        .octet-paw-right  { transform-origin: 64px 94px; }
-        .octet-eyelid     { transform-origin: 69px 45px; transform: scaleY(0); }
-        .octet-goggles    { transition: transform 0.22s ease; }
-
-        /* Lunettes baissées sur les yeux en plein saut ou concentration labo/atelier */
-        #octet-actor[data-state="JUMPING"] .octet-goggles,
-        #octet-actor[data-mood="flask"][data-state="IDLE"] .octet-goggles {
-          transform: translate(6px, 11px) rotate(12deg);
-        }
-
-        #octet-actor[data-state="IDLE"] .octet-body-group,
-        #octet-actor[data-state="PAUSED"] .octet-body-group {
-          animation: octetBreathe 2.8s ease-in-out infinite;
-        }
-        #octet-actor[data-state="IDLE"] .octet-tail {
-          animation: octetTailWag 2.6s ease-in-out infinite;
-        }
-        #octet-actor[data-state="IDLE"] .octet-eyelid,
-        #octet-actor[data-state="MENU_OPEN"] .octet-eyelid {
-          animation: octetBlink 4.2s infinite;
-        }
-        #octet-actor[data-state="WALKING_ON_TEXT"] .octet-body-group {
-          animation: octetWalkBob 0.34s ease-in-out infinite;
-        }
-        #octet-actor[data-state="WALKING_ON_TEXT"] .octet-paw-left {
-          animation: octetStepA 0.34s linear infinite;
-        }
-        #octet-actor[data-state="WALKING_ON_TEXT"] .octet-paw-right {
-          animation: octetStepB 0.34s linear infinite;
-        }
-        #octet-actor[data-state="WALKING_ON_TEXT"] .octet-tail {
-          animation: octetTailWag 0.58s ease-in-out infinite;
-        }
-        #octet-actor[data-state="JUMPING"] .octet-paw-left { transform: rotate(22deg) translateY(-3px); }
-        #octet-actor[data-state="JUMPING"] .octet-paw-right { transform: rotate(-18deg) translateY(-4px); }
-        #octet-actor[data-state="JUMPING"] .octet-tail { transform: rotate(-18deg); }
-        #octet-actor[data-state="MENU_OPEN"] .octet-body-group {
-          animation: octetGreet 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1;
-        }
-
-        @keyframes octetBreathe {
-          0%, 100% { transform: translateY(0) scaleY(1); }
-          50%      { transform: translateY(-1.5px) scaleY(1.02); }
-        }
-        @keyframes octetWalkBob {
-          0%, 100% { transform: translateY(0) rotate(-2deg); }
-          50%      { transform: translateY(-3.5px) rotate(2.5deg); }
-        }
-        @keyframes octetStepA {
-          0%, 100% { transform: translateX(-4px) translateY(0); }
-          50%      { transform: translateX(4px) translateY(-3px); }
-        }
-        @keyframes octetStepB {
-          0%, 100% { transform: translateX(4px) translateY(-3px); }
-          50%      { transform: translateX(-4px) translateY(0); }
-        }
-        @keyframes octetTailWag {
-          0%, 100% { transform: rotate(0deg); }
-          50%      { transform: rotate(9deg); }
-        }
-        @keyframes octetBlink {
-          0%, 92%, 100% { transform: scaleY(0); }
-          96%           { transform: scaleY(1); }
-        }
-        @keyframes octetGreet {
-          0%   { transform: translateY(0) scale(1); }
-          35%  { transform: translateY(-10px) scale(1.05, 0.96); }
-          70%  { transform: translateY(2px) scale(0.97, 1.03); }
-          100% { transform: translateY(0) scale(1); }
-        }
-
-        .octet-dust {
-          position: fixed; width: 24px; height: 8px;
-          margin-left: -12px; margin-top: -4px; border-radius: 50%;
-          background: radial-gradient(circle, rgba(117, 86, 62, 0.48), transparent 72%);
-          pointer-events: none; animation: octetDustFade 0.36s ease-out forwards;
-        }
-        @keyframes octetDustFade {
-          0%   { transform: scale(0.4); opacity: 0.9; }
-          100% { transform: scale(1.9); opacity: 0; }
-        }
+        .octet-rig, #octet-v2-hitbox { display: block; width: 100%; height: 100%; min-width: 48px; min-height: 48px; }
 
         /* ================= BULLE CONTEXTUELLE + BOTTOM SHEET MOBILE ================= */
         #octet-bubble {
@@ -617,23 +458,7 @@
         }
 
         @media print { #octet-stage, #octet-controls, #octet-debug-layer { display: none !important; } }
-        @media (prefers-reduced-motion: reduce) {
-          .octet-body-group, .octet-tail, .octet-paw-left, .octet-paw-right, .octet-sprite-img {
-            animation: none !important;
-          }
-        }
       
-        #octet-actor[data-state="IDLE"] .octet-sprite-img,
-        #octet-actor[data-state="PAUSED"] .octet-sprite-img { transform-origin: 50% 100%; animation: octetBreathe 2.8s ease-in-out infinite; }
-        #octet-actor[data-state="SLEEPING"] .octet-sprite-img,
-        #octet-actor[data-state="SLEEPING"] .octet-body-group { transform-origin: 50% 100%; animation: octetBreathe 4.6s ease-in-out infinite; }
-        #octet-actor[data-state="WALKING_ON_TEXT"] .octet-sprite-img { transform-origin: 50% 100%; animation: octetWalkBob 0.34s ease-in-out infinite; }
-        #octet-actor[data-state="MENU_OPEN"] .octet-sprite-img { transform-origin: 50% 100%; animation: octetGreet 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1; }
-        #octet-actor[data-state="REPAIRING"] .octet-sprite-img,
-        #octet-actor[data-state="REPAIRING"] .octet-body-group { transform-origin: 50% 100%; animation: octetTap 0.32s ease-in-out 2; }
-        #octet-actor[data-state="SLEEPING"] .octet-goggles { transform: translate(6px, 11px) rotate(12deg); }
-        @keyframes octetTap { 0%,100% { transform: rotate(0); } 40% { transform: rotate(-7deg) translateY(1px); } }
-
         .octet-zzz { position: absolute; left: 62%; top: -6%; pointer-events: none; display: none; }
         #octet-actor[data-state="SLEEPING"] .octet-zzz { display: block; }
         .octet-zzz span { position: absolute; font: 700 13px Georgia, serif; color: #7d4a18; opacity: 0; animation: octetZ 3s ease-in-out infinite; }
@@ -709,7 +534,7 @@
         html.octet-inventor-mode main, html.octet-inventor-mode #root { filter: sepia(0.18) saturate(0.95); }
 
         @media (prefers-reduced-motion: reduce) {
-          .octet-sprite-img, .octet-zzz span, .octet-spark, .octet-gear-btn { animation: none !important; transition: none !important; }
+          .octet-zzz span, .octet-spark, .octet-gear-btn { animation: none !important; transition: none !important; }
           .octet-confetti { display: none !important; }
         }
         @media print { #octet-stage, #octet-controls, #octet-debug-layer, .octet-toast, .octet-pill, .octet-gear-btn { display: none !important; } }
@@ -730,7 +555,7 @@
         <button id="octet-actor" type="button" data-state="IDLE" data-mood="${this.config.defaultMood}"
           aria-label="Octet, la mascotte d'Alphabette. Ouvrir son carnet."
           aria-haspopup="dialog" aria-expanded="false" aria-controls="octet-bubble">
-          <div class="octet-rig" id="octet-rig"></div>
+          <span class="octet-rig" id="octet-rig"><span id="octet-v2-hitbox" aria-hidden="true"></span></span>
           <div class="octet-zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></div>
         </button>
         <div id="octet-bubble" role="dialog" aria-modal="false" aria-labelledby="octet-bubble-title" data-placement="top">
@@ -777,161 +602,51 @@
     }
 
     /* -------------------------------------------------------------------------
-       Rendu : planche (marche/saut) → pose WebP → dessin SVG de secours
+       Rendu : le corps illustré (octet-engine-v3.js, planche /assets/img/octet-atlas.webp) suit ce que décide ce moteur
        ------------------------------------------------------------------------- */
-    _getAccessorySVG(mood) {
-      switch (mood) {
-        case "flask":
-          return `
-            <g transform="translate(75 50)">
-              <path d="M 8 4 L 8 11 C 3 13, 2 22, 8 24 C 14 25, 19 20, 16 13 L 13 11 L 13 4 Z"
-                    fill="#fdf9f0" stroke="#2c1a0e" stroke-width="1.8"/>
-              <path d="M 5 18 C 7 16, 13 16, 15 18 C 15 22, 11 24, 8 23 C 5 22, 4 20, 5 18 Z"
-                    fill="#d8a25e" opacity="0.85"/>
-              <line x1="6" y1="4" x2="15" y2="4" stroke="#2c1a0e" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="9" cy="-1" r="1.7" fill="#f3dfc1" stroke="#2c1a0e" stroke-width="1.2"/>
-              <circle cx="13" cy="-5" r="2.2" fill="#f3dfc1" stroke="#2c1a0e" stroke-width="1.2"/>
-            </g>`;
-        case "compass":
-          return `
-            <g transform="translate(76 54)">
-              <circle cx="10" cy="11" r="9" fill="#d9b482" stroke="#2c1a0e" stroke-width="1.9"/>
-              <circle cx="10" cy="11" r="6.4" fill="#fdf9f0" stroke="#4e3422" stroke-width="1.1"/>
-              <polygon points="10,6 12,11 10,16 8,11" fill="#a86829" stroke="#2c1a0e" stroke-width="0.9"/>
-              <path d="M 5 3 C 8 -2, 15 -2, 16 4" fill="#e6cca3" stroke="#2c1a0e" stroke-width="1.6"/>
-            </g>`;
-        case "notebook":
-          return `
-            <g transform="translate(71 58)">
-              <rect x="0" y="5" width="15" height="17" rx="2" transform="rotate(-12 7 13)"
-                    fill="#e7cda9" stroke="#2c1a0e" stroke-width="1.8"/>
-              <line x1="4" y1="8" x2="12" y2="6" stroke="#4e3422" stroke-width="1.2"/>
-              <line x1="5" y1="12" x2="13" y2="10" stroke="#4e3422" stroke-width="1.2"/>
-              <path d="M 11 10 C 16 2, 23 -2, 25 -1 C 23 5, 18 9, 12 11 Z"
-                    fill="#fdf9f0" stroke="#2c1a0e" stroke-width="1.4"/>
-            </g>`;
-        case "hourglass":
-          return `
-            <g transform="translate(75 52)">
-              <rect x="2" y="2" width="16" height="2.8" rx="1" fill="#8b5a36" stroke="#2c1a0e" stroke-width="1.5"/>
-              <rect x="2" y="22" width="16" height="2.8" rx="1" fill="#8b5a36" stroke="#2c1a0e" stroke-width="1.5"/>
-              <path d="M 4 5 L 16 5 L 11 13 L 16 22 L 4 22 L 9 13 Z"
-                    fill="#fdf9f0" stroke="#2c1a0e" stroke-width="1.6" stroke-linejoin="round"/>
-              <polygon points="6,21 14,21 10,16" fill="#c99352"/>
-              <polygon points="7,7 13,7 10,11" fill="#c99352"/>
-            </g>`;
-        case "loupe":
-          return `
-            <g transform="translate(74 53) rotate(-18)">
-              <line x1="3" y1="20" x2="10" y2="13" stroke="#7c502b" stroke-width="3.6" stroke-linecap="round"/>
-              <circle cx="15" cy="8" r="7.5" fill="#fdf9f0" stroke="#2c1a0e" stroke-width="2.2"/>
-              <path d="M 11 6 A 5 5 0 0 1 17 4" fill="none" stroke="#c9b290" stroke-width="1.5" stroke-linecap="round"/>
-            </g>`;
-        case "watering":
-          return `
-            <g transform="translate(72 58)">
-              <rect x="3" y="6" width="15" height="12" rx="2.5" fill="#d9c6a8" stroke="#2c1a0e" stroke-width="1.8"/>
-              <path d="M 5 6 C 5 0, 15 0, 15 6" fill="none" stroke="#2c1a0e" stroke-width="1.8"/>
-              <path d="M 18 13 L 26 7 L 28 10 L 18 16 Z" fill="#d9c6a8" stroke="#2c1a0e" stroke-width="1.6"/>
-              <circle cx="29" cy="14" r="1.2" fill="#a86829"/>
-              <circle cx="31" cy="18" r="1.2" fill="#a86829"/>
-            </g>`;
-        case "wrench":
-        default:
-          return `
-            <g transform="translate(74 62) rotate(-26)">
-              <rect x="0" y="5" width="16" height="4.4" rx="2" fill="#d9c6a8" stroke="#2c1a0e" stroke-width="1.8"/>
-              <path d="M 14 2 C 20 1, 22 4, 22 7 C 22 10, 20 13, 14 12 L 17 9 L 17 5 Z"
-                    fill="#d9c6a8" stroke="#2c1a0e" stroke-width="1.8" stroke-linejoin="round"/>
-            </g>`;
-      }
+    _chargerCorps() {
+      const creer = () => {
+        if (this.destroyed || this.corps || !window.OctetEngineV3) return;
+        this.corps = new window.OctetEngineV3({
+          parent: this.stageEl,
+          atlas: new URL("/assets/img/octet-atlas.webp", MOTEUR).href,
+          hitbox: this.actorEl,
+          onToggleMenu: () => this.openMenu(),
+          onCloseMenu: () => this.closeMenu(false),
+          onDebugPose: (x, y) => { this.x = x; this.y = y; this.actorEl.classList.remove("octet-efface"); this.actorEl.style.transform = `translate3d(${x}px, ${y}px, 0)`; }
+        });
+        window.octetInstance = this.corps;
+      };
+      if (window.OctetEngineV3) { creer(); return; }
+      const sc = document.createElement("script");
+      sc.src = MOTEUR;
+      sc.onload = creer;
+      document.head.appendChild(sc);
     }
-
-    _buildOctetSVG(mood) {
-      return `
-        <svg class="octet-svg" viewBox="0 0 112 110" aria-hidden="true">
-          <defs>
-            <linearGradient id="octetFurGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#f7ebd6"/>
-              <stop offset="100%" stop-color="#d8b992"/>
-            </linearGradient>
-            <linearGradient id="octetBagGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#b68352"/>
-              <stop offset="100%" stop-color="#7c502b"/>
-            </linearGradient>
-          </defs>
-
-          <ellipse cx="55" cy="103" rx="22" ry="4" fill="rgba(44,26,14,0.18)"/>
-
-          <!-- UNE SEULE queue courbée -->
-          <path class="octet-tail"
-            d="M 38 86 C 14 92, 6 72, 16 56 C 21 48, 28 48, 25 54 C 19 64, 21 80, 38 82"
-            fill="#e7cda9" stroke="#2c1a0e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <g class="octet-paw-left">
-            <path d="M 42 93 C 42 100, 48 102, 54 101 C 51 98, 49 95, 48 92 Z"
-                  fill="#ebd4b3" stroke="#2c1a0e" stroke-width="2.2" stroke-linejoin="round"/>
-          </g>
-          <g class="octet-paw-right">
-            <path d="M 59 93 C 60 100, 68 102, 74 100 C 70 97, 67 95, 65 92 Z"
-                  fill="#ebd4b3" stroke="#2c1a0e" stroke-width="2.2" stroke-linejoin="round"/>
-          </g>
-
-          <g class="octet-body-group">
-            <ellipse cx="70" cy="24" rx="10" ry="14" transform="rotate(14 70 24)"
-                     fill="#f4e4c8" stroke="#2c1a0e" stroke-width="2.4"/>
-            <ellipse cx="70" cy="25" rx="6" ry="9" transform="rotate(14 70 25)"
-                     fill="#e3c59e" stroke="#4e3422" stroke-width="1.1"/>
-
-            <path d="M 42 54 C 33 67, 34 90, 52 94 C 71 96, 78 82, 74 63 C 72 54, 64 49, 54 49 Z"
-                  fill="url(#octetFurGrad)" stroke="#2c1a0e" stroke-width="2.5"/>
-
-            <path d="M 41 72 L 47 75 M 40 77 L 47 80 M 43 83 L 49 85"
-                  stroke="#4e3422" stroke-width="1.1" stroke-linecap="round" opacity="0.65"/>
-
-            <path d="M 43 44 C 42 30, 56 23, 70 29 C 80 34, 87 43, 86 49 C 85 55, 76 58, 66 57 C 53 56, 44 52, 43 44 Z"
-                  fill="url(#octetFurGrad)" stroke="#2c1a0e" stroke-width="2.5" stroke-linejoin="round"/>
-
-            <!-- Oreille avant (STRICTEMENT AUCUN CRAYON DERRIÈRE) -->
-            <ellipse cx="44" cy="29" rx="13" ry="15" transform="rotate(-24 44 29)"
-                     fill="#f6e8cf" stroke="#2c1a0e" stroke-width="2.5"/>
-            <ellipse cx="45" cy="30" rx="8" ry="10" transform="rotate(-24 45 30)"
-                     fill="#e2c299" stroke="#4e3422" stroke-width="1.2"/>
-
-            <circle cx="69" cy="45" r="3.7" fill="#2c1a0e"/>
-            <circle cx="70.2" cy="43.8" r="1.2" fill="#fffdf8"/>
-            <ellipse class="octet-eyelid" cx="69" cy="45" rx="4.2" ry="4.2" fill="#e6cca9"/>
-
-            <!-- Lunettes rondes vintage (s'abaissent en action) -->
-            <g class="octet-goggles">
-              <path d="M 46 39 C 52 33, 62 29, 73 30" fill="none" stroke="#4e3422" stroke-width="4.2" stroke-linecap="round"/>
-              <circle cx="59" cy="32" r="7.2" fill="#e9d8bd" stroke="#2c1a0e" stroke-width="2.4"/>
-              <circle cx="59" cy="32" r="4.5" fill="#fdf9f0" stroke="#4e3422" stroke-width="1.1"/>
-              <circle cx="72" cy="31" r="6.6" fill="#e9d8bd" stroke="#2c1a0e" stroke-width="2.4"/>
-              <circle cx="72" cy="31" r="4.0" fill="#fdf9f0" stroke="#4e3422" stroke-width="1.1"/>
-            </g>
-
-            <ellipse cx="86" cy="48" rx="3" ry="2.2" fill="#8b5a36" stroke="#2c1a0e" stroke-width="1.6"/>
-            <path d="M 74 53 Q 80 56 84 52" fill="none" stroke="#2c1a0e" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M 85 50 L 96 48 M 85 52 L 95 54" stroke="#2c1a0e" stroke-width="1.2" stroke-linecap="round"/>
-
-            <!-- Besace en bandoulière -->
-            <path d="M 70 57 L 48 76" stroke="#6d4423" stroke-width="3.6" stroke-linecap="round"/>
-            <rect x="34" y="70" width="20" height="16" rx="4" transform="rotate(8 44 78)"
-                  fill="url(#octetBagGrad)" stroke="#2c1a0e" stroke-width="2.1"/>
-            <path d="M 35 74 L 53 77" stroke="#2c1a0e" stroke-width="1.8"/>
-            <rect x="42" y="76" width="4" height="5" rx="1" fill="#e6c89a" stroke="#2c1a0e" stroke-width="1.3"/>
-
-            <!-- Accessoire dynamique selon la section/état -->
-            ${this._getAccessorySVG(mood)}
-
-            <path d="M 65 64 C 71 66, 76 66, 79 63" fill="none" stroke="#2c1a0e" stroke-width="2.4" stroke-linecap="round"/>
-          </g>
-        </svg>
-      `;
+    _poseCorps() {
+      const s = this.state;
+      if (s === "WALKING_ON_TEXT") return this.freinage > 0 ? "BRAKE" : this.course ? "RUN" : "WALK";
+      if (s === "IDLE") return this.attitude === "assise" ? "SIT_EDGE" : this.attitude === "toilette" ? "GROOM" : "IDLE";
+      return { ANTICIPATION: "ANTICIPATE", JUMPING: "JUMP", LANDING: "LAND", MENU_OPEN: "MENU_OPEN", SLEEPING: "SLEEP", DRAGGED: "DRAG", CELEBRATING: "CHEER", WAKING: "STRETCH", REPAIRING: "WORK" }[s] || "IDLE";
     }
-
-    _dispo(m) { return this.available.has(FICHIERS[m]); }
+    _dessinerCorps() {
+      if (!this.corps) return;
+      const m = this._getMetrics(), j = this.jump;
+      let sol = this.y;
+      if (this.state === "JUMPING" && j) sol = j.startY + (j.endY - j.startY) * Math.min(1, j.elapsed / j.duration);
+      else if (this.state === "DRAGGED") sol = this.y + 64;
+      const gros = { large: 1.08, xlarge: 1.15 }[document.documentElement.dataset.abDensity] || 1;
+      const mood = this.activeMood;
+      this.corps.frame(this.dtImage, {
+        x: this.x, y: this.y, facing: this.facing, state: this._poseCorps(),
+        mood: this.state === "IDLE" && this.attitude ? null : mood,
+        groundY: Math.max(sol, this.y), scale: (m.isCompact ? 0.92 : 1.14) * gros,
+        visible: !this.prefs.hidden && !this.actorEl.classList.contains("octet-efface"),
+        calme: this._calme() || this.state === "PAUSED",
+        chute: this.state === "JUMPING" && !!this.fallJump && this.fallMood !== "dandelion"
+      });
+    }
+    _dispo(m) { return ATTITUDES.has(m); }
     _resolveMoodForState(state) {
       const section = this.sectionMood || this.config.defaultMood;
       if (state === "PAUSED") return this._dispo("zen") ? "zen" : "hourglass";
@@ -955,49 +670,57 @@
       if (state === "LANDING" && this.landedFromFall) return this._dispo("slide") ? "slide" : section;
       return section;
     }
-
-    _renderVisual(force = false) {
+    _renderVisual() {
       if (!this.actorEl) return;
       const mood = this._resolveMoodForState(this.state);
       this.activeMood = mood;
       this.actorEl.dataset.mood = mood;
       this.moodPillEl.textContent = this.moodLabels[mood] || "Atelier";
-      if (force) this.rigEl.dataset.mode = "";
+    }
 
-      const sheetUrl = this._url(PLANCHE);
-      if (sheetUrl && (this.state === "WALKING_ON_TEXT" || (this.state === "JUMPING" && !this.fallJump))) {
-        const frameIdx = this.state === "JUMPING" ? 2 : this.sheetWalkIdx % 2;
-        if (this.rigEl.dataset.mode !== "sheet") {
-          this.rigEl.innerHTML = `<div class="octet-sheet"></div>`;
-          this.rigEl.dataset.mode = "sheet";
-        }
-        const el = this.rigEl.firstElementChild;
-        el.style.backgroundImage = `url("${sheetUrl}")`;
-        el.style.backgroundSize = "300% 100%";
-        el.style.backgroundPosition = `${frameIdx * 50}% 50%`;
-        return;
-      }
+    /* Le titre ou la carte s'enfonce à peine quand elle atterrit (translate : la mise en page ne bouge pas) */
+    _peser(p, px) {
+      if (this._calme() || !p || !p.el || !p.el.animate) return;
+      const cible = p.el.closest("[data-octet-card], h1, h2, h3") || p.el;
+      cible.animate([{ translate: "0 0" }, { translate: `0 ${px}px`, offset: 0.3 }, { translate: "0 -1px", offset: 0.7 }, { translate: "0 0" }], { duration: 340, easing: "ease-out" });
+    }
 
-      const img = this._url(FICHIERS[mood]) || (this.rigEl.dataset.mode === "img" && !SVG_MOODS.includes(mood) ? this._url(FICHIERS[REPLI_SVG[mood] || "wrench"]) : null);
-      if (img) {
-        if (this.rigEl.dataset.mode !== "img" || this.rigEl.dataset.src !== img) {
-          this.rigEl.innerHTML = `<img class="octet-sprite-img" src="${img}" alt="" draggable="false">`;
-          this.rigEl.dataset.mode = "img";
-          this.rigEl.dataset.src = img;
-        }
-        return;
+    /* Octet ne se pose jamais sur un bouton, un lien ou un champ */
+    _zonesInteractives() {
+      return Array.from(document.querySelectorAll("a[href], button, input, select, textarea, summary, [role='button']"))
+        .filter((e) => !e.closest("#octet-stage, #octet-controls, .octet-gear-btn"))
+        .map((e) => e.getBoundingClientRect())
+        .filter((r) => r.width > 1 && r.height > 1 && r.bottom > 0 && r.top < window.innerHeight);
+    }
+    _libre(x, y, zones) {
+      const t = this._getMetrics().size, marge = 18;
+      return !zones.some((r) => x + t / 2 + marge > r.left && x - t / 2 - marge < r.right && y + 4 + marge > r.top && y - t * 0.96 - marge < r.bottom);
+    }
+    _pointLibre(p, zones, essais = 7) {
+      const pad = Math.min(22, p.width * 0.25);
+      for (let i = 0; i < essais; i++) {
+        const x = p.left + pad + (i === 0 ? Math.random() : i / essais) * Math.max(1, p.width - pad * 2);
+        if (this._libre(x, p.top, zones)) return x;
       }
-      const svgMood = SVG_MOODS.includes(mood) ? mood
-        : REPLI_SVG[mood] || (SVG_MOODS.includes(this.sectionMood) ? this.sectionMood : "wrench");
-      if (this.rigEl.dataset.mode !== "svg" || this.rigEl.dataset.mood !== svgMood) {
-        this.rigEl.innerHTML = this._buildOctetSVG(svgMood);
-        this.rigEl.dataset.mode = "svg";
-        this.rigEl.dataset.mood = svgMood;
-      }
+      return null;
+    }
+    _ecarterSiGene(now) {
+      if (now < this.prochainEcart || this._calme()) return false;
+      this.prochainEcart = now + 600;
+      const zones = this._zonesInteractives();
+      if (this._libre(this.x, this.y, zones)) return false;
+      const refuges = this.platforms.filter((p) => this._pointLibre(p, zones) !== null);
+      if (!refuges.length) return false;
+      this.prochainEcart = now + 2500;
+      if (this.corps) this.corps.surprise();
+      this.jumpTo(refuges[Math.floor(Math.random() * refuges.length)]);
+      return true;
     }
 
     _setState(next) {
       this.state = next;
+      if (next !== "IDLE") this.attitude = null;
+      if (next !== "WALKING_ON_TEXT") { this.freinage = 0; this.course = false; }
       if (this.actorEl) this.actorEl.dataset.state = next;
       this._renderVisual();
     }
@@ -1199,7 +922,10 @@
     }
 
     _pickNextPlatform() {
-      const list = this.platforms.filter((p) => p !== this.currentPlatform);
+      const zones = this._zonesInteractives();
+      let list = this.platforms.filter((p) => p !== this.currentPlatform);
+      const sures = list.filter((p) => this._pointLibre(p, zones) !== null);
+      if (sures.length) list = sures;
       if (!list.length) return this._getFloorFallback();
 
       const scored = list.map((p) => {
@@ -1225,7 +951,8 @@
 
     jumpTo(platform) {
       const pad = Math.min(22, platform.width * 0.25);
-      const targetX = platform.left + pad + Math.random() * Math.max(1, platform.width - pad * 2);
+      const libre = this._pointLibre(platform, this._zonesInteractives());
+      const targetX = libre !== null ? libre : platform.left + pad + Math.random() * Math.max(1, platform.width - pad * 2);
       const targetY = platform.top;
       const dx = targetX - this.x;
       const dy = targetY - this.y;
@@ -1275,17 +1002,10 @@
       }
 
       this.walkTargetX = Math.max(minX, Math.min(maxX, targetX));
+      if (!this._libre(this.walkTargetX, p.top, this._zonesInteractives())) { this.jumpTo(this._pickNextPlatform()); return; }
       this.facing = this.walkTargetX >= this.x ? 1 : -1;
       this._setState("WALKING_ON_TEXT");
-    }
-
-    _spawnDust(x, y) {
-      const dust = document.createElement("div");
-      dust.className = "octet-dust";
-      dust.style.left = `${x}px`;
-      dust.style.top = `${y}px`;
-      this.stageEl.appendChild(dust);
-      setTimeout(() => dust.remove(), 380);
+      this.course = Math.abs(this.walkTargetX - this.x) > 170;
     }
 
     _plateformeDepuisRect(r, mood, id) {
@@ -1298,18 +1018,18 @@
       if (this.destroyed) return;
       const dt = Math.min(0.05, (now - this.lastFrameTime) / 1000);
       this.lastFrameTime = now;
-      if (!this.prefs.hidden) {
-        this._updateFSM(dt, now);
-        this._applyTransform();
+      this.dtImage = Math.max(0, dt);
+      if (!(this.corps && this.corps.debugFrozen)) {
+        if (!this.prefs.hidden) {
+          this._updateFSM(dt, now);
+          this._applyTransform();
+        }
+        this._dessinerCorps();
       }
       this.rafId = requestAnimationFrame(this._bound.tick);
     }
 
     _updateFSM(dt, now) {
-      this.scaleX += (1 - this.scaleX) * Math.min(1, dt * 14);
-      this.scaleY += (1 - this.scaleY) * Math.min(1, dt * 14);
-      this.tiltDeg += (0 - this.tiltDeg) * Math.min(1, dt * 12);
-
       // Module C : sieste après 35 s sans activité
       if (["IDLE", "WALKING_ON_TEXT", "LANDING"].includes(this.state) && now - this.lastActivity > SIESTE_MS) {
         this._setState("SLEEPING");
@@ -1338,8 +1058,16 @@
         }
 
         case "IDLE": {
+          if (this._ecarterSiGene(now)) return;
           this.stateTimer -= dt;
           if (this.stateTimer <= 0) {
+            if (this.attitude) { this.attitude = null; this.stateTimer = 0.7 + Math.random(); this._renderVisual(); break; }
+            const tirage = Math.random();
+            if (tirage < 0.3) {
+              this.attitude = tirage < 0.19 ? "assise" : "toilette";
+              this.stateTimer = this.attitude === "assise" ? 3.2 + Math.random() * 2.5 : 2 + Math.random() * 1.4;
+              break;
+            }
             const canWalk = this.currentPlatform && this.currentPlatform.width >= 76;
             if (canWalk && Math.random() < 0.55) this._startWalkOnCurrentPlatform();
             else this.jumpTo(this._pickNextPlatform());
@@ -1351,31 +1079,38 @@
           const p = this.currentPlatform;
           if (!p) { this.jumpTo(this._pickNextPlatform()); return; }
           this.y = p.top;
-          if (this.available.has(PLANCHE)) {
-            this.sheetTimer += dt;
-            if (this.sheetTimer >= 1 / 7) { this.sheetTimer = 0; this.sheetWalkIdx++; this._renderVisual(); }
-          }
           const dx = this.walkTargetX - this.x;
-          const step = this.config.walkSpeed * dt;
-          if (Math.abs(dx) <= step) {
-            this.x = this.walkTargetX;
+          const dir = dx > 0 ? 1 : -1;
+          const arriver = () => {
             const r = Math.random();
             const act = r < 0.2 ? this._activite(p) : null;
             this.sectionMood = act || (r < 0.36 ? "loupe" : (p.mood || this.config.defaultMood));
             this.stateTimer = act ? 2.6 + Math.random() * 1.8 : 0.8 + Math.random() * 1.4;
             if (act === "flute") this.sound.playFlute();
             this._setState("IDLE");
+          };
+          if (this.freinage > 0) {
+            // dérapage cartoon à la fin d'une course
+            this.freinage -= dt;
+            const u = Math.min(1, 1 - this.freinage / 0.28);
+            this.x = this.frein.x0 + this.frein.d * (1 - (1 - u) * (1 - u));
+            if (this.freinage <= 0) arriver();
+            break;
+          }
+          const step = this.config.walkSpeed * (this.course ? 2.4 : 1) * dt;
+          if (Math.abs(dx) <= Math.max(step, this.course ? this.config.walkSpeed * 2.4 * 0.14 : 0)) {
+            if (this.course) { this.freinage = 0.28; this.frein = { x0: this.x, d: dx }; }
+            else { this.x = this.walkTargetX; arriver(); }
           } else {
-            this.facing = dx > 0 ? 1 : -1;
-            this.x += Math.sign(dx) * step;
+            this.facing = dir;
+            this.x += dir * step;
           }
           break;
         }
 
         case "ANTICIPATION": {
-          this.scaleX = 1.14; this.scaleY = 0.84;
           this.stateTimer -= dt;
-          if (this.stateTimer <= 0) { this.scaleX = 0.88; this.scaleY = 1.16; this._setState("JUMPING"); }
+          if (this.stateTimer <= 0) this._setState("JUMPING");
           break;
         }
 
@@ -1385,20 +1120,16 @@
           const t = Math.min(1, j.elapsed / j.duration);
           this.x = j.startX + (j.endX - j.startX) * t;
           this.y = j.startY + (j.endY - j.startY) * t - 4 * j.arcHeight * t * (1 - t);
-          const vy = (j.endY - j.startY) - 4 * j.arcHeight * (1 - 2 * t);
-          this.tiltDeg = Math.max(-14, Math.min(14, (vy / 520) * 10 * this.facing));
-          if (this.fallJump) this.scaleY = Math.max(this.scaleY, 1.12);
           if (t >= 1) {
             this.x = j.endX; this.y = j.endY;
             this.lastPlatformId = this.currentPlatform ? this.currentPlatform.id : null;
             this.currentPlatform = j.targetPlatform;
             this.sectionMood = j.forceMood || j.targetPlatform.mood || this.config.defaultMood;
             this.landedFromFall = this.fallJump && this.fallMood !== "dandelion";
+            this._peser(j.targetPlatform, this.landedFromFall ? 5 : 3);
             this.fallJump = false;
             this.fallMood = null;
-            this.scaleX = 1.18; this.scaleY = 0.80;
             this.stateTimer = this.landedFromFall ? 0.75 : 0.13;
-            this._spawnDust(this.x, this.y);
             this.sound.playLand();
             const onLand = j.onLand;
             this.jump = null;
@@ -1422,9 +1153,7 @@
     }
 
     _applyTransform() {
-      const flip = this.facing * this.config.spriteDefaultFacing;
       this.actorEl.style.transform = `translate3d(${this.x.toFixed(1)}px, ${this.y.toFixed(1)}px, 0)`;
-      this.rigEl.style.transform = `scaleX(${(flip * this.scaleX).toFixed(3)}) scaleY(${this.scaleY.toFixed(3)}) rotate(${this.tiltDeg.toFixed(1)}deg)`;
       if (this.pillEl) this._placerFlottant(this.pillEl, 0);
       if (this.toastEl) this._placerFlottant(this.toastEl, this.pillEl ? 38 : 0);
     }
@@ -1452,8 +1181,7 @@
       this._onActivity();
     }
     _wake() {
-      this.scaleY = 1.22; this.scaleX = 0.9;
-      this.stateTimer = this._dispo("stretch") ? 1.3 : 0.8;
+      this.stateTimer = 1.3;
       this._setState("WAKING");
     }
 
@@ -2035,6 +1763,11 @@
       this.menuMoodOverride = null;
       this.bubbleEl.classList.remove("open");
       this.actorEl.setAttribute("aria-expanded", "false");
+      if (this.avantCarnet && !forceJump) {
+        this.x = this.avantCarnet.x;
+        this.y = this.currentPlatform ? this.currentPlatform.top : this.avantCarnet.y;
+      }
+      this.avantCarnet = null;
       this.lastActivity = performance.now();
       if (this.prevStateBeforeMenu === "PAUSED" && !forceJump) { this._setState("PAUSED"); return; }
       this.prefs.paused = false;
@@ -2044,10 +1777,21 @@
       else { this.stateTimer = 0.65; this._setState("IDLE"); }
     }
 
+    /* Téléphone : le carnet monte du bas, Octet vient s'asseoir sur son bord au lieu de rester cachée derrière */
+    _percher() {
+      const y = window.innerHeight - parseFloat(getComputedStyle(this.bubbleEl).bottom) - this.bubbleEl.offsetHeight + 4;
+      if (!(y >= 90)) return;
+      if (!this.avantCarnet) this.avantCarnet = { x: this.x, y: this.y };
+      this.x = window.innerWidth * 0.68;
+      this.y = y;
+      this._applyTransform();
+      if (!this._bubbleRO && typeof ResizeObserver !== "undefined") { this._bubbleRO = new ResizeObserver(() => this._positionBubble()); this._bubbleRO.observe(this.bubbleEl); }
+    }
+
     _positionBubble() {
       if (!this.bubbleEl.classList.contains("open")) return;
       const m = this._getMetrics();
-      if (m.isBottomSheet) { this.bubbleEl.dataset.placement = "sheet"; return; }
+      if (m.isBottomSheet) { this.bubbleEl.dataset.placement = "sheet"; this._percher(); return; }
       const pad = 12, vw = window.innerWidth, vh = window.innerHeight;
       this.bubbleEl.style.maxHeight = (vh - 2 * pad) + "px"; this.bubbleEl.style.overflowY = "auto";
       const bw = this.bubbleEl.offsetWidth || 310, bh = this.bubbleEl.offsetHeight || 220;
@@ -2127,6 +1871,7 @@
     /* Attraper Octet et le lancer */
     _onActorPointerDown(e) {
       if (e.button !== 0 || this.prefs.hidden || this.state === "MENU_OPEN") return;
+      if (!this._calme() && this.corps) this.corps.squash(1.14, 0.86);
       this.prise = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t: performance.now(), hist: [] };
     }
     _onActorPointerMove(e) {
@@ -2161,7 +1906,6 @@
         const m = this._getMetrics();
         this.x = e.clientX;
         this.y = e.clientY + m.size * 0.45;
-        this.tiltDeg = Math.max(-18, Math.min(18, (e.movementX || 0) * 1.5));
       }
     }
     _onActorPointerUp(e) {
@@ -2747,6 +2491,8 @@
       this._retirerPastille();
       this.toastEl?.remove();
       this.sound.fermer();
+      this.corps?.destroy();
+      if (window.octetInstance === this.corps) window.octetInstance = null;
       this.stageEl?.remove(); this.debugLayer?.remove(); this.controlsEl?.remove();
       document.getElementById(OctetEngine.STYLE_ID)?.remove();
       if (window.octet === this) window.octet = null;

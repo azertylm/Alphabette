@@ -28,6 +28,8 @@
       /* La bulle n'est effacée que si elle s'est ouverte toute seule (message de bienvenue). */
       if (e.classList.contains('ab-octet__bulle') && !/j.ai compris/i.test(e.textContent || '')) { e.classList.remove('octet-efface'); return; }
       var c = conteneur(e);
+      /* Carnet ouvert par la personne sur téléphone : Octet, perchée dessus, reste visible. */
+      if (e.id === 'octet-actor' && e.getAttribute('data-state') === 'MENU_OPEN' && innerWidth < 420) { c.classList.remove('octet-efface'); return; }
       /* Atteinte au clavier, Octet reste visible ; la bulle de bienvenue, qui prend le focus seule, non. */
       if (!c.classList.contains('ab-octet__bulle') && (c.matches(':focus-visible') || c.querySelector(':focus-visible'))) { c.classList.remove('octet-efface'); return; }
       var r = c.getBoundingClientRect();
