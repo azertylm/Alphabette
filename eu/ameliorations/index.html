@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <script src="/labo/capteur.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Historique des améliorations — Laboratoire Alphabette</title>
+<meta name="description" content="Ce qui a changé dans les applis du Laboratoire, et pourquoi : chaque ligne vient d'un vrai avis de visiteur ou d'un vrai contrôle.">
+<link rel="canonical" href="https://alphabette.eu/ameliorations/">
+<script src="/labo/codex.js"></script>
+<link rel="stylesheet" href="/labo/pages.css">
+<style>
+  .liste { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .8rem; }
+  .liste li { border: 1px solid var(--trait); border-radius: 1rem; background: var(--carte); padding: .8rem 1rem; overflow-wrap: anywhere; }
+  .liste .date { color: var(--doux); font-weight: 700; }
+  .liste b { color: var(--encre); }
+</style>
+</head>
+<body>
+<script src="/assets/alphabette-barre.js?v=20261202-chaud" data-cle="ameliorations" data-nom="Historique des améliorations" data-sous-titre="Laboratoire Alphabette" data-accent="#7a2e22" data-masquer="defilement"></script>
+<main id="contenu">
+  <a class="retour" href="/">← Le Laboratoire</a>
+  <h1>Historique des améliorations</h1>
+  <p class="chapeau">Ce qui a changé dans les applis, et pourquoi. Chaque ligne vient d’un vrai avis de visiteur ou d’un vrai contrôle. Rien n’est inventé.</p>
+  <ul class="liste" id="liste"><li>Chargement…</li></ul>
+</main>
+<script>
+(function () {
+  var ul = document.getElementById('liste');
+  function ligne(e) {
+    var li = document.createElement('li');
+    var d = document.createElement('div'); d.className = 'date'; d.textContent = e.date + ' · ' + e.app_id;
+    var c = document.createElement('div'); c.textContent = 'Constat : ' + e.constat;
+    var m = document.createElement('div'); var b = document.createElement('b'); b.textContent = 'Changement : '; m.appendChild(b); m.appendChild(document.createTextNode(e.changement));
+    var o = document.createElement('div'); o.className = 'date';
+    o.textContent = e.origine === 'avis' ? 'À partir de ' + (e.avis_ids || []).length + ' avis de visiteurs' : 'À partir d’un contrôle : ' + e.origine;
+    [d, c, m, o].forEach(function (x) { li.appendChild(x); });
+    return li;
+  }
+  fetch('/api/labo/historique-ameliorations.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+    ul.textContent = '';
+    var l = (j && j.entrees) || [];
+    if (!l.length) { var li = document.createElement('li'); li.textContent = 'Pas encore d’amélioration enregistrée.'; ul.appendChild(li); return; }
+    l.forEach(function (e) { ul.appendChild(ligne(e)); });
+  }).catch(function () { ul.innerHTML = '<li>Historique indisponible pour le moment.</li>'; });
+})();
+</script>
+</body>
+</html>
