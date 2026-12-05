@@ -1,0 +1,157 @@
+{
+  "id": "a-reflexion-i",
+  "nom": "A réflexion I",
+  "url": "https://alphabette.eu/apps/a-reflexion-i/",
+  "communaute": false,
+  "heberge": false,
+  "date": "2026-12-05T10:34:03.228Z",
+  "scores": {
+    "douanier": 100,
+    "pouce": 93,
+    "opticien": 90,
+    "poids_plume": 81,
+    "phare": 83,
+    "parapluie": 88
+  },
+  "controle_technique": 88,
+  "note": 89,
+  "apte": true,
+  "erreurs_js": 0,
+  "compte": {
+    "bloquant": 0,
+    "important": 1,
+    "conseil": 8
+  },
+  "problemes": [
+    {
+      "agent": "opticien",
+      "gravite": "important",
+      "titre": "15 textes plus petits que 12 px",
+      "detail": "span.ab-new « NEW » (11 px) ; div.ai-source-note « Relais Alphabette (auto) » (11.5 px) ; div.ai-source-note « Relais Alphabette (auto) » (11.5 px)",
+      "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
+      "prompt": "Mon application web « A réflexion I » a ce problème, relevé par un contrôle automatique : 15 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; div.ai-source-note « Relais Alphabette (auto) » (11.5 px) ; div.ai-source-note « Relais Alphabette (auto) » (11.5 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "1 zone à toucher trop petite (moins de 44 px)",
+      "detail": "button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)",
+      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
+      "prompt": "Mon application web « A réflexion I » a ce problème, relevé par un contrôle automatique : 1 zone à toucher trop petite (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "2 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »",
+      "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
+      "prompt": "Mon application web « A réflexion I » a ce problème, relevé par un contrôle automatique : 2 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "poids_plume",
+      "gravite": "conseil",
+      "titre": "Polices chargées depuis un service externe",
+      "detail": "fonts.googleapis.com, fonts.gstatic.com",
+      "correction": "Héberge les polices avec l'application (fichiers .woff2) : plus rapide, et aucune adresse IP envoyée à un tiers.",
+      "prompt": "Mon application web « A réflexion I » a ce problème, relevé par un contrôle automatique : Polices chargées depuis un service externe (fonts.googleapis.com, fonts.gstatic.com). Héberge les polices avec l'application (fichiers .woff2) : plus rapide, et aucune adresse IP envoyée à un tiers. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "phare",
+      "gravite": "conseil",
+      "titre": "Description trop longue (188 caractères)",
+      "detail": "",
+      "correction": "Vise 50 à 160 caractères.",
+      "prompt": "Mon application web « A réflexion I » a ce problème, relevé par un contrôle automatique : Description trop longue (188 caractères). Vise 50 à 160 caractères. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "phare",
+      "gravite": "conseil",
+      "titre": "Aperçu de partage incomplet",
+      "detail": "manque og:image",
+      "correction": "Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries.",
+      "prompt": "Mon application web « A réflexion I » a ce problème, relevé par un contrôle automatique : Aperçu de partage incomplet (manque og:image). Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Google Fonts reçoit l'adresse IP des visiteurs",
+      "detail": "",
+      "correction": "Héberge la police avec ton application : les autorités européennes considèrent ce transfert comme une donnée personnelle.",
+      "prompt": "Mon application web « A réflexion I » a ce problème, relevé par un contrôle automatique : Google Fonts reçoit l'adresse IP des visiteurs. Héberge la police avec ton application : les autorités européennes considèrent ce transfert comme une donnée personnelle. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Aucun lien vers les mentions légales ni la confidentialité",
+      "detail": "",
+      "correction": "Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont).",
+      "prompt": "Mon application web « A réflexion I » a ce problème, relevé par un contrôle automatique : Aucun lien vers les mentions légales ni la confidentialité. Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Pas d'avertissement sur les réponses de l'IA",
+      "detail": "",
+      "correction": "Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. »",
+      "prompt": "Mon application web « A réflexion I » a ce problème, relevé par un contrôle automatique : Pas d'avertissement sur les réponses de l'IA. Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. » Fais le plus petit changement possible et ne modifie rien d'autre."
+    }
+  ],
+  "mesures": {
+    "poids_ko": 207,
+    "js_ko": 67,
+    "requetes": 24,
+    "dom": 661,
+    "ecoindex": 66.2,
+    "chargement_ms": 1979,
+    "tiers": [
+      "fonts.googleapis.com",
+      "fonts.gstatic.com"
+    ],
+    "traceurs": [],
+    "contraste_ok_pct": 100,
+    "contraste_aaa_pct": 93,
+    "accessibilite": {
+      "sans_alt": 0,
+      "sans_etiquette": 0,
+      "sans_nom": 0,
+      "focus_visible": 1
+    }
+  },
+  "plume": {
+    "titre": "A réflexion I — Conseil Stratégique Multi-IA | Alphabette",
+    "h1": "A réflexion I — Conseil Stratégique Multi-IA",
+    "h2": [
+      "1. Démarrer en un clic ou exposer votre projet",
+      "2. Composez votre table ronde (2 à 7 IA libres)",
+      "Table Ronde & Greffier Octet"
+    ],
+    "boutons": [
+      "alphabette",
+      "▦",
+      "NEW",
+      "Laboratoire",
+      "💬Avis",
+      "⭐ S’abonner",
+      "♥",
+      "Partager cette appli",
+      "BIG",
+      "☀️",
+      "🔊",
+      "⋯",
+      "ℹ️ À propos",
+      "🔑 Connexion des IA (Relais / Local)",
+      "📜 Carnet de décisions (0)",
+      "🤖 Fichier guide pour mon IA (.json)",
+      "+ Nouveau projet",
+      "Renommer",
+      "Supprimer",
+      "Exporter (.json)"
+    ],
+    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner A réflexion I CONSEIL MULTI-IA ♥ BIG ☀️ 🔊 ⋯ A réflexion I — Conseil Stratégique Multi-IA Pour entrepreneurs, créateurs, associations, seniors, étudiants et projets de vie. Réunissez librement plusieurs intelligences artificielles autour de la table d'Octet — sans rôles caricaturaux — pour trancher, chiffrer et sécuriser votre plan d'action. ℹ️ À propos 🔑 Connexion des IA (Relais / Local) 📜 Carnet de décisions (0) 🤖 Fichier guide pour mon IA (.json) Vous utilisez déjà une IA (ChatGPT, Claude, Gemini…) ? Donnez-lui ce fichier : elle vous posera les bonnes questions et vous rendra un dossier prêt à importer ici. Choisir un dossier projet Mon premier proj"
+  },
+  "temoin": {
+    "capture": "captures/a-reflexion-i.jpg",
+    "changement": null,
+    "blanc": false
+  }
+}

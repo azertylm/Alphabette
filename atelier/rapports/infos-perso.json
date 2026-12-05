@@ -4,40 +4,40 @@
   "url": "https://alphabette.eu/apps/infosperso/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-04T03:05:47.605Z",
+  "date": "2026-12-05T10:34:48.684Z",
   "scores": {
     "douanier": 92,
     "pouce": 50,
-    "opticien": 77,
-    "poids_plume": 35,
+    "opticien": 78,
+    "poids_plume": 41,
     "phare": 90,
     "parapluie": 88
   },
-  "controle_technique": 54,
-  "note": 72,
+  "controle_technique": 56,
+  "note": 73,
   "apte": false,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
-    "important": 5,
+    "important": 4,
     "conseil": 12
   },
   "problemes": [
     {
       "agent": "pouce",
       "gravite": "important",
-      "titre": "139 zones à toucher trop petites (moins de 44 px)",
+      "titre": "123 zones à toucher trop petites (moins de 44 px)",
       "detail": "button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px) ; button.p-1 « Trousseau API » (22×22 px) ; button.p-1.5 (30×30 px) ; button.flex « Mon Compte » (32×24 px) ; button.inline-flex « Clé API : PrêtClé » (70×26 px) ; button.flex « Plein Écran » (34×26 px)",
       "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 139 zones à toucher trop petites (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px) ; button.p-1 « Trousseau API » (22×22 px) ; button.p-1.5 (30×30 px) ; button.flex « Mon Compte » (32×24 px) ; button.inline-flex « Clé API : PrêtClé » (70×26 px) ; button.flex « Plein Écran » (34×26 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 123 zones à toucher trop petites (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px) ; button.p-1 « Trousseau API » (22×22 px) ; button.p-1.5 (30×30 px) ; button.flex « Mon Compte » (32×24 px) ; button.inline-flex « Clé API : PrêtClé » (70×26 px) ; button.flex « Plein Écran » (34×26 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
       "gravite": "important",
-      "titre": "178 textes plus petits que 12 px",
+      "titre": "148 textes plus petits que 12 px",
       "detail": "span.ab-new « NEW » (11 px) ; span « IA : votre clé API » (11 px) ; span.text-[10px] « Mobile » (10 px)",
       "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 178 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span « IA : votre clé API » (11 px) ; span.text-[10px] « Mobile » (10 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 148 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span « IA : votre clé API » (11 px) ; span.text-[10px] « Mobile » (10 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
@@ -50,18 +50,10 @@
     {
       "agent": "poids_plume",
       "gravite": "important",
-      "titre": "Page très lourde (3.6 Mo au chargement)",
+      "titre": "Page très lourde (2.3 Mo au chargement)",
       "detail": "",
       "correction": "Allège la page d'accueil : images compressées (WebP, 1 200 px de large au plus), bibliothèques inutiles retirées, chargement différé du reste.",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Page très lourde (3.6 Mo au chargement). Allège la page d'accueil : images compressées (WebP, 1 200 px de large au plus), bibliothèques inutiles retirées, chargement différé du reste. Fais le plus petit changement possible et ne modifie rien d'autre."
-    },
-    {
-      "agent": "poids_plume",
-      "gravite": "important",
-      "titre": "3 images de plus de 300 Ko",
-      "detail": "i.f1g.[masqué].JPG (635 Ko), i.f1g.[masqué].JPG (337 Ko), i.f1g.[masqué].jpg (1432 Ko)",
-      "correction": "Recompresse ces images (WebP ou AVIF, largeur adaptée à l'écran).",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 3 images de plus de 300 Ko (i.f1g.[masqué].JPG (635 Ko), i.f1g.[masqué].JPG (337 Ko), i.f1g.[masqué].jpg (1432 Ko)). Recompresse ces images (WebP ou AVIF, largeur adaptée à l'écran). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Page très lourde (2.3 Mo au chargement). Allège la page d'accueil : images compressées (WebP, 1 200 px de large au plus), bibliothèques inutiles retirées, chargement différé du reste. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "douanier",
@@ -75,17 +67,17 @@
       "agent": "douanier",
       "gravite": "conseil",
       "titre": "Appels vers 7 services tiers non déclarés",
-      "detail": "apis.google.com, franceinfo.fr, io-fsly-bfmtv.cdn.nextradiotv.com, gen-lang-client-0692358943.firebaseapp.com, i.f1g.fr, firestore.googleapis.com",
+      "detail": "apis.google.com, franceinfo.fr, io-fsly-bfmtv.cdn.nextradiotv.com, gen-lang-client-0692358943.firebaseapp.com, i.f1g.fr, googleapis.com",
       "correction": "Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle.",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Appels vers 7 services tiers non déclarés (apis.google.com, franceinfo.fr, io-fsly-bfmtv.cdn.nextradiotv.com, gen-lang-client-0692358943.firebaseapp.com, i.f1g.fr, firestore.googleapis.com). Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Appels vers 7 services tiers non déclarés (apis.google.com, franceinfo.fr, io-fsly-bfmtv.cdn.nextradiotv.com, gen-lang-client-0692358943.firebaseapp.com, i.f1g.fr, googleapis.com). Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
       "gravite": "conseil",
-      "titre": "71 boutons trop serrés (moins de 8 px d'écart)",
+      "titre": "66 boutons trop serrés (moins de 8 px d'écart)",
       "detail": "a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner » ; button.flex « Mon Compte » ↔ button.inline-flex « Clé API : PrêtClé »",
       "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 71 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner » ; button.flex « Mon Compte » ↔ button.inline-flex « Clé API : PrêtClé »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 66 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner » ; button.flex « Mon Compte » ↔ button.inline-flex « Clé API : PrêtClé »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
@@ -98,10 +90,10 @@
     {
       "agent": "opticien",
       "gravite": "conseil",
-      "titre": "Textes peu contrastés (16 % des textes)",
+      "titre": "Textes peu contrastés (15 % des textes)",
       "detail": "span.flex « Mon flux d'actualités » (1.0:1) ; button.w-full « Actualiser le flux » (1.0:1) ; button.px-2 « Récents » (1.0:1) ; span « Photo » (1.0:1) ; span « ✍️ » (1.0:1)",
       "correction": "Fonce le texte ou éclaircis le fond : au moins 4,5:1 pour le texte courant et 3:1 pour les grands titres (règle WCAG AA).",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Textes peu contrastés (16 % des textes) (span.flex « Mon flux d'actualités » (1.0:1) ; button.w-full « Actualiser le flux » (1.0:1) ; button.px-2 « Récents » (1.0:1) ; span « Photo » (1.0:1) ; span « ✍️ » (1.0:1)). Fonce le texte ou éclaircis le fond : au moins 4,5:1 pour le texte courant et 3:1 pour les grands titres (règle WCAG AA). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Textes peu contrastés (15 % des textes) (span.flex « Mon flux d'actualités » (1.0:1) ; button.w-full « Actualiser le flux » (1.0:1) ; button.px-2 « Récents » (1.0:1) ; span « Photo » (1.0:1) ; span « ✍️ » (1.0:1)). Fonce le texte ou éclaircis le fond : au moins 4,5:1 pour le texte courant et 3:1 pour les grands titres (règle WCAG AA). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
@@ -114,18 +106,18 @@
     {
       "agent": "poids_plume",
       "gravite": "conseil",
-      "titre": "Polices chargées depuis un service externe",
-      "detail": "fonts.googleapis.com, fonts.gstatic.com",
-      "correction": "Héberge les polices avec l'application (fichiers .woff2) : plus rapide, et aucune adresse IP envoyée à un tiers.",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Polices chargées depuis un service externe (fonts.googleapis.com, fonts.gstatic.com). Héberge les polices avec l'application (fichiers .woff2) : plus rapide, et aucune adresse IP envoyée à un tiers. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "titre": "1 image de plus de 300 Ko",
+      "detail": "i.f1g.[masqué].png (867 Ko)",
+      "correction": "Recompresse ces images (WebP ou AVIF, largeur adaptée à l'écran).",
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 1 image de plus de 300 Ko (i.f1g.[masqué].png (867 Ko)). Recompresse ces images (WebP ou AVIF, largeur adaptée à l'écran). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "poids_plume",
       "gravite": "conseil",
-      "titre": "Fichiers texte envoyés sans compression",
-      "detail": "live.json",
-      "correction": "Active la compression gzip ou brotli chez l'hébergeur.",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Fichiers texte envoyés sans compression (live.json). Active la compression gzip ou brotli chez l'hébergeur. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "titre": "Polices chargées depuis un service externe",
+      "detail": "fonts.googleapis.com, fonts.gstatic.com",
+      "correction": "Héberge les polices avec l'application (fichiers .woff2) : plus rapide, et aucune adresse IP envoyée à un tiers.",
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Polices chargées depuis un service externe (fonts.googleapis.com, fonts.gstatic.com). Héberge les polices avec l'application (fichiers .woff2) : plus rapide, et aucune adresse IP envoyée à un tiers. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "phare",
@@ -161,12 +153,12 @@
     }
   ],
   "mesures": {
-    "poids_ko": 3700,
+    "poids_ko": 2404,
     "js_ko": 865,
     "requetes": 40,
-    "dom": 1408,
-    "ecoindex": 36.5,
-    "chargement_ms": 2160,
+    "dom": 1266,
+    "ecoindex": 40.2,
+    "chargement_ms": 1996,
     "tiers": [
       "fonts.googleapis.com",
       "fonts.gstatic.com",
@@ -175,12 +167,12 @@
       "io-fsly-bfmtv.cdn.nextradiotv.com",
       "gen-lang-client-0692358943.firebaseapp.com",
       "i.f1g.fr",
-      "firestore.googleapis.com",
-      "googleapis.com"
+      "googleapis.com",
+      "firestore.googleapis.com"
     ],
     "traceurs": [],
-    "contraste_ok_pct": 84,
-    "contraste_aaa_pct": 84,
+    "contraste_ok_pct": 85,
+    "contraste_aaa_pct": 85,
     "accessibilite": {
       "sans_alt": 0,
       "sans_etiquette": 1,
@@ -214,11 +206,11 @@
       "Mon Compte & SynchroMobile",
       "Simulateur de rentabilitéPoint Mort"
     ],
-    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner Info Perso VOS INFOS, À VOTRE FAÇON ♥ BIG ☀️ 🔊 ⋯ IA : votre clé API Info Perso Clé NAVIGATION Mon flux d'actualités Articles sauvegardés 0 Mon Compte & Synchro MOBILE Simulateur de rentabilité Point Mort L'Œil de l'Atelier Chantiers Abonnements Suite 15€ / 40€ Tarifs & soutien Bientôt Clé API Mistral Clé à ajouter CATÉGORIES IA Technologie Culture Local / Occitanie Design Économie Médias TAGS ACTIFS #Claude API #LLM #Occitanie #Startup #React #OpenAI #Benchmark #Design Actualiser le flux Découvrir toutes les applications sur alphabette.fr ↗ Réglages Score Récents Live (10) ≤5 Photo Standard RSS 🎭 HUMEUR DE PLUME (7 STYLES) : ✍️ Humain 😄 Humour 🌶️ Sarc"
+    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner Info Perso VOS INFOS, À VOTRE FAÇON ♥ BIG ☀️ 🔊 ⋯ IA : votre clé API Info Perso Clé NAVIGATION Mon flux d'actualités Articles sauvegardés 0 Mon Compte & Synchro MOBILE Simulateur de rentabilité Point Mort L'Œil de l'Atelier Chantiers Abonnements Suite 15€ / 40€ Tarifs & soutien Bientôt Clé API Mistral Clé à ajouter CATÉGORIES IA Technologie Culture Local / Occitanie Design Économie Médias TAGS ACTIFS #Claude API #LLM #Occitanie #Startup #React #OpenAI #Benchmark #Design Actualiser le flux Découvrir toutes les applications sur alphabette.fr ↗ Réglages Score Récents Live (8) ≤5 Photo Standard RSS 🎭 HUMEUR DE PLUME (7 STYLES) : ✍️ Humain 😄 Humour 🌶️ Sarca"
   },
   "temoin": {
     "capture": "captures/infos-perso.jpg",
-    "changement": 9,
+    "changement": 10,
     "blanc": false
   }
 }
