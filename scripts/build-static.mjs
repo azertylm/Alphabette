@@ -28,6 +28,7 @@ import { referencerVitrine } from './labo/referencement-fr.mjs';
 import { genererLocomotives } from './labo/locomotives.mjs';
 import { publierActualites } from './info-actualites.mjs';
 
+const ENTETES_SECURITE = "# En-têtes de sécurité (générés par scripts/build-static.mjs).\n# Les applications (/apps/, /c/) restent intégrables sur le site d'un créateur (export « Studio partage »).\n<IfModule mod_setenvif.c>\n  SetEnvIf Request_URI \"^/(eu/)?(apps|c)/\" INTEGRABLE\n</IfModule>\n<IfModule mod_headers.c>\n  Header always set Strict-Transport-Security \"max-age=31536000; includeSubDomains\"\n  Header always set X-Frame-Options \"SAMEORIGIN\" env=!INTEGRABLE\n  Header always set X-Content-Type-Options \"nosniff\"\n  Header always set Referrer-Policy \"strict-origin-when-cross-origin\"\n  Header always set Permissions-Policy \"camera=(self), microphone=(self), geolocation=(self), payment=(self), usb=(), serial=(), bluetooth=(), midi=()\"\n  Header always set Content-Security-Policy \"script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://alphabette.fr https://*.alphabette.fr https://alphabette.eu https://*.alphabette.eu https://proxilien.fr https://accounts.google.com https://apis.google.com https://www.google.com https://www.gstatic.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://unpkg.com https://cdnjs.cloudflare.com https://storage.googleapis.com https://www.youtube.com https://player.vimeo.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'\" env=!INTEGRABLE\n  Header always set Content-Security-Policy \"script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://alphabette.fr https://*.alphabette.fr https://alphabette.eu https://*.alphabette.eu https://proxilien.fr https://accounts.google.com https://apis.google.com https://www.google.com https://www.gstatic.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://unpkg.com https://cdnjs.cloudflare.com https://storage.googleapis.com https://www.youtube.com https://player.vimeo.com; object-src 'none'; base-uri 'self'\" env=INTEGRABLE\n</IfModule>\n";
 const racine = process.cwd();
 const dist = path.join(racine, 'dist');
 const sortie = path.join(racine, 'dist-static');
@@ -75,7 +76,7 @@ Options -Indexes -MultiViews
 DirectoryIndex index.html
 # Page 404 illustrée (Lot 4) : adresses de fichiers introuvables (apps/, labo/, api/…).
 ErrorDocument 404 /404.html
-# PWA : le manifeste a son type MIME, et le service worker / le manifeste ne restent jamais longtemps en cache.
+${ENTETES_SECURITE}# PWA : le manifeste a son type MIME, et le service worker / le manifeste ne restent jamais longtemps en cache.
 AddType application/manifest+json .webmanifest
 <IfModule mod_headers.c>
   <FilesMatch "^(sw\\.js|manifest\\.webmanifest|alphabette-(barre|pop|ui|effets)\\.(js|css))$">
@@ -160,10 +161,10 @@ ${REGLES_DOMAINES || '  # (aucun)'}
   # Applications publiées dans apps/<clé>/ : servies telles quelles
   RewriteRule ^apps/ - [L]
 
-  # Application monopage : toute autre adresse renvoie index.html
+  # Application monopage : seules ses adresses renvoient index.html ; le reste est un vrai 404
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ index.html [L]
+  RewriteRule ^(base|admin|mentions-legales|confidentialite|cookies|conditions-de-vente|cgu|charte-createurs)/?$ index.html [L]
 </IfModule>
 `;
 
@@ -176,7 +177,7 @@ Options -Indexes -MultiViews
 DirectoryIndex index.html
 # Page 404 illustrée (Lot 4) : adresses de fichiers introuvables (apps/, labo/, api/…).
 ErrorDocument 404 /404.html
-# PWA : le manifeste a son type MIME, et le service worker / le manifeste ne restent jamais longtemps en cache.
+${ENTETES_SECURITE}# PWA : le manifeste a son type MIME, et le service worker / le manifeste ne restent jamais longtemps en cache.
 AddType application/manifest+json .webmanifest
 <IfModule mod_headers.c>
   <FilesMatch "^(sw\\.js|manifest\\.webmanifest|alphabette-(barre|pop|ui|effets)\\.(js|css))$">
@@ -240,10 +241,10 @@ AddType application/manifest+json .webmanifest
   RewriteRule ^admin/newsletter/?$ admin-newsletter.html [L]
   RewriteRule ^admin/pilotage/?$ admin-pilotage.html [L]
 
-  # Application monopage : toute autre adresse renvoie index.html
+  # Application monopage : seules ses adresses renvoient index.html ; le reste est un vrai 404
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ index.html [L]
+  RewriteRule ^(base|admin|mentions-legales|confidentialite|cookies|conditions-de-vente|cgu|charte-createurs)/?$ index.html [L]
 </IfModule>
 `;
 
