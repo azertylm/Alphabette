@@ -1,8 +1,14 @@
 {
-  "genere_le": "2026-11-20T20:16:18.259Z",
+  "genere_le": "2026-12-05T09:44:59.034Z",
   "base": "https://alphabette.eu",
   "agent": "Agent Chaos",
   "apps": [
+    {
+      "app_id": "a-reflexion-i",
+      "nom": "A réflexion I",
+      "url": "https://alphabette.eu/apps/a-reflexion-i/",
+      "anomalies": []
+    },
     {
       "app_id": "info",
       "nom": "ALPHABETTE INFO",
@@ -49,18 +55,7 @@
       "app_id": "iadebat",
       "nom": "IADÉBAT",
       "url": "https://alphabette.eu/apps/iadebat/",
-      "anomalies": [
-        {
-          "type": "debordement",
-          "etape": "chargement",
-          "detail": "Défilement horizontal de 16px à 280px de large",
-          "elements": [
-            "span (281px)"
-          ],
-          "ecran": "280x653",
-          "ticket": "[Agent Chaos] IADÉBAT — debordement (chargement, 280x653) : Défilement horizontal de 16px à 280px de large"
-        }
-      ]
+      "anomalies": []
     },
     {
       "app_id": "infos-perso",
@@ -90,6 +85,12 @@
       "app_id": "memo-meninges",
       "nom": "MÉMO-MÉNINGES",
       "url": "https://alphabette.eu/memo-meninges/",
+      "anomalies": []
+    },
+    {
+      "app_id": "omnistat",
+      "nom": "OmniStats",
+      "url": "https://alphabette.eu/apps/omnistat/",
       "anomalies": []
     },
     {
@@ -147,6 +148,24 @@
       "anomalies": []
     },
     {
+      "app_id": "retroweb",
+      "nom": "RétroWeb",
+      "url": "https://alphabette.eu/apps/retroweb/",
+      "anomalies": []
+    },
+    {
+      "app_id": "retrowebnow",
+      "nom": "RétroWeb now",
+      "url": "https://alphabette.eu/apps/retrowebnow/",
+      "anomalies": []
+    },
+    {
+      "app_id": "retrowebplus",
+      "nom": "RétroWeb+",
+      "url": "https://alphabette.eu/apps/retrowebplus/",
+      "anomalies": []
+    },
+    {
       "app_id": "revolution",
       "nom": "RÉVOLUTION",
       "url": "https://alphabette.eu/apps/revolution/",
@@ -175,7 +194,13 @@
       "nom": "Le Crash-Testeur",
       "url": "https://alphabette.eu/crash-testeur/",
       "anomalies": []
+    },
+    {
+      "app_id": "c-tranche-vite",
+      "nom": "Tranche-Vite",
+      "url": "https://alphabette.eu/createurs/c-tranche-vite/",
+      "anomalies": []
     }
   ],
-  "total": 1
+  "total": 0
 }
