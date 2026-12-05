@@ -204,11 +204,13 @@ async function portrait(fichier, pose, { nuit = false } = {}) {
       .find((r) => r.top > 220 && r.top < innerHeight - 120 && r.width > 200);
     const r = carte || document.querySelector('h1').getBoundingClientRect();
     const x = r.left + Math.min(r.width * 0.5, 170), y = r.top;
+    document.querySelectorAll('.octet-toast, .octet-pill').forEach((e) => e.remove()); // photo sans bulle
+    document.activeElement?.blur();
     window.octetInstance.debugSetPose(pose, x, pose === 'JUMP' ? y - 72 : y);
     return { x, y };
   }, pose);
   await page.waitForTimeout(250);
-  await page.screenshot({ path: path.join(PHOTOS, fichier), clip: { x: Math.max(0, pos.x - 110), y: Math.max(0, pos.y - 150), width: 220, height: 200 } });
+  await page.screenshot({ path: path.join(PHOTOS, fichier), clip: { x: Math.max(0, pos.x - 120), y: Math.max(0, pos.y - 185), width: 240, height: 240 } });
   await ctx.close();
 }
 await portrait('01-closeup-idle.png', 'IDLE');
@@ -217,10 +219,18 @@ await portrait('03-closeup-groom.png', 'GROOM');
 await portrait('04-closeup-jump.png', 'JUMP');
 await portrait('05-night-mode.png', 'IDLE', { nuit: true });
 {
+  const { ctx, page } = await ouvrir('fr', { width: 1280, height: 800 });
+  await page.locator('button[aria-label*="mode nuit" i]').first().click();
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: path.join(PHOTOS, '08-night-page.png') });
+  await ctx.close();
+}
+{
   const { ctx, page } = await ouvrir('eu', { width: 375, height: 812 }, { deviceScaleFactor: 2 });
   await page.evaluate(() => document.getElementById('octet-actor')?.classList.remove('octet-efface'));
   await ouvrirMenu(page);
   await page.keyboard.press('Escape');
+  await page.evaluate(() => document.activeElement?.blur());
   await page.waitForTimeout(900);
   await page.screenshot({ path: path.join(PHOTOS, '06-mobile-context.png') });
   await ouvrirMenu(page);

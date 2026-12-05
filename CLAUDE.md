@@ -30,6 +30,9 @@ Toute appli importée, nettoyée ou publiée (générée par Google AI Studio ou
 - Invariants : 0 cookie, 0 requête tierce, BIG, mode nuit, lecture à voix haute, Octet sans collision, vrais 404, en-têtes de sécurité.
 - Garde-fou : `.git/hooks/pre-commit` lance `node scripts/precommit-guard.mjs` (à réinstaller après un clone). Après 2 échecs face au veto : restaurer les fichiers de la tâche et noter dans `ACTION_HUMAINE_REQUISE.md`.
 
+- **Studio Octet actif** : dessin `public/shared/octet-engine-v2.js` (une seule queue, aucun crayon), comportement `public/shared/octet-widget.js`, agents `.claude/agents/octet-*.md`, journal `OCTET_STUDIO_LOG.md`.
+- Contrôle et captures : `bun run build && node scripts/build-static.mjs && node scripts/nutri-meta.mjs && node scripts/qa-octet.mjs` (images dans `.claude/octet-shots/`).
+
 ## Règles Métier Non Négociables
 - **Tarification unique** : **15,00 € / an** (`1500` centimes) par application sur `alphabette.fr` = **10,00 €** (`1000` c.) créateur + **5,00 €** (`500` c.) Alphabette. **Aucune autre formule tarifaire pour les abonnés, zéro prorata.** Seule exception, ordre de Valentin du 02/12/2026 : le forfait créateur « hébergement + auto-amélioration IA » à **20 €/an** (`2000` c., contribution de lancement, arrêt automatique après 365 jours sans renouvellement) — voir `docs/PROGRAMME-CREATEURS.md`.
 - **Quatre offres, zéro publicité** : Accès libre & BYOK · Confort (15 €/an par appli) · Soutien & Réseau (volontaire) · Options à la carte & licences. Catalogue unique : `packages/shell/src/offres.ts`. Aucun dark pattern (pas de case pré-cochée, pas de compte à rebours, refus aussi visible que l'acceptation).

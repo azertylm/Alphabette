@@ -14,12 +14,12 @@
   /* Palette carnet de Léonard : sépia chaud le jour, parchemin lumineux la nuit. */
   const JOUR = {
     ink: '#351f12', furLight: '#cf9660', furMid: '#9f683a', furDark: '#6b3e1f', belly: '#f8edd8',
-    innerEar: '#e3a88d', blush: 'rgba(205,98,74,.30)', hatch: 'rgba(53,31,18,.28)', shadow: 'rgba(53,31,18,.23)',
+    innerEar: '#e3a88d', blush: 'rgba(205,98,74,.30)', hatch: 'rgba(53,31,18,.40)', shadow: 'rgba(53,31,18,.23)',
     dust: '#9b7756', eyeWhite: '#fffdf7', pupil: '#23130b', nose: '#2d160c', accent: '#8c4a27', metal: '#c9b595', paper: '#f6ead0', verre: 'rgba(190,214,205,.55)'
   };
   const NUIT = {
     ink: '#f5e4ca', furLight: '#dfad77', furMid: '#b57b47', furDark: '#7d4d27', belly: '#f9ecd7',
-    innerEar: '#e8ae95', blush: 'rgba(240,134,102,.36)', hatch: 'rgba(245,228,202,.32)', shadow: 'rgba(0,0,0,.56)',
+    innerEar: '#e8ae95', blush: 'rgba(240,134,102,.36)', hatch: 'rgba(245,228,202,.44)', shadow: 'rgba(0,0,0,.56)',
     dust: '#d9ba96', eyeWhite: '#fffcf5', pupil: '#1d1008', nose: '#2a140a', accent: '#f7d290', metal: '#d8c6a4', paper: '#efe0c2', verre: 'rgba(200,230,222,.5)'
   };
 
@@ -194,7 +194,7 @@
       const o = this.o;
       for (let i = 0; i < o.tail.length; i++) {
         o.tail[i].x = o.x - o.facing * (12 + i * 5) * o.scale;
-        o.tail[i].y = o.y - (13 + Math.sin(i * 0.52) * 11 + i * 1.1) * o.scale;
+        o.tail[i].y = o.y - (13 - Math.sin(i * 0.45) * 9 + Math.max(0, i - 6) * 5) * o.scale;
       }
     }
 
@@ -334,18 +334,27 @@
     }
 
     _queue(ctx, pal, sc) {
-      const q = this.o.tail;
+      /* Une seule chaîne, dessinée comme une forme effilée aux courbes continues. */
+      const q = this.o.tail, n = q.length, haut = [], bas = [];
+      for (let i = 0; i < n; i++) {
+        const a = q[Math.max(0, i - 1)], b = q[Math.min(n - 1, i + 1)];
+        const d = Math.hypot(b.x - a.x, b.y - a.y) || 1, w = lerp(5.2, 0.7, i / (n - 1)) * sc / 2;
+        const nx = -(b.y - a.y) / d * w, ny = (b.x - a.x) / d * w;
+        haut.push([q[i].x + nx, q[i].y + ny]); bas.push([q[i].x - nx, q[i].y - ny]);
+      }
+      const suivre = (pts) => {
+        for (let i = 1; i < pts.length - 1; i++) ctx.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2);
+        ctx.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
+      };
       ctx.save();
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      /* Deux passes continues (encre puis chair) : un seul trait effilé, sans perles. */
-      for (const encre of [true, false]) {
-        for (let i = 0; i < q.length - 1; i++) {
-          const w = lerp(5.4, 1.2, i / (q.length - 1)) * sc;
-          ctx.strokeStyle = encre ? pal.ink : pal.innerEar;
-          ctx.lineWidth = encre ? w + 2.2 : w;
-          this._trait(q[i].x, q[i].y, q[i + 1].x, q[i + 1].y);
-        }
-      }
+      ctx.fillStyle = pal.innerEar; ctx.strokeStyle = pal.ink;
+      ctx.beginPath(); ctx.moveTo(haut[0][0], haut[0][1]); suivre(haut);
+      const retour = bas.slice().reverse();
+      ctx.lineTo(retour[0][0], retour[0][1]); suivre(retour); ctx.closePath();
+      ctx.fill(); this._plume(1.15);
+      ctx.strokeStyle = pal.hatch;
+      for (let i = 1; i <= 4; i++) { ctx.lineWidth = 0.8; this._trait(haut[i][0], haut[i][1], (bas[i][0] + bas[i + 1][0]) / 2, (bas[i][1] + bas[i + 1][1]) / 2); }
       ctx.restore();
     }
 
@@ -385,12 +394,26 @@
       ctx.bezierCurveTo(-10, -32, -2, -34, 4, -32.5);
       ctx.bezierCurveTo(15.5, -30, 17.5, -14, 11.5, -6.5);
       ctx.bezierCurveTo(5, -2.5, -6, -2.5, -12.5, -7);
-      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.closePath(); ctx.fill();
+      ctx.save();
+      ctx.shadowBlur = 0; ctx.clip();
+      ctx.globalAlpha = 0.22; ctx.fillStyle = pal.furDark; ctx.beginPath(); ctx.ellipse(-9, -11, 8, 6, 0.3, 0, PI2); ctx.fill();
+      ctx.globalAlpha = 0.35; ctx.fillStyle = pal.furLight; ctx.beginPath(); ctx.ellipse(-3, -27, 8, 4, -0.2, 0, PI2); ctx.fill();
+      ctx.restore();
+      ctx.beginPath(); /* contour retracé après le découpage */
+      ctx.moveTo(-12.5, -7);
+      ctx.bezierCurveTo(-17.5, -14, -15, -21, -12.5, -24);
+      ctx.lineTo(-14.5, -25.5);
+      ctx.bezierCurveTo(-10, -32, -2, -34, 4, -32.5);
+      ctx.bezierCurveTo(15.5, -30, 17.5, -14, 11.5, -6.5);
+      ctx.bezierCurveTo(5, -2.5, -6, -2.5, -12.5, -7);
+      ctx.closePath(); this._plume(2.05);
       ctx.shadowBlur = 0;
+      ctx.beginPath(); ctx.moveTo(-12.5, -6.2); ctx.bezierCurveTo(-6, -1.7, 5, -1.7, 11.5, -5.7); ctx.lineWidth = 1; ctx.stroke();
 
       ctx.fillStyle = pal.belly;
       ctx.beginPath(); ctx.ellipse(5.5, -15, 6.8, 9.8, -0.14, 0, PI2); ctx.fill();
-      this._hachures(pal.hatch, [[-11, -13, -7, -11], [-12, -17, -7.5, -15], [-10.5, -21, -6.5, -19], [-8, -9, -4, -7.5]]);
+      this._hachures(pal.hatch, [[-13, -12, -9, -10.5], [-13.5, -14.5, -9, -13], [-13.5, -17, -9, -15.5], [-12.5, -19.5, -8, -17.5], [-12, -22, -8, -20], [-10.5, -24.5, -7, -22], [-9, -27, -6, -24.5], [-8, -9, -4, -7.5], [-9.5, -30, -6.5, -28], [-6, -31.5, -3.5, -29]]);
 
       if (!assis && !pendu) {
         const fx = marche ? Math.cos(o.walkPhase) * 11 : s === 'BRAKE' ? 9 : 3;
@@ -424,61 +447,61 @@
       ctx.translate(4.5, -31.5);
       ctx.rotate(o.headTilt);
 
-      this._oreille(3.5, -11.5, 0.24 + o.earLag * 0.78, 0.88, pal.furDark);
+      this._oreille(7, -12.5, 0.38 + o.earLag * 0.78, 0.82, pal.furDark);
 
       ctx.fillStyle = this._lavis(3, -9, 2, 2, -4, 21, 0.72);
       ctx.strokeStyle = pal.ink; ctx.lineWidth = 2.05;
       ctx.beginPath();
       ctx.moveTo(-13, -3);
       ctx.bezierCurveTo(-15.5, -15.5, -3.5, -21.5, 8.5, -15);
-      ctx.bezierCurveTo(15, -11.5, 23, -8.5, 23, -4.2);
-      ctx.bezierCurveTo(23, 1.2, 14.5, 5.2, 5, 6.2);
+      ctx.bezierCurveTo(15, -11.5, 21, -8, 25.5, -4.6);
+      ctx.bezierCurveTo(25, -1.6, 18, 3, 8, 5.6);
+      ctx.lineTo(5, 6.2);
       ctx.lineTo(-1, 6.8);
       ctx.lineTo(0.5, 4.8);
       ctx.bezierCurveTo(-7.5, 5.5, -12, 2.5, -13, -3);
-      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.closePath(); ctx.fill(); this._plume(2.05);
 
       ctx.save();
-      ctx.translate(3, -17.5); ctx.rotate(o.tuftLag);
+      ctx.translate(-0.5, -18); ctx.rotate(o.tuftLag); ctx.scale(0.75, 0.75);
       ctx.fillStyle = pal.furLight; ctx.lineWidth = 1.65;
       ctx.beginPath(); ctx.moveTo(-2, 1); ctx.quadraticCurveTo(1, -7, 6.5, -4.5); ctx.quadraticCurveTo(3.5, -2.5, 4, 1); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.restore();
 
       ctx.fillStyle = pal.belly;
-      ctx.beginPath(); ctx.ellipse(8.5, 1.2, 8.2, 4.6, -0.1, 0, PI2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(11, 0.6, 8.2, 4, -0.2, 0, PI2); ctx.fill();
       ctx.fillStyle = pal.blush;
       ctx.beginPath(); ctx.ellipse(4.2, 0.8, 4.4, 2.8, 0, 0, PI2); ctx.fill();
       this._hachures(pal.hatch, [[-9, 1, -5.5, 3], [-7, 2.5, -3.5, 4.2]]);
 
       const cligne = Math.sin(o.blinkProgress), clos = o.expression === 'cozy';
-      this._oeil(13, -8.4, 3.3, 4.4, cligne, clos, night);
-      this._oeil(6.4, -7.4, 4.4, 5.5, cligne, clos, night);
+      this._oeil(13, -8.6, 2.7, 3.8, cligne, clos, night);
+      this._oeil(6.4, -7.8, 3.8, 4.9, cligne, clos, night);
 
-      ctx.strokeStyle = pal.ink; ctx.lineWidth = 1.65; ctx.lineCap = 'round';
+      ctx.strokeStyle = pal.ink; ctx.lineWidth = 1.15; ctx.lineCap = 'round';
       ctx.beginPath();
-      if (o.expression === 'focused') { ctx.moveTo(2, -14.6); ctx.lineTo(10.5, -12.6); }
-      else if (o.expression === 'surprised') { ctx.moveTo(1.8, -16.2); ctx.quadraticCurveTo(6.5, -19, 10.8, -15.4); }
-      else { ctx.moveTo(2, -14.8); ctx.quadraticCurveTo(6.5, -16.8, 10.5, -14.5); }
+      if (o.expression === 'focused') { ctx.moveTo(2.5, -15.2); ctx.lineTo(10, -14); }
+      else if (o.expression === 'surprised') { ctx.moveTo(2, -16.4); ctx.quadraticCurveTo(6, -19, 10, -16); }
+      else { ctx.moveTo(2.5, -15.2); ctx.quadraticCurveTo(6, -16.8, 9.5, -15.4); }
       ctx.stroke();
 
       const frisson = Math.sin(o.t * 11.5) * (o.state === 'IDLE' || o.state === 'GROOM' ? 0.55 : 0.15);
       ctx.fillStyle = pal.nose;
-      ctx.beginPath(); ctx.ellipse(22.4, -4.6 + frisson, 3.2, 2.4, -0.18, 0, PI2); ctx.fill();
-      ctx.fillStyle = '#fff'; this._rond(23.1, -5.4 + frisson, 0.95);
+      ctx.beginPath(); ctx.ellipse(25, -4.4 + frisson, 2.5, 2, -0.18, 0, PI2); ctx.fill();
+      ctx.fillStyle = '#fff'; this._rond(25.6, -5.1 + frisson, 0.7);
 
       ctx.strokeStyle = pal.ink; ctx.lineWidth = 1.55;
       ctx.beginPath();
-      if (this.parle && !o.calme) { ctx.fillStyle = pal.nose; ctx.ellipse(15.6, 2, 2.4, 0.8 + Math.abs(Math.sin(o.t * 12)) * 2, 0, 0, PI2); ctx.fill(); }
-      else if (o.expression === 'surprised' || o.state === 'STRETCH') ctx.arc(15, 1.8, 2.2, 0, PI2);
-      else if (o.state === 'MENU_OPEN' || o.state === 'CHEER') { ctx.moveTo(12, 1); ctx.quadraticCurveTo(15.8, 5.2, 19.2, 0.8); }
-      else { ctx.moveTo(12.2, 1.2); ctx.quadraticCurveTo(15.6, 3.5, 18.6, 0.8); }
+      if (this.parle && !o.calme) { ctx.fillStyle = pal.nose; ctx.ellipse(16.5, 1.6, 2.4, 0.8 + Math.abs(Math.sin(o.t * 12)) * 2, 0, 0, PI2); ctx.fill(); }
+      else if (o.expression === 'surprised' || o.state === 'STRETCH') ctx.arc(16, 1.4, 2, 0, PI2);
+      else if (o.state === 'MENU_OPEN' || o.state === 'CHEER') { ctx.moveTo(13, 0.8); ctx.quadraticCurveTo(16.8, 4.6, 20.2, 0); }
+      else { ctx.moveTo(13.5, 0.8); ctx.quadraticCurveTo(16.5, 2.8, 19.5, 0); }
       ctx.stroke();
 
-      ctx.lineWidth = 1.05; ctx.globalAlpha = 0.78;
       for (let m = -1; m <= 1; m++) {
-        ctx.beginPath(); ctx.moveTo(17.5, -2 + m * 1.5);
-        ctx.quadraticCurveTo(23.5, -3.2 + m * 3.6 + frisson, 30, -1 + m * 5.2 + frisson * 1.6);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(19.5, -1.8 + m * 1.2);
+        ctx.quadraticCurveTo(26, -3 + m * 3.4 + frisson, 34, -1 + m * 4.6 + frisson * 1.6);
+        this._plume(0.8, 0.8);
       }
       ctx.globalAlpha = 1;
 
@@ -554,8 +577,8 @@
 
     _hachures(color, lines) {
       const c = this.ctx;
-      c.save(); c.strokeStyle = color; c.lineWidth = 1; c.lineCap = 'round';
-      for (const [x1, y1, x2, y2] of lines) this._trait(x1, y1, x2, y2);
+      c.save(); c.strokeStyle = color; c.lineWidth = 0.75; c.lineCap = 'round';
+      for (const [x1, y1, x2, y2] of lines) { c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo((x1 + x2) / 2 - 0.7, (y1 + y2) / 2 + 0.9, x2, y2); c.stroke(); }
       c.restore();
     }
 
@@ -584,12 +607,21 @@
     _oreille(x, y, angle, scale, outer) {
       const c = this.ctx, p = this.pal;
       c.save(); c.translate(x, y); c.rotate(angle); c.scale(scale, scale);
-      c.fillStyle = outer; c.strokeStyle = p.ink; c.lineWidth = 1.95;
-      c.beginPath(); c.ellipse(-2, -6.5, 9.8, 12, -0.22, 0, PI2); c.fill(); c.stroke();
-      c.fillStyle = p.innerEar;
-      c.beginPath(); c.ellipse(-1.2, -5.8, 6.1, 7.6, -0.22, 0, PI2); c.fill();
-      this._hachures(p.hatch, [[-6, -3, -3.5, -1.5], [-7, -7, -4.2, -5.2]]);
+      c.fillStyle = outer; c.strokeStyle = p.ink;
+      c.beginPath(); c.ellipse(-2, -6.5, 10.2, 11.6, -0.22, 0, PI2); c.fill(); this._plume(1.9);
+      const g = c.createLinearGradient(0, -13, 0, 3);
+      g.addColorStop(0, p.innerEar); g.addColorStop(0.65, p.innerEar); g.addColorStop(1, 'rgba(227,168,141,0)');
+      c.fillStyle = g;
+      c.beginPath(); c.ellipse(-1.2, -5.8, 6.4, 7.6, -0.22, 0, PI2); c.fill();
+      c.lineWidth = 0.9; c.beginPath(); c.moveTo(-6, -4); c.quadraticCurveTo(-6.5, -10, -1.5, -12); c.stroke();
+      this._hachures(p.hatch, [[-5.5, -2, -3, -0.5], [-6.5, -6, -4.4, -4.2]]);
       c.restore();
+    }
+    /* Trait de plume ; la nuit, un liseré sombre le détache de n'importe quel fond. */
+    _plume(w, alpha = 1) {
+      const c = this.ctx, avant = c.strokeStyle;
+      if (this.pal === NUIT) { c.save(); c.shadowBlur = 0; c.globalCompositeOperation = 'destination-over'; c.strokeStyle = 'rgba(25,14,7,.75)'; c.lineWidth = w + 1.8; c.stroke(); c.restore(); }
+      c.globalAlpha = alpha; c.strokeStyle = avant; c.lineWidth = w; c.stroke(); c.globalAlpha = 1;
     }
     _oeil(x, y, rx, ry, cligne, clos, night) {
       const c = this.ctx, p = this.pal;
@@ -602,7 +634,7 @@
       const h = ry * (1 - cligne * 0.85);
       c.fillStyle = p.eyeWhite; c.strokeStyle = p.ink; c.lineWidth = 1.55;
       c.beginPath(); c.ellipse(0, 0, rx, h, 0, 0, PI2); c.fill(); c.stroke();
-      const k = night ? 0.64 : 0.57, px = this.o.lookX * rx * 0.34, py = this.o.lookY * h * 0.28;
+      const k = night ? 0.68 : 0.64, px = this.o.lookX * rx * 0.34, py = this.o.lookY * h * 0.28;
       c.fillStyle = p.pupil;
       c.beginPath(); c.ellipse(px, py, rx * k, h * (k + 0.05), 0, 0, PI2); c.fill();
       c.fillStyle = '#fff';
