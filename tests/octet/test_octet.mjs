@@ -1,6 +1,6 @@
 // Tests d'Octet (messages, composant, aide, intégration Laboratoire). Lancé avec bun (importe du TSX).
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import React from 'react';
@@ -104,14 +104,15 @@ test('documentation de voix présente et liée au composant', () => {
   assert.match(d, /OctetMessage/); assert.match(d, /OctetHelp/); assert.match(d, /Aucun stockage/);
 });
 
-test('Octet : moteur sur le hub, corps dessiné sans image, aucune fausse confirmation, voix unique, Mode Calme', () => {
+test('Octet : moteur sur le hub, corps illustré (planche WebP), aucune fausse confirmation, voix unique, Mode Calme', () => {
   assert.match(lire('index.html'), /<script src="\/shared\/octet-widget\.js" data-app="alphabette" data-site="auto" defer><\/script>/);
-  assert.match(lire('index.html'), /<script src="\/shared\/octet-engine-v2\.js" defer><\/script>/);
-  const corps = lire('public/shared/octet-engine-v2.js');
-  assert.doesNotMatch(corps + lire('public/shared/octet-widget.js'), /assets\/octet\/dist|new Image\(/, 'plus aucune pose en image');
-  assert.doesNotMatch(corps, /fetch\(|localStorage|document\.cookie|https?:\/\//, 'corps dessiné : aucune requête ni stockage');
-  assert.doesNotMatch(corps.toLowerCase(), /case 'crayon'|_crayon\(/, 'aucun crayon');
-  assert.equal((corps.match(/this\._queue\(/g) || []).length, 1, 'une seule queue dessinée');
+  assert.match(lire('index.html'), /<script src="\/shared\/octet-engine-v3\.js" defer><\/script>/);
+  const corps = lire('public/shared/octet-engine-v3.js');
+  assert.ok(!existsSync(path.join(racine, 'public/shared/octet-engine-v2.js')), 'ancien moteur dessiné retiré');
+  assert.doesNotMatch(corps, /fetch\(|localStorage|document\.cookie|https?:\/\//, 'corps illustré : aucune requête ni stockage');
+  const atlas = JSON.parse(lire('public/assets/img/octet-atlas.json'));
+  assert.ok(statSync(path.join(racine, 'public/assets/img/octet-atlas.webp')).size < 150 * 1024, 'atlas < 150 Ko');
+  for (const [nom, f] of Object.entries(atlas.frames)) assert.ok(corps.includes(`${nom}: [${[f.x, f.y, ...f.ancre].join(', ')}]`),'pose ' + nom + ' alignée sur l’atlas');
   const js = lire('public/shared/octet-widget.js');
   const code = js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
   assert.doesNotMatch(code, /speechSynthesis/, 'voix unique : alphabetteAudio');

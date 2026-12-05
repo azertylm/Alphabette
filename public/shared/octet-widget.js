@@ -1,6 +1,6 @@
 /* ============================================================================
    OctetEngine v3 — Octet, la souris mécanicienne d'Alphabette
-   Une seule balise suffit (le corps dessiné, octet-engine-v2.js, est chargé à côté) :
+   Une seule balise suffit (le corps illustré, octet-engine-v3.js, est chargé à côté) :
      <script src="/shared/octet-widget.js" data-app="hub" data-site="auto" defer></script>
    Personnalisation par application (facultatif, avant la balise) :
      window.OCTET_APP_CONTEXT = { appName, defaultMood, tips: [...], actions: [...], feedbackEndpoint, repoIssuesUrl };
@@ -75,11 +75,11 @@
   };
   const SIESTE_MS = 35000;
 
-  /* Attitudes et objets qu'Octet sait dessiner (octet-engine-v2.js). */
+  /* Humeurs reconnues par le carnet (le corps illustré : octet-engine-v3.js). */
   const ATTITUDES = new Set(("compass wrench flask notebook hourglass loupe watering lock shield files scales walk jump climb fall slide sleep " +
     "joy carry map snack hello idea surprise peek push rope lantern spyglass tiptoe zen dizzy flag hammer paint saw toolbox spool " +
     "bigkey bell plan candle coil umbrella watch tea scarf point book plane acorns thumb shrug flute dandelion stretch gift").split(" "));
-  const MOTEUR_V2 = new URL("octet-engine-v2.js", (SCRIPT && SCRIPT.src) || `${location.origin}/shared/octet-widget.js`).href;
+  const MOTEUR = new URL("octet-engine-v3.js", (SCRIPT && SCRIPT.src) || `${location.origin}/shared/octet-widget.js`).href;
 
   const lireJSON = (cle, defaut) => {
     try { const v = localStorage.getItem(cle); return v ? { ...defaut, ...JSON.parse(v) } : { ...defaut }; }
@@ -312,7 +312,7 @@
       const style = document.createElement("style");
       style.id = OctetEngine.STYLE_ID;
       style.textContent = `
-        :root { --octet-size: 76px; }
+        :root { --octet-size: 80px; }
         @media (max-width: 639px) { :root { --octet-size: 60px; } }
 
         #octet-debug-layer {
@@ -602,13 +602,14 @@
     }
 
     /* -------------------------------------------------------------------------
-       Rendu : le corps dessin animé (octet-engine-v2.js) suit ce que décide ce moteur
+       Rendu : le corps illustré (octet-engine-v3.js, planche /assets/img/octet-atlas.webp) suit ce que décide ce moteur
        ------------------------------------------------------------------------- */
     _chargerCorps() {
       const creer = () => {
-        if (this.destroyed || this.corps || !window.OctetEngineV2) return;
-        this.corps = new window.OctetEngineV2({
+        if (this.destroyed || this.corps || !window.OctetEngineV3) return;
+        this.corps = new window.OctetEngineV3({
           parent: this.stageEl,
+          atlas: new URL("/assets/img/octet-atlas.webp", MOTEUR).href,
           hitbox: this.actorEl,
           onToggleMenu: () => this.openMenu(),
           onCloseMenu: () => this.closeMenu(false),
@@ -616,9 +617,9 @@
         });
         window.octetInstance = this.corps;
       };
-      if (window.OctetEngineV2) { creer(); return; }
+      if (window.OctetEngineV3) { creer(); return; }
       const sc = document.createElement("script");
-      sc.src = MOTEUR_V2;
+      sc.src = MOTEUR;
       sc.onload = creer;
       document.head.appendChild(sc);
     }
@@ -639,7 +640,7 @@
       this.corps.frame(this.dtImage, {
         x: this.x, y: this.y, facing: this.facing, state: this._poseCorps(),
         mood: this.state === "IDLE" && this.attitude ? null : mood,
-        groundY: Math.max(sol, this.y), scale: (m.isCompact ? 0.9 : 1.14) * gros,
+        groundY: Math.max(sol, this.y), scale: (m.isCompact ? 0.92 : 1.14) * gros,
         visible: !this.prefs.hidden && !this.actorEl.classList.contains("octet-efface"),
         calme: this._calme() || this.state === "PAUSED",
         chute: this.state === "JUMPING" && !!this.fallJump && this.fallMood !== "dandelion"

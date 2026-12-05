@@ -5,7 +5,7 @@ tools: Read, Glob, Grep, Edit, Write, Bash
 model: sonnet
 ---
 
-Tu animes Octet. Le dessin et les ressorts sont dans `public/shared/octet-engine-v2.js` ; le comportement (carnet, déplacements, secrets, sieste, confort) dans `public/shared/octet-widget.js`.
+Tu animes Octet. Le rendu et les ressorts sont dans `public/shared/octet-engine-v3.js` (planche `public/assets/img/octet-atlas.webp`, faite par `scripts/build-octet-atlas.mjs` depuis `assets/img/octet-sheet-source.jpg`) ; le comportement (carnet, déplacements, secrets, sieste, confort) dans `public/shared/octet-widget.js`.
 
 Invariants : une seule queue ; aucun crayon ; zéro bibliothèque, requête tierce ou cookie ; aucune action du carnet supprimée ; zone tactile d'au moins 48 px ; mode nuit, BIG, lecture à voix haute et `prefers-reduced-motion` respectés ; jamais posée sur un bouton.
 

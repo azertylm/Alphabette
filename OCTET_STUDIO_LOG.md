@@ -108,3 +108,13 @@ Résultat visé : elle s'écrase sous le doigt, bondit à l'ouverture et reste v
 ### Contrôle final
 
 Filmer (ou capturer en rafale) une course avec dérapage, un atterrissage sur un titre et sur une carte, l'ouverture du carnet à 360 et 390 px, une assise sur corniche, de jour et de nuit.
+
+## V3 hybride : la vraie planche illustrée (05/12/2026)
+
+Le dessin géométrique des passes 1 et 2 ne ressemblait pas à Octet : il est retiré. Octet est maintenant la planche illustrée fournie par Valentin (8 poses), animée par le moteur.
+
+- Source : `assets/img/octet-sheet-source.jpg` (2000 × 1116, damier incrusté). Découpage : `node scripts/build-octet-atlas.mjs` → `public/assets/img/octet-atlas.webp` (1024 × 512, 70 Ko) + `.json`.
+- Détourage : fond relié aux bords + zones de fond enfermées (entre les pattes) ; traits d'ombre au sol retirés (Octet a sa propre ombre) ; bords adoucis sans halo, vérifiés sur fond clair et sombre ; reflets des yeux intacts.
+- Alignement : même échelle pour les 8 poses (0,401) ; pieds à y = 242, saut centré à y = 135, assise : bassin à y = 192 (et non 205 : à 205 les pattes et la queue n'auraient pas tenu dans la case sans réduire toute la souris de moitié).
+- Rendu (`public/shared/octet-engine-v3.js`) : marche 10 images/s, course 13, rebond, respiration ±1,8 %, accroupie avant et après le saut, saut penché selon la trajectoire, assise pattes pendantes devant le bord des cartes, demi-tour rapide, halo parchemin la nuit, ombre posée sur la carte même en vol.
+- Vérifié sur captures : pieds posés sur le bord de la carte (moins d'1 px d'écart), aucun reste de damier, aucune pose voisine coupée.
