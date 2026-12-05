@@ -29,7 +29,7 @@ jobs:
         with:
           node-version: 22
       - run: bun install --frozen-lockfile
-      - name: Installer Playwright (comme la CI du site : les tests de l'Atelier en ont besoin)
+      - name: "Installer Playwright (comme la CI du site, les tests de l'Atelier en ont besoin)"
         run: |
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1
           cd /tmp/pw && npx playwright install --with-deps chromium
