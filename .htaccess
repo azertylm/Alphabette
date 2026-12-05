@@ -3,6 +3,20 @@ Options -Indexes -MultiViews
 DirectoryIndex index.html
 # Page 404 illustrée (Lot 4) : adresses de fichiers introuvables (apps/, labo/, api/…).
 ErrorDocument 404 /404.html
+# En-têtes de sécurité (générés par scripts/build-static.mjs).
+# Les applications (/apps/, /c/) restent intégrables sur le site d'un créateur (export « Studio partage »).
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "^/(eu/)?(apps|c)/" INTEGRABLE
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Frame-Options "SAMEORIGIN" env=!INTEGRABLE
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(self), microphone=(self), geolocation=(self), payment=(self), usb=(), serial=(), bluetooth=(), midi=()"
+  Header always set Content-Security-Policy "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://alphabette.fr https://*.alphabette.fr https://alphabette.eu https://*.alphabette.eu https://proxilien.fr https://accounts.google.com https://apis.google.com https://www.google.com https://www.gstatic.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://unpkg.com https://cdnjs.cloudflare.com https://storage.googleapis.com https://www.youtube.com https://player.vimeo.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'" env=!INTEGRABLE
+  Header always set Content-Security-Policy "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://alphabette.fr https://*.alphabette.fr https://alphabette.eu https://*.alphabette.eu https://proxilien.fr https://accounts.google.com https://apis.google.com https://www.google.com https://www.gstatic.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://unpkg.com https://cdnjs.cloudflare.com https://storage.googleapis.com https://www.youtube.com https://player.vimeo.com; object-src 'none'; base-uri 'self'" env=INTEGRABLE
+</IfModule>
 # PWA : le manifeste a son type MIME, et le service worker / le manifeste ne restent jamais longtemps en cache.
 AddType application/manifest+json .webmanifest
 <IfModule mod_headers.c>
@@ -26,6 +40,12 @@ AddType application/manifest+json .webmanifest
   # HTTPS partout
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Anciennes pages légales : renvoi vers les pages à jour
+  RewriteCond %{HTTP_HOST} ^(www\.)?alphabette\.fr$ [NC]
+  RewriteRule ^(mentions-legales|confidentialite)\.html$ /$1 [R=301,L]
+  RewriteCond %{HTTP_HOST} ^(www\.)?alphabette\.fr$ [NC]
+  RewriteRule ^cgv\.html$ /conditions-de-vente [R=301,L]
 
   # Une seule adresse pour le Laboratoire (référencement) : www.alphabette.eu → alphabette.eu
   RewriteCond %{HTTP_HOST} ^www\.alphabette\.eu$ [NC]
@@ -112,8 +132,8 @@ AddType application/manifest+json .webmanifest
   # Applications publiées dans apps/<clé>/ : servies telles quelles
   RewriteRule ^apps/ - [L]
 
-  # Application monopage : toute autre adresse renvoie index.html
+  # Application monopage : seules ses adresses renvoient index.html ; le reste est un vrai 404
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ index.html [L]
+  RewriteRule ^(base|admin|mentions-legales|confidentialite|cookies|conditions-de-vente|cgu|charte-createurs)/?$ index.html [L]
 </IfModule>
