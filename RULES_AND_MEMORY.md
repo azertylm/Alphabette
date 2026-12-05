@@ -49,6 +49,7 @@ est calculé, jamais écrit à la main. Signalement urgent (illicite, arnaque, d
 ouvrir l'appli et vérifier ; si c'est manifestement fondé, retirer sa fiche de `data/apps-communaute.json` tout de suite et
 prévenir Valentin ; sinon, rapport à Valentin (un concurrent peut signaler à tort : jamais de retrait sur la seule foi d'un signalement).
 Jury Premier Visiteur (`docs/labo/JURY-PREMIER-VISITEUR.md`, décidé le 05/12/2026) : chaque nuit 3 applis, par rotation, vues sur un téléphone
+Atelier d'évolution collective (`docs/labo/ATELIER-EVOLUTION.md`, décidé le 05/12/2026) : copie d'origine intouchable, 3 modes (`intouchable` | `avec_accord` | `communautaire`), filtre anti-caprice (≥ 3 visiteurs), jamais d'avis supprimé, candidature à alphabette.fr = dossier seulement, transfert sur ordre manuel de Valentin (réévaluation le 7 mai 2027).
 vierge 320×568 ; débat Premier Visiteur / Avocat du « Ne Touche à Rien » / Arbitre (2 tours, 1 ticket par appli et par nuit) ; verdict
 `RIEN_A_FAIRE`, `TICKET` (Niveau 1, correction honnête, sans fausse donnée ni modale) ou `A_VOIR_VALENTIN`. Calme de 7 jours sur un sujet déjà traité.
 Il ne remplace ni Chaos (technique) ni le Conseil des Agents (seul passage vers .fr).
@@ -105,6 +106,7 @@ Gouvernance : `docs/labo/GOUVERNANCE-EU-FR.md` (toute appli validée, du propri�
 | Avant / Après (dernier passage) | `data/labo/changelog-labo.json` (clé = id du registre) |
 | Tableau d'Honneur | `data/labo/tableau-honneur.json` (`tableau-honneur.mjs` seulement, jamais de pseudo ajouté à la main) |
 | Jury Premier Visiteur (rotation, journal des verdicts) | `data/labo/premier-visiteur-rotation.json`, `data/labo/premier-visiteur-historique.json` (`scripts/labo/premier-visiteur.mjs` seulement) |
+| Atelier d'évolution collective (modes, brouillons, miroirs, journal, candidature) | `data/labo/{jury-config,evolution,origines,brouillons,miroirs,evolution-traites,historique-ameliorations,candidatures,regles-candidature}.json` (`scripts/labo/evolution.mjs`, `maturite-vitrine.mjs` seulement ; `origines.json` : ajout seulement) |
 | Boîte à idées (modération) | `data/labo/idees-statuts.json` (`masquee`, `retenue`, `realisee`) ; idées : `alphabette.eu/api/collectif.php?idees=1` |
 Ces fichiers sont publiés sur alphabette.eu à chaque publication du hub (push sur `main`).
 

@@ -17,3 +17,7 @@ Ne modifie ni Chaos, ni l'Atelier qualité, ni le Conseil des Agents. Jamais : `
    Format refusé (code 1) : rends le JSON à l'Arbitre une seule fois avec les erreurs, puis abandonne cette appli. `au_calme`, `un_ticket_par_nuit`, `deja_signale` : normal, rien à refaire.
 4. Compte rendu de 8 lignes au plus : par appli, verdict + critère + preuve en une phrase ; les `A_VOIR_VALENTIN` (`/tmp/premier-visiteur/a-voir-valentin.json`) en tête, avec le motif. Écris-les aussi dans `docs/labo/DEMANDES.md` quand le cycle le fait.
    Les tickets (`/tmp/premier-visiteur/tickets.json`) sont repris par `correcteur.mjs candidats` (3e argument).
+
+Mode et suites (Atelier d'évolution) : `premier-visiteur.mjs etat` dit si on est en **observation** (3 premières nuits : aucun ticket, verdicts dans `/tmp/premier-visiteur/observations.json`, à reprendre dans le rendu).
+Appli « intouchable » : pas de ticket, une Fiche Miroir (`/tmp/premier-visiteur/miroirs-a-faire.json` → `evolution.mjs miroir`). Appli « avec accord » : le TICKET devient l'unique brouillon de l'appli.
+`ecran-3-big.jpg` fait partie du dossier à juger. Avant/Après et bilan mensuel : voir la section « Fiabilité sur le vrai site » du doc.

@@ -456,6 +456,8 @@ async function preparerLaboratoire() {
         url: a.url, description: a.description ?? '', createdAt: a.createdAt ?? new Date().toISOString(),
         updatedAt: a.updatedAt ?? a.createdAt ?? new Date().toISOString(), communaute: true,
         createur: a.createur ?? '', categorie: a.categorie ?? '', reseau_autorise: a.reseau_autorise ?? [],
+        // Modes d'évolution (docs/labo/ATELIER-EVOLUTION.md) : lus par le Jury et par l'Agent Correcteur ; absents = défaut prudent (intouchable).
+        ...(a.mode_evolution ? { mode_evolution: a.mode_evolution } : {}), ...(a.limites_createur ? { limites_createur: a.limites_createur } : {}),
         // Badges métallisés attribués à la main par Alphabette (jamais calculés ni inventés).
         badges: (Array.isArray(a.badges) ? a.badges : []).filter((b) => ['pionnier', 'eclair', 'projecteur'].includes(b)),
         ...(a.heberge ? { heberge: true, url_app: a.url_app, ref: a.ref } : {}),
@@ -567,7 +569,7 @@ async function preparerLaboratoire() {
       await cp(path.join(racine, 'labo', 'pages', `${page}.html`), path.join(eu, dossier, 'index.html'));
     }
   }
-  for (const [source, dossier] of [['au-hasard.html', 'au-hasard'], ['rejoindre.html', 'rejoindre']]) {
+  for (const [source, dossier] of [['au-hasard.html', 'au-hasard'], ['rejoindre.html', 'rejoindre'], ['ameliorations.html', 'ameliorations']]) {
     await mkdir(path.join(eu, dossier), { recursive: true });
     await cp(path.join(racine, 'labo', 'collectif', source), path.join(eu, dossier, 'index.html'));
   }
@@ -617,7 +619,7 @@ async function preparerLaboratoire() {
     // Météo du Labo (bouton Avant / Après, Tableau d'Honneur, modération de la boîte à idées) : docs/labo/METEO-HONNEUR-IDEES.md
     'changelog-labo', 'tableau-honneur', 'idees-statuts', 'idees-exemples',
     // Gouvernance .eu / .fr (statuts + critères) et journal « Évolutions » : calculés chaque nuit.
-    'statuts', 'evolutions',
+    'statuts', 'evolutions', 'historique-ameliorations',
     // Laboratoire d'Octet : tant que « validees » est false, aucune idée ne peut devenir « Disponible sur alphabette.fr » (collectif.php).
     'conditions-location']) {
     const src = path.join(racine, 'data', 'labo', `${nom}.json`);

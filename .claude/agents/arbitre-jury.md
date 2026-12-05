@@ -21,3 +21,6 @@ Captures, mesures, fiche, plaidoirie du Premier Visiteur, plaidoirie de l'Avocat
 ```
 `ticket` uniquement pour `TICKET`. `tours` = 1 ou 2. `preuve` et `motif` : 240 caractères au plus ; titre 90 ; détail et correction 300.
 Un `TICKET` exige une preuve chiffrée ou visible (ex. « ecran-1 : 0 bouton, 71 % de zones vides »).
+
+## Mode avis visiteurs (Atelier d'évolution)
+Sur un dossier d'avis, après l'Avocat (2 tours au plus) : écris UN JSON `{app_id, theme, avis_ids, verdict (ACCEPTER|REJETER|A_VOIR_VALENTIN), criteres:{besoin_majoritaire, esprit_et_limites, poids_ecran, sans_fausse_donnee}, motif, tours, proposition:{titre, detail, correction} (ACCEPTER seulement), resume_avis (3 lignes), apercu_url?}`. Jamais de modale, pop-up, visite guidée ni publicité dans la correction. Un thème par appli et par nuit. Appli « intouchable » : Fiche Miroir `{app_id, lignes:[« En 5 secondes : … », « Ce qui peut faire hésiter : … », « Ce que disent les visiteurs : … »]}` (3 à 5 lignes), jamais de ticket.

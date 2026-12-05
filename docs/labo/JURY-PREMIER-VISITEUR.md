@@ -57,6 +57,19 @@ ou visible (mesure, `ecran-1`, `ecran-2`). La correction ne peut jamais ajouter 
 - Un `A_VOIR_VALENTIN` déjà signalé depuis moins de 7 jours n'est pas répété (`deja_signale`).
 - Un verdict mal formé est refusé en entier (rien n'est écrit) : les agents recommencent.
 
+## Fiabilité sur le vrai site (chantier 1 de l'Atelier d'évolution)
+- **Mode observation (par défaut, 3 premières nuits)** : `data/labo/jury-config.json` (`mode: observation`, compteur `nuits_observees`). Le Jury juge normalement mais
+  **aucun ticket ne part vers l'Agent Correcteur** : les verdicts sont consignés dans `/tmp/premier-visiteur/observations.json` et dans le rapport du matin.
+  Après 3 nuits : `node scripts/labo/premier-visiteur.mjs mode actif` (refus tant que 3 nuits ne sont pas observées, sauf `--forcer`). `etat` montre où on en est.
+- **Attente de chargement fiable** : réseau calme 700 ms + plus de chargeur visible + texte stable, avec délai de sécurité (20 s, `JURY_DELAI_CHARGEMENT_MS`).
+  Chargeur qui ne s'en va pas : `spinner_persistant`. Chargement incomplet : aucun ticket, jamais de verdict sur une page à moitié chargée.
+- **Captures** : 320×568 (`ecran-1-chargement.jpg`, `ecran-2-apres-scroll.jpg`) + `ecran-3-big.jpg` (vrai clic sur le bouton BIG ; densité, zoom, débordement mesurés).
+- **Avant / Après** : un TICKET garde ses captures « Avant » (`premier-visiteur-suivi.json`). Quand l'Atelier a validé la correction, `apres-liste` puis
+  `apres-preparer <id>` refont les captures dans les mêmes conditions ; l'Arbitre seul (1 appel léger) rend `REGLE` / `TOUJOURS_LA` / `PIRE_QU_AVANT`
+  (`apres-verdict`). `PIRE_QU_AVANT` : alerte immédiate et blocage des changements automatiques sur ce sujet (`debloquer <app> <critère>` par Valentin).
+- **Bilan mensuel** (5 à 8 lignes) : `bilan [AAAA-MM] [--ecrire]` — applis inspectées, tickets, taux REGLE / TOUJOURS_LA / PIRE_QU_AVANT, `A_VOIR_VALENTIN`, et si l'Avocat paraît trop mou ou trop dur.
+- **Mode d'évolution** (`docs/labo/ATELIER-EVOLUTION.md`) : sur une appli « intouchable » le TICKET est impossible (Fiche Miroir à la place) ; sur « avec accord » il devient l'unique brouillon.
+
 ## Interdits
 Jamais : toucher `vitrine`, `vitrine.ref`, `packages/shell` ; inventer données, avis, articles ou captures ; clé, mot de passe, cookie,
 requête tierce, publicité ; ajouter une modale ou une visite guidée ; réécrire Chaos, l'Atelier ou le Conseil.

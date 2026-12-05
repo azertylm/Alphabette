@@ -1,0 +1,17 @@
+{
+  "_aide": "Règles objectives de maturité pour proposer une appli du Laboratoire à alphabette.fr. Elles ne décident JAMAIS du transfert : seule Valentin ordonne (verrou jusqu'au 7 mai 2027, à réévaluer à cette date).",
+  "avis_reels_min": 10,
+  "avis_recents_jours": 30,
+  "jours_sans_bug_chaos": 7,
+  "jours_stabilite": 14,
+  "jours_entre_candidatures": 30,
+  "atelier_teste_au_labo_requis": true,
+  "jury_nuits_propres_min": 2,
+  "jury_pire_qu_avant_ouvert_interdit": true,
+  "origine_intacte_requise": true,
+  "verrou": {
+    "jusqu_au": "2027-05-07",
+    "transfert_vers_fr": "ordre manuel de Valentin uniquement",
+    "chemins_interdits_aux_taches_planifiees": ["vitrine/", "vitrine.ref", "packages/shell/"]
+  }
+}

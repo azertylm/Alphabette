@@ -6,6 +6,7 @@
   <title>{{NOM}} — par {{CREATEUR}} | Collectif Alphabette</title>
   <meta name="description" content="{{DESCRIPTION}}">
   <link rel="canonical" href="https://alphabette.eu/createurs/{{ID}}/">
+  {{ROBOTS}}
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Le Laboratoire Alphabette">
@@ -13,7 +14,7 @@
   <meta property="og:description" content="{{DESCRIPTION}}">
   <meta property="og:url" content="https://alphabette.eu/createurs/{{ID}}/">
   <meta property="og:image" content="https://alphabette.eu/og-image.png">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src {{ORIGINE}}/createurs/{{ID}}/app/; form-action 'self'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src {{ORIGINE}}/{{CHEMIN_FRAME}}; form-action 'self'; base-uri 'none'; object-src 'none'">
   <style>
     :root { color-scheme: light dark; --fond: #ffffff; --texte: #1b1b1f; --doux: #55555f; --bord: #d6d6de; --accent: #5b3df5; --carte: #f5f5f8; }
     @media (prefers-color-scheme: dark) { :root { --fond: #121216; --texte: #f1f1f4; --doux: #b8b8c4; --bord: #34343e; --accent: #a99bff; --carte: #1d1d24; } }
@@ -32,6 +33,10 @@
     .infos ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; }
     .infos a, .infos button { color: var(--accent); background: none; border: 0; font: inherit; padding: 10px 0; min-height: 44px; cursor: pointer; text-decoration: underline; }
     .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); font-size: 14px; }
+    .origine-bandeau { margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--bord); background: var(--carte); font-size: calc(1rem * var(--ab-zoom, 1)); }
+    .origine-bandeau a, .pied-origine a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-decoration: underline; }
+    .pied-origine { order: 99; padding: 4px 14px; border-top: 1px solid var(--bord); font-size: calc(1rem * var(--ab-zoom, 1)); overflow-wrap: anywhere; }
+    .origine-bandeau a:focus-visible, .pied-origine a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
     iframe { flex: 1; width: 100%; border: 0; display: block; background: #fff; }
     dialog { border: 1px solid var(--bord); border-radius: 14px; background: var(--fond); color: var(--texte); width: min(440px, calc(100vw - 24px)); padding: 18px; }
     dialog::backdrop { background: rgba(0, 0, 0, .45); }
@@ -53,6 +58,7 @@
     <button type="button" id="b-infos" aria-expanded="false" aria-controls="infos" aria-label="Informations sur cette application">ⓘ</button>
     <button type="button" id="b-signaler">⚑ Signaler</button>
   </header>
+  {{BANDEAU_ORIGINE}}
   <section class="infos" id="infos" hidden>
     <p>Application d'un créateur indépendant, <strong>isolée d'Alphabette</strong> : elle ne peut lire ni vos données ni celles des autres applications. Ses données restent dans ce navigateur.</p>
     <p id="badge"></p>
@@ -64,6 +70,7 @@
       <li><button type="button" id="b-effacer">Effacer mes données de cette application</button></li>
     </ul>
   </section>
+  {{PIED_ORIGINE}}
   <dialog id="d-signaler" aria-labelledby="t-signaler">
     <form id="f-signaler" method="dialog">
       <h2 id="t-signaler">Signaler cette application</h2>
@@ -94,7 +101,7 @@
     'use strict';
     var APP = {{APP_JSON}};
     var MARQUE = '__ab_coffre__';
-    var CLE = 'ab-coffre:' + APP.id;
+    var CLE = 'ab-coffre:' + (APP.cle || APP.id);
     var garde = '';
     try { garde = localStorage.getItem(CLE) || ''; } catch (e) { garde = ''; }
     var cadre = document.createElement('iframe');

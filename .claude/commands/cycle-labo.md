@@ -27,6 +27,12 @@ Cycle du Laboratoire alphabette.eu. Aucun code n'est modifié sans passer par to
    Ses tickets (`/tmp/premier-visiteur/tickets.json`) sont des correctifs de Niveau 1 comme ceux de l'Agent Chaos (3 au plus par passage, avec eux) :
    `node scripts/labo/correcteur.mjs candidats /tmp/feedbacks.json /tmp/chaos.json /tmp/premier-visiteur/tickets.json`.
    `A_VOIR_VALENTIN` : aucune correction, une ligne dans le rendu. Ajoute `data/labo/premier-visiteur-rotation.json` et `…-historique.json` au commit 8 bis.
+1 quinquies. Atelier d'évolution (`docs/labo/ATELIER-EVOLUTION.md`) — modulaire, une étape qui échoue ne bloque pas le reste :
+   a. Avant/Après du Jury : `node scripts/labo/premier-visiteur.mjs apres-liste`, puis `apres-preparer` / Arbitre / `apres-verdict` pour les corrections validées par l'Atelier.
+   b. `/filtre-evolution` (avis de fond, selon le mode de chaque appli) ; tickets `/tmp/evolution/tickets.json` = 4e argument de `correcteur.mjs candidats`.
+   c. Candidature vitrine : `node scripts/labo/maturite-vitrine.mjs evaluer /tmp/feedbacks.json /tmp/chaos.json` ; pour chaque appli mûre, Conseil des Agents (`preparer`/`poursuivre`) puis
+      `maturite-vitrine.mjs dossier <id> <conseil.json>`. `maturite-vitrine.mjs rapport` en TÊTE du rapport du matin. Jamais d'écriture dans `vitrine`, `vitrine.ref`, `packages/shell` ; aucun transfert sans ordre de Valentin.
+   d. Le 1er du mois : `premier-visiteur.mjs bilan --ecrire`. Ajoute `data/labo/{jury-config,brouillons,miroirs,evolution-traites,historique-ameliorations,candidatures}.json`, `data/labo/brouillons/` et `data/labo/miroirs/` au commit 8 bis.
 2. Agent `triage-analyst` : rejette, classe Niveau 1 / Niveau 2, écrit `data/labo/decisions.json`, rédige les demandes de Niveau 2.
 3. Agent `agent-correcteur` : `node scripts/labo/correcteur.mjs candidats /tmp/feedbacks.json` ; bugs critiques ou soutenus →
    localisation + branche + Pull Request ; prompts mal notés → variante en bêta A/B (2 bugs et 1 prompt au plus).

@@ -10,6 +10,16 @@
  *         journalise, et range le ticket (TICKET) ou le renvoi à Valentin (A_VOIR_VALENTIN).
  *   node scripts/labo/premier-visiteur.mjs etat
  *       → rotation et derniers verdicts.
+ *   node scripts/labo/premier-visiteur.mjs mode [observation|actif]
+ *       → affiche ou règle le mode (défaut : observation, 3 nuits à blanc sur le vrai alphabette.eu : aucun ticket envoyé).
+ *   node scripts/labo/premier-visiteur.mjs apres-liste [--tout]
+ *   node scripts/labo/premier-visiteur.mjs apres-preparer <suivi_id…> [--base https://alphabette.eu] [--essai]
+ *   node scripts/labo/premier-visiteur.mjs apres-verdict <fichier…>
+ *       → contrôle « Avant / Après » d'un ticket traité (l'Arbitre seul : REGLE, TOUJOURS_LA ou PIRE_QU_AVANT).
+ *   node scripts/labo/premier-visiteur.mjs debloquer <app_id> <critere>
+ *       → Valentin seulement : lève le blocage posé par un PIRE_QU_AVANT.
+ *   node scripts/labo/premier-visiteur.mjs bilan [AAAA-MM] [--ecrire]
+ *       → mini-bilan cumulatif du mois (5 à 8 lignes).
  *
  * Ce script ne juge rien : il mesure et il garde les garde-fous. Le débat est mené par les 3 agents du Jury
  * (.claude/agents/premier-visiteur.md, avocat-ne-touche-a-rien.md, arbitre-jury.md). Il ne modifie ni Chaos
@@ -23,6 +33,7 @@ import { createRequire } from 'node:module';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { brouillonDepuisJury, ficheBrouillon, modeDe } from './evolution.mjs';
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const ARGV = process.argv.slice(2);
@@ -31,6 +42,14 @@ export const SORTIE = process.env.JURY_SORTIE || '/tmp/premier-visiteur';
 export const DONNEES = process.env.JURY_DONNEES || (ESSAI ? path.join(SORTIE, 'essai-donnees') : path.join(RACINE, 'data/labo'));
 export const F_ROTATION = path.join(DONNEES, 'premier-visiteur-rotation.json');
 export const F_HISTORIQUE = path.join(DONNEES, 'premier-visiteur-historique.json');
+
+export const F_CONFIG = path.join(DONNEES, 'jury-config.json');
+export const F_SUIVI = path.join(DONNEES, 'premier-visiteur-suivi.json');
+export const F_BLOCAGES = path.join(DONNEES, 'premier-visiteur-blocages.json');
+export const DIR_CAPTURES = path.join(DONNEES, 'jury-captures');
+export const DELAI_CHARGEMENT_MS = Number(process.env.JURY_DELAI_CHARGEMENT_MS) || 20000;
+export const RESULTATS_APRES = ['REGLE', 'TOUJOURS_LA', 'PIRE_QU_AVANT'];
+const CONFIG_DEFAUT = { mode: 'observation', nuits_observation: 3, nuits_observees: 0, derniere_nuit_observee: null };
 
 export const ECRAN = { largeur: 320, hauteur: 568 };
 export const MAX_APPS = 3;
@@ -61,10 +80,20 @@ export function choisirApps(apps, rotation, max = MAX_APPS) {
 
 const lireHistorique = () => lireJson(F_HISTORIQUE, { entrees: [] });
 
+/** Réglage du Jury. Par défaut : « observation » (le Jury juge et consigne, mais n'envoie aucun ticket). */
+export function lireConfig() {
+  const reel = lireJson(path.join(RACINE, 'data/labo/jury-config.json'), {});
+  return { ...CONFIG_DEFAUT, ...reel, ...lireJson(F_CONFIG, {}) };
+}
+export const observationTerminee = (c) => c.nuits_observees >= c.nuits_observation;
+
+/** Sujets (appli + critère) où une régression a été constatée : plus de modification automatique tant que Valentin n'a pas levé le blocage. */
+export const estBloque = (blocages, appId, critere) => (blocages?.blocages ?? []).some((b) => b.app_id === appId && b.critere === critere);
+
 /** Critères déjà réglés (TICKET ou RIEN_A_FAIRE) pour cette appli dans les 7 derniers jours. */
 export function sujetsAuCalme(historique, appId, date = aujourdhui()) {
   return [...new Set((historique.entrees ?? [])
-    .filter((e) => e.app_id === appId && ['TICKET', 'RIEN_A_FAIRE'].includes(e.verdict) && jours(e.date, date) < CALME_JOURS)
+    .filter((e) => !e.observation && e.app_id === appId && ['TICKET', 'RIEN_A_FAIRE'].includes(e.verdict) && jours(e.date, date) < CALME_JOURS)
     .map((e) => e.critere))];
 }
 
@@ -167,6 +196,61 @@ function mesurerPage() {
   };
 }
 
+/** Suit les requêtes en cours (à brancher AVANT la navigation). */
+function suivreReseau(page) {
+  const etat = { enVol: 0, dernier: Date.now() };
+  page.on('request', () => { etat.enVol++; etat.dernier = Date.now(); });
+  const fin = () => { etat.enVol = Math.max(0, etat.enVol - 1); etat.dernier = Date.now(); };
+  page.on('requestfinished', fin); page.on('requestfailed', fin);
+  return etat;
+}
+
+/**
+ * Attend un chargement RÉEL : réseau calme depuis 700 ms, plus d'indicateur de chargement visible, texte de la page stable.
+ * Un indicateur qui reste affiché alors que rien ne bouge depuis 4 s est un constat (spinner_persistant), pas une attente sans fin.
+ * Délai de sécurité : DELAI_CHARGEMENT_MS (20 s). Au-delà, `stable: false` : le Jury ne peut pas ouvrir de ticket sur cette capture.
+ */
+export async function attendreChargement(page, reseau, max = DELAI_CHARGEMENT_MS) {
+  const debut = Date.now();
+  const lire = () => page.evaluate(() => ({
+    longueur: (document.body?.innerText || '').trim().length,
+    indicateurs: [...document.querySelectorAll('[aria-busy="true"], [role="progressbar"], [class*="spinner" i], [class*="loader" i], [class*="loading" i], [class*="skeleton" i]')].filter((e) => {
+      const st = getComputedStyle(e), r = e.getBoundingClientRect(); return st.display !== 'none' && st.visibility !== 'hidden' && r.width > 0 && r.height > 0;
+    }).length,
+  })).catch(() => ({ longueur: 0, indicateurs: 0 }));
+  await page.waitForLoadState('load', { timeout: max }).catch(() => {});
+  let avant = await lire(), immobileDepuis = Date.now();
+  while (Date.now() - debut < max) {
+    await page.waitForTimeout(250);
+    const cour = await lire();
+    if (cour.longueur !== avant.longueur) immobileDepuis = Date.now();
+    avant = cour;
+    const calme = reseau.enVol === 0 && Date.now() - reseau.dernier >= 700;
+    const immobile = Date.now() - immobileDepuis;
+    if (calme && immobile >= 500 && cour.indicateurs === 0) return { stable: true, duree_ms: Date.now() - debut, indicateurs_restants: 0, spinner_persistant: false };
+    if (calme && immobile >= 4000) return { stable: true, duree_ms: Date.now() - debut, indicateurs_restants: cour.indicateurs, spinner_persistant: cour.indicateurs > 0 };
+  }
+  return { stable: false, duree_ms: Date.now() - debut, indicateurs_restants: avant.indicateurs, spinner_persistant: false, requetes_en_vol: reseau.enVol };
+}
+
+/** Capture du premier écran avec le zoom « BIG » activé par le vrai bouton de la barre Alphabette (rien n'est forcé). */
+async function capturerBig(page, dossier) {
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const bouton = page.locator('button[aria-label*="BIG" i], button:has-text("BIG"), [role=button]:has-text("BIG")').first();
+  if (!(await bouton.count()) || !(await bouton.isVisible().catch(() => false))) return { supporte: false };
+  await bouton.click({ timeout: 2000 }).catch(() => {});
+  await page.waitForTimeout(900);
+  const etat = await page.evaluate(() => ({ densite: document.documentElement.getAttribute('data-ab-density'), zoom: getComputedStyle(document.documentElement).getPropertyValue('--ab-zoom').trim() || null, debordement_px: document.documentElement.scrollWidth - window.innerWidth }));
+  const pressed = await bouton.getAttribute('aria-pressed').catch(() => null);
+  await page.screenshot({ path: path.join(dossier, 'ecran-3-big.jpg'), type: 'jpeg', quality: 60 });
+  const m = await page.evaluate(mesurerPage);
+  return {
+    supporte: true, active: pressed === 'true' || Boolean(etat.densite && etat.densite !== 'normal'), aria_pressed: pressed, densite: etat.densite, zoom: etat.zoom,
+    debordement_px: Math.max(0, etat.debordement_px),
+    mesures: { texte_utile_car: m.texte_utile_car, elements_contenu: m.elements_contenu, boutons_action: m.boutons_action, boutons_noms: m.boutons_noms, champs_saisie: m.champs_saisie, interactifs_visibles: m.interactifs_visibles, zones_vides_pct: m.zones_vides_pct, modale_au_chargement: m.modale_au_chargement },
+  };
+}
+
 async function inspecter(navigateur, app, base, dossier) {
   const url = new URL(app.url, base).href;
   const hoteBase = new URL(base).host;
@@ -181,13 +265,15 @@ async function inspecter(navigateur, app, base, dossier) {
     bloquees++; return route.abort();
   });
   const page = await contexte.newPage();
+  const reseau = suivreReseau(page);
   const res = { app_id: app.id, nom: app.name, url, ecran: `${ECRAN.largeur}x${ECRAN.hauteur}`, statut: 'ok', erreurs: [] };
   page.on('pageerror', (e) => res.erreurs.push(masquer(`${e.name}: ${e.message}`)));
   try {
     const r = await page.goto(url, { waitUntil: 'load', timeout: 45000 });
-    await page.waitForTimeout(2500);
+    res.chargement = await attendreChargement(page, reseau);
     res.http = r ? r.status() : null;
     if (!r || r.status() >= 400) res.statut = 'chargement_en_echec';
+    else if (!res.chargement.stable) res.statut = 'chargement_incomplet';
     mkdirSync(dossier, { recursive: true });
     await page.screenshot({ path: path.join(dossier, 'ecran-1-chargement.jpg'), type: 'jpeg', quality: 60 });
     const premier = await page.evaluate(mesurerPage);
@@ -197,6 +283,7 @@ async function inspecter(navigateur, app, base, dossier) {
     await page.screenshot({ path: path.join(dossier, 'ecran-2-apres-scroll.jpg'), type: 'jpeg', quality: 60 });
     const second = await page.evaluate(mesurerPage);
     const apres = await page.evaluate(() => window.scrollY);
+    res.big = await capturerBig(page, dossier);
     res.premier_ecran = premier;
     res.apres_scroll = { defilement_px: Math.round(apres - avant), texte_utile_car: second.texte_utile_car, elements_contenu: second.elements_contenu, boutons_action: second.boutons_action, zones_vides_pct: second.zones_vides_pct };
     res.fiche_page = { titre: premier.titre, h1: premier.h1, meta_description: premier.meta_description };
@@ -213,36 +300,51 @@ async function listerApps(base, avecFichier) {
   return (brut.apps ?? []).filter((a) => a.status === 'actif' && a.url && (!/^https?:/.test(a.url) || a.url.startsWith(base)));
 }
 
+const valeur = (nom) => { const i = ARGV.indexOf(nom); return i >= 0 ? ARGV[i + 1] : null; };
+const baseDe = () => (ARGV.find((a) => /^https?:\/\//.test(a)) || 'https://alphabette.eu').replace(/\/$/, '');
+const lancerNavigateur = () => createRequire(import.meta.url)('playwright').chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+const capturesDe = (m) => ['ecran-1-chargement.jpg', 'ecran-2-apres-scroll.jpg', ...(m.big?.supporte ? ['ecran-3-big.jpg'] : [])];
+
+/** Compte une nuit d'observation : seulement une vraie nuit sur alphabette.eu (ni essai, ni page locale), une fois par date. */
+export function compterNuit(config, { base, essai, apps, date }) {
+  const reel = !essai && /(^|\.)alphabette\.eu$/i.test(new URL(base).hostname) && apps.some((a) => a.statut === 'ok');
+  if (!reel || config.mode !== 'observation' || config.derniere_nuit_observee === date) return false;
+  config.nuits_observees += 1; config.derniere_nuit_observee = date;
+  return true;
+}
+
 async function preparer() {
-  const val = (nom) => { const i = ARGV.indexOf(nom); return i >= 0 ? ARGV[i + 1] : null; };
-  const base = (ARGV.find((a) => /^https?:\/\//.test(a)) || 'https://alphabette.eu').replace(/\/$/, '');
-  const max = Number(val('--max')) || MAX_APPS;
+  const base = baseDe();
+  const max = Number(valeur('--max')) || MAX_APPS;
   const date = aujourdhui();
   const registre = lireJson(path.join(RACINE, 'data/apps-registry.json'), { apps: [] });
   const rotation = lireJson(F_ROTATION, { passages: {} });
   const historique = lireHistorique();
-  const forces = (val('--apps') || '').split(',').filter(Boolean);
-  const toutes = await listerApps(base, val('--apps-json'));
+  const config = lireConfig();
+  const forces = (valeur('--apps') || '').split(',').filter(Boolean);
+  const toutes = await listerApps(base, valeur('--apps-json'));
   const choisies = forces.length ? toutes.filter((a) => forces.includes(a.id)) : choisirApps(toutes, rotation, max);
 
-  const { chromium } = createRequire(import.meta.url)('playwright');
-  const navigateur = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
-  const lot = { genere_le: new Date().toISOString(), date, base, ecran: `${ECRAN.largeur}x${ECRAN.hauteur}`, essai: ESSAI, apps: [] };
+  const navigateur = await lancerNavigateur();
+  const lot = { genere_le: new Date().toISOString(), date, base, ecran: `${ECRAN.largeur}x${ECRAN.hauteur}`, essai: ESSAI, mode: config.mode, apps: [] };
   for (const app of choisies) {
     const dossier = path.join(SORTIE, date, app.id);
     const m = await inspecter(navigateur, app, base, dossier);
     const fiche = ficheContexte(app, registre, m.fiche_page);
     const calme = sujetsAuCalme(historique, app.id, date);
     ecrireJson(path.join(dossier, 'mesures.json'), { ...m, fiche });
-    lot.apps.push({ app_id: app.id, nom: app.name, url: m.url, statut: m.statut, dossier, captures: ['ecran-1-chargement.jpg', 'ecran-2-apres-scroll.jpg'], fiche, sujets_au_calme: calme });
+    lot.apps.push({ app_id: app.id, nom: app.name, url: m.url, statut: m.statut, dossier, captures: capturesDe(m), big: m.big?.supporte ? { active: m.big.active, debordement_px: m.big.debordement_px } : { supporte: false }, fiche, sujets_au_calme: calme });
     rotation.passages[app.id] = date;
     console.error(`${m.statut === 'ok' ? '✔' : '✘'} ${app.name} : ${m.statut}${calme.length ? ` (au calme : ${calme.join(', ')})` : ''}`);
   }
   await navigateur.close();
   rotation.derniere_nuit = date;
   ecrireJson(F_ROTATION, rotation);
+  // Compteur des nuits à blanc : seulement les vraies nuits sur alphabette.eu (ni essai, ni page locale), une par date.
+  if (compterNuit(config, { base, essai: ESSAI, apps: lot.apps, date })) ecrireJson(F_CONFIG, config);
+  lot.observation = { mode: config.mode, nuits_observees: config.nuits_observees, nuits_observation: config.nuits_observation, terminee: observationTerminee(config) };
   ecrireJson(path.join(SORTIE, 'lot.json'), lot);
-  console.log(JSON.stringify({ lot: path.join(SORTIE, 'lot.json'), apps: lot.apps.map((a) => a.app_id), essai: ESSAI }, null, 2));
+  console.log(JSON.stringify({ lot: path.join(SORTIE, 'lot.json'), apps: lot.apps.map((a) => a.app_id), mode: config.mode, observation: lot.observation, essai: ESSAI }, null, 2));
 }
 
 /* ------------------------------------------------------------------ verdict (format strict + garde-fous) */
@@ -262,7 +364,7 @@ export function validerVerdict(v) {
   if (![1, 2].includes(v.tours)) e.push('tours doit valoir 1 ou 2 (2 tours de débat au plus)');
   const court = (nom, max) => { if (typeof v[nom] !== 'string' || !v[nom].trim() || v[nom].length > max) e.push(`${nom} : texte de 1 à ${max} caractères`); };
   court('preuve', 240); court('motif', 240);
-  if (typeof v.preuve === 'string' && v.verdict === 'TICKET' && !/\d|ecran-[12]|capture/i.test(v.preuve)) e.push('preuve : un fait chiffré ou visible (mesure, ecran-1 / ecran-2) est obligatoire pour un TICKET');
+  if (typeof v.preuve === 'string' && v.verdict === 'TICKET' && !/\d|ecran-[123]|capture/i.test(v.preuve)) e.push('preuve : un fait chiffré ou visible (mesure, ecran-1 / ecran-2 / ecran-3) est obligatoire pour un TICKET');
   if (v.verdict === 'TICKET') {
     const t = v.ticket;
     if (!t || typeof t !== 'object') e.push('ticket obligatoire pour un TICKET');
@@ -275,65 +377,240 @@ export function validerVerdict(v) {
   return e;
 }
 
-/** Applique les garde-fous et rend { enregistre, raison }. N'écrit rien si le verdict est refusé. */
-export function appliquerVerdict(v, historique, date = aujourdhui()) {
+/**
+ * Applique les garde-fous et rend { enregistre, raison }. N'écrit que dans `historique` (en mémoire).
+ * opts.observation : mode « 3 nuits à blanc » (verdicts consignés avec observation:true, ni calme ni ticket) ;
+ * opts.bloques : { blocages } ; opts.mode : mode d'évolution de l'appli (intouchable = TICKET impossible) ; opts.chargementIncomplet : la page n'était pas stable pendant la capture.
+ */
+export function appliquerVerdict(v, historique, date = aujourdhui(), opts = {}) {
   const erreurs = validerVerdict(v);
   if (erreurs.length) return { enregistre: false, raison: 'format_invalide', erreurs };
-  const meme = (historique.entrees ?? []).filter((x) => x.app_id === v.app_id);
-  if (['TICKET', 'RIEN_A_FAIRE'].includes(v.verdict) || v.verdict === 'A_VOIR_VALENTIN') {
+  const observation = Boolean(opts.observation);
+  const meme = (historique.entrees ?? []).filter((x) => x.app_id === v.app_id && !x.observation);
+  if (v.verdict === 'TICKET' && opts.chargementIncomplet) return { enregistre: false, raison: 'chargement_incomplet', detail: `${v.app_id} : la page n'avait pas fini de charger pendant la capture, pas de ticket sur une capture douteuse` };
+  if (v.verdict === 'TICKET' && opts.mode === 'intouchable') return { enregistre: false, raison: 'intouchable', detail: `${v.app_id} est en mode intouchable : aucun ticket, une Fiche Miroir est produite à la place` };
+  if (v.verdict === 'TICKET' && estBloque(opts.bloques, v.app_id, v.critere)) return { enregistre: false, raison: 'bloque_regression', detail: `${v.app_id}/${v.critere} : une régression (PIRE_QU_AVANT) attend la décision de Valentin, aucune nouvelle modification automatique` };
+  if (!observation) {
     const calme = meme.find((x) => x.critere === v.critere && ['TICKET', 'RIEN_A_FAIRE'].includes(x.verdict) && jours(x.date, date) < CALME_JOURS);
     if (calme) return { enregistre: false, raison: 'au_calme', detail: `${v.app_id}/${v.critere} déjà réglé le ${calme.date} (${calme.verdict}) : pas de réouverture avant ${CALME_JOURS} jours` };
+    if (v.verdict === 'TICKET' && meme.some((x) => x.date === date && x.verdict === 'TICKET')) return { enregistre: false, raison: 'un_ticket_par_nuit', detail: `${v.app_id} a déjà un ticket cette nuit` };
+    if (v.verdict === 'A_VOIR_VALENTIN' && meme.some((x) => x.critere === v.critere && x.verdict === 'A_VOIR_VALENTIN' && jours(x.date, date) < CALME_JOURS)) return { enregistre: false, raison: 'deja_signale', detail: `${v.app_id}/${v.critere} déjà signalé à Valentin il y a moins de ${CALME_JOURS} jours` };
   }
-  if (v.verdict === 'TICKET' && meme.some((x) => x.date === date && x.verdict === 'TICKET')) return { enregistre: false, raison: 'un_ticket_par_nuit', detail: `${v.app_id} a déjà un ticket cette nuit` };
-  if (v.verdict === 'A_VOIR_VALENTIN' && meme.some((x) => x.critere === v.critere && x.verdict === 'A_VOIR_VALENTIN' && jours(x.date, date) < CALME_JOURS)) return { enregistre: false, raison: 'deja_signale', detail: `${v.app_id}/${v.critere} déjà signalé à Valentin il y a moins de ${CALME_JOURS} jours` };
-  historique.entrees = [...(historique.entrees ?? []), { date, app_id: v.app_id, critere: v.critere, sujet: v.ticket?.titre ?? v.motif.slice(0, 90), verdict: v.verdict }]
+  historique.entrees = [...(historique.entrees ?? []), { date, app_id: v.app_id, critere: v.critere, sujet: v.ticket?.titre ?? v.motif.slice(0, 90), verdict: v.verdict, ...(observation ? { observation: true } : {}) }]
     .filter((x) => jours(x.date, date) <= CONSERVER_JOURS);
-  return { enregistre: true, raison: 'ok' };
+  return { enregistre: true, raison: observation ? 'observation' : 'ok' };
 }
+
+/** Garde les captures « Avant » d'un ticket (copiées dans data/labo/jury-captures/, petites, jamais retouchées). */
+function ranger(src, dest) { if (existsSync(src)) { mkdirSync(path.dirname(dest), { recursive: true }); writeFileSync(dest, readFileSync(src)); return true; } return false; }
 
 function verdict() {
   const fichiers = ARGV.filter((a) => !a.startsWith('--') && a !== 'verdict');
   if (!fichiers.length) { console.error('Usage : verdict <verdict.json…> [--essai]'); process.exit(2); }
   const date = aujourdhui();
+  const config = lireConfig();
+  const observation = config.mode !== 'actif';
   const historique = lireHistorique();
+  const blocages = lireJson(F_BLOCAGES, { blocages: [] });
+  const suivi = lireJson(F_SUIVI, { entrees: [] });
   const lot = lireJson(path.join(SORTIE, 'lot.json'), { apps: [] });
   const tickets = lireJson(path.join(SORTIE, 'tickets.json'), { genere_le: null, agent: 'Jury Premier Visiteur', apps: [] });
   const aVoir = lireJson(path.join(SORTIE, 'a-voir-valentin.json'), { apps: [] });
+  const observations = lireJson(path.join(SORTIE, 'observations.json'), { mode: 'observation', verdicts: [] });
+  const miroirs = lireJson(path.join(SORTIE, 'miroirs-a-faire.json'), { apps: [] });
+  const brouillons = lireJson(path.join(DONNEES, 'brouillons.json'), { apps: {}, refus: [] });
+  let brouillonsModifies = false;
   const bilan = [];
   let refus = 0;
   for (const f of fichiers) {
     const v = lireJson(f, null);
-    if (v && lot.apps.length && !lot.apps.some((a) => a.app_id === v.app_id)) { bilan.push({ fichier: f, enregistre: false, raison: 'appli_hors_lot' }); refus++; continue; }
-    const r = appliquerVerdict(v, historique, date);
+    const dans = lot.apps.find((a) => a.app_id === v?.app_id);
+    if (v && lot.apps.length && !dans) { bilan.push({ fichier: f, enregistre: false, raison: 'appli_hors_lot' }); refus++; continue; }
+    const modeApp = v?.app_id ? modeDe(v.app_id).mode : 'communautaire';
+    const r = appliquerVerdict(v, historique, date, { observation, bloques: blocages, chargementIncomplet: dans?.statut === 'chargement_incomplet', mode: modeApp });
+    if (!r.enregistre && r.raison === 'intouchable') miroirs.apps.push({ app_id: v.app_id, nom: dans?.nom ?? v.app_id, critere: v.critere, motif: v.motif, preuve: v.preuve, dossier_jury: dans?.dossier ?? null });
     bilan.push({ fichier: f, app_id: v?.app_id, verdict: v?.verdict, ...r });
     if (!r.enregistre) { if (r.raison === 'format_invalide') refus++; continue; }
-    const nom = lot.apps.find((a) => a.app_id === v.app_id)?.nom ?? v.app_id;
+    const nom = dans?.nom ?? v.app_id;
+    if (observation) {
+      // Mode observation : tout est consigné pour le rapport du matin, rien ne part vers l'Agent Correcteur.
+      observations.verdicts.push({ app_id: v.app_id, nom, verdict: v.verdict, critere: v.critere, preuve: v.preuve, motif: v.motif, ...(v.ticket ? { ticket_qui_aurait_ete_ouvert: v.ticket.titre, correction_proposee: v.ticket.correction } : {}) });
+      if (v.verdict === 'A_VOIR_VALENTIN') aVoir.apps.push({ app_id: v.app_id, nom, critere: v.critere, motif: v.motif, preuve: v.preuve });
+      continue;
+    }
+    if (v.verdict === 'TICKET' && modeApp === 'avec_accord') {
+      // Mode « avec accord » : jamais de ticket de code ; l'amélioration devient LE brouillon unique de l'appli.
+      const b = brouillonDepuisJury(v.app_id, v, brouillons, date);
+      bilan[bilan.length - 1] = { ...bilan[bilan.length - 1], mode: modeApp, action: b.action, raison: b.raison };
+      if (b.brouillon) { brouillons.apps[v.app_id] = b.brouillon; brouillonsModifies = true; mkdirSync(path.join(DONNEES, 'brouillons'), { recursive: true }); writeFileSync(path.join(DONNEES, 'brouillons', `${v.app_id}.md`), ficheBrouillon(v.app_id, nom, b.brouillon) + '\n'); }
+      continue;
+    }
     if (v.verdict === 'TICKET') {
       // Même forme que le rapport de l'Agent Chaos : `correcteur.mjs candidats` le lit sans rien changer d'autre.
       let app = tickets.apps.find((a) => a.app_id === v.app_id);
-      if (!app) tickets.apps.push(app = { app_id: v.app_id, nom, url: lot.apps.find((a) => a.app_id === v.app_id)?.url ?? null, anomalies: [] });
+      if (!app) tickets.apps.push(app = { app_id: v.app_id, nom, url: dans?.url ?? null, anomalies: [] });
+      const suiviId = `pv_${v.app_id}_${v.critere}_${date}`;
       app.anomalies.push({
         type: 'premier_visiteur', etape: `premier-ecran:${v.critere}`, ecran: `${ECRAN.largeur}x${ECRAN.hauteur}`, detail: v.ticket.titre,
-        constat: v.ticket.detail, preuve: v.preuve, correction: v.ticket.correction,
+        constat: v.ticket.detail, preuve: v.preuve, correction: v.ticket.correction, suivi_id: suiviId,
         ticket: `[Jury Premier Visiteur] ${nom} — ${v.critere.replace(/_/g, ' ')} (premier écran, ${ECRAN.largeur}x${ECRAN.hauteur}) : ${v.ticket.titre} — Preuve : ${v.preuve} — Correction honnête : ${v.ticket.correction}`.slice(0, 1000),
       });
+      // Captures « Avant » conservées pour le contrôle « Avant / Après ».
+      const avant = {};
+      for (const [cle, fichier] of [['ecran_1', 'ecran-1-chargement.jpg'], ['big', 'ecran-3-big.jpg']]) {
+        const dest = path.join(DIR_CAPTURES, suiviId, `avant-${fichier}`);
+        if (dans && ranger(path.join(dans.dossier, fichier), dest)) avant[cle] = path.relative(DONNEES, dest).split(path.sep).join('/');
+      }
+      suivi.entrees = [...suivi.entrees.filter((x) => x.id !== suiviId), { id: suiviId, app_id: v.app_id, nom, critere: v.critere, date, titre: v.ticket.titre, statut: 'ouvert', avant }];
     } else if (v.verdict === 'A_VOIR_VALENTIN') {
       aVoir.apps.push({ app_id: v.app_id, nom, critere: v.critere, motif: v.motif, preuve: v.preuve });
     }
   }
   tickets.genere_le = new Date().toISOString();
   ecrireJson(F_HISTORIQUE, historique);
-  ecrireJson(path.join(SORTIE, 'tickets.json'), tickets);
+  ecrireJson(F_SUIVI, suivi);
+  ecrireJson(path.join(SORTIE, 'tickets.json'), observation ? { genere_le: tickets.genere_le, agent: 'Jury Premier Visiteur', apps: [] } : tickets);
   ecrireJson(path.join(SORTIE, 'a-voir-valentin.json'), aVoir);
-  console.log(JSON.stringify({ essai: ESSAI, bilan }, null, 2));
+  if (observation) ecrireJson(path.join(SORTIE, 'observations.json'), observations);
+  ecrireJson(path.join(SORTIE, 'miroirs-a-faire.json'), miroirs);
+  if (brouillonsModifies) ecrireJson(path.join(DONNEES, 'brouillons.json'), brouillons);
+  console.log(JSON.stringify({ essai: ESSAI, mode: config.mode, bilan }, null, 2));
   if (refus) process.exit(1);
 }
 
+/* ------------------------------------------------------------------ contrôle « Avant / Après » */
+
+/** Tickets ouverts dont l'appli a vraiment changé en ligne depuis (data/labo/changelog-labo.json, écrit par maturity-curator). */
+export function apresATraiter(suivi, changelog, date = aujourdhui(), tout = false) {
+  return (suivi.entrees ?? []).filter((e) => e.statut === 'ouvert' && e.date < date && (tout || String(changelog?.apps?.[e.app_id]?.passage ?? '').slice(0, 10) > e.date));
+}
+
+async function apresPreparer() {
+  const ids = ARGV.filter((a) => a.startsWith('pv_'));
+  const suivi = lireJson(F_SUIVI, { entrees: [] });
+  const base = baseDe();
+  const toutes = await listerApps(base, valeur('--apps-json'));
+  const navigateur = await lancerNavigateur();
+  const sortie = [];
+  for (const id of ids) {
+    const e = suivi.entrees.find((x) => x.id === id && x.statut === 'ouvert');
+    const app = toutes.find((a) => a.id === e?.app_id);
+    if (!e || !app) { console.error(`${id} : introuvable ou déjà clos`); continue; }
+    const dossier = path.join(SORTIE, 'apres', id);
+    const m = await inspecter(navigateur, app, base, dossier); // mêmes conditions : contexte vierge, 320×568
+    ecrireJson(path.join(dossier, 'mesures.json'), m);
+    const dossierJson = { suivi_id: id, app_id: e.app_id, critere: e.critere, ticket: e.titre, statut_apres: m.statut,
+      avant: Object.fromEntries(Object.entries(e.avant).map(([k, v]) => [k, path.join(DONNEES, v)])),
+      apres: { dossier, captures: capturesDe(m) } };
+    ecrireJson(path.join(dossier, 'dossier.json'), dossierJson);
+    sortie.push(dossierJson);
+  }
+  await navigateur.close();
+  console.log(JSON.stringify({ dossiers: sortie }, null, 2));
+}
+
+/** Verdict de l'Arbitre seul : { suivi_id, resultat, motif, preuve }. PIRE_QU_AVANT pose un blocage et une alerte. */
+export function validerApres(v) {
+  const e = [];
+  if (!v || typeof v !== 'object') return ['objet JSON attendu'];
+  for (const k of Object.keys(v)) if (!['suivi_id', 'resultat', 'motif', 'preuve'].includes(k)) e.push(`clé inconnue : ${k}`);
+  if (typeof v.suivi_id !== 'string' || !/^pv_[\w.-]+$/.test(v.suivi_id)) e.push('suivi_id invalide');
+  if (!RESULTATS_APRES.includes(v.resultat)) e.push(`resultat doit être l'un de ${RESULTATS_APRES.join(' | ')}`);
+  for (const k of ['motif', 'preuve']) if (typeof v[k] !== 'string' || !v[k].trim() || v[k].length > 240) e.push(`${k} : texte de 1 à 240 caractères`);
+  return e;
+}
+
+function apresVerdict() {
+  const fichiers = ARGV.filter((a) => !a.startsWith('--') && a !== 'apres-verdict');
+  const date = aujourdhui();
+  const suivi = lireJson(F_SUIVI, { entrees: [] });
+  const blocages = lireJson(F_BLOCAGES, { blocages: [] });
+  const alertes = lireJson(path.join(SORTIE, 'alertes.json'), { alertes: [] });
+  const bilan = [];
+  for (const f of fichiers) {
+    const v = lireJson(f, null);
+    const erreurs = validerApres(v);
+    const e = suivi.entrees.find((x) => x.id === v?.suivi_id);
+    if (erreurs.length || !e || e.statut !== 'ouvert') { bilan.push({ fichier: f, enregistre: false, raison: erreurs.length ? 'format_invalide' : 'suivi_inconnu_ou_clos', erreurs }); continue; }
+    Object.assign(e, { statut: 'clos', resultat: v.resultat, clos_le: date, motif_apres: v.motif });
+    if (v.resultat === 'PIRE_QU_AVANT') {
+      if (!estBloque(blocages, e.app_id, e.critere)) blocages.blocages.push({ app_id: e.app_id, critere: e.critere, depuis: date, suivi_id: e.id });
+      alertes.alertes.push({ niveau: 'immediate', app_id: e.app_id, nom: e.nom, critere: e.critere, texte: `Régression après correction de « ${e.titre} » : ${v.motif}`, preuve: v.preuve });
+    }
+    bilan.push({ fichier: f, suivi_id: e.id, resultat: v.resultat, enregistre: true });
+  }
+  ecrireJson(F_SUIVI, suivi); ecrireJson(F_BLOCAGES, blocages); ecrireJson(path.join(SORTIE, 'alertes.json'), alertes);
+  console.log(JSON.stringify({ essai: ESSAI, bilan }, null, 2));
+  if (bilan.some((b) => !b.enregistre)) process.exit(1);
+}
+
+/* ------------------------------------------------------------------ bilan mensuel */
+
+/** 5 à 8 lignes : de quoi voir en un coup d'œil si l'Avocat est trop mou ou trop dur (indicatif, jamais une note inventée). */
+export function bilanMensuel(historique, suivi, mois) {
+  const du = (d) => String(d).slice(0, 7) === mois;
+  const reelles = (historique.entrees ?? []).filter((e) => du(e.date) && !e.observation);
+  const observees = (historique.entrees ?? []).filter((e) => du(e.date) && e.observation);
+  const inspections = new Set([...reelles, ...observees].map((e) => `${e.date}|${e.app_id}`)).size;
+  const n = (v) => reelles.filter((e) => e.verdict === v).length;
+  const clos = (suivi.entrees ?? []).filter((e) => e.statut === 'clos' && du(e.clos_le));
+  const k = (r) => clos.filter((e) => e.resultat === r).length;
+  const pct = (a) => (clos.length ? `${Math.round((a / clos.length) * 100)} %` : 'n/a');
+  const debattus = n('TICKET') + n('RIEN_A_FAIRE');
+  let avis = "Pas assez de verdicts pour juger l'Avocat (au moins 8 attendus).";
+  if (debattus >= 8) {
+    const taux = n('RIEN_A_FAIRE') / debattus, rate = clos.length >= 3 ? (k('TOUJOURS_LA') + k('PIRE_QU_AVANT')) / clos.length : null;
+    avis = rate !== null && rate > 0.4 ? "Indice : l'Avocat laisse passer trop de tickets inutiles (trop mou)."
+      : taux > 0.9 ? "Indice : l'Avocat classe presque tout sans suite (peut-être trop dur)."
+      : "Indice : l'équilibre de l'Avocat paraît correct.";
+  }
+  return [
+    `Bilan du Jury Premier Visiteur — ${mois}`,
+    `Applis inspectées : ${inspections} passage(s) (dont ${observees.length ? new Set(observees.map((e) => `${e.date}|${e.app_id}`)).size : 0} en observation).`,
+    `Tickets ouverts : ${n('TICKET')} · Classés sans suite : ${n('RIEN_A_FAIRE')} · À voir par Valentin : ${n('A_VOIR_VALENTIN')}.`,
+    `Après correction (${clos.length} contrôlé(s)) : REGLE ${pct(k('REGLE'))} · TOUJOURS_LA ${pct(k('TOUJOURS_LA'))} · PIRE_QU_AVANT ${pct(k('PIRE_QU_AVANT'))}.`,
+    `Tickets encore en attente d'un contrôle : ${(suivi.entrees ?? []).filter((e) => e.statut === 'ouvert').length}.`,
+    avis,
+  ];
+}
+
+/* ------------------------------------------------------------------ autres commandes */
+
 function etat() {
   const rotation = lireJson(F_ROTATION, { passages: {} });
+  const config = lireConfig();
   const h = lireHistorique().entrees ?? [];
+  console.log(`Mode : ${config.mode} (nuits d'observation : ${config.nuits_observees}/${config.nuits_observation})`);
   console.log(`Rotation : ${Object.keys(rotation.passages).length} appli(s) déjà vue(s), dernière nuit : ${rotation.derniere_nuit ?? 'jamais'}`);
-  for (const e of h.slice(-10)) console.log(`${e.date}  ${e.app_id}  ${e.critere}  ${e.verdict}  ${e.sujet}`);
+  for (const e of h.slice(-10)) console.log(`${e.date}  ${e.app_id}  ${e.critere}  ${e.verdict}${e.observation ? ' (observation)' : ''}  ${e.sujet}`);
+}
+
+function mode() {
+  const c = lireJson(F_CONFIG, lireConfig());
+  const voulu = ARGV[1];
+  if (voulu) {
+    if (!['observation', 'actif'].includes(voulu)) { console.error('Mode : observation | actif'); process.exit(2); }
+    if (voulu === 'actif' && !observationTerminee(lireConfig()) && !ARGV.includes('--forcer')) { console.error(`Observation incomplète (${c.nuits_observees}/${c.nuits_observation} nuits). Ajoute --forcer pour passer en actif quand même.`); process.exit(1); }
+    ecrireJson(F_CONFIG, { ...lireConfig(), mode: voulu });
+  }
+  const f = lireConfig();
+  console.log(`mode: ${f.mode} — nuits d'observation ${f.nuits_observees}/${f.nuits_observation}${observationTerminee(f) && f.mode === 'observation' ? ' — terminée : tu peux passer en actif' : ''}`);
+}
+
+function debloquer() {
+  const [, app, critere] = ARGV;
+  const b = lireJson(F_BLOCAGES, { blocages: [] });
+  const avant = b.blocages.length;
+  b.blocages = b.blocages.filter((x) => !(x.app_id === app && x.critere === critere));
+  ecrireJson(F_BLOCAGES, b);
+  console.log(`${avant - b.blocages.length} blocage(s) levé(s) pour ${app}/${critere}`);
+}
+
+function bilan() {
+  const mois = ARGV.find((a) => /^\d{4}-\d{2}$/.test(a)) || aujourdhui().slice(0, 7);
+  const lignes = bilanMensuel(lireHistorique(), lireJson(F_SUIVI, { entrees: [] }), mois);
+  console.log(lignes.join('\n'));
+  if (ARGV.includes('--ecrire')) { const f = path.join(DONNEES, 'premier-visiteur-bilans', `${mois}.md`); mkdirSync(path.dirname(f), { recursive: true }); writeFileSync(f, lignes.join('\n') + '\n'); }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -341,5 +618,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (commande === 'preparer') await preparer();
   else if (commande === 'verdict') verdict();
   else if (commande === 'etat') etat();
-  else { console.error('Usage : preparer [base] [--max N] [--apps a,b] [--essai] | verdict <fichier…> [--essai] | etat'); process.exit(2); }
+  else if (commande === 'mode') mode();
+  else if (commande === 'apres-liste') console.log(JSON.stringify(apresATraiter(lireJson(F_SUIVI, { entrees: [] }), lireJson(path.join(RACINE, 'data/labo/changelog-labo.json'), {}), aujourdhui(), ARGV.includes('--tout')).map((e) => ({ id: e.id, app_id: e.app_id, critere: e.critere, date: e.date })), null, 2));
+  else if (commande === 'apres-preparer') await apresPreparer();
+  else if (commande === 'apres-verdict') apresVerdict();
+  else if (commande === 'debloquer') debloquer();
+  else if (commande === 'bilan') bilan();
+  else { console.error('Usage : preparer [base] [--max N] [--apps a,b] [--essai] | verdict <fichier…> | mode [observation|actif] | apres-liste | apres-preparer <id…> | apres-verdict <fichier…> | debloquer <app> <critere> | bilan [AAAA-MM] | etat'); process.exit(2); }
 }

@@ -2,7 +2,7 @@
  * scripts/labo/correcteur.mjs — outils de l'Agent Correcteur (.claude/agents/agent-correcteur.md).
  * Schémas des données : docs/labo/AGENT-CORRECTEUR.md.
  *
- *   node scripts/labo/correcteur.mjs candidats /tmp/feedbacks.json [/tmp/chaos.json] [/tmp/premier-visiteur/tickets.json]
+ *   node scripts/labo/correcteur.mjs candidats /tmp/feedbacks.json [/tmp/chaos.json] [/tmp/premier-visiteur/tickets.json] [/tmp/evolution/tickets.json]
  *       → JSON { bugs: [BugAPatcher…], prompts: [PromptAAjuster…] } sur la sortie standard
  *   node scripts/labo/correcteur.mjs localiser <clé> "<fichier.js:ligne:colonne>" [dossier]
  *       → construit l'appli (branche main) avec cartes de sources et retrouve le fichier,
@@ -74,7 +74,8 @@ function candidats(fichier) {
   // Anomalies de l'Agent Chaos (nuit précédente) : mêmes bugs à corriger, signés « [Agent Chaos] ».
   const chaos = lireJson(args[1] ?? '/tmp/chaos.json', { apps: [] });
   // Tickets du Jury Premier Visiteur (docs/labo/JURY-PREMIER-VISITEUR.md) : même forme, même traitement (Niveau 1).
-  const jury = lireJson(args[2] ?? '/tmp/premier-visiteur/tickets.json', { apps: [] });
+  // + tickets issus des avis visiteurs filtrés (docs/labo/ATELIER-EVOLUTION.md, mode « communautaire » ou brouillon accepté).
+  const jury = { apps: [...(lireJson(args[2] ?? '/tmp/premier-visiteur/tickets.json', { apps: [] }).apps ?? []), ...(lireJson(args[3] ?? '/tmp/evolution/tickets.json', { apps: [] }).apps ?? [])] };
   const dejaTraites = new Set(Object.values(decisions).map((d) => d?.correcteur?.chaos).filter(Boolean));
   for (const app of [...(chaos.apps ?? []), ...(jury.apps ?? [])]) {
     for (const a of app.anomalies ?? []) {
@@ -82,7 +83,7 @@ function candidats(fichier) {
       if (dejaTraites.has(id)) continue;
       const pos = String(a.pile || a.detail).match(/([\w.-]+\.js):(\d+):(\d+)/);
       bugs.push({
-        type: 'bug_a_patcher', source: a.type === 'premier_visiteur' ? 'premier_visiteur' : 'agent_chaos', ticket_id: id, app_id: app.app_id, cle: cleDe(app.app_id),
+        type: 'bug_a_patcher', source: ['premier_visiteur', 'evolution_avis'].includes(a.type) ? a.type : 'agent_chaos', ticket_id: id, app_id: app.app_id, cle: cleDe(app.app_id),
         depot: cleDe(app.app_id) ? sources[cleDe(app.app_id)]?.repo ?? null : null,
         priorite: ['exception', 'promesse_rejetee', 'ecran_blanc', 'pwa_hors_ligne'].includes(a.type) ? 'critique' : 'normale',
         upvotes: 0, description: a.ticket, version_testee: 'main',
