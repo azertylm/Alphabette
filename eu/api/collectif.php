@@ -266,7 +266,49 @@ function lab_idee_public(array $i, array $meta, string $legacy, array $coms, arr
         'pseudo' => $i['pseudo'] ?? null, 'etape' => $etape, 'etape_libelle' => ETAPES[$etape], 'ferme' => !empty($meta['ferme']),
         'nb_commentaires' => $n, 'derniere_activite' => $derniere,
         'prototype' => $proto ? array('app_id' => $proto['app_id'], 'testable' => !empty($proto['testable'])) + lab_resume_notes($notes, $i['id']) : null,
-        'note_decision' => $meta['note_decision'] ?? null);
+        'note_decision' => $meta['note_decision'] ?? null, 'exemple' => !empty($i['exemple']));
+}
+
+/**
+ * Fiches d'exemple du Laboratoire (api/labo/idees-exemples.json) : ajoutées une seule fois, marquées « exemple ».
+ * Idempotent : repère de version, puis contrôle par identifiant et par titre. Les idées déjà là ne sont jamais modifiées.
+ */
+function lab_semer(): void {
+    global $D, $IDEES, $LAB_META, $LAB_COMS;
+    $src = lire_json(__DIR__ . '/labo/idees-exemples.json', array());
+    $version = (int) ($src['version'] ?? 0);
+    $repere = $D . '/lab-exemples.json';
+    if ($version < 1 || (int) (lire_json($repere, array())['version'] ?? 0) >= $version) return;
+    $presentes = modifier($IDEES, function (&$d) use ($src) {
+        $liste = $d['idees'] ?? array();
+        $ids = array(); $titres = array(); $ok = array();
+        foreach ($liste as $i) { $ids[$i['id']] = $i; $titres[simplifier((string) $i['titre'])] = true; }
+        foreach ($src['idees'] ?? array() as $x) {
+            if (isset($ids[$x['id']])) { if (!empty($ids[$x['id']]['exemple'])) $ok[] = $x; continue; }
+            if (isset($titres[simplifier($x['titre'])]) || count($liste) >= MAX_IDEES) continue;
+            $liste[] = array('id' => $x['id'], 'titre' => $x['titre'], 'phrase' => $x['phrase'], 'votes' => (int) $x['votes'], 'date' => $x['date'],
+                'probleme' => null, 'public_cible' => null, 'categorie' => $x['categorie'], 'pseudo' => $x['pseudo'], 'exemple' => true);
+            $ok[] = $x;
+        }
+        $d['idees'] = $liste;
+        return $ok;
+    });
+    modifier($LAB_META, function (&$d) use ($presentes) {
+        foreach ($presentes as $x) {
+            if (empty($x['etape']) || isset($d['meta'][$x['id']]['etape'])) continue;
+            $d['meta'][$x['id']]['etape'] = $x['etape'];
+            $d['meta'][$x['id']]['historique'] = array(array('de' => 'nouvelle', 'vers' => $x['etape'], 'date' => $x['etape_date'], 'note' => null));
+        }
+    });
+    modifier($LAB_COMS, function (&$d) use ($presentes) {
+        $l = $d['commentaires'] ?? array();
+        $ids = array_flip(array_column($l, 'id'));
+        foreach ($presentes as $x) foreach ($x['commentaires'] ?? array() as $c) {
+            if (!isset($ids[$c['id']])) $l[] = array('id' => $c['id'], 'idee' => $x['id'], 'parent' => null, 'texte' => $c['texte'], 'pseudo' => $c['pseudo'], 'date' => $c['date'], 'masque' => false);
+        }
+        $d['commentaires'] = $l;
+    });
+    modifier($repere, function (&$d) use ($version) { $d['version'] = $version; });
 }
 
 /** Idées publiques (sans les masquées ni les fusionnées), triées par votes décroissants puis les plus récentes. */
@@ -300,6 +342,7 @@ function lab_admin(array $e): void {
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
+    if (isset($_GET['idee']) || isset($_GET['idees'])) lab_semer();
     if (isset($_GET['idee'])) {
         $id = lab_valide_id((string) $_GET['idee']);
         $m = lire_json($LAB_META, array())['meta'][$id] ?? array();
