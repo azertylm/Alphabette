@@ -615,7 +615,7 @@ async function preparerLaboratoire() {
   await mkdir(path.join(eu, 'api', 'labo'), { recursive: true });
   for (const nom of ['decisions', 'changelog_summary', 'maturity_index', 'beta', 'notes_version', 'tutos', 'eco_scores',
     // Météo du Labo (bouton Avant / Après, Tableau d'Honneur, modération de la boîte à idées) : docs/labo/METEO-HONNEUR-IDEES.md
-    'changelog-labo', 'tableau-honneur', 'idees-statuts',
+    'changelog-labo', 'tableau-honneur', 'idees-statuts', 'idees-exemples',
     // Gouvernance .eu / .fr (statuts + critères) et journal « Évolutions » : calculés chaque nuit.
     'statuts', 'evolutions',
     // Laboratoire d'Octet : tant que « validees » est false, aucune idée ne peut devenir « Disponible sur alphabette.fr » (collectif.php).

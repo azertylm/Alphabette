@@ -492,7 +492,7 @@ html[data-ab-theme='nuit'] .sections-claires { filter: invert(1) hue-rotate(180d
 .octet__liste { gap: 0.9rem; }
 .octet__carte { display: grid; grid-template-columns: 1fr; gap: 0.7rem; }
 .octet__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-.octet__actions .labo__bouton { width: auto; flex: 1 1 11rem; }
+.octet__actions .labo__bouton { width: auto; height: auto; min-height: 48px; flex: 1 1 11rem; }
 .octet__votes { margin: 0; flex: 1 1 100%; font-size: 1rem; color: var(--acc-doux); }
 .octet__votes strong { font-size: 1.3rem; color: var(--acc-encre); }
 .octet__soutenu { background: color-mix(in srgb, #16a34a 16%, transparent); }
@@ -527,7 +527,9 @@ html[data-ab-theme='nuit'] .octet__etoiles label { color: #fbbf24; }
   .octet__vignette { width: 150px; max-width: none; }
   .octet__outils { grid-template-columns: 2fr 1fr 1fr; }
   .octet__carte { grid-template-columns: 1fr auto; }
-  .octet__actions { flex-direction: column; align-items: stretch; width: 15rem; }
+  .octet__actions { flex-direction: column; align-items: stretch; align-self: start; width: 15rem; }
+  /* En colonne, la base « 11rem » deviendrait une hauteur : les boutons gardent leur taille naturelle. */
+  .octet__actions .labo__bouton, .octet__votes { flex: 0 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) { .octet * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 

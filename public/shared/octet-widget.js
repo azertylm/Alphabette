@@ -341,6 +341,7 @@
           outline: 3px solid #a86829; outline-offset: 2px; border-radius: 50%;
         }
         #octet-actor.hidden-mascot { display: none; }
+        #octet-actor.sur-texte { opacity: 0; visibility: hidden; pointer-events: none; }
 
         .octet-rig, #octet-v2-hitbox { display: block; width: 100%; height: 100%; min-width: 48px; min-height: 48px; }
 
@@ -643,7 +644,7 @@
         x: this.x, y: this.y, facing: this.facing, state: this._poseCorps(),
         mood: this.state === "IDLE" && this.attitude ? null : mood,
         groundY: Math.max(sol, this.y), scale: (m.isCompact ? 0.92 : 1.14) * gros,
-        visible: !this.prefs.hidden && !this.actorEl.classList.contains("octet-efface"),
+        visible: !this.prefs.hidden && !this.actorEl.classList.contains("octet-efface") && !this.actorEl.classList.contains("sur-texte"),
         calme: this._calme() || this.state === "PAUSED",
         chute: this.state === "JUMPING" && !!this.fallJump && this.fallMood !== "dandelion",
         grandSaut: !!j && Math.hypot(j.endX - j.startX, j.endY - j.startY) > 320,
@@ -692,9 +693,23 @@
       cible.animate([{ translate: "0 0" }, { translate: `0 ${px}px`, offset: 0.3 }, { translate: "0 -1px", offset: 0.7 }, { translate: "0 0" }], { duration: 340, easing: "ease-out" });
     }
 
+    /* Au-dessus d'un texte à ne pas masquer ([data-octet-eviter]), Octet s'efface le temps de passer. */
+    _effacerSurTexte(now) {
+      if (now < (this.prochainEffacement || 0) || !this.actorEl) return;
+      this.prochainEffacement = now + 120;
+      // Le dessin (calque canvas) déborde la zone cliquable : on contrôle un cadre plus large autour des pieds.
+      const t = this._getMetrics().size * 1.3;
+      const a = { left: this.x - t, right: this.x + t, top: this.y - t * 1.4, bottom: this.y + 10 };
+      const gene = Array.from(document.querySelectorAll("[data-octet-eviter]")).some((e) => {
+        const r = e.getBoundingClientRect();
+        return a.left < r.right && a.right > r.left && a.top < r.bottom && a.bottom > r.top;
+      });
+      this.actorEl.classList.toggle("sur-texte", gene);
+    }
+
     /* Octet ne se pose jamais sur un bouton, un lien ou un champ */
     _zonesInteractives() {
-      return Array.from(document.querySelectorAll("a[href], button, input, select, textarea, summary, [role='button']"))
+      return Array.from(document.querySelectorAll("a[href], button, input, select, textarea, summary, [role='button'], [data-octet-eviter]"))
         .filter((e) => !e.closest("#octet-stage, #octet-controls, .octet-gear-btn"))
         .map((e) => e.getBoundingClientRect())
         .filter((r) => r.width > 1 && r.height > 1 && r.bottom > 0 && r.top < window.innerHeight);
@@ -1032,6 +1047,7 @@
         if (!this.prefs.hidden) {
           this._updateFSM(dt, now);
           this._applyTransform();
+          this._effacerSurTexte(now);
         }
         this._dessinerCorps();
       }

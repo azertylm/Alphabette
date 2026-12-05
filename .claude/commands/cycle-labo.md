@@ -34,7 +34,7 @@ Cycle du Laboratoire alphabette.eu. Aucun code n'est modifié sans passer par to
    (`data/labo/changelog-labo.json`), score de maturité, Tableau d'Honneur (`node scripts/labo/tableau-honneur.mjs /tmp/feedbacks.json`),
    alerte à 85/100.
 5 ter. Boîte à idées : `curl -s https://alphabette.eu/api/collectif.php?idees=1` ; spam, hors sujet, propos blessant ou donnée
-   personnelle → `"masquee"` dans `data/labo/idees-statuts.json`. Les 3 idées les plus votées vont dans le rendu à Valentin.
+   personnelle → `"masquee"` dans `data/labo/idees-statuts.json`. Les 3 idées les plus votées vont dans le rendu à Valentin, hors fiches d'exemple (`exemple: true`, soutiens fictifs : jamais un signal de priorité).
 4 bis. Agent `pollinisateur` : pour chaque correctif structurel fusionné ce passage (stockage, thème, export, PWA),
    `node scripts/labo/pollinisation.mjs scanner --depuis <repo>@<sha>` puis PR préventives sur les applis sœurs (5 au plus).
 5 bis. Difficultés d'usage : `node scripts/labo/tutos.mjs frictions /tmp/feedbacks.json` ; pour chaque friction retenue,
