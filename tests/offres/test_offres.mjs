@@ -113,4 +113,80 @@ test('doc des paiements : autant d’adresses à coller que de liens dans data/p
   assert.match(lire('docs/labo/PAIEMENTS.md'), new RegExp(`Coller les ${liens.length} adresses`));
 });
 
+/* ── Pass partagé entre alphabette.fr et alphabette.eu : simulation de la passerelle /sso/ ── */
+import vm from 'node:vm';
+
+const b64 = (o) => Buffer.from(JSON.stringify(o), 'utf8').toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const deb64 = (s) => JSON.parse(Buffer.from(s.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8'));
+const FUTUR = Date.now() + 300 * 864e5;
+
+/** Exécute la passerelle avec un faux navigateur ; `reponse` = ce que renvoie paiement.php?verifier. */
+async function passerelle({ depot, reponse, passDejaLa = null }) {
+  const html = lire('public/sso/index.html');
+  const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const stock = new Map(passDejaLa ? [['alphabette_pass', JSON.stringify(passDejaLa)]] : []);
+  const cookies = [];
+  const appels = [];
+  let destination = null;
+  const ctx = {
+    location: {
+      search: `?r=${encodeURIComponent('https://alphabette.eu/merci/?session_id=cs_1')}&n=${'ab'.repeat(12)}`,
+      hash: depot ? `#ab_pass=${b64(depot)}` : '',
+      replace: (u) => { destination = u; },
+    },
+    document: { get cookie() { return ''; }, set cookie(v) { cookies.push(v); } },
+    localStorage: { getItem: (k) => stock.get(k) ?? null, setItem: (k, v) => stock.set(k, v) },
+    fetch: async (url, opt) => { appels.push({ url, corps: JSON.parse(opt.body) }); return { ok: true, json: async () => reponse }; },
+    URL, URLSearchParams, AbortController, setTimeout, clearTimeout, JSON, Date, Math, Number, String, Promise,
+    btoa: (s) => Buffer.from(s, 'binary').toString('base64'), atob: (s) => Buffer.from(s, 'base64').toString('binary'), escape, unescape, encodeURIComponent, decodeURIComponent,
+  };
+  vm.runInNewContext(code, ctx);
+  for (let i = 0; i < 20 && !destination; i++) await new Promise((r) => setTimeout(r, 5));
+  return { stock, cookies, appels, destination };
+}
+const testAsync = async (nom, fn) => { try { await fn(); ok += 1; console.log(`  ✓ ${nom}`); } catch (e) { console.error(`  ✗ ${nom}\n    ${e.message}`); process.exitCode = 1; } };
+
+await testAsync('Pass activé sur .eu : vérifié par paiement.php puis rangé sur .fr (copie + cookie de domaine), et renvoyé', async () => {
+  const pass = { jeton: 'eyJ2IjoxfQ.c2lnbmF0dXJl', offre: 'app', app: 'iadebat', app_nom: 'IA Débat', debut: Date.now(), fin: FUTUR };
+  const r = await passerelle({ depot: pass, reponse: { valide: true, offre: 'app', app: 'iadebat', fin: FUTUR } });
+  assert.equal(r.appels.length, 1);
+  assert.equal(r.appels[0].url, 'https://alphabette.eu/api/paiement.php');
+  assert.deepEqual(r.appels[0].corps, { action: 'verifier', jeton: pass.jeton });
+  assert.equal(JSON.parse(r.stock.get('alphabette_pass')).app, 'iadebat');
+  assert.match(r.cookies[0], /^ab_pass=.*; SameSite=Lax; Secure; Domain=\.alphabette\.fr$/);
+  assert.ok(r.destination.startsWith('https://alphabette.eu/merci/?session_id=cs_1#ab_sso=none&ab_n='));
+  assert.equal(deb64(new URLSearchParams(r.destination.split('#')[1]).get('ab_pass')).jeton, pass.jeton);
+});
+
+await testAsync('faux jeton : rien n’est rangé sur .fr, mais la page revient bien', async () => {
+  const r = await passerelle({ depot: { jeton: 'faux.jeton', fin: FUTUR }, reponse: { valide: false } });
+  assert.equal(r.stock.get('alphabette_pass'), undefined);
+  assert.equal(r.cookies.length, 0);
+  assert.ok(r.destination && !/ab_pass=/.test(r.destination));
+});
+
+await testAsync('Pass Découverte (48 h, lié à l’appareil) : jamais recopié sur l’autre site', async () => {
+  const r = await passerelle({ depot: { jeton: 'a.b', fin: FUTUR }, reponse: { valide: true, offre: 'decouverte', app: null, fin: FUTUR } });
+  assert.equal(r.stock.get('alphabette_pass'), undefined);
+});
+
+await testAsync('le Pass encore actif d’une autre appli n’est jamais écrasé', async () => {
+  const deja = { jeton: 'x.y', offre: 'app', app: 'infos-perso', fin: FUTUR };
+  const r = await passerelle({ depot: { jeton: 'a.b', fin: FUTUR }, reponse: { valide: true, offre: 'app', app: 'iadebat', fin: FUTUR }, passDejaLa: deja });
+  assert.equal(JSON.parse(r.stock.get('alphabette_pass')).app, 'infos-perso');
+});
+
+test('pass.js envoie le Pass à .fr une seule fois, depuis .eu seulement ; sso.js le vérifie avant de le garder', () => {
+  const pass = lire('labo/pages/pass.js');
+  assert.match(pass, /alphabette_pass_partage/);
+  assert.match(pass, /https:\/\/alphabette\.fr\/sso\/\?r=/);
+  assert.match(pass, /#ab_pass='/);
+  assert.match(pass, /alphabette\\\.eu\$\/i\.test\(location\.hostname\)/);
+  const sso = lire('public/assets/alphabette-sso.js');
+  assert.match(sso, /recevoirPass\(decoder\(f\.get\('ab_pass'\)\)\)/);
+  assert.match(sso, /action: 'verifier'/);
+  assert.match(sso, /d\.offre === 'decouverte'/);
+  assert.match(lire('src/legal/contenu.tsx'), /ab_pass \(cookie/);
+});
+
 console.log(`${ok} vérifications passées`);

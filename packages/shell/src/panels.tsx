@@ -366,7 +366,13 @@ function useEtatPaiement(): EtatPaiement | null {
  */
 function finPassLocal(appKey?: string): number | null {
   try {
-    const p = JSON.parse(localStorage.getItem('alphabette_pass') || 'null');
+    // Copie locale d'abord ; sinon le cookie ab_pass de tout le domaine (applis en sous-domaine de
+    // alphabette.fr / alphabette.eu), posé par /sso/ ou /pass/ après vérification du jeton par paiement.php.
+    let p = JSON.parse(localStorage.getItem('alphabette_pass') || 'null');
+    if (!p) {
+      const c = document.cookie.match(/(?:^|; )ab_pass=([^;]*)/);
+      p = c ? JSON.parse(decodeURIComponent(c[1])) : null;
+    }
     if (!p || typeof p.fin !== 'number' || p.fin <= Date.now()) return null;
     return !p.app || !appKey || p.app === appKey ? p.fin : null;
   } catch {
