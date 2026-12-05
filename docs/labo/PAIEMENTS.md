@@ -37,7 +37,10 @@ les crédits. Si le crédit OpenRouter du site est épuisé, aucun crédit n'est
    Soutien 10 €, Soutien « le client choisit le montant ». Pour chacun :
    - « Après le paiement » → rediriger vers `https://alphabette.eu/merci/?session_id={CHECKOUT_SESSION_ID}` ;
    - métadonnée `produit` = `pass_app`, `credits_iadebat`, `mecene_5`, `mecene_10` ou `mecene_libre`.
-2. Coller les 6 adresses `https://buy.stripe.com/…` dans `data/paiements.json` (`liens`), puis PR.
+2. Coller les 5 adresses `https://buy.stripe.com/…` dans `data/paiements.json` (`liens`), puis PR.
+   C'est le **seul** endroit des liens : le panneau Pass de la barre (`packages/shell/src/panels.tsx`) n'ouvre
+   plus de lien Stripe lui-même. Il demande `api/paiement.php?etat` si le Pass est en vente, puis envoie vers
+   `/pass/?app=<clé>` (appli présélectionnée), qui crée la commande suivie par `paiement.php`.
 3. Créer une **clé restreinte** (droit : Checkout Sessions en lecture) et un **webhook** vers
    `https://alphabette.eu/api/paiement.php?webhook` (événements `checkout.session.completed` et
    `checkout.session.async_payment_succeeded`).

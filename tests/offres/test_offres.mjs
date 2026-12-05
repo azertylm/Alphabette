@@ -85,4 +85,32 @@ test('page des offres : « Continuer gratuitement » présent, aucune case pré-
   assert.doesNotMatch(src, /defaultChecked|checked=\{true\}|setInterval\(|countdown|dernières? places? restantes? (?:aujourd|ce)/i);
 });
 
+test('panneau Pass : un seul circuit de paiement (paiement.php), jamais de lien Stripe ouvert en direct', () => {
+  const src = lire('packages/shell/src/panels.tsx');
+  assert.doesNotMatch(src, /ouvrir\(\s*config\.paymentLinks/, 'le panneau ne doit plus ouvrir config.paymentLinks');
+  assert.match(src, /https:\/\/alphabette\.eu\/api\/paiement\.php/);
+  assert.match(src, /\?etat`/);
+  assert.match(src, /ouvert\?\.pass_app/);
+  assert.match(src, /ouvrir\(lienAchatPass\(/);
+  // Le Pass d'une autre application ne doit pas faire croire que celle-ci est payée.
+  assert.match(src, /p\.app === appKey/);
+});
+
+test('page /pass/ : l’appli passée dans ?app= est présélectionnée, seulement si le Pass la couvre', () => {
+  const src = lire('labo/pages/pass.html');
+  assert.match(src, /URLSearchParams\(location\.search\)\.get\('app'\)/);
+  assert.match(src, /hasOwnProperty\.call\(e\.applis_pass, appDemandee\)/);
+});
+
+test('page « la barre expliquée » : plus de Pass Écosystème, d’abonnement unique ni d’essai 7 jours', () => {
+  const src = lire('public/la-barre-explication.html');
+  assert.doesNotMatch(src, /Pass Écosystème|Un seul abonnement pour toutes|Essai gratuit : 7 jours|Essai 7 jours actif|trialDays/);
+  assert.match(src, /15 € \/ an par application/);
+});
+
+test('doc des paiements : autant d’adresses à coller que de liens dans data/paiements.json', () => {
+  const liens = Object.keys(JSON.parse(lire('data/paiements.json')).liens);
+  assert.match(lire('docs/labo/PAIEMENTS.md'), new RegExp(`Coller les ${liens.length} adresses`));
+});
+
 console.log(`${ok} vérifications passées`);

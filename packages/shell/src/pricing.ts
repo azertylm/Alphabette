@@ -24,7 +24,11 @@ export const PRICING = {
  */
 export const GRATUIT_JUSQU_AU = { iso: '2027-05-07', libelle: '7 mai 2027' } as const;
 
-/** Liens de paiement par défaut (remplacés par ceux du hub si disponibles). */
+/**
+ * Liens de paiement par défaut (remplacés par ceux du hub si disponibles). Gardés pour compatibilité
+ * avec les applis qui lisent encore `config.paymentLinks` : le panneau Pass, lui, ne les ouvre plus.
+ * Il passe par alphabette.eu/pass/ et api/paiement.php (liens dans `data/paiements.json`).
+ */
 export const DEFAULT_PAYMENT_LINKS: { perApp: string } = {
   // Vides tant que le hub ne publie pas de vrais liens : la base affiche alors
   // « le paiement en ligne n'est pas encore ouvert » au lieu d'un bouton.
