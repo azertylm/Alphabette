@@ -54,3 +54,57 @@ Résultat visé : un dessin de carnet, en volume, qui reste net sur fond clair c
 ### Contrôle pour la passe suivante
 
 Refaire les captures avec un vrai fond nuit, une pose de toilettage sans bulle, une assise sur une corniche visible et un saut entièrement cadré.
+
+## Passe 2 : vie « Space Jam » et interactions avec la page (05/12/2026)
+
+Sources : les 8 PNG de `.claude/octet-shots/`, ce journal, `public/shared/octet-engine-v2.js` et le comportement dans `public/shared/octet-widget.js`. La passe 1 est appliquée. Captures fixes : freinage, atterrissage et clic sont jugés sur le code. Code non modifié.
+
+### Observations image par image
+
+- `01-closeup-idle.png` : museau effilé, oreilles distinctes et lavis réussis ; l'ombre, disque uniforme au-dessus du titre, ne donne pas encore de contact sous les pattes, et la pointe de queue, très sombre et droite, ressemble à une baguette.
+- `02-closeup-sit-edge.png` : les pattes pendent sur le titre (bel effet de profondeur), mais l'ombre ovale passe derrière elles comme au repos : l'arête sous les fesses ne se lit pas.
+- `03-closeup-groom.png` : toilettage chaleureux, yeux clos et patte lisibles sans bulle ; le corps et l'ombre restent identiques au repos.
+- `04-closeup-jump.png` : saut entièrement cadré ; l'ombre rétrécit mais garde la même densité, la queue garde presque sa forme de repos.
+- `05-night-mode.png` : le liseré sombre détache bien le contour crème ; sur ce fond resté clair, l'ombre nuit devient un palet gris trop lourd.
+- `06-mobile-context.png` : Octet reste reconnaissable ; en l'air, son ombre pleine traverse le texte d'introduction, loin de lui, et ressemble à une tache.
+- `07-mobile-menu.png` : à l'ouverture, le carnet cache Octet sauf le haut des oreilles : le salut et le sourire sont perdus.
+- `08-night-page.png` : silhouette lisible en petit et bulle claire ; le héros reste crème en mode nuit, l'ombre y paraît grise et posée entre bannière et titre plus que sur une lettre.
+
+### Vérification stricte
+
+- **Une seule queue : conforme.** Une seule queue sur Octet en 01 à 05 ; en 06 à 08 elle ne se distingue pas assez (petite taille, fond chargé, carnet). `_queue()` est appelée une seule fois et dessine l'unique chaîne `o.tail`.
+- **Aucun crayon derrière ou près de l'oreille : conforme.** Aucun crayon sur les 8 captures ni dans `OBJETS` / `_objet()` ; le `pinceau` se tient devant la patte. La pointe sombre de la queue (01 à 04) est loin des oreilles.
+
+### Exactement 3 dernières finitions de mise en scène
+
+Chacune tient en moins de 40 lignes. Rien en Mode Calme. Valeurs à valider en mouvement.
+
+#### 1. La page cède sous ses pattes : freinage continu et atterrissage qui pèse
+
+Résultat visé : plus de petit saut de position au début du dérapage ; le titre ou la carte s'enfonce à peine puis remonte.
+
+- `octet-widget.js`, `WALKING_ON_TEXT` : si `course`, déclencher quand `Math.abs(dx) <= walkSpeed * 2.4 * 0.28 / 2` (environ 25 px). Mémoriser `this.frein = { x0: this.x, d: dx }`, sans recaler `this.x`. Pendant `freinage` : `u = clamp(1 - freinage / 0.28, 0, 1)`, `this.x = x0 + d * (1 - (1 - u) ** 2)`, puis `arriver()`.
+- Nouvelle méthode `_peser(p, px)`, appelée à l'arrivée de `JUMPING` (`px` : 3, ou 5 après une chute) : sortir si `_calme()` ou sans `p.el` ; cible `p.el.closest("[data-octet-card], h1, h2, h3") || p.el` ; `cible.animate([{ translate: "0 0" }, { translate: "0 " + px + "px", offset: .3 }, { translate: "0 -1px", offset: .7 }, { translate: "0 0" }], { duration: 340, easing: "ease-out" })`. `translate` ne déplace pas la mise en page.
+- `octet-engine-v2.js`, `_entrer()` / `LAND` : `const k = clamp(o.vy / 900, 0, 1)`, `squash(1.12 + .16 * k, .88 - .14 * k)`, poussière `4 + Math.round(5 * k)`. `_animate()` : ajouter la cible `LAND` `tsx = 1.1`, `tsy = .9`.
+
+#### 2. Ombre portée qui respire avec la hauteur et la pose
+
+Résultat visé : un contact net au sol, un voile léger en l'air, une arête lisible en position assise.
+
+- `_draw()` : `h = clamp(altitude / 180, 0, 1)` ; halo ellipse `(1,0) 23 x 5.4` avec `globalAlpha = lerp(.8, .25, h)`.
+- Si `altitude < 4` : second noyau ellipse `(0,-.3) 13 x 2.5`, même couleur, `globalAlpha = .9`.
+- `SIT_EDGE` : à la place, un trait de contact sous les fesses, de `(-17,0)` à `(7,0)`, épaisseur `2.4`, bouts ronds, couleur `pal.shadow` ; rien sous les pattes pendantes. `SLEEP` : halo élargi à `28`.
+- `NUIT.shadow` : `rgba(25,14,7,.40)` au lieu de `rgba(0,0,0,.56)`.
+
+#### 3. Un clic qui répond, et Octet perchée sur son carnet
+
+Résultat visé : elle s'écrase sous le doigt, bondit à l'ouverture et reste visible au-dessus du carnet sur téléphone.
+
+- `_onActorPointerDown()` : après les gardes, `if (!this._calme() && this.corps) this.corps.squash(1.14, .86)`.
+- Moteur : `o.hop = 0` à l'état initial et dans `debugSetPose()` ; dans `_entrer()` / `MENU_OPEN` : `o.hop = 1`, `squash(1.22, .78)`, `o.earVel += 3.5`. `_animate()` : `o.hop = Math.max(0, o.hop - reel * 2.8)`, tête `.14` en `MENU_OPEN`. `_corps()`, après `rotate` : `ctx.translate(0, -Math.sin((1 - o.hop) * Math.PI) * 9 * (o.hop > 0 ? 1 : 0))`.
+- `_positionBubble()`, branche `isBottomSheet` : si `!this.avantCarnet`, mémoriser `{ x, y }` ; `y = innerHeight - parseFloat(getComputedStyle(bubbleEl).bottom) - bubbleEl.offsetHeight + 4` ; seulement si `y >= 90`, poser `this.x = innerWidth * .68`, `this.y = y`, puis `_applyTransform()`. Le bouton de fermeture, sous l'arête, reste libre.
+- `closeMenu()` : si `avantCarnet` et pas `forceJump`, restaurer la position (avec `currentPlatform.top` pour `y` s'il existe) ; toujours remettre `avantCarnet = null`.
+
+### Contrôle final
+
+Filmer (ou capturer en rafale) une course avec dérapage, un atterrissage sur un titre et sur une carte, l'ouverture du carnet à 360 et 390 px, une assise sur corniche, de jour et de nuit.

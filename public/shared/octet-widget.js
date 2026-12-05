@@ -677,6 +677,13 @@
       this.moodPillEl.textContent = this.moodLabels[mood] || "Atelier";
     }
 
+    /* Le titre ou la carte s'enfonce à peine quand elle atterrit (translate : la mise en page ne bouge pas) */
+    _peser(p, px) {
+      if (this._calme() || !p || !p.el || !p.el.animate) return;
+      const cible = p.el.closest("[data-octet-card], h1, h2, h3") || p.el;
+      cible.animate([{ translate: "0 0" }, { translate: `0 ${px}px`, offset: 0.3 }, { translate: "0 -1px", offset: 0.7 }, { translate: "0 0" }], { duration: 340, easing: "ease-out" });
+    }
+
     /* Octet ne se pose jamais sur un bouton, un lien ou un champ */
     _zonesInteractives() {
       return Array.from(document.querySelectorAll("a[href], button, input, select, textarea, summary, [role='button']"))
@@ -1084,13 +1091,14 @@
           if (this.freinage > 0) {
             // dérapage cartoon à la fin d'une course
             this.freinage -= dt;
-            this.x += this.facing * 70 * Math.max(0, this.freinage / 0.28) * dt;
+            const u = Math.min(1, 1 - this.freinage / 0.28);
+            this.x = this.frein.x0 + this.frein.d * (1 - (1 - u) * (1 - u));
             if (this.freinage <= 0) arriver();
             break;
           }
           const step = this.config.walkSpeed * (this.course ? 2.4 : 1) * dt;
-          if (Math.abs(dx) <= Math.max(step, this.course ? 14 : 0)) {
-            if (this.course) { this.freinage = 0.28; this.x = this.walkTargetX - dir * 10; }
+          if (Math.abs(dx) <= Math.max(step, this.course ? this.config.walkSpeed * 2.4 * 0.14 : 0)) {
+            if (this.course) { this.freinage = 0.28; this.frein = { x0: this.x, d: dx }; }
             else { this.x = this.walkTargetX; arriver(); }
           } else {
             this.facing = dir;
@@ -1117,6 +1125,7 @@
             this.currentPlatform = j.targetPlatform;
             this.sectionMood = j.forceMood || j.targetPlatform.mood || this.config.defaultMood;
             this.landedFromFall = this.fallJump && this.fallMood !== "dandelion";
+            this._peser(j.targetPlatform, this.landedFromFall ? 5 : 3);
             this.fallJump = false;
             this.fallMood = null;
             this.stateTimer = this.landedFromFall ? 0.75 : 0.13;
@@ -1753,6 +1762,11 @@
       this.menuMoodOverride = null;
       this.bubbleEl.classList.remove("open");
       this.actorEl.setAttribute("aria-expanded", "false");
+      if (this.avantCarnet && !forceJump) {
+        this.x = this.avantCarnet.x;
+        this.y = this.currentPlatform ? this.currentPlatform.top : this.avantCarnet.y;
+      }
+      this.avantCarnet = null;
       this.lastActivity = performance.now();
       if (this.prevStateBeforeMenu === "PAUSED" && !forceJump) { this._setState("PAUSED"); return; }
       this.prefs.paused = false;
@@ -1762,10 +1776,21 @@
       else { this.stateTimer = 0.65; this._setState("IDLE"); }
     }
 
+    /* Téléphone : le carnet monte du bas, Octet vient s'asseoir sur son bord au lieu de rester cachée derrière */
+    _percher() {
+      const y = window.innerHeight - parseFloat(getComputedStyle(this.bubbleEl).bottom) - this.bubbleEl.offsetHeight + 4;
+      if (!(y >= 90)) return;
+      if (!this.avantCarnet) this.avantCarnet = { x: this.x, y: this.y };
+      this.x = window.innerWidth * 0.68;
+      this.y = y;
+      this._applyTransform();
+      if (!this._bubbleRO && typeof ResizeObserver !== "undefined") { this._bubbleRO = new ResizeObserver(() => this._positionBubble()); this._bubbleRO.observe(this.bubbleEl); }
+    }
+
     _positionBubble() {
       if (!this.bubbleEl.classList.contains("open")) return;
       const m = this._getMetrics();
-      if (m.isBottomSheet) { this.bubbleEl.dataset.placement = "sheet"; return; }
+      if (m.isBottomSheet) { this.bubbleEl.dataset.placement = "sheet"; this._percher(); return; }
       const pad = 12, vw = window.innerWidth, vh = window.innerHeight;
       this.bubbleEl.style.maxHeight = (vh - 2 * pad) + "px"; this.bubbleEl.style.overflowY = "auto";
       const bw = this.bubbleEl.offsetWidth || 310, bh = this.bubbleEl.offsetHeight || 220;
@@ -1845,6 +1870,7 @@
     /* Attraper Octet et le lancer */
     _onActorPointerDown(e) {
       if (e.button !== 0 || this.prefs.hidden || this.state === "MENU_OPEN") return;
+      if (!this._calme() && this.corps) this.corps.squash(1.14, 0.86);
       this.prise = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t: performance.now(), hist: [] };
     }
     _onActorPointerMove(e) {

@@ -19,7 +19,7 @@
   };
   const NUIT = {
     ink: '#f5e4ca', furLight: '#dfad77', furMid: '#b57b47', furDark: '#7d4d27', belly: '#f9ecd7',
-    innerEar: '#e8ae95', blush: 'rgba(240,134,102,.36)', hatch: 'rgba(245,228,202,.44)', shadow: 'rgba(0,0,0,.56)',
+    innerEar: '#e8ae95', blush: 'rgba(240,134,102,.36)', hatch: 'rgba(245,228,202,.44)', shadow: 'rgba(25,14,7,.40)',
     dust: '#d9ba96', eyeWhite: '#fffcf5', pupil: '#1d1008', nose: '#2a140a', accent: '#f7d290', metal: '#d8c6a4', paper: '#efe0c2', verre: 'rgba(200,230,222,.5)'
   };
 
@@ -75,7 +75,7 @@
         state: 'IDLE', mood: null, groundY: -200, visible: false, calme: false, chute: false,
         sx: 1, sy: 1, sxVel: 0, syVel: 0, targetSx: 1, targetSy: 1,
         t: 0, walkPhase: 0, bodyLean: 0, headTilt: 0, earLag: 0, earVel: 0, tuftLag: 0, tuftVel: 0,
-        groomPhase: 0, danglePhase: 0, surprisePop: 0, blinkTimer: 2.2, blinkProgress: 0, expression: 'happy',
+        groomPhase: 0, danglePhase: 0, surprisePop: 0, hop: 0, blinkTimer: 2.2, blinkProgress: 0, expression: 'happy',
         mouseX: window.innerWidth * 0.5, mouseY: window.innerHeight * 0.5, lookX: 1, lookY: 0,
         tail: Array.from({ length: 10 }, () => ({ x: -200, y: -200 }))
       };
@@ -135,7 +135,7 @@
       this.particles.length = 0;
       Object.assign(o, {
         x, y, groundY: pose === 'JUMP' ? y + 72 : y, facing: 1, facingVisual: 1, state: pose, mood: pose === 'MENU_OPEN' ? 'compass' : null,
-        visible: true, chute: false, calme: false, t: 1.3, walkPhase: 1.1, surprisePop: 0,
+        visible: true, chute: false, calme: false, t: 1.3, walkPhase: 1.1, surprisePop: 0, hop: 0,
         vx: pose === 'BRAKE' ? 95 : pose === 'JUMP' ? 140 : 0, vy: pose === 'JUMP' ? -240 : 0,
         sx: pose === 'JUMP' ? 0.84 : pose === 'BRAKE' ? 1.12 : 1, sy: pose === 'JUMP' ? 1.22 : pose === 'BRAKE' ? 0.88 : 1,
         expression: pose === 'GROOM' ? 'cozy' : pose === 'JUMP' ? 'focused' : 'happy',
@@ -183,9 +183,13 @@
       const o = this.o;
       if (apres === 'ANTICIPATE') this.squash(1.12, 0.88);
       else if (apres === 'JUMP') { this.squash(0.76, 1.3); this.dust(o.x, o.y, -o.facing, 6, 1); }
-      else if (apres === 'LAND') { this.squash(1.28, 0.74); this.dust(o.x, o.groundY, 0, 8, 1); }
+      else if (apres === 'LAND') {
+        const k = clamp(o.vy / 900, 0, 1); // plus elle tombe vite, plus elle s'écrase
+        this.squash(1.12 + 0.16 * k, 0.88 - 0.14 * k);
+        this.dust(o.x, o.groundY, 0, 4 + Math.round(5 * k), 1);
+      }
       else if (apres === 'BRAKE') { this.squash(1.14, 0.88); this.dust(o.x + o.facing * 12, o.y, o.facing, 7, 1); }
-      else if (apres === 'MENU_OPEN') this.squash(1.16, 0.86);
+      else if (apres === 'MENU_OPEN') { o.hop = 1; this.squash(1.22, 0.78); o.earVel += 3.5; }
       else if (apres === 'CHEER' || apres === 'STRETCH') this.squash(0.9, 1.14);
       else if (apres === 'IDLE' && (avant === 'SIT_EDGE' || avant === 'SLEEP')) this.squash(0.92, 1.1);
     }
@@ -212,6 +216,7 @@
       o.t += dt;
       o.expression = this._expression();
       if (o.surprisePop > 0) o.surprisePop = Math.max(0, o.surprisePop - reel * 2.2);
+      o.hop = o.calme ? 0 : Math.max(0, o.hop - reel * 2.8);
 
       const s = o.state;
       const souffle = Math.sin(o.t * 3.0) * 0.024;
@@ -220,6 +225,7 @@
       else if (s === 'BRAKE') { lean = -0.24; tsx = 1.1; tsy = 0.9; }
       else if (s === 'SIT_EDGE') { o.danglePhase += dt * 4.2; lean = 0.06; tsx = 1.04 + souffle; tsy = 0.95 - souffle; }
       else if (s === 'GROOM') { o.groomPhase += dt * 10.5; lean = -0.05; tsx = 1.05; tsy = 0.95; }
+      else if (s === 'LAND') { tsx = 1.1; tsy = 0.9; }
       else if (s === 'ANTICIPATE') { lean = 0.18; tsx = 1.26; tsy = 0.74; }
       else if (s === 'JUMP') { const k = clamp(Math.abs(o.vy) / 920, 0, 0.28); tsx = 1 - k * 0.65; tsy = 1 + k; lean = clamp(o.vy * 0.00042 * o.facing, -0.25, 0.25); }
       else if (s === 'SLEEP') { const r = Math.sin(o.t * 1.6) * 0.035; lean = 0.1; tsx = 1.1 + r; tsy = 0.84 - r; }
@@ -248,7 +254,7 @@
 
       const penche = s === 'GROOM' ? -0.1 + Math.sin(o.groomPhase) * 0.09
         : s === 'JUMP' ? clamp(vy * 0.0005, -0.32, 0.32)
-        : s === 'SLEEP' ? 0.34 : s === 'STRETCH' ? -0.28
+        : s === 'SLEEP' ? 0.34 : s === 'STRETCH' ? -0.28 : s === 'MENU_OPEN' ? 0.14
         : o.expression === 'curious' ? 0.16 : 0;
       o.headTilt = lerp(o.headTilt, penche, Math.min(1, dt * 9));
 
@@ -325,8 +331,13 @@
       ctx.save();
       ctx.translate(o.x, o.groundY + 1.5);
       ctx.scale(so * o.sx * sc, so * sc);
-      ctx.fillStyle = pal.shadow;
-      ctx.beginPath(); ctx.ellipse(1, 0, 23, 5.4, 0, 0, PI2); ctx.fill();
+      ctx.fillStyle = ctx.strokeStyle = pal.shadow;
+      if (o.state === 'SIT_EDGE') { ctx.lineWidth = 2.4; ctx.lineCap = 'round'; this._trait(-17, 0, 7, 0); } // arête sous les fesses
+      else {
+        ctx.globalAlpha = lerp(0.8, 0.25, clamp(altitude / 180, 0, 1)); // pâlit avec la hauteur
+        ctx.beginPath(); ctx.ellipse(1, 0, o.state === 'SLEEP' ? 28 : 23, 5.4, 0, 0, PI2); ctx.fill();
+        if (altitude < 4) { ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.ellipse(0, -0.3, 13, 2.5, 0, 0, PI2); ctx.fill(); } // contact au sol
+      }
       ctx.restore();
 
       this._queue(ctx, pal, sc);
@@ -365,6 +376,7 @@
       const flip = Math.abs(o.facingVisual) < 0.14 ? 0.14 * Math.sign(o.facingVisual || 1) : o.facingVisual;
       ctx.scale(flip * o.sx * sc, o.sy * sc);
       ctx.rotate(o.bodyLean);
+      if (o.hop > 0) ctx.translate(0, -Math.sin((1 - o.hop) * Math.PI) * 9); // petit bond à l’ouverture du carnet
       if (night) { ctx.shadowColor = 'rgba(247,206,148,.34)'; ctx.shadowBlur = 12; }
 
       const marche = s === 'WALK' || s === 'RUN';
