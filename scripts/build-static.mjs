@@ -569,7 +569,7 @@ async function preparerLaboratoire() {
       await cp(path.join(racine, 'labo', 'pages', `${page}.html`), path.join(eu, dossier, 'index.html'));
     }
   }
-  for (const [source, dossier] of [['au-hasard.html', 'au-hasard'], ['rejoindre.html', 'rejoindre']]) {
+  for (const [source, dossier] of [['au-hasard.html', 'au-hasard'], ['rejoindre.html', 'rejoindre'], ['ameliorations.html', 'ameliorations']]) {
     await mkdir(path.join(eu, dossier), { recursive: true });
     await cp(path.join(racine, 'labo', 'collectif', source), path.join(eu, dossier, 'index.html'));
   }
@@ -619,7 +619,7 @@ async function preparerLaboratoire() {
     // Météo du Labo (bouton Avant / Après, Tableau d'Honneur, modération de la boîte à idées) : docs/labo/METEO-HONNEUR-IDEES.md
     'changelog-labo', 'tableau-honneur', 'idees-statuts', 'idees-exemples',
     // Gouvernance .eu / .fr (statuts + critères) et journal « Évolutions » : calculés chaque nuit.
-    'statuts', 'evolutions',
+    'statuts', 'evolutions', 'historique-ameliorations',
     // Laboratoire d'Octet : tant que « validees » est false, aucune idée ne peut devenir « Disponible sur alphabette.fr » (collectif.php).
     'conditions-location']) {
     const src = path.join(racine, 'data', 'labo', `${nom}.json`);

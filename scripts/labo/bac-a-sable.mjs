@@ -25,6 +25,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { modeDe } from './evolution.mjs';
 import { MINEURS, SECRETS, TRACEURS, estExemple, hoteDe } from './atelier/listes.mjs';
 
 const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
@@ -192,7 +193,11 @@ export async function ecrireCadre(dossier, app, origine = ORIGINE_EU, opts = {})
   const bandeau = opts.versionOrigine
     ? `<p class="origine-bandeau" role="note">Version d’origine de « ${echapper(app.name)} », conservée intacte telle que ${echapper(createur)} l’a déposée${depose ? ` le ${echapper(depose)}` : ''}. <a href="../">Revenir à la version évoluée par la communauté</a></p>`
     : '';
-  const pied = !opts.versionOrigine && opts.aOrigine ? `<footer class="pied-origine"><a href="origine/">Voir la version d’origine de ${echapper(createur)}</a></footer>` : '';
+  const liens = [];
+  if (!opts.versionOrigine && opts.aOrigine) liens.push(`<a href="origine/">Voir la version d’origine de ${echapper(createur)}</a>`);
+  // Journal public des améliorations : seulement pour les applis que la communauté peut faire évoluer.
+  if (!opts.versionOrigine && modeDe(app.id, { communaute: { apps: [app] } }).mode === 'communautaire') liens.push('<a href="/ameliorations/">Historique des améliorations</a>');
+  const pied = liens.length ? `<footer class="pied-origine">${liens.join(' · ')}</footer>` : '';
   const html = modele
     .replaceAll('{{APP_JSON}}', JSON.stringify(donnees).replace(/</g, '\\u003c'))
     .replaceAll('{{ID}}', echapper(app.id))

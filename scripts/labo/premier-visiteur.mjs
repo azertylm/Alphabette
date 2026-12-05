@@ -33,6 +33,7 @@ import { createRequire } from 'node:module';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { brouillonDepuisJury, ficheBrouillon, modeDe } from './evolution.mjs';
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const ARGV = process.argv.slice(2);
@@ -379,7 +380,7 @@ export function validerVerdict(v) {
 /**
  * Applique les garde-fous et rend { enregistre, raison }. N'écrit que dans `historique` (en mémoire).
  * opts.observation : mode « 3 nuits à blanc » (verdicts consignés avec observation:true, ni calme ni ticket) ;
- * opts.bloques : { blocages } ; opts.chargementIncomplet : la page n'était pas stable pendant la capture.
+ * opts.bloques : { blocages } ; opts.mode : mode d'évolution de l'appli (intouchable = TICKET impossible) ; opts.chargementIncomplet : la page n'était pas stable pendant la capture.
  */
 export function appliquerVerdict(v, historique, date = aujourdhui(), opts = {}) {
   const erreurs = validerVerdict(v);
@@ -387,6 +388,7 @@ export function appliquerVerdict(v, historique, date = aujourdhui(), opts = {}) 
   const observation = Boolean(opts.observation);
   const meme = (historique.entrees ?? []).filter((x) => x.app_id === v.app_id && !x.observation);
   if (v.verdict === 'TICKET' && opts.chargementIncomplet) return { enregistre: false, raison: 'chargement_incomplet', detail: `${v.app_id} : la page n'avait pas fini de charger pendant la capture, pas de ticket sur une capture douteuse` };
+  if (v.verdict === 'TICKET' && opts.mode === 'intouchable') return { enregistre: false, raison: 'intouchable', detail: `${v.app_id} est en mode intouchable : aucun ticket, une Fiche Miroir est produite à la place` };
   if (v.verdict === 'TICKET' && estBloque(opts.bloques, v.app_id, v.critere)) return { enregistre: false, raison: 'bloque_regression', detail: `${v.app_id}/${v.critere} : une régression (PIRE_QU_AVANT) attend la décision de Valentin, aucune nouvelle modification automatique` };
   if (!observation) {
     const calme = meme.find((x) => x.critere === v.critere && ['TICKET', 'RIEN_A_FAIRE'].includes(x.verdict) && jours(x.date, date) < CALME_JOURS);
@@ -415,13 +417,18 @@ function verdict() {
   const tickets = lireJson(path.join(SORTIE, 'tickets.json'), { genere_le: null, agent: 'Jury Premier Visiteur', apps: [] });
   const aVoir = lireJson(path.join(SORTIE, 'a-voir-valentin.json'), { apps: [] });
   const observations = lireJson(path.join(SORTIE, 'observations.json'), { mode: 'observation', verdicts: [] });
+  const miroirs = lireJson(path.join(SORTIE, 'miroirs-a-faire.json'), { apps: [] });
+  const brouillons = lireJson(path.join(DONNEES, 'brouillons.json'), { apps: {}, refus: [] });
+  let brouillonsModifies = false;
   const bilan = [];
   let refus = 0;
   for (const f of fichiers) {
     const v = lireJson(f, null);
     const dans = lot.apps.find((a) => a.app_id === v?.app_id);
     if (v && lot.apps.length && !dans) { bilan.push({ fichier: f, enregistre: false, raison: 'appli_hors_lot' }); refus++; continue; }
-    const r = appliquerVerdict(v, historique, date, { observation, bloques: blocages, chargementIncomplet: dans?.statut === 'chargement_incomplet' });
+    const modeApp = v?.app_id ? modeDe(v.app_id).mode : 'communautaire';
+    const r = appliquerVerdict(v, historique, date, { observation, bloques: blocages, chargementIncomplet: dans?.statut === 'chargement_incomplet', mode: modeApp });
+    if (!r.enregistre && r.raison === 'intouchable') miroirs.apps.push({ app_id: v.app_id, nom: dans?.nom ?? v.app_id, critere: v.critere, motif: v.motif, preuve: v.preuve, dossier_jury: dans?.dossier ?? null });
     bilan.push({ fichier: f, app_id: v?.app_id, verdict: v?.verdict, ...r });
     if (!r.enregistre) { if (r.raison === 'format_invalide') refus++; continue; }
     const nom = dans?.nom ?? v.app_id;
@@ -429,6 +436,13 @@ function verdict() {
       // Mode observation : tout est consigné pour le rapport du matin, rien ne part vers l'Agent Correcteur.
       observations.verdicts.push({ app_id: v.app_id, nom, verdict: v.verdict, critere: v.critere, preuve: v.preuve, motif: v.motif, ...(v.ticket ? { ticket_qui_aurait_ete_ouvert: v.ticket.titre, correction_proposee: v.ticket.correction } : {}) });
       if (v.verdict === 'A_VOIR_VALENTIN') aVoir.apps.push({ app_id: v.app_id, nom, critere: v.critere, motif: v.motif, preuve: v.preuve });
+      continue;
+    }
+    if (v.verdict === 'TICKET' && modeApp === 'avec_accord') {
+      // Mode « avec accord » : jamais de ticket de code ; l'amélioration devient LE brouillon unique de l'appli.
+      const b = brouillonDepuisJury(v.app_id, v, brouillons, date);
+      bilan[bilan.length - 1] = { ...bilan[bilan.length - 1], mode: modeApp, action: b.action, raison: b.raison };
+      if (b.brouillon) { brouillons.apps[v.app_id] = b.brouillon; brouillonsModifies = true; mkdirSync(path.join(DONNEES, 'brouillons'), { recursive: true }); writeFileSync(path.join(DONNEES, 'brouillons', `${v.app_id}.md`), ficheBrouillon(v.app_id, nom, b.brouillon) + '\n'); }
       continue;
     }
     if (v.verdict === 'TICKET') {
@@ -458,6 +472,8 @@ function verdict() {
   ecrireJson(path.join(SORTIE, 'tickets.json'), observation ? { genere_le: tickets.genere_le, agent: 'Jury Premier Visiteur', apps: [] } : tickets);
   ecrireJson(path.join(SORTIE, 'a-voir-valentin.json'), aVoir);
   if (observation) ecrireJson(path.join(SORTIE, 'observations.json'), observations);
+  ecrireJson(path.join(SORTIE, 'miroirs-a-faire.json'), miroirs);
+  if (brouillonsModifies) ecrireJson(path.join(DONNEES, 'brouillons.json'), brouillons);
   console.log(JSON.stringify({ essai: ESSAI, mode: config.mode, bilan }, null, 2));
   if (refus) process.exit(1);
 }
