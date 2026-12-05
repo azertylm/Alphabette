@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-04T23:58:12.320Z",
-  "empreinte_page_sha256": "04fe99b336a6677c6ccbe0ca1f8519d974a9c1393cf537ef2b195572eb501065",
+  "audite_le": "2026-12-05T10:48:02.160Z",
+  "empreinte_page_sha256": "89a20f9f2235f2217c91462b2e538743a49ac83b13c220c57980919e17ab61a2",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -50,7 +50,7 @@
     {
       "hote": "alphabette.fr",
       "classe": "premiere_partie",
-      "requetes": 19,
+      "requetes": 18,
       "bloquees": 0,
       "types": [
         "script",
@@ -63,8 +63,8 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 315,
-      "bloquees": 315,
+      "requetes": 670,
+      "bloquees": 670,
       "types": [
         "image",
         "fetch"
@@ -73,26 +73,8 @@
     {
       "hote": "i.f1g.fr",
       "classe": "tierce",
-      "requetes": 3,
-      "bloquees": 3,
-      "types": [
-        "image"
-      ]
-    },
-    {
-      "hote": "www.franceinfo.fr",
-      "classe": "tierce",
-      "requetes": 3,
-      "bloquees": 3,
-      "types": [
-        "image"
-      ]
-    },
-    {
-      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
-      "classe": "tierce",
-      "requetes": 2,
-      "bloquees": 2,
+      "requetes": 8,
+      "bloquees": 8,
       "types": [
         "image"
       ]
@@ -123,6 +105,15 @@
       "types": [
         "image"
       ]
+    },
+    {
+      "hote": "www.franceinfo.fr",
+      "classe": "tierce",
+      "requetes": 1,
+      "bloquees": 1,
+      "types": [
+        "image"
+      ]
     }
   ],
   "resultat": {
@@ -133,13 +124,12 @@
     "tiers_contactes": [
       "images.unsplash.com",
       "i.f1g.fr",
-      "www.franceinfo.fr",
-      "io-fsly-bfmtv.cdn.nextradiotv.com",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
-      "www.google.com"
+      "www.google.com",
+      "www.franceinfo.fr"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "747210fa80b1094e82dafbf9ae81da4affb129440e1d13ca723583925a91b3d8"
+  "empreinte_certificat_sha256": "0ae66b7443fe9899daaf9915c9df0156abe4c8999f2190f9f74f21173e9d2771"
 }
