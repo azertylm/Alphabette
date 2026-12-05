@@ -405,7 +405,7 @@
         .bubble-action-btn {
           width: 100%; text-align: left; background: #f7f1e3;
           border: 1.5px solid #c9b290; border-radius: 10px;
-          padding: 10px 12px; font-size: 0.9rem; font-weight: 600; color: #2c1a0e;
+          min-height: 48px; padding: 10px 12px; font-size: 0.9rem; font-weight: 600; color: #2c1a0e;
           cursor: pointer; display: flex; align-items: center; gap: 10px;
           transition: background 0.15s, border-color 0.15s, transform 0.12s;
         }
@@ -1516,6 +1516,12 @@
        Bulle d'Octet (menu, vues)
        ------------------------------------------------------------------------- */
     _actionsParDefaut() {
+      /* « Remonter l'idée » : seulement sur les pages qui chargent /shared/remonter-idee.js. */
+      const idee = window.AlphabetteIdees ? [{ icon: "📮", label: "Remonter l'idée à l'atelier", run: () => {
+        this.closeMenu(false);
+        const nom = this.config.appName;
+        window.AlphabetteIdees.ouvrir({ page: nom && !/^alphabette$/i.test(nom) ? nom : "", retour: this.actorEl });
+      } }] : [];
       const commun = [
         { icon: "👁️", label: "Confort de lecture & voix", run: (api) => api.showComfortView() },
         { icon: "💡", label: "Lire une astuce", run: (api) => api.showTipView() },
@@ -1527,6 +1533,7 @@
       if (this.site === "eu") {
         return [
           { icon: "🧪", label: "Signaler un souci / Proposer une amélioration", run: (api) => api.showFeedbackView() },
+          ...idee,
           ...commun.slice(0, 2),
           { icon: "⚙️", label: "Voir les applications", run: (api) => api.goTo(["#nos-applications", "#applications"], "https://alphabette.eu/") },
           commun[2],
@@ -1539,6 +1546,7 @@
         { icon: "🧪", label: "Visiter le Laboratoire (alphabette.eu)", run: () => { window.location.href = "https://alphabette.eu/"; } },
         { icon: "🪶", label: "Proposer une idée d'application", run: (api) => api.goTo(["#idees"], "https://alphabette.eu/#idees") },
         { icon: "📝", label: "Signaler un souci sur cette page", run: (api) => api.showFeedbackView() },
+        ...idee,
         ...commun
       ];
     }
