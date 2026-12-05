@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-05T16:46:24.960Z",
-  "empreinte_page_sha256": "4b9f48401e9ed52fd589a0e7db1601c29dbeb2d90b5170403274f7a6da977750",
+  "audite_le": "2026-12-05T17:06:20.609Z",
+  "empreinte_page_sha256": "cc79dc0f66bcf1f22282697fd4eb7449f8079dc88b2eeafe22c1a55f0ee2bb90",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,27 +63,27 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 1311,
-      "bloquees": 1311,
+      "requetes": 712,
+      "bloquees": 712,
       "types": [
         "image",
         "fetch"
       ]
     },
     {
-      "hote": "www.franceinfo.fr",
+      "hote": "i.f1g.fr",
       "classe": "tierce",
-      "requetes": 4,
-      "bloquees": 4,
+      "requetes": 5,
+      "bloquees": 5,
       "types": [
         "image"
       ]
     },
     {
-      "hote": "i.f1g.fr",
+      "hote": "www.franceinfo.fr",
       "classe": "tierce",
-      "requetes": 4,
-      "bloquees": 4,
+      "requetes": 3,
+      "bloquees": 3,
       "types": [
         "image"
       ]
@@ -132,8 +132,8 @@
     "envois_autorises": [],
     "tiers_contactes": [
       "images.unsplash.com",
-      "www.franceinfo.fr",
       "i.f1g.fr",
+      "www.franceinfo.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
       "www.google.com",
@@ -141,5 +141,5 @@
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "01557b07e92f784ea7c5c5e7af03ceac0dca7d301dbbec956c5f39aa37682ae7"
+  "empreinte_certificat_sha256": "963c4667fdcb606458dcb8f78f9f6b0a355245c336aff3b3c59b585d3b397885"
 }
