@@ -394,6 +394,11 @@ function appliquerCouleursBarre(accent, racine) {
     '@container ab-barres (max-width:250px){#ab-barres .ab-bar{gap:3px;padding-inline:4px;}#ab-barres .ab-pico{min-width:30px;padding:0 2px;font-size:16px;}#ab-barres .ab-pico--big{font-size:11px;gap:2px;}}',
     '@container ab-barres (max-width:215px){#ab-barres .ab-bar{gap:2px;padding-inline:3px;}#ab-barres .ab-bar__actions{gap:1px;}#ab-barres .ab-pico{min-width:27px;padding:0 1px;font-size:15px;}#ab-barres .ab-pico--big{font-size:11px;gap:2px;}}',
     '@media (max-width:760px){.ab-eco__favoris{display:none;}.ab-menu{grid-template-columns:1fr;}.ab-bar__nom{font-size:18px;}.ab-pico{min-width:36px;height:36px;padding:0 6px;}.ab-bar__actions{gap:4px;}}',
+    // Rien n'est coupé sur les bords : quand la place manque, les barres passent à la ligne au lieu de défiler ou de tronquer.
+    '#ab-barres .ab-eco{flex-wrap:wrap;overflow:visible;row-gap:0;}#ab-barres .ab-eco__droite{flex-wrap:wrap;justify-content:flex-end;max-width:100%;}',
+    '#ab-barres .ab-abonner--membre{display:inline-block;max-width:100%;overflow:visible;white-space:normal;overflow-wrap:anywhere;line-height:1.15;}',
+    '#ab-barres .ab-bar__nom,#ab-barres .ab-bar__sous{white-space:normal;overflow:visible;overflow-wrap:anywhere;}',
+    '@container ab-barres (max-width:480px){#ab-barres .ab-eco{gap:3px;padding-inline:6px;}#ab-barres .ab-eco__droite{gap:4px;}#ab-barres .ab-eco__logo{gap:4px;font-size:13px;letter-spacing:0;}#ab-barres .ab-eco__icone{min-width:40px;padding:0 2px;}#ab-barres .ab-abonner__ico{display:none;}#ab-barres .ab-eco__avis{padding:0 9px;}#ab-barres .ab-eco__avis-txt{display:none;}#ab-barres .ab-abonner{padding:0 8px;}#ab-barres .ab-bar{flex-wrap:wrap;row-gap:6px;}#ab-barres .ab-bar__titres{flex:1 1 100%;}#ab-barres .ab-bar__actions{flex:1 1 100%;justify-content:space-between;margin-left:0;}}',
   ].join('\n');
   var style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
 
@@ -792,8 +797,8 @@ function appliquerCouleursBarre(accent, racine) {
       tip(el('a', { class: 'ab-eco__icone ab-eco__labo', href: lienLabo(), 'data-ab-labo': '' }, [iconeOctet(), el('span', { class: 'ab-eco__labo-txt', text: T('Laboratoire') })]), T('Laboratoire d’Octet : tester et proposer des idées')),
       favorisZone,
       el('div', { class: 'ab-eco__droite' }, [surLabo && app.cle ? pastilleAvis() : null, membre
-        ? tip(el('button', { type: 'button', class: 'ab-abonner ab-abonner--membre', text: '👤 ' + membre.prenom, onclick: panneauMembre }), T('Mon inscription'))
-        : el('a', { class: 'ab-abonner', href: HUB + '/#tarifs', text: '⭐ ' + T('S’abonner') })]),
+        ? tip(el('button', { type: 'button', class: 'ab-abonner ab-abonner--membre', onclick: panneauMembre }, [el('span', { class: 'ab-abonner__ico', 'aria-hidden': 'true', text: '👤 ' }), el('span', { text: membre.prenom })]), T('Mon inscription'))
+        : el('a', { class: 'ab-abonner', href: HUB + '/#tarifs' }, [el('span', { class: 'ab-abonner__ico', 'aria-hidden': 'true', text: '⭐ ' }), el('span', { text: T('S’abonner') })])]),
     ]);
     var big = el('button', { type: 'button', class: 'ab-pico ab-pico--big', id: 'ab-big' }, [el('span', { text: 'BIG' }), el('span', { class: 'ab-density', 'aria-hidden': 'true' }, [el('span', { class: 'ab-density__bar' }), el('span', { class: 'ab-density__bar' }), el('span', { class: 'ab-density__bar' })])]);
     big.addEventListener('click', function () { indexTaille = (indexTaille + 1) % TAILLES.length; ecrirePrefs({ density: TAILLES[indexTaille].cle }); appliquerTaille(); cacherBulle(); montrerBulle(big, 1600); });
