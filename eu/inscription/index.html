@@ -8,12 +8,15 @@
 <meta name="description" content="Inscription gratuite sur invitation : un prénom, un code, et toutes les applications alphabette vous reconnaissent.">
 <meta name="robots" content="noindex">
 <style>
-  :root { --fond:#f6f8fc; --carte:#fff; --encre:#0f172a; --doux:#475569; --trait:#e2e8f0; --acc:#2563eb; --ok:#15803d; --okf:#dcfce7; --non:#b91c1c; --nonf:#fee2e2; }
-  :root[data-ab-theme="nuit"] { --fond:#0b1120; --carte:#111a2e; --encre:#e2e8f0; --doux:#a5b4cf; --trait:#1e293b; --acc:#7aa2ff; --ok:#86efac; --okf:#14532d; --non:#fca5a5; --nonf:#7f1d1d; }
+  /* Mêmes teintes parchemin et brun que la double barre Alphabette. */
+  :root { --fond:#f7eeda; --carte:#fffaf0; --encre:#2c1a0e; --doux:#5c4630; --trait:#d6bf97; --acc:#3b2414; --sur-acc:#fff8ea; --ok:#14532d; --okf:#dcfce7; --non:#991b1b; --nonf:#fee2e2; }
+  :root[data-ab-theme="nuit"] { --fond:#1a110a; --carte:#2a1c10; --encre:#f4e8cf; --doux:#d8c4a2; --trait:#5a432a; --acc:#ecd09c; --sur-acc:#2c1a0e; --ok:#bbf7d0; --okf:#14532d; --non:#fecaca; --nonf:#7f1d1d; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fond); color: var(--encre); font-size: 19px; line-height: 1.5; }
-  main { max-width: 620px; margin: 0 auto; padding: 22px 16px 48px; }
-  h1 { font-size: 32px; line-height: 1.1; font-weight: 900; letter-spacing: -.02em; }
+  main { max-width: 620px; margin: 0 auto; padding: 22px 10px 48px; overflow-wrap: break-word; }
+  /* Les deux barres et la page partagent les mêmes bords gauche et droit. */
+  @media (min-width: 620px) { #ab-barres .ab-eco, #ab-barres .ab-bar { padding-inline: calc((100% - 600px) / 2); } }
+  h1 { font-size: clamp(26px, 8vw, 32px); line-height: 1.1; font-weight: 900; letter-spacing: -.02em; }
   h1 em { font-style: normal; color: var(--acc); }
   .intro { color: var(--doux); margin: 10px 0 20px; }
   .carte { background: var(--carte); border: 1px solid var(--trait); border-radius: 20px; padding: 20px; box-shadow: 0 2px 0 var(--trait); }
@@ -23,26 +26,27 @@
   input:focus-visible { outline: 3px solid var(--acc); outline-offset: 1px; border-color: var(--acc); }
   #code { text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
   .aide { color: var(--doux); font-size: 15px; margin-top: 6px; }
-  .gros { font: inherit; display: block; width: 100%; text-align: center; padding: 15px 18px; border-radius: 16px; border: 2px solid var(--acc); background: var(--acc); color: #fff; font-weight: 800; font-size: 20px; cursor: pointer; margin-top: 18px; text-decoration: none; }
+  .gros { font: inherit; display: block; width: 100%; text-align: center; padding: 15px 18px; border-radius: 16px; border: 2px solid var(--acc); background: var(--acc); color: var(--sur-acc); font-weight: 800; font-size: 20px; cursor: pointer; margin-top: 18px; text-decoration: none; }
   .gros.clair { background: transparent; color: var(--acc); }
   .gros:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
   .gros:disabled { opacity: .6; cursor: wait; }
   .message { margin-top: 14px; padding: 12px 14px; border-radius: 14px; font-weight: 700; }
   .message.non { background: var(--nonf); color: var(--non); }
-  .bienvenue { font-size: 26px; font-weight: 900; line-height: 1.2; }
-  .role { display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 12px; background: var(--okf); color: var(--ok); font-weight: 800; font-size: 16px; }
+  .bienvenue { font-size: clamp(22px, 6.5vw, 26px); font-weight: 900; line-height: 1.2; text-wrap: balance; }
+  .role span { display: inline-block; }
+  .role { display: inline-flex; flex-wrap: wrap; column-gap: .35em; max-width: 100%; margin-top: 8px; padding: 4px 12px; border-radius: 12px; background: var(--okf); color: var(--ok); font-weight: 800; font-size: 16px; }
   .petit { font-size: 16px; color: var(--doux); }
   ul.points { margin: 10px 0 0 22px; display: grid; gap: 6px; }
   h2 { font-size: 22px; margin: 26px 0 8px; }
   .lien { background: none; border: 0; color: var(--acc); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 0; }
-  .rangee { display: flex; gap: 10px; align-items: flex-end; }
-  .rangee input { flex: 1; }
-  .rangee .gros { width: auto; margin-top: 0; padding: 14px 16px; font-size: 17px; }
+  .rangee { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .rangee > div { flex: 1 1 15rem; min-width: 0; }
+  .rangee .gros { flex: 1 0 auto; width: auto; margin-top: 0; padding: 14px 16px; font-size: 17px; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
-<script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="inscription" data-nom="Inscription" data-sous-titre="Gratuite, sur invitation" data-accent="#2563eb"></script>
+<script src="/assets/alphabette-barre.js?v=20261205-bords" data-masquer="defilement" data-cle="inscription" data-nom="Inscription" data-sous-titre="Gratuite, sur invitation" data-accent="#3b2414"></script>
 <main>
   <h1>Inscription <em>gratuite</em></h1>
   <p class="intro">Un prénom, un code d’invitation, et toutes les applications alphabette vous reconnaissent.</p>
@@ -62,11 +66,11 @@
   <section class="carte" id="inscrit" hidden aria-live="polite">
     <p class="bienvenue" id="bonjour"></p>
     <p><span class="role" id="role"></span></p>
-    <p style="margin-top:12px;">Toutes les applications alphabette vous reconnaissent sur cet appareil : votre prénom remplace « S’abonner » en haut de chaque page, et l’accès vous est offert.</p>
+    <p style="margin-top:12px;">Toutes les applications alphabette vous reconnaissent sur cet appareil&nbsp;: votre prénom remplace «&nbsp;S’abonner&nbsp;» en haut de chaque page, et l’accès vous est offert.</p>
     <a class="gros" id="retour" hidden>Revenir à l’application</a>
     <a class="gros clair" href="https://alphabette.fr/">Voir toutes les applications</a>
     <form class="rangee" id="changerPrenom" style="margin-top:18px;" novalidate>
-      <div style="flex:1;">
+      <div>
         <label for="nouveauPrenom">Changer mon prénom</label>
         <input id="nouveauPrenom" maxlength="24">
       </div>
@@ -155,7 +159,10 @@
     $('bonjour').textContent = 'Bonjour ' + m.prenom + ', vous êtes inscrit(e) !';
     var depuis = ''; try { depuis = new Date(m.depuis).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
     var fin = ''; if (m.jusquau) { try { fin = new Date(m.jusquau).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {} }
-    $('role').textContent = (ROLES[m.role] || 'Inscrit(e)') + (depuis ? ' · depuis le ' + depuis : '') + (fin ? ' · accès jusqu’au ' + fin : '');
+    // Chaque partie du badge reste entière : le retour à la ligne se fait entre elles, jamais au milieu de la date.
+    var parties = [ROLES[m.role] || 'Inscrit(e)', depuis ? 'depuis le ' + depuis : '', fin ? 'accès jusqu’au ' + fin : ''].filter(Boolean);
+    $('role').textContent = '';
+    parties.forEach(function (t, i) { var s = document.createElement('span'); s.textContent = t + (i < parties.length - 1 ? ' ·' : ''); $('role').appendChild(s); });
     $('nouveauPrenom').value = m.prenom;
     var r = adresseRetour();
     $('retour').hidden = !r; if (r) $('retour').href = r;
