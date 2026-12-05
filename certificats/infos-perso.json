@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-05T14:22:03.591Z",
-  "empreinte_page_sha256": "5a537da19281c3b67a340a012a8db848428f5c7bd1e62cb2756c7ee0606aed0c",
+  "audite_le": "2026-12-05T15:23:37.615Z",
+  "empreinte_page_sha256": "95412bb70a7d5ebfa98e8c240048e04d780ec5cbcb0f7c62d6f0f2dd12dcf719",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,24 +63,15 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 958,
-      "bloquees": 958,
+      "requetes": 1115,
+      "bloquees": 1115,
       "types": [
         "image",
         "fetch"
       ]
     },
     {
-      "hote": "www.franceinfo.fr",
-      "classe": "tierce",
-      "requetes": 4,
-      "bloquees": 4,
-      "types": [
-        "image"
-      ]
-    },
-    {
-      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "hote": "i.f1g.fr",
       "classe": "tierce",
       "requetes": 3,
       "bloquees": 3,
@@ -89,7 +80,16 @@
       ]
     },
     {
-      "hote": "i.f1g.fr",
+      "hote": "www.franceinfo.fr",
+      "classe": "tierce",
+      "requetes": 3,
+      "bloquees": 3,
+      "types": [
+        "image"
+      ]
+    },
+    {
+      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
       "classe": "tierce",
       "requetes": 2,
       "bloquees": 2,
@@ -123,6 +123,15 @@
       "types": [
         "image"
       ]
+    },
+    {
+      "hote": "focus.telerama.fr",
+      "classe": "tierce",
+      "requetes": 1,
+      "bloquees": 1,
+      "types": [
+        "image"
+      ]
     }
   ],
   "resultat": {
@@ -132,14 +141,15 @@
     "envois_autorises": [],
     "tiers_contactes": [
       "images.unsplash.com",
+      "i.f1g.fr",
       "www.franceinfo.fr",
       "io-fsly-bfmtv.cdn.nextradiotv.com",
-      "i.f1g.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
-      "www.google.com"
+      "www.google.com",
+      "focus.telerama.fr"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "47769b1150fb5b01cca8bdafaee8a967b3af3b6e4285d930ee391fe76540a8c6"
+  "empreinte_certificat_sha256": "d9354cf1d62cdc331b50d96af605e8c2c93d128ab06751305e90dc8af4512ba9"
 }
