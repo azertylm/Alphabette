@@ -88,7 +88,10 @@ for (const [site, dossier] of Object.entries(SITES)) {
 
 async function ouvrir(site, vue, options = {}) {
   const mobile = vue.width < 640;
-  const ctx = await navigateur.newContext({ viewport: vue, isMobile: mobile, hasTouch: mobile, serviceWorkers: 'block', locale: 'fr-FR', ...options });
+  const { premiereVisite, ...opts } = options;
+  const ctx = await navigateur.newContext({ viewport: vue, isMobile: mobile, hasTouch: mobile, serviceWorkers: 'block', locale: 'fr-FR', ...opts });
+  /* La visite guidée (octet-onboarding.js) démarre seule à la première visite : contrôlée à part, déjà « vue » ailleurs. */
+  if (!premiereVisite) await ctx.addInitScript(() => { try { localStorage.setItem('alphabette_octet_onboarding_done', 'qa'); } catch (e) {} });
   const page = await ctx.newPage();
   page.erreurs = []; page.tiers = new Set(); page.manquants = [];
   page.on('pageerror', (e) => page.erreurs.push(e.message.slice(0, 160)));
@@ -147,8 +150,8 @@ for (const site of Object.keys(SITES)) {
     const ouvert = verifier(await ouvrirMenu(page), 'menu', tag, 'le carnet ne s’ouvre pas');
     if (ouvert) {
       const actions = await page.$$eval('#octet-bubble-body button, #octet-bubble-body a', (l) => l.map((e) => e.textContent.trim()).filter(Boolean));
-      const attendues = site === 'eu' ? [/Signaler un souci/, /Confort de lecture/, /astuce/, /Voir les applications/, /secrets/, /repos/]
-        : [/Voir les applications/, /Laboratoire/, /idée d.application/, /Signaler un souci/, /Confort de lecture/, /astuce/, /secrets/, /balade/, /repos/];
+      const attendues = site === 'eu' ? [/Signaler un souci/, /Confort de lecture/, /astuce/, /Voir les applications/, /secrets/, /visite guidée/, /repos/]
+        : [/Voir les applications/, /Laboratoire/, /idée d.application/, /Signaler un souci/, /Confort de lecture/, /astuce/, /secrets/, /balade/, /visite guidée/, /repos/];
       for (const re of attendues) verifier(actions.some((a) => re.test(a)), 'action', tag, `${re} absente : ${actions.join(' / ')}`);
       const dedans = await page.evaluate(() => { const r = document.getElementById('octet-bubble').getBoundingClientRect(); return r.left >= -1 && r.top >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1; });
       verifier(dedans, 'menu', tag, 'le carnet dépasse de l’écran');
@@ -242,6 +245,41 @@ for (const site of ['fr', 'eu']) {
   await page.waitForTimeout(2500);
   await page.screenshot({ path: path.join(PHOTOS, `v4-${site}-bureau.png`) });
   await ctx.close();
+}
+/* Visite guidée d'Octet (octet-onboarding.js) : démarre seule à la 1re visite, 3 étapes, bulle jamais coupée, Échap ferme. */
+for (const site of ['fr', 'eu']) {
+  for (const vue of [{ width: 360, height: 740 }, { width: 1280, height: 800 }]) {
+    const tag = `${site}/visite-${vue.width}`;
+    const { ctx, page } = await ouvrir(site, vue, { premiereVisite: true });
+    const vue1 = await page.waitForSelector('#octet-visite:not([hidden])', { timeout: 8000 }).then(() => true, () => false);
+    if (verifier(vue1, 'visite', tag, 'la visite ne démarre pas seule')) {
+      for (let i = 0; i < 3; i++) {
+        await page.waitForTimeout(2300);
+        const e = await page.evaluate(() => {
+          const b = document.getElementById('octet-visite'), r = b.getBoundingClientRect();
+          const petits = [...b.querySelectorAll('button')].filter((x) => x.offsetWidth < 48 || x.offsetHeight < 48).map((x) => x.textContent);
+          return { dedans: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, petits, debord: document.documentElement.scrollWidth > innerWidth,
+            role: b.getAttribute('role'), live: b.querySelector('[aria-live]') ? 1 : 0, droite: b.querySelector('[data-ov=droite]').textContent, x: window.octet && window.octet.x };
+        });
+        verifier(e.dedans && !e.debord, 'visite', tag, `étape ${i + 1} : bulle coupée ou débordement`);
+        verifier(!e.petits.length, 'visite', tag, `boutons < 48 px : ${e.petits.join(', ')}`);
+        verifier(e.role === 'dialog' && e.live, 'visite', tag, 'role=dialog ou aria-live absent');
+        verifier(Number.isFinite(e.x), 'visite', tag, 'position d’Octet invalide');
+        verifier(e.droite === ['Suivant 1/3', 'Suivant 2/3', 'C’est parti !'.replace('’', "'")][i], 'visite', tag, `bouton étape ${i + 1} : ${e.droite}`);
+        if (i === 0) await page.screenshot({ path: path.join(PHOTOS, `visite-${site}-${vue.width}.png`) });
+        if (i < 2) await page.keyboard.press('ArrowRight');
+      }
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(300);
+      const fin = await page.evaluate(() => ({ cachee: document.getElementById('octet-visite').hidden, cle: localStorage.getItem('alphabette_octet_onboarding_done') }));
+      verifier(fin.cachee && !!fin.cle, 'visite', tag, 'Échap ne ferme pas ou la visite n’est pas mémorisée');
+      await page.reload();
+      await page.waitForTimeout(2500);
+      verifier(await page.evaluate(() => { const b = document.getElementById('octet-visite'); return !b || b.hidden; }), 'visite', tag, 'la visite revient au rechargement');
+      verifier(page.erreurs.length === 0, 'visite', tag, page.erreurs.join(' | '));
+    }
+    await ctx.close();
+  }
 }
 await photo('v4-sit-edge.png', 'SIT_EDGE', { pose: 'sit_edge' });
 await photo('v4-peek-ledge.png', 'SIT_EDGE', { pose: 'peek_ledge' });

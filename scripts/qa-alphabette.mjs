@@ -93,6 +93,8 @@ for (const [site, dossier] of Object.entries(SITES)) {
   const base = adresse(site);
   for (const [vue, taille] of [['bureau', { width: 1280, height: 800 }], ['m375', { width: 375, height: 812 }], ['m360', { width: 360, height: 800 }]]) {
     const ctx = await navigateur.newContext({ viewport: taille, serviceWorkers: 'block', isMobile: vue !== 'bureau', hasTouch: vue !== 'bureau', locale: 'fr-FR' });
+    /* La visite guidée d'Octet (1re visite) est contrôlée par scripts/qa-octet.mjs : ici, déjà vue. */
+    await ctx.addInitScript(() => { try { localStorage.setItem('alphabette_octet_onboarding_done', 'qa'); } catch (e) {} });
     const page = await ctx.newPage();
     const tiers = new Set(); const soeurs = new Set(); const erreurs = []; const tailles = []; const attentes = [];
     await page.route('**/*', async (r) => { const u = new URL(r.request().url()); if (!/^https?:$/.test(u.protocol) || u.hostname === '127.0.0.1') return r.continue();

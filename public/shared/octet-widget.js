@@ -302,7 +302,7 @@
     }
     _calme() { return this.reducedMotionQuery.matches || document.documentElement.dataset.calme === "oui"; }
     _enMission() { return this.state === "REPAIRING" || !!(this.jump && this.jump.onLand); }
-    _bloque() { return this.state === "CELEBRATING" || this._enMission() || this.prefs.hidden || this.state === "PAUSED" || this.state === "MENU_OPEN" || this.state === "REPAIRING"; }
+    _bloque() { return this.state === "CELEBRATING" || this.state === "GUIDING" || this._enMission() || this.prefs.hidden || this.state === "PAUSED" || this.state === "MENU_OPEN" || this.state === "REPAIRING"; }
 
     /* -------------------------------------------------------------------------
        Styles et DOM
@@ -629,7 +629,7 @@
       if (s === "WALKING_ON_TEXT") return this.freinage > 0 ? "BRAKE" : this.course ? "RUN" : "WALK";
       if (s === "IDLE") return this.attitude === "assise" ? "SIT_EDGE" : this.attitude === "toilette" ? "GROOM" : "IDLE";
       if (s === "LANDING" && this.grimpe) return "CLIMB";
-      return { ANTICIPATION: "ANTICIPATE", JUMPING: "JUMP", LANDING: "LAND", MENU_OPEN: "MENU_OPEN", SLEEPING: "SLEEP", DRAGGED: "DRAG", CELEBRATING: "CHEER", WAKING: "STRETCH", REPAIRING: "WORK" }[s] || "IDLE";
+      return { ANTICIPATION: "ANTICIPATE", JUMPING: "JUMP", LANDING: "LAND", MENU_OPEN: "MENU_OPEN", GUIDING: "MENU_OPEN", SLEEPING: "SLEEP", DRAGGED: "DRAG", CELEBRATING: "CHEER", WAKING: "STRETCH", REPAIRING: "WORK" }[s] || "IDLE";
     }
     _dessinerCorps() {
       if (!this.corps) return;
@@ -662,6 +662,7 @@
       if (state === "REPAIRING") return "wrench";
       if (state === "CELEBRATING") return this._dispo(this.celebMood) ? this.celebMood : "wrench";
       if (state === "MENU_OPEN") return this.menuMoodOverride || "compass";
+      if (state === "GUIDING") return this._dispo("hello") ? "hello" : section;
       if (state === "JUMPING") {
         const j = this.jump;
         if (this.fallJump) return this._dispo(this.fallMood || "fall") ? (this.fallMood || "fall") : (this._dispo("fall") ? "fall" : section);
@@ -1047,6 +1048,7 @@
       switch (this.state) {
         case "PAUSED":
         case "MENU_OPEN":
+        case "GUIDING":
         case "SLEEPING":
         case "REPAIRING":
         case "DRAGGED":
@@ -1224,7 +1226,7 @@
       const noeud = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
       if (!noeud || noeud.closest("[data-octet-ignore], input, textarea, [contenteditable='true'], #octet-stage, #octet-controls")) return;
       this.lastSelectionText = texte;
-      if (this.prefs.hidden || this.state === "PAUSED" || this.state === "MENU_OPEN" || this._enMission()) return;
+      if (this.prefs.hidden || this.state === "PAUSED" || this.state === "MENU_OPEN" || this.state === "GUIDING" || this._enMission()) return;
       const r = sel.getRangeAt(0).getBoundingClientRect();
       if (r.bottom < this.config.topSafeMargin || r.top > window.innerHeight - 20 || r.width === 0) return;
       if (this.state === "SLEEPING") this._wake();
@@ -1519,6 +1521,7 @@
         { icon: "💡", label: "Lire une astuce", run: (api) => api.showTipView() },
         { icon: "🎩", label: "Mes petits secrets", run: () => this._vueDecouvertes() },
         { icon: "🐾", label: "Faire repartir Octet en balade", run: (api) => api.closeAndJumpNow() },
+        { icon: "🧭", label: "Revoir la visite guidée", run: () => { this.closeMenu(false); revoirVisite(); } },
         { icon: "\uD83D\uDCA4", label: "Mettre Octet au repos", run: () => { try { window.AlphabetteOctet && window.AlphabetteOctet.auRepos(); } catch (e) {} } }
       ];
       if (this.site === "eu") {
@@ -1527,6 +1530,7 @@
           ...commun.slice(0, 2),
           { icon: "⚙️", label: "Voir les applications", run: (api) => api.goTo(["#nos-applications", "#applications"], "https://alphabette.eu/") },
           commun[2],
+          commun[4],
           commun[commun.length - 1]
         ];
       }
@@ -1762,6 +1766,7 @@
     }
 
     openMenu(opts = {}) {
+      if (this.guidage) { window.dispatchEvent(new CustomEvent("octet:guide-clic")); return; }
       if (this.state === "MENU_OPEN" && !opts.view) { this.closeMenu(false); return; }
       this._retirerPastille();
       if (this.repliqueEl) { this.repliqueEl.remove(); if (this.toastEl === this.repliqueEl) this.toastEl = null; this.repliqueEl = null; }
@@ -1801,6 +1806,35 @@
       else { this.stateTimer = 0.65; this._setState("IDLE"); }
     }
 
+    /* Visite guidée (octet-onboarding.js) : Octet saute près d'une zone de la page, salue, puis attend sans repartir en balade.
+       rect : zone visée (coordonnées écran) ; surArrivee : appelé une fois posée. Immobile en Mode Calme, en pause ou masquée. */
+    guider(rect, surArrivee) {
+      if (this.destroyed) return;
+      if (this.state === "MENU_OPEN") this.closeMenu(false);
+      if (!this.guidage) this.guidage = { avant: this.prefs.paused || this.state === "PAUSED" ? "PAUSED" : "IDLE" };
+      const arrive = () => { this.stateTimer = 0; this._setState("GUIDING"); if (surArrivee) surArrivee(); };
+      if (!rect || this.prefs.hidden || this._calme() || this.guidage.avant === "PAUSED") { arrive(); return; }
+      if (this.jump) { this.x = this.jump.endX; this.y = this.jump.endY; this.jump = null; }
+      this._setState("IDLE");
+      const l = Number(rect.left) || 0, w = Math.max(40, Number(rect.width) || 0);
+      rect = { left: l, right: Number.isFinite(rect.right) ? rect.right : l + w, width: w, top: Number(rect.top) || 0 };
+      const p = this._plateformeDepuisRect(rect, this.sectionMood, "visite-guidee");
+      const m = this._getMetrics(), demi = m.size / 2 + 6;
+      const x = Math.max(demi, Math.min(window.innerWidth - demi, rect.left + Math.min(rect.width * 0.5, 90)));
+      p.top = Math.max(this.config.topSafeMargin, Math.min(window.innerHeight - 20, rect.top));
+      this.jumpTo(p, { exactX: x, forceMood: "hello", onLand: arrive });
+    }
+    finGuidage() {
+      if (!this.guidage) return;
+      const avant = this.guidage.avant;
+      this.guidage = null;
+      if (this.jump && this.jump.onLand) this.jump.onLand = null;
+      if (avant === "PAUSED") { this._setState("PAUSED"); return; }
+      this.lastActivity = performance.now();
+      this.stateTimer = 1.4;
+      this._setState("IDLE");
+    }
+
     /* Téléphone : le carnet monte du bas, Octet vient s'asseoir sur son bord au lieu de rester cachée derrière */
     _percher() {
       const y = window.innerHeight - parseFloat(getComputedStyle(this.bubbleEl).bottom) - this.bubbleEl.offsetHeight + 4;
@@ -1838,7 +1872,7 @@
        ------------------------------------------------------------------------- */
     _peutReagir() {
       return !this.destroyed && !this.prefs.hidden && !this._calme() && this.actorEl &&
-        !["PAUSED", "MENU_OPEN", "REPAIRING", "DRAGGED", "SLEEPING"].includes(this.state) && !this._enMission();
+        !["PAUSED", "MENU_OPEN", "GUIDING", "REPAIRING", "DRAGGED", "SLEEPING"].includes(this.state) && !this._enMission();
     }
     _decouvrir(id) {
       if (!DECOUVERTES[id] || this.secrets.ids.includes(id)) return;
@@ -1894,7 +1928,7 @@
 
     /* Attraper Octet et le lancer */
     _onActorPointerDown(e) {
-      if (e.button !== 0 || this.prefs.hidden || this.state === "MENU_OPEN") return;
+      if (e.button !== 0 || this.prefs.hidden || this.state === "MENU_OPEN" || this.state === "GUIDING") return;
       if (!this._calme() && this.corps) this.corps.squash(1.14, 0.86);
       this.prise = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t: performance.now(), hist: [] };
     }
@@ -2324,7 +2358,7 @@
       if (this.currentPlatform && this.currentPlatform.tag !== "FLOOR") this.currentPlatform.top += dy;
       const cible = this.jump && this.jump.targetPlatform;
       if (cible && cible !== this.currentPlatform && cible.tag !== "FLOOR") cible.top += dy;
-      if (this.state === "MENU_OPEN") {
+      if (this.state === "MENU_OPEN" || this.state === "GUIDING") {
         this.y = Math.max(this.config.topSafeMargin, Math.min(window.innerHeight - 28, this.y));
         this._positionBubble();
       }
@@ -2336,7 +2370,7 @@
           this._scanGears();
           this._surveillerDefilement();
           const mission = this.jump && (this.jump.onLand || this.jump.forceMood);
-          if (!mission && !["MENU_OPEN", "PAUSED", "JUMPING", "REPAIRING"].includes(this.state) &&
+          if (!mission && !["MENU_OPEN", "GUIDING", "PAUSED", "JUMPING", "REPAIRING"].includes(this.state) &&
               (this.y < this.config.topSafeMargin - 10 || this.y > window.innerHeight - 10)) {
             this.y = Math.max(this.config.topSafeMargin, Math.min(window.innerHeight - 20, this.y));
             this.fallJump = rapide && !this._calme();
@@ -2391,6 +2425,7 @@
       this.actorEl.addEventListener("click", (e) => {
         e.stopPropagation();
         if (this.ignorerClic) return;
+        if (this.guidage) { window.dispatchEvent(new CustomEvent("octet:guide-clic")); return; }
         const dormait = this.state === "SLEEPING";
         this._onActivity(e);
         if (this._geste("O")) return;
@@ -2537,9 +2572,23 @@
     if (this.jump) { this.jump.forceMood = opts.forceMood || null; this.jump.onLand = opts.onLand || null; }
   };
 
+  /* Visite guidée en 3 étapes : module séparé, chargé à côté de ce script (aucune dépendance externe). */
+  const VISITE_SRC = SCRIPT && SCRIPT.src ? SCRIPT.src.replace(/octet-widget\.js(\?.*)?$/, "octet-onboarding.js") : "/shared/octet-onboarding.js";
+  function chargerVisite(puis) {
+    if (window.AlphabetteVisite) { if (puis) puis(); return; }
+    let s = document.getElementById("octet-onboarding-js");
+    if (!s) {
+      s = document.createElement("script");
+      s.id = "octet-onboarding-js"; s.src = VISITE_SRC; s.defer = true;
+      document.head.appendChild(s);
+    }
+    if (puis) s.addEventListener("load", () => { if (window.AlphabetteVisite) puis(); }, { once: true });
+  }
+  function revoirVisite() { chargerVisite(() => window.AlphabetteVisite.revoir()); }
+
   window.OctetEngine = OctetEngine;
   window.OctetSoundEngine = OctetSoundEngine;
-  const lancer = () => { if (!window.octet && document.body) window.octet = new OctetEngine(); };
+  const lancer = () => { if (!window.octet && document.body) { window.octet = new OctetEngine(); chargerVisite(); } };
   if (SCRIPT && SCRIPT.hasAttribute("data-no-autostart")) return;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", lancer);
   else lancer();
