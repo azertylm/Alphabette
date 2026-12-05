@@ -189,7 +189,7 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
         {MODE_LABO ? (
           <>
             <h1 className="accueil__banniere">
-              <img src="/assets/alphabette-banniere.webp" width={1800} height={692} fetchPriority="high" decoding="async"
+              <img src="/assets/alphabette-banniere.webp" width={1200} height={670} fetchPriority="high" decoding="async"
                 alt="Alphabette — L'atelier collectif des applications utiles et indépendantes." />
             </h1>
             <p className="accueil__promesse-labo">
@@ -216,7 +216,7 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
           </>
         ) : (
         <div className="accueil__hero">
-          <img className="accueil__logo" src="/assets/alphabette-banniere.webp" width={1800} height={692} fetchPriority="high" decoding="async" alt="Alphabette" />
+          <img className="accueil__logo" src="/assets/alphabette-banniere.webp" width={1200} height={670} fetchPriority="high" decoding="async" alt="Alphabette" />
           <h1 className="accueil__titre" data-octet-perch="hero">Des applications françaises utiles, sans pub et sans pistage</h1>
           <p className="accueil__promesse">Alphabette rassemble des applications simples, utilisables tout de suite par tous les âges. Vos données restent sur votre appareil.</p>
           <div className="accueil__cta">
