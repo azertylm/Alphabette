@@ -682,3 +682,18 @@ html[data-ab-density='large'] .carte-labo__tiroir-titre, html[data-ab-density='x
   html .ab-bar .ab-bar__name { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
   html .carte-labo__tiroir-titre { white-space: normal !important; overflow: visible !important; }
 }
+
+/* Votes « passage sur alphabette.fr » (alphabette.eu) : contraste AAA, cibles de 48 px au moins. */
+.votes-fr { display: flex; flex-direction: column; gap: 4px; }
+.votes-fr__bouton { width: 100%; min-height: 48px; padding: 0.55rem 0.9rem; border: 2px solid #064e3b; border-radius: 12px; background: #fff; color: #064e3b; font: inherit; font-weight: 800; line-height: 1.25; cursor: pointer; }
+.votes-fr__bouton--vote { background: #064e3b; color: #fff; }
+.votes-fr__bouton:focus-visible, .votes-fr-recap summary:focus-visible, .votes-fr-recap a:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.votes-fr__compteur { margin: 0; font-size: 0.85rem; color: var(--acc-encre); }
+.votes-fr-recap { margin: 0 0 14px; border: 2px solid var(--acc-trait); border-radius: 14px; color: var(--acc-encre); }
+.votes-fr-recap summary { min-height: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 0.4rem 0.9rem; font-weight: 800; cursor: pointer; }
+.votes-fr-recap__corps { padding: 0 0.9rem 0.6rem; }
+.votes-fr-recap ol { margin: 0; padding-left: 1.4rem; }
+.votes-fr-recap li a { display: inline-flex; align-items: center; min-height: 48px; margin-right: 0.6rem; color: inherit; font-weight: 700; text-decoration: underline; overflow-wrap: anywhere; }
+.collectif-filtres .labo__puce { min-height: 48px; }
+html[data-ab-theme='nuit'] .votes-fr__bouton { background: #111a2e; color: #5eead4; border-color: #5eead4; }
+html[data-ab-theme='nuit'] .votes-fr__bouton--vote { background: #5eead4; color: #062a24; }

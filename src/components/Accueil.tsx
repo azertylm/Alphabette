@@ -10,6 +10,8 @@ import { BoiteIdees } from '../labo/BoiteIdees';
 import { CarteLabo } from '../labo/CarteLabo';
 import { Signaler } from '../labo/Signaler';
 import { chargerSoutiens, dejaSoutenu, soutenir } from '../labo/collectif';
+import { useVotesFr } from '../labo/votesFr';
+import { RecapVotesFr } from '../labo/RecapVotesFr';
 import { installerRetourTest, BadgeMetal, CarteSquelette, EcranVide, FioleLabo, NutriBadge, celebrerSiNouveau, cleCategorie, resultatPour, useNutri } from '@alphabette/shell';
 import { SurprendsMoi } from './SurprendsMoi';
 import { CommentCaMarche } from './CommentCaMarche';
@@ -20,13 +22,14 @@ const SEUIL_FR = 10;
 export const handleCreateur = (nom: string) =>
   nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 
-type FiltreCollectif = 'toutes' | 'officiel' | 'communaute' | 'nouveautes' | 'test';
+type FiltreCollectif = 'toutes' | 'officiel' | 'communaute' | 'nouveautes' | 'test' | 'votes';
 const FILTRES: { id: FiltreCollectif; nom: string }[] = [
   { id: 'toutes', nom: 'Toutes' },
   { id: 'officiel', nom: 'Officiel' },
   { id: 'communaute', nom: 'Communauté' },
   { id: 'nouveautes', nom: 'Nouveautés' },
   { id: 'test', nom: 'En test' },
+  { id: 'votes', nom: 'Mes votes .fr' },
 ];
 /** « Nouveauté » : ajoutée il y a moins de 60 jours, ou marquée Nouveau dans le registre. */
 const estNouvelle = (app: RegistryApp) =>
@@ -118,6 +121,7 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
   // Atelier qualité (notes de la nuit, badge « Testé au Labo ») et signalements (Le Parapluie).
   const [atelier, setAtelier] = useState<DonneesAtelier>({ apps: {}, jury: {} });
   const [aSignaler, setASignaler] = useState<{ id: string; nom: string } | null>(null);
+  const { votes: votesFr, basculer: voterFr, echec: voteRefuse } = useVotesFr();
   // Gouvernance .eu / .fr : statut (incubation, test communautaire, validée) et critères mesurés de chaque appli.
   const [gouv, setGouv] = useState<DonneesGouvernance | null>(null);
   // Bouton « Avant / Après » : dernier passage des agents par appli (api/labo/changelog-labo.json).
@@ -166,21 +170,23 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
     const q = sansAccent(recherche.trim());
     // Sans recherche : les jeux sont regroupés derrière la tuile « Petits Jeux ».
     // Avec une recherche, on cherche partout, jeux compris.
+    const mesVotes = MODE_LABO && filtre === 'votes';
     let liste = q
       ? apps.filter((app) => sansAccent(`${app.name} ${app.description ?? ''} ${app.createur ?? ''}`).includes(q))
-      : apps.filter((app) => !app.groupe);
+      : apps.filter((app) => mesVotes || !app.groupe);
     if (MODE_LABO && filtre !== 'toutes') {
       liste = liste.filter((app) =>
         filtre === 'officiel' ? !app.communaute
         : filtre === 'communaute' ? Boolean(app.communaute)
         : filtre === 'nouveautes' ? estNouvelle(app)
+        : filtre === 'votes' ? !app.vitrine && Boolean(votesFr[app.id])
         : !app.vitrine);
     }
     // Ordre choisi dans le registre (champ « ordre »), puis les autres par ordre alphabétique.
     return [...liste].sort(
       (a, b) => (a.ordre ?? 999) - (b.ordre ?? 999) || a.name.localeCompare(b.name, 'fr'),
     );
-  }, [apps, recherche, filtre]);
+  }, [apps, recherche, filtre, votesFr]);
 
   return (
     <div className="accueil">
@@ -238,6 +244,9 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
           />
         </label>
         <SurprendsMoi apps={visibles} />
+        <p className="ri-entree">
+          <button type="button" className="ri-bouton" data-remonter-idee="" aria-haspopup="dialog">💡 Remonter l'idée</button>
+        </p>
       </section>
 
       <CommentCaMarche />
@@ -257,6 +266,12 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
           </div>
         )}
 
+        {MODE_LABO && etat === 'ok' && (
+          <RecapVotesFr votes={votesFr} noms={Object.fromEntries(apps.filter((a) => !a.vitrine).map((a) => [a.id, nomLisible(a.name)]))}
+            liens={Object.fromEntries(apps.map((a) => [a.id, a.url || '#']))} />
+        )}
+        {voteRefuse && <p className="accueil__message" role="alert">Votre vote n'a pas pu être gardé : le navigateur refuse ou manque de place.</p>}
+
         {etat === 'chargement' && <p className="accueil__cache" role="status">Chargement des applications…</p>}
 
         {etat === 'erreur' && (
@@ -264,8 +279,8 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
         )}
 
         {etat === 'ok' && visibles.length === 0 && (
-          <EcranVide type="aucun-resultat" texte={`Aucune application ne correspond à « ${recherche.trim()} ».`}>
-            <button type="button" className="pop-vide__bouton ab-elastique" onClick={() => setRecherche('')}>
+          <EcranVide type="aucun-resultat" texte={filtre === 'votes' && !recherche.trim() ? 'Vous n\'avez encore voté pour aucune application.' : `Aucune application ne correspond à « ${recherche.trim()} ».`}>
+            <button type="button" className="pop-vide__bouton ab-elastique" onClick={() => { setRecherche(''); setFiltre('toutes'); }}>
               Tout afficher
             </button>
           </EcranVide>
@@ -369,6 +384,8 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
                 messageSoutien={messageSoutien?.id === app.id ? messageSoutien.texte : undefined}
                 donnees={donnees}
                 serveurAvis={serveurAvis !== false}
+                votesFr={votesFr[app.id]?.votes ?? 0}
+                onVoterFr={() => voterFr(app.id)}
                 onSoutenir={() => soutenirApp(app.id)}
                 onAvantApres={() => setAvantApres({ id: app.id, nom: nomLisible(app.name) })}
                 onSignaler={() => setASignaler({ id: app.id, nom: nomLisible(app.name) })}
