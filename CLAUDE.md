@@ -24,6 +24,12 @@ Toute appli importée, nettoyée ou publiée (générée par Google AI Studio ou
 2. Déclarer le dépôt dans `data/apps-sources.json`, l'appli dans `data/apps-registry.json` (alphabette.eu uniquement, `.fr` verrouillée), puis brancher les marqueurs `ALPHABETTE_HOOK` (Double Barre officielle, Don, relais IA, voix Kore, STRIPE_CHECKOUT).
 3. Contrôle bloquant « Abonnement » et contrôle mobile 360/390 px avant `deploy-ovh.yml`.
 
+## Carte et contrôles (sans re-scanner)
+- .fr = `dist-static/`, .eu = `dist-static/eu/` (générés) ; sources `src/`, `public/` (assets, polices `public/assets/fonts/`) ; `.htaccess` OVH généré par `scripts/build-static.mjs` (ne jamais l'éditer à la main).
+- Construire puis tester : `bun run build && node scripts/build-static.mjs`, `node scripts/qa-alphabette.mjs` ; en ligne : `node scripts/check-prod.mjs`.
+- Invariants : 0 cookie, 0 requête tierce, BIG, mode nuit, lecture à voix haute, Octet sans collision, vrais 404, en-têtes de sécurité.
+- Garde-fou : `.git/hooks/pre-commit` lance `node scripts/precommit-guard.mjs` (à réinstaller après un clone). Après 2 échecs face au veto : restaurer les fichiers de la tâche et noter dans `ACTION_HUMAINE_REQUISE.md`.
+
 ## Règles Métier Non Négociables
 - **Tarification unique** : **15,00 € / an** (`1500` centimes) par application sur `alphabette.fr` = **10,00 €** (`1000` c.) créateur + **5,00 €** (`500` c.) Alphabette. **Aucune autre formule tarifaire pour les abonnés, zéro prorata.** Seule exception, ordre de Valentin du 02/12/2026 : le forfait créateur « hébergement + auto-amélioration IA » à **20 €/an** (`2000` c., contribution de lancement, arrêt automatique après 365 jours sans renouvellement) — voir `docs/PROGRAMME-CREATEURS.md`.
 - **Quatre offres, zéro publicité** : Accès libre & BYOK · Confort (15 €/an par appli) · Soutien & Réseau (volontaire) · Options à la carte & licences. Catalogue unique : `packages/shell/src/offres.ts`. Aucun dark pattern (pas de case pré-cochée, pas de compte à rebours, refus aussi visible que l'acceptation).
