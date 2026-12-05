@@ -327,12 +327,54 @@ export function paiementOuvert(lien: string | undefined): boolean {
 /** Page des offres du Laboratoire : Pass Cadeau (carte imprimable), Pass Découverte 48 h, code cadeau. */
 const LIEN_CADEAU = 'https://alphabette.eu/pass/#cadeau';
 const ADRESSE_PASS = 'https://alphabette.eu/pass/';
+/**
+ * Service unique des paiements (`serveur/php/paiement.php`, publié sur alphabette.eu). Il dit si le Pass est
+ * réellement en vente (`ouvert.pass_app` : clé Stripe posée, lien valide, offre de lancement terminée) et quelles
+ * applications il couvre. Le shell ne lit plus aucun lien Stripe lui-même : un seul endroit pour les liens
+ * (`data/paiements.json`), et chaque achat passe par une commande suivie et vérifiée par le serveur.
+ */
+const API_PAIEMENT = 'https://alphabette.eu/api/paiement.php';
 
-/** Pass actif sur cet appareil (même stockage que /pass/ de alphabette.eu) : fin en millisecondes, ou null. */
-function finPassLocal(): number | null {
+/** Adresse d'achat du Pass pour cette application : la page /pass/ la présélectionne, puis commande via paiement.php. */
+export function lienAchatPass(appKey: string | undefined): string {
+  return appKey ? `${ADRESSE_PASS}?app=${encodeURIComponent(appKey)}` : ADRESSE_PASS;
+}
+
+/** Ce que paiement.php?etat publie (sans aucune clé). */
+interface EtatPaiement {
+  ouvert?: Record<string, boolean>;
+  applis_pass?: Record<string, string>;
+}
+
+/** Interroge paiement.php une fois à l'ouverture du panneau. En cas d'échec : paiement considéré comme fermé. */
+function useEtatPaiement(): EtatPaiement | null {
+  const [etat, setEtat] = useState<EtatPaiement | null>(null);
+  useEffect(() => {
+    let actif = true;
+    fetch(`${API_PAIEMENT}?etat`, { headers: { Accept: 'application/json' }, credentials: 'omit' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (actif) setEtat(d && typeof d === 'object' ? (d as EtatPaiement) : null); })
+      .catch(() => { if (actif) setEtat(null); });
+    return () => { actif = false; };
+  }, []);
+  return etat;
+}
+
+/**
+ * Pass actif sur cet appareil pour CETTE application (même stockage que /pass/ de alphabette.eu) :
+ * fin en millisecondes, ou null. Un Pass est pris pour une application : celui d'une autre appli ne compte pas.
+ */
+function finPassLocal(appKey?: string): number | null {
   try {
-    const p = JSON.parse(localStorage.getItem('alphabette_pass') || 'null');
-    return p && typeof p.fin === 'number' && p.fin > Date.now() ? p.fin : null;
+    // Copie locale d'abord ; sinon le cookie ab_pass de tout le domaine (applis en sous-domaine de
+    // alphabette.fr / alphabette.eu), posé par /sso/ ou /pass/ après vérification du jeton par paiement.php.
+    let p = JSON.parse(localStorage.getItem('alphabette_pass') || 'null');
+    if (!p) {
+      const c = document.cookie.match(/(?:^|; )ab_pass=([^;]*)/);
+      p = c ? JSON.parse(decodeURIComponent(c[1])) : null;
+    }
+    if (!p || typeof p.fin !== 'number' || p.fin <= Date.now()) return null;
+    return !p.app || !appKey || p.app === appKey ? p.fin : null;
   } catch {
     return null;
   }
@@ -345,18 +387,22 @@ function finPassLocal(): number | null {
  */
 function PanneauPass(props: PanneauProps) {
   if (props.app.gratuit) return <PanneauGratuit {...props} />;
-  const { config, ouvrir, basculer } = props;
+  const { app, ouvrir, basculer } = props;
   const { closePanel } = useShell();
-  const paiementPret = paiementOuvert(config.paymentLinks.perApp);
+  const etatPaiement = useEtatPaiement();
+  // Bouton « payer » seulement si paiement.php vend vraiment le Pass. L'appli n'est présélectionnée sur /pass/
+  // que si le Pass la couvre ; sinon la page laisse choisir.
+  const paiementPret = Boolean(etatPaiement?.ouvert?.pass_app);
+  const cleAchat = etatPaiement?.applis_pass?.[app.key] ? app.key : undefined;
   const membre = lireMembre();
-  const etat = etatAcces({ membre: membre?.prenom, passFin: finPassLocal() });
+  const etat = etatAcces({ membre: membre?.prenom, passFin: finPassLocal(app.key) });
 
   const agir = (offre: Offre) => {
     switch (offre.action.cible) {
       case 'cles':
         return basculer('cles');
       case 'paiement':
-        return paiementPret ? ouvrir(config.paymentLinks.perApp) : undefined;
+        return paiementPret ? ouvrir(lienAchatPass(cleAchat)) : undefined;
       case 'rejoindre':
         return ouvrir(ADRESSE_RESEAU);
       case 'dons':

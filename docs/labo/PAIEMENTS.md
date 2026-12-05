@@ -31,13 +31,35 @@ les crédits. Si le crédit OpenRouter du site est épuisé, aucun crédit n'est
   `codes.json` empreintes des codes, `porte-monnaie.json` empreintes + soldes, `honneur.json`, `commandes.json`).
 - Tests : `python3 tests/paiement/test_paiement.py` (faux Stripe et faux OpenRouter, 66 vérifications).
 
+## Un Pass actif sur alphabette.fr ET alphabette.eu
+
+Ordre de Valentin du 05/12/2026 : un Pass 12 mois activé sur un site l'est aussi sur l'autre.
+
+1. Le Pass est activé sur alphabette.eu (`/merci/` après Stripe, ou code sur `/pass/`). `labo/pages/pass.js` le range
+   (copie locale `alphabette_pass` + cookie `ab_pass` de tout le domaine), puis passe **une fois** par
+   `https://alphabette.fr/sso/?r=<retour>&n=<nonce>#ab_pass=<Pass>` (fragment : jamais envoyé au serveur ni écrit dans un journal).
+2. La passerelle `public/sso/index.html` vérifie le jeton signé auprès de `api/paiement.php` (action `verifier`),
+   puis le range côté alphabette.fr (copie locale + cookie `ab_pass` sur `.alphabette.fr`, pour les applis en
+   sous-domaine). Elle revient ensuite à la page de départ.
+3. Dans l'autre sens, la passerelle renvoie le Pass qu'elle connaît avec l'inscription (`&ab_pass=…`).
+   `public/assets/alphabette-sso.js` le vérifie à son tour avant de le garder.
+4. Le panneau Pass de la barre (`packages/shell/src/panels.tsx`) lit la copie locale, sinon le cookie `ab_pass`.
+
+Garde-fous : un jeton faux, expiré ou de Pass Découverte (48 h, lié à l'appareil) n'est jamais gardé. Seules les
+valeurs renvoyées par le serveur (application, date de fin) sont enregistrées. Le Pass encore actif d'une autre
+application n'est jamais écrasé. `alphabette_pass_partage` évite de refaire l'aller-retour pour le même Pass.
+Limite : un navigateur ne garde qu'un Pass 12 mois à la fois (une seule case `alphabette_pass`).
+
 ## Brancher Stripe (une fois, Claude peut le faire dans le navigateur avec Valentin)
 
 1. Dans Stripe : créer 5 **liens de paiement** (paiement unique) : Pass 15 €, Crédits 5 €, Soutien 5 €,
    Soutien 10 €, Soutien « le client choisit le montant ». Pour chacun :
    - « Après le paiement » → rediriger vers `https://alphabette.eu/merci/?session_id={CHECKOUT_SESSION_ID}` ;
    - métadonnée `produit` = `pass_app`, `credits_iadebat`, `mecene_5`, `mecene_10` ou `mecene_libre`.
-2. Coller les 6 adresses `https://buy.stripe.com/…` dans `data/paiements.json` (`liens`), puis PR.
+2. Coller les 5 adresses `https://buy.stripe.com/…` dans `data/paiements.json` (`liens`), puis PR.
+   C'est le **seul** endroit des liens : le panneau Pass de la barre (`packages/shell/src/panels.tsx`) n'ouvre
+   plus de lien Stripe lui-même. Il demande `api/paiement.php?etat` si le Pass est en vente, puis envoie vers
+   `/pass/?app=<clé>` (appli présélectionnée), qui crée la commande suivie par `paiement.php`.
 3. Créer une **clé restreinte** (droit : Checkout Sessions en lecture) et un **webhook** vers
    `https://alphabette.eu/api/paiement.php?webhook` (événements `checkout.session.completed` et
    `checkout.session.async_payment_succeeded`).

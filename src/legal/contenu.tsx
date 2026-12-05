@@ -437,6 +437,8 @@ export const Confidentialite: React.FC = () => (
 /* ------------------------------------------------------------------ */
 const COOKIES: Array<[string, string, string, string]> = [
   ['ab_membre (cookie + copie locale alphabette.membre)', 'Prénom, statut et identifiant du code d\'invitation, pour vous reconnaître sur tous les sites Alphabette', '400 jours', 'Nécessaire au service demandé (inscription)'],
+  ['ab_pass (cookie + copie locale alphabette_pass, alphabette.fr et alphabette.eu)', 'Votre Pass 12 mois signé (application, date de fin), seulement si vous en avez un, pour qu\'il soit actif sur les deux sites et leurs applications. Son jeton est vérifié par notre serveur avant d\'être gardé.', 'Jusqu\'à la fin du Pass', 'Nécessaire au service demandé (Pass)'],
+  ['alphabette_pass_partage (copie locale, alphabette.eu)', 'Le Pass déjà envoyé à alphabette.fr, pour ne l\'envoyer qu\'une fois', 'Jusqu\'à effacement', 'Fonction demandée'],
   ['ab_prefs (cookie + copie locale alphabette.prefs)', 'Thème, taille d\'affichage BIG, langue, applications épinglées, nouveautés vues', '1 an', 'Préférence d\'interface'],
   ['alphabette.shell.theme / .density', 'Thème jour/nuit et taille d\'affichage dans les applications', 'Jusqu\'à effacement', 'Préférence d\'interface'],
   ['alphabette_apps_v4, alphabette_user_v4', 'Copie locale du catalogue et profil « visiteur » anonyme de la vitrine', 'Jusqu\'à effacement', 'Fonctionnement de la vitrine'],
@@ -449,7 +451,7 @@ const COOKIES: Array<[string, string, string, string]> = [
 
 /** Stockage local du Laboratoire (alphabette.eu seulement). */
 const COOKIES_LABO: Array<[string, string, string, string]> = [
-  ['alphabette_decouverte, alphabette_pass, alphabette_credits_iadebat (alphabette.eu)', 'Pass Découverte 48 h (gardé après la fin pour ne pas le rouvrir par erreur), Pass 12 mois signé et code de votre porte-monnaie de crédits IA Débat', 'Jusqu\'à effacement (le Pass s\'arrête seul à sa date de fin)', 'Fonction demandée'],
+  ['alphabette_decouverte, alphabette_credits_iadebat (alphabette.eu)', 'Pass Découverte 48 h, lié à cet appareil (gardé après la fin pour ne pas le rouvrir par erreur) et code de votre porte-monnaie de crédits IA Débat', 'Jusqu\'à effacement (le Pass s\'arrête seul à sa date de fin)', 'Fonction demandée'],
   ['alphabette_session_paiement (alphabette.eu, session)', 'Numéro du paiement Stripe pendant l\'affichage de la page « merci »', 'Fermeture de l\'onglet', 'Fonction demandée'],
   ['labo_limites_v1, alphabette_soutiens, alphabette_idees_votees, labo_pseudo (alphabette.eu)', 'Avis déjà donnés aujourd\'hui, soutiens, idées pour lesquelles vous avez voté, et le pseudo que vous avez choisi pour le Tableau d\'Honneur (pour ne pas le retaper)', 'Jusqu\'à effacement', 'Fonction demandée'],
 ];
