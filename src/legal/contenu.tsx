@@ -441,6 +441,7 @@ const COOKIES: Array<[string, string, string, string]> = [
   ['alphabette_pass_partage (copie locale, alphabette.eu)', 'Le Pass déjà envoyé à alphabette.fr, pour ne l\'envoyer qu\'une fois', 'Jusqu\'à effacement', 'Fonction demandée'],
   ['ab_prefs (cookie + copie locale alphabette.prefs)', 'Thème, taille d\'affichage BIG, langue, applications épinglées, nouveautés vues', '1 an', 'Préférence d\'interface'],
   ['alphabette.shell.theme / .density', 'Thème jour/nuit et taille d\'affichage dans les applications', 'Jusqu\'à effacement', 'Préférence d\'interface'],
+  ['alphabette_idees_atelier', 'Les idées que vous notez avec « Remonter l\'idée ». Elles restent sur votre appareil : rien n\'est envoyé tant que vous ne les copiez ou exportez pas vous-même.', 'Jusqu\'à effacement', 'Fonction demandée'],
   ['alphabette_apps_v4, alphabette_user_v4', 'Copie locale du catalogue et profil « visiteur » anonyme de la vitrine', 'Jusqu\'à effacement', 'Fonctionnement de la vitrine'],
   ['wikicom_*, ouCest_*, quizFamille_*, quizMusique_*, ab_podcasts_*, alphabette_promo_*, alphabette_routine', 'Favoris, notes, scores, joueurs, sélection de podcasts de chaque page', 'Jusqu\'à effacement', 'Fonction demandée'],
   ['iadebat_openrouter_key, iadebat_mode_acces', 'Votre clé OpenRouter si vous vous connectez en 1 clic, et le mode choisi dans IA Débat', 'Jusqu\'à effacement', 'Fonction demandée'],
@@ -453,6 +454,7 @@ const COOKIES: Array<[string, string, string, string]> = [
 const COOKIES_LABO: Array<[string, string, string, string]> = [
   ['alphabette_decouverte, alphabette_credits_iadebat (alphabette.eu)', 'Pass Découverte 48 h, lié à cet appareil (gardé après la fin pour ne pas le rouvrir par erreur) et code de votre porte-monnaie de crédits IA Débat', 'Jusqu\'à effacement (le Pass s\'arrête seul à sa date de fin)', 'Fonction demandée'],
   ['alphabette_session_paiement (alphabette.eu, session)', 'Numéro du paiement Stripe pendant l\'affichage de la page « merci »', 'Fermeture de l\'onglet', 'Fonction demandée'],
+  ['alphabette_votes_fr (alphabette.eu)', 'Vos votes « passage sur alphabette.fr », gardés sur cet appareil seulement (jamais envoyés)', 'Jusqu\'à effacement', 'Fonction demandée'],
   ['labo_limites_v1, alphabette_soutiens, alphabette_idees_votees, labo_pseudo (alphabette.eu)', 'Avis déjà donnés aujourd\'hui, soutiens, idées pour lesquelles vous avez voté, et le pseudo que vous avez choisi pour le Tableau d\'Honneur (pour ne pas le retaper)', 'Jusqu\'à effacement', 'Fonction demandée'],
 ];
 

@@ -40,6 +40,9 @@ export interface CarteLaboProps {
   messageSoutien?: string;
   donnees: DonneesLabo;
   serveurAvis: boolean;
+  /** Votes « passage sur alphabette.fr » gardés sur cet appareil pour cette application. */
+  votesFr: number;
+  onVoterFr: () => void;
   onSoutenir: () => void;
   onAvantApres: () => void;
   onSignaler: () => void;
@@ -63,7 +66,7 @@ const JaugePassage: React.FC<{ positifs: number; seuil: number }> = ({ positifs,
 
 export const CarteLabo: React.FC<CarteLaboProps> = ({
   app, nom, createur, createurHref, cheminApp, resultatNutri, resume, seuilFr, gouv, atelier, passage, soutiens, dejaSoutenu, messageSoutien,
-  donnees, serveurAvis, onSoutenir, onAvantApres, onSignaler,
+  donnees, serveurAvis, votesFr, onVoterFr, onSoutenir, onAvantApres, onSignaler,
 }) => {
   const fiche = gouv?.apps[app.id];
   const evolution = donnees.evolutions[app.id]?.[0];
@@ -118,6 +121,18 @@ export const CarteLabo: React.FC<CarteLaboProps> = ({
       {app.description && <p className="carte-labo__desc">{app.description}</p>}
 
       {!app.vitrine && seuilFr > 0 && <JaugePassage positifs={resume?.positifs ?? 0} seuil={seuilFr} />}
+
+      {!app.vitrine && (
+        <div className="votes-fr">
+          <button type="button" className={votesFr > 0 ? 'votes-fr__bouton votes-fr__bouton--vote' : 'votes-fr__bouton'} onClick={onVoterFr}
+            aria-label={votesFr > 0 ? `Vote enregistré ✓ pour ${nom}. Appuyer pour retirer mon vote.` : `Voter pour son passage sur alphabette.fr : ${nom}`}>
+            {votesFr > 0 ? 'Vote enregistré ✓' : 'Voter pour son passage sur alphabette.fr'}
+          </button>
+          <p className="votes-fr__compteur" role="status">
+            {votesFr} vote{votesFr > 1 ? 's' : ''} sur cet appareil{votesFr > 0 ? ' · touchez pour retirer' : ''}
+          </p>
+        </div>
+      )}
 
       <LaboAvis
         appId={app.id}
@@ -183,6 +198,7 @@ export const CarteLabo: React.FC<CarteLaboProps> = ({
                       🏅 Badge Crash-Test
                     </a>
                   )}
+                  <button type="button" className="ri-bouton" data-remonter-idee={nom} aria-haspopup="dialog">💡 Remonter l'idée</button>
                   <button type="button" className="carte-labo__signaler" onClick={onSignaler}>⚑ Signaler</button>
                 </div>
               </div>
