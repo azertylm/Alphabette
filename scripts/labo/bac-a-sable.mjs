@@ -174,33 +174,52 @@ export async function injecterCoffre(dossier, gardes) {
   }
 }
 
-/** Page d'accueil du cadre (barre Alphabette, Signaler, mentions, coffre) à partir de labo/createurs/cadre.html. */
-export async function ecrireCadre(dossier, app, origine = ORIGINE_EU) {
+/** Origine figée d'une appli du collectif (data/labo/origines.json, écrite par evolution.mjs, jamais par un agent). */
+export function lireOrigineFigee(id) {
+  try { return JSON.parse(readFileSync(path.join(process.env.EVOLUTION_DONNEES || path.join(RACINE, 'data'), 'labo/origines.json'), 'utf8')).origines?.[id] ?? null; } catch { return null; }
+}
+
+/**
+ * Page d'accueil du cadre (barre Alphabette, Signaler, mentions, coffre) à partir de labo/createurs/cadre.html.
+ * Version évoluée : lien discret « Voir la version d'origine de <créateur> » en pied de page (seulement si une origine différente est publiée).
+ * Version d'origine (opts.versionOrigine) : bandeau honnête + lien pour revenir à la version évoluée ; non indexée.
+ */
+export async function ecrireCadre(dossier, app, origine = ORIGINE_EU, opts = {}) {
   const modele = await readFile(path.join(RACINE, 'labo', 'createurs', 'cadre.html'), 'utf8');
-  const donnees = { id: app.id, nom: app.name, createur: app.createur || 'un créateur du collectif', ref: app.heberge.ref.slice(0, 7) };
+  const createur = app.createur || 'un créateur du collectif';
+  const donnees = { id: app.id, nom: app.name, createur, ref: app.heberge.ref.slice(0, 7), ...(opts.versionOrigine ? { cle: `${app.id}:origine` } : {}) };
+  const depose = opts.deposeLe ? new Date(opts.deposeLe).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const bandeau = opts.versionOrigine
+    ? `<p class="origine-bandeau" role="note">Version d’origine de « ${echapper(app.name)} », conservée intacte telle que ${echapper(createur)} l’a déposée${depose ? ` le ${echapper(depose)}` : ''}. <a href="../">Revenir à la version évoluée par la communauté</a></p>`
+    : '';
+  const pied = !opts.versionOrigine && opts.aOrigine ? `<footer class="pied-origine"><a href="origine/">Voir la version d’origine de ${echapper(createur)}</a></footer>` : '';
   const html = modele
     .replaceAll('{{APP_JSON}}', JSON.stringify(donnees).replace(/</g, '\\u003c'))
     .replaceAll('{{ID}}', echapper(app.id))
     .replaceAll('{{ORIGINE}}', echapper(origine))
+    .replaceAll('{{CHEMIN_FRAME}}', opts.versionOrigine ? `createurs/${echapper(app.id)}/origine/app/` : `createurs/${echapper(app.id)}/app/`)
+    .replaceAll('{{ROBOTS}}', opts.versionOrigine ? '<meta name="robots" content="noindex">' : '')
+    .replaceAll('{{BANDEAU_ORIGINE}}', bandeau)
+    .replaceAll('{{PIED_ORIGINE}}', pied)
     .replaceAll('{{NOM}}', echapper(app.name))
-    .replaceAll('{{CREATEUR}}', echapper(donnees.createur))
+    .replaceAll('{{CREATEUR}}', echapper(createur))
     .replaceAll('{{DESCRIPTION}}', echapper((app.description || `${app.name}, une application du Collectif Alphabette.`).slice(0, 300)));
   await mkdir(dossier, { recursive: true });
   await writeFile(path.join(dossier, 'index.html'), html);
 }
 
 /**
- * Prépare une appli hébergée dans `<site>/createurs/<id>/` : téléchargement (ou dossier local pour les tests),
- * filtre, Douanier statique, coffre, .htaccess, cadre. Renvoie { ok, problemes, hotes, gardes, retires }.
+ * Prépare UNE version d'une appli hébergée dans `<site>/createurs/<id>/` (ou `…/origine/`) : téléchargement (ou dossier local
+ * pour les tests), filtre, Douanier statique, coffre, .htaccess, cadre. Renvoie { ok, problemes, hotes, gardes, retires }.
  */
-export async function preparerApp(app, site, { origine = ORIGINE_EU, local } = {}) {
+async function preparerVersion(app, site, { origine = ORIGINE_EU, local, versionOrigine = false, deposeLe } = {}) {
   if (!ficheValide(app)) return { ok: false, problemes: [probleme('bloquant', "Fiche d'hébergement invalide", app.id, 'Il faut un id « c-… », un dépôt public « pseudo/depot » et un commit figé (40 caractères).')] };
   const tmp = await mkdtemp(path.join(os.tmpdir(), 'bac-'));
   try {
     const racineSource = local ?? await telecharger(app.heberge.depot, app.heberge.ref, tmp);
     const source = app.heberge.dossier ? path.join(racineSource, app.heberge.dossier) : racineSource;
     if (!existsSync(source)) return { ok: false, problemes: [probleme('bloquant', 'Dossier introuvable dans le dépôt', app.heberge.dossier, 'Vérifie le nom du dossier publié (par exemple dist).')] };
-    const base = path.join(site, 'createurs', app.id);
+    const base = versionOrigine ? path.join(site, 'createurs', app.id, 'origine') : path.join(site, 'createurs', app.id);
     const dossierApp = path.join(base, 'app');
     await rm(base, { recursive: true, force: true });
     const filtre = await filtrer(source, dossierApp);
@@ -209,11 +228,28 @@ export async function preparerApp(app, site, { origine = ORIGINE_EU, local } = {
     if (!ok) { await rm(base, { recursive: true, force: true }); return { ok, ...scan, ...filtre }; }
     await injecterCoffre(dossierApp, filtre.gardes);
     await writeFile(path.join(dossierApp, '.htaccess'), htaccessApp(politiqueCsp({ origine, autorises: app.reseau_autorise ?? [] })));
-    await ecrireCadre(base, app, origine);
+    await ecrireCadre(base, app, origine, { versionOrigine, deposeLe });
     return { ok, ...scan, ...filtre };
   } finally {
     await rm(tmp, { recursive: true, force: true });
   }
+}
+
+/**
+ * Prépare une appli hébergée : la version évoluée dans `<site>/createurs/<id>/` puis, si la copie d'origine figée
+ * (data/labo/origines.json) diffère, la version d'origine dans `<site>/createurs/<id>/origine/` (jamais modifiée :
+ * même commit à chaque publication) ; le lien « Voir la version d'origine » n'apparaît que si cette copie est publiée.
+ */
+export async function preparerApp(app, site, { origine = ORIGINE_EU, local } = {}) {
+  const r = await preparerVersion(app, site, { origine, local });
+  const fig = lireOrigineFigee(app.id);
+  if (!r.ok || !fig || fig.ref === app.heberge.ref || !/^[0-9a-f]{40}$/.test(fig.ref ?? '')) return r;
+  const ficheOrigine = { ...app, heberge: { ...app.heberge, depot: fig.depot ?? app.heberge.depot, ref: fig.ref, dossier: fig.dossier ?? app.heberge.dossier } };
+  const o = await preparerVersion(ficheOrigine, site, { origine, local: local ? `${local}-origine` : undefined, versionOrigine: true, deposeLe: fig.depose_le })
+    .catch((e) => ({ ok: false, problemes: [probleme('important', 'Copie d\'origine non publiée', app.id, e.message)] }));
+  if (o.ok) await ecrireCadre(path.join(site, 'createurs', app.id), app, origine, { aOrigine: true });
+  else console.log(`bac à sable : ${app.id} — copie d'origine non publiée (${o.problemes.map((p) => p.titre).join(' ; ')})`);
+  return { ...r, origine_publiee: o.ok };
 }
 
 /**

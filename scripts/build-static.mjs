@@ -456,6 +456,8 @@ async function preparerLaboratoire() {
         url: a.url, description: a.description ?? '', createdAt: a.createdAt ?? new Date().toISOString(),
         updatedAt: a.updatedAt ?? a.createdAt ?? new Date().toISOString(), communaute: true,
         createur: a.createur ?? '', categorie: a.categorie ?? '', reseau_autorise: a.reseau_autorise ?? [],
+        // Modes d'évolution (docs/labo/ATELIER-EVOLUTION.md) : lus par le Jury et par l'Agent Correcteur ; absents = défaut prudent (intouchable).
+        ...(a.mode_evolution ? { mode_evolution: a.mode_evolution } : {}), ...(a.limites_createur ? { limites_createur: a.limites_createur } : {}),
         // Badges métallisés attribués à la main par Alphabette (jamais calculés ni inventés).
         badges: (Array.isArray(a.badges) ? a.badges : []).filter((b) => ['pionnier', 'eclair', 'projecteur'].includes(b)),
         ...(a.heberge ? { heberge: true, url_app: a.url_app, ref: a.ref } : {}),
