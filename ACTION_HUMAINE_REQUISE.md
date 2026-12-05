@@ -1,7 +1,9 @@
 # Action humaine requise
 
 ## Fusion
-Ouvrir la demande de fusion : https://github.com/azertylm/Alphabette/compare/main...durcissement-2026-12-05
+La branche n'est pas encore sur GitHub : l'envoi a été refusé par le contrôle de sécurité de Claude Code. Après relecture, l'envoyer soi-même depuis ce dossier :
+`git push https://github.com/azertylm/Alphabette.git durcissement-2026-12-05`
+Puis ouvrir la demande de fusion : https://github.com/azertylm/Alphabette/compare/main...durcissement-2026-12-05
 La CI (avec PHP et Python) s'exécutera. Fusionner publie sur OVH : ne le faire que si elle est verte. Les points BLOCKED ci-dessous restent à accepter.
 
 ## Informations et décisions
