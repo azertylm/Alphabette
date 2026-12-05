@@ -118,6 +118,9 @@ Ces fichiers sont publiés sur alphabette.eu à chaque publication du hub (push 
 ## 7. Règles d'or du design Alphabette (décidées par Valentin)
 1. **Ergonomie épurée au démarrage** : aucune fenêtre, visite guidée ou choix imposé à l'ouverture ;
    on arrive directement sur l'essentiel. Une aide reste disponible sur demande (bouton).
+   Seule exception (ordre de Valentin du 05/12/2026) : la visite guidée d'Octet en 3 étapes
+   (`public/shared/octet-onboarding.js`) démarre seule une fois par appareil, à la première visite du Hub ;
+   elle se ferme par Échap, « Passer » ou ×, et se revoit par « Revoir la visite guidée » dans le carnet d'Octet.
 2. **Libération de l'écran au défilement** : quand on descend dans le contenu, la double barre et les
    bandeaux du haut se masquent ; ils reviennent dès qu'on remonte. Mise en œuvre : `data-masquer="defilement"`
    sur la balise de `alphabette-barre.js`, puis les bandeaux de l'appli suivent `html[data-ab-barres="cachees"]`
