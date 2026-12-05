@@ -23,6 +23,10 @@ Cycle du Laboratoire alphabette.eu. Aucun code n'est modifié sans passer par to
      fiche dans `data/apps-communaute.json` (format dans ATELIER-QUALITE.md) ; le contrôle avant publication est automatique.
    - Concierge / Économe / Veilleur : un point « bloquant » ou une panne en cours = notification courte à Valentin avec le
      lien où cliquer ; le reste attend le rendu du soir.
+1 quater. Jury Premier Visiteur (`docs/labo/JURY-PREMIER-VISITEUR.md`) : lance `/jury-premier-visiteur` (3 applis au plus, par rotation).
+   Ses tickets (`/tmp/premier-visiteur/tickets.json`) sont des correctifs de Niveau 1 comme ceux de l'Agent Chaos (3 au plus par passage, avec eux) :
+   `node scripts/labo/correcteur.mjs candidats /tmp/feedbacks.json /tmp/chaos.json /tmp/premier-visiteur/tickets.json`.
+   `A_VOIR_VALENTIN` : aucune correction, une ligne dans le rendu. Ajoute `data/labo/premier-visiteur-rotation.json` et `…-historique.json` au commit 8 bis.
 2. Agent `triage-analyst` : rejette, classe Niveau 1 / Niveau 2, écrit `data/labo/decisions.json`, rédige les demandes de Niveau 2.
 3. Agent `agent-correcteur` : `node scripts/labo/correcteur.mjs candidats /tmp/feedbacks.json` ; bugs critiques ou soutenus →
    localisation + branche + Pull Request ; prompts mal notés → variante en bêta A/B (2 bugs et 1 prompt au plus).

@@ -18,6 +18,7 @@
     "sync:shell": "tsx scripts/sync-shell.ts",
     "labo:cycle": "node scripts/labo/cycle.mjs",
     "labo:atelier": "node scripts/labo/atelier.mjs controler",
+    "labo:jury": "node scripts/labo/premier-visiteur.mjs preparer",
     "test:atelier": "node tests/atelier/test_atelier.mjs",
     "test": "bun run test:passeport && bun run test:gouvernance && bun run test:pipeline && bun run test:atelier && bun run test:lot6 && bun run test:covers && bun run test:laboratoire && bun run test:octet && bun run test:offres && bun run test:ui && bun run test:secrets && bun run test:info && bun run test:communaute && bun run test:filtre && bun run test:programme && bun tests/labo/test_tiroir_avis.ts",
     "test:laboratoire": "node tests/laboratoire/test_laboratoire.mjs",
