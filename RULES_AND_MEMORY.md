@@ -48,6 +48,10 @@ une appli du collectif ne se corrige jamais à la place de son créateur (son ra
 est calculé, jamais écrit à la main. Signalement urgent (illicite, arnaque, données, droits) sur une appli du collectif :
 ouvrir l'appli et vérifier ; si c'est manifestement fondé, retirer sa fiche de `data/apps-communaute.json` tout de suite et
 prévenir Valentin ; sinon, rapport à Valentin (un concurrent peut signaler à tort : jamais de retrait sur la seule foi d'un signalement).
+Jury Premier Visiteur (`docs/labo/JURY-PREMIER-VISITEUR.md`, décidé le 05/12/2026) : chaque nuit 3 applis, par rotation, vues sur un téléphone
+vierge 320×568 ; débat Premier Visiteur / Avocat du « Ne Touche à Rien » / Arbitre (2 tours, 1 ticket par appli et par nuit) ; verdict
+`RIEN_A_FAIRE`, `TICKET` (Niveau 1, correction honnête, sans fausse donnée ni modale) ou `A_VOIR_VALENTIN`. Calme de 7 jours sur un sujet déjà traité.
+Il ne remplace ni Chaos (technique) ni le Conseil des Agents (seul passage vers .fr).
 Bac à sable : on ne lance JAMAIS le code d'un créateur (ni install ni build) dans une chaîne qui a des accès ; seulement
 un commit figé, des fichiers statiques filtrés, et la publication après verdict conforme du Douanier.
 
@@ -100,6 +104,7 @@ Gouvernance : `docs/labo/GOUVERNANCE-EU-FR.md` (toute appli validée, du propri�
 | Météo du Labo (bandeau) | `data/labo/status-labo.json` (`meteo.mjs` ; bloc `sentinelle` calculé, jamais à la main) |
 | Avant / Après (dernier passage) | `data/labo/changelog-labo.json` (clé = id du registre) |
 | Tableau d'Honneur | `data/labo/tableau-honneur.json` (`tableau-honneur.mjs` seulement, jamais de pseudo ajouté à la main) |
+| Jury Premier Visiteur (rotation, journal des verdicts) | `data/labo/premier-visiteur-rotation.json`, `data/labo/premier-visiteur-historique.json` (`scripts/labo/premier-visiteur.mjs` seulement) |
 | Boîte à idées (modération) | `data/labo/idees-statuts.json` (`masquee`, `retenue`, `realisee`) ; idées : `alphabette.eu/api/collectif.php?idees=1` |
 Ces fichiers sont publiés sur alphabette.eu à chaque publication du hub (push sur `main`).
 
