@@ -229,6 +229,8 @@ AddType application/manifest+json .webmanifest
   RewriteRule ^(${PAGES_FR.join('|')})(/.*)?$ https://alphabette.fr/$1/ [R=301,L]
 
   # Applications, fichiers du laboratoire, applis hébergées des créateurs (bac à sable) et rapports de l'atelier : servis tels quels
+  # La clé de l'autre — 5e porte : avec ou sans « / » final, réponse 200 sans .html
+  RewriteRule ^la-cle-de-lautre/?$ la-cle-de-lautre/index.html [L]
   RewriteRule ^(apps|labo|createurs|atelier)/ - [L]
 
   # Créateurs (alphabette.eu) : page d'un créateur, cadre isolé d'une appli, lien de transfert, console d'administration
