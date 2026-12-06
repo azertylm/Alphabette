@@ -4,48 +4,48 @@
   "url": "https://alphabette.eu/info.html",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-05T10:34:08.597Z",
+  "date": "2026-12-06T10:15:09.098Z",
   "scores": {
     "douanier": 100,
-    "pouce": 90,
+    "pouce": 80,
     "opticien": 87,
-    "poids_plume": 69,
+    "poids_plume": 74,
     "phare": 68,
-    "parapluie": 88
+    "parapluie": 92
   },
-  "controle_technique": 82,
+  "controle_technique": 80,
   "note": 84,
   "apte": false,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
-    "important": 1,
-    "conseil": 11
+    "important": 2,
+    "conseil": 8
   },
   "problemes": [
     {
+      "agent": "pouce",
+      "gravite": "important",
+      "titre": "4 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; input#searchInput « Rechercher un mot-clé, une source, un su » (308×19 px)",
+      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
+      "prompt": "Mon application web « ALPHABETTE INFO » a ce problème, relevé par un contrôle automatique : 4 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; input#searchInput « Rechercher un mot-clé, une source, un su » (308×19 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
       "agent": "opticien",
       "gravite": "important",
-      "titre": "241 textes plus petits que 12 px",
-      "detail": "span.ab-new « NEW » (11 px) ; div#editionDate.edition-date « samedi 5 décembre 2026 » (11.52 px) ; span.tag « Actualité » (10.88 px)",
+      "titre": "242 textes plus petits que 12 px",
+      "detail": "span.ab-new « NEW » (11 px) ; div#editionDate.edition-date « dimanche 6 décembre 2026 » (11.52 px) ; span.tag « Actualité » (10.88 px)",
       "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
-      "prompt": "Mon application web « ALPHABETTE INFO » a ce problème, relevé par un contrôle automatique : 241 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; div#editionDate.edition-date « samedi 5 décembre 2026 » (11.52 px) ; span.tag « Actualité » (10.88 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « ALPHABETTE INFO » a ce problème, relevé par un contrôle automatique : 242 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; div#editionDate.edition-date « dimanche 6 décembre 2026 » (11.52 px) ; span.tag « Actualité » (10.88 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
       "gravite": "conseil",
-      "titre": "2 zones à toucher trop petites (moins de 44 px)",
-      "detail": "button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px) ; input#searchInput « Rechercher un mot-clé, une source, un su » (308×19 px)",
-      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
-      "prompt": "Mon application web « ALPHABETTE INFO » a ce problème, relevé par un contrôle automatique : 2 zones à toucher trop petites (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px) ; input#searchInput « Rechercher un mot-clé, une source, un su » (308×19 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
-    },
-    {
-      "agent": "pouce",
-      "gravite": "conseil",
-      "titre": "2 boutons trop serrés (moins de 8 px d'écart)",
-      "detail": "a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »",
+      "titre": "4 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »",
       "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
-      "prompt": "Mon application web « ALPHABETTE INFO » a ce problème, relevé par un contrôle automatique : 2 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « ALPHABETTE INFO » a ce problème, relevé par un contrôle automatique : 4 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
@@ -54,14 +54,6 @@
       "detail": "input#searchInput « Rechercher un mot-clé, une source, un su »",
       "correction": "Ajoute une étiquette <label> (ou aria-label) à chaque champ ; un texte gris dans le champ ne suffit pas.",
       "prompt": "Mon application web « ALPHABETTE INFO » a ce problème, relevé par un contrôle automatique : 1 champ de saisie sans étiquette (input#searchInput « Rechercher un mot-clé, une source, un su »). Ajoute une étiquette <label> (ou aria-label) à chaque champ ; un texte gris dans le champ ne suffit pas. Fais le plus petit changement possible et ne modifie rien d'autre."
-    },
-    {
-      "agent": "poids_plume",
-      "gravite": "conseil",
-      "titre": "Polices chargées depuis un service externe",
-      "detail": "fonts.googleapis.com, fonts.gstatic.com",
-      "correction": "Héberge les polices avec l'application (fichiers .woff2) : plus rapide, et aucune adresse IP envoyée à un tiers.",
-      "prompt": "Mon application web « ALPHABETTE INFO » a ce problème, relevé par un contrôle automatique : Polices chargées depuis un service externe (fonts.googleapis.com, fonts.gstatic.com). Héberge les polices avec l'application (fichiers .woff2) : plus rapide, et aucune adresse IP envoyée à un tiers. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "poids_plume",
@@ -98,14 +90,6 @@
     {
       "agent": "parapluie",
       "gravite": "conseil",
-      "titre": "Google Fonts reçoit l'adresse IP des visiteurs",
-      "detail": "",
-      "correction": "Héberge la police avec ton application : les autorités européennes considèrent ce transfert comme une donnée personnelle.",
-      "prompt": "Mon application web « ALPHABETTE INFO » a ce problème, relevé par un contrôle automatique : Google Fonts reçoit l'adresse IP des visiteurs. Héberge la police avec ton application : les autorités européennes considèrent ce transfert comme une donnée personnelle. Fais le plus petit changement possible et ne modifie rien d'autre."
-    },
-    {
-      "agent": "parapluie",
-      "gravite": "conseil",
       "titre": "Aucun lien vers les mentions légales ni la confidentialité",
       "detail": "",
       "correction": "Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont).",
@@ -121,19 +105,16 @@
     }
   ],
   "mesures": {
-    "poids_ko": 389,
-    "js_ko": 74,
+    "poids_ko": 422,
+    "js_ko": 85,
     "requetes": 29,
     "dom": 1602,
-    "ecoindex": 47.9,
-    "chargement_ms": 1396,
-    "tiers": [
-      "fonts.googleapis.com",
-      "fonts.gstatic.com"
-    ],
+    "ecoindex": 47.7,
+    "chargement_ms": 1157,
+    "tiers": [],
     "traceurs": [],
     "contraste_ok_pct": 100,
-    "contraste_aaa_pct": 23,
+    "contraste_aaa_pct": 22,
     "accessibilite": {
       "sans_alt": 0,
       "sans_etiquette": 1,
@@ -169,11 +150,11 @@
       "Science",
       "Technologie"
     ],
-    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner Alphabette Info VOS ACTUALITÉS, À CREUSER ♥ BIG ☀️ 🔊 ⋯ AlphabetteInfo samedi 5 décembre 2026 ⛭ ◑ ⌕ Toutes Actualité International Économie Science Technologie Culture Sport Ma revue du jour Écoutez les actualités du jour en quelques minutes, sans compte ni clé. ▶ Lancer ma revue du jour Mes thèmes et sources Audio et minuteur Synthèse IA (clé libre, optionnelle) Actualités du jour · mises à jour le 4 décembre à 23 h 53 · 7 médias · titres et résumés publiés par les médias, article complet sur leur site. Actualité · BFM TV · il y a 10 h Scandale Nvidia: Jensen Huang sera à nouveau entendu au Congrès le 10 décembre, à huis clos Déjà entendu mardi et jeudi,"
+    "debut": "alphabette ▦ NEW 💬 S’abonner Alphabette Info VOS ACTUALITÉS, À CREUSER ♥ BIG ☀️ 🔊 ⋯ AlphabetteInfo dimanche 6 décembre 2026 ⛭ ◑ ⌕ Toutes Actualité International Économie Science Technologie Culture Sport Ma revue du jour Écoutez les actualités du jour en quelques minutes, sans compte ni clé. ▶ Lancer ma revue du jour Mes thèmes et sources Audio et minuteur Synthèse IA (clé libre, optionnelle) Actualités du jour · mises à jour le 5 décembre à 23 h 13 · 7 médias · titres et résumés publiés par les médias, article complet sur leur site. Actualité · Le Monde · il y a 11 h Football : la victoire facile de l’équipe de France féminine face au Maroc ne lève pas toutes les incertitudes Six jours ap"
   },
   "temoin": {
     "capture": "captures/info.jpg",
-    "changement": 0,
+    "changement": 19,
     "blanc": false
   }
 }

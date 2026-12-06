@@ -4,40 +4,40 @@
   "url": "https://alphabette.eu/petits-jeux/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-05T10:35:46.240Z",
+  "date": "2026-12-06T10:16:43.645Z",
   "scores": {
     "douanier": 100,
-    "pouce": 93,
+    "pouce": 83,
     "opticien": 99,
     "poids_plume": 95,
     "phare": 80,
     "parapluie": 96
   },
-  "controle_technique": 96,
-  "note": 94,
+  "controle_technique": 92,
+  "note": 92,
   "apte": true,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
-    "important": 0,
-    "conseil": 5
+    "important": 1,
+    "conseil": 4
   },
   "problemes": [
     {
       "agent": "pouce",
-      "gravite": "conseil",
-      "titre": "1 zone à toucher trop petite (moins de 44 px)",
-      "detail": "button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)",
+      "gravite": "important",
+      "titre": "3 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px)",
       "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
-      "prompt": "Mon application web « PETITS JEUX » a ce problème, relevé par un contrôle automatique : 1 zone à toucher trop petite (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « PETITS JEUX » a ce problème, relevé par un contrôle automatique : 3 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
       "gravite": "conseil",
-      "titre": "2 boutons trop serrés (moins de 8 px d'écart)",
-      "detail": "a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »",
+      "titre": "4 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »",
       "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
-      "prompt": "Mon application web « PETITS JEUX » a ce problème, relevé par un contrôle automatique : 2 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « PETITS JEUX » a ce problème, relevé par un contrôle automatique : 4 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
@@ -65,12 +65,12 @@
     }
   ],
   "mesures": {
-    "poids_ko": 108,
-    "js_ko": 67,
+    "poids_ko": 125,
+    "js_ko": 78,
     "requetes": 23,
-    "dom": 149,
-    "ecoindex": 86.7,
-    "chargement_ms": 1474,
+    "dom": 151,
+    "ecoindex": 86.5,
+    "chargement_ms": 1232,
     "tiers": [],
     "traceurs": [],
     "contraste_ok_pct": 100,
@@ -108,11 +108,11 @@
       "🌍Où C'Est ?Un lieu étonnant, une carte du monde :",
       "🗺️Où C'Est En France ?Dix lieux de France, célèbr"
     ],
-    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner Petits Jeux S'AMUSER ET APPRENDRE ♥ BIG ☀️ 🔊 ⋯ Des petits jeux, pour s'amuser et apprendre. Quelques minutes suffisent. Choisissez un jeu : 👩 Femmes Extraordinaires Plus de 300 questions sur les femmes qui ont changé le monde : science, arts, droits, résistance, sport. À plusieurs sur un seul écran. Jouer → 🌟 Gens Extraordinaires Quiz à plusieurs : de Gaulle, Mitterrand, Martin Luther King, Bourvil, de Funès… 239 anecdotes vraies que presque personne ne connaît. Jouer → ⚽ Goat Chèvre The King Élisez vos légendes du football, classez-les en pyramide et comparez avec les autres. Jouer → 📖 Le Dico Loufoque Un mot rare, quatre définitions dont trois inven"
+    "debut": "alphabette ▦ NEW 💬 S’abonner Petits Jeux S'AMUSER ET APPRENDRE ♥ BIG ☀️ 🔊 ⋯ Des petits jeux, pour s'amuser et apprendre. Quelques minutes suffisent. Choisissez un jeu : 👩 Femmes Extraordinaires Plus de 300 questions sur les femmes qui ont changé le monde : science, arts, droits, résistance, sport. À plusieurs sur un seul écran. Jouer → 🌟 Gens Extraordinaires Quiz à plusieurs : de Gaulle, Mitterrand, Martin Luther King, Bourvil, de Funès… 239 anecdotes vraies que presque personne ne connaît. Jouer → ⚽ Goat Chèvre The King Élisez vos légendes du football, classez-les en pyramide et comparez avec les autres. Jouer → 📖 Le Dico Loufoque Un mot rare, quatre définitions dont trois inventées po"
   },
   "temoin": {
     "capture": "captures/petits-jeux.jpg",
-    "changement": 0,
+    "changement": 21,
     "blanc": false
   }
 }

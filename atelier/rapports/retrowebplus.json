@@ -4,18 +4,18 @@
   "url": "https://alphabette.eu/apps/retrowebplus/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-05T10:36:25.078Z",
+  "date": "2026-12-06T10:17:24.756Z",
   "scores": {
     "douanier": 100,
-    "pouce": 87,
+    "pouce": 77,
     "opticien": 90,
     "poids_plume": 78,
     "phare": 90,
     "parapluie": 96
   },
-  "controle_technique": 85,
-  "note": 90,
-  "apte": true,
+  "controle_technique": 82,
+  "note": 89,
+  "apte": false,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
@@ -26,26 +26,26 @@
     {
       "agent": "pouce",
       "gravite": "important",
-      "titre": "3 zones à toucher trop petites (moins de 44 px)",
-      "detail": "button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px) ; button.win98-btn « Couper les sons rétro » (117×26 px) ; button.win98-btn « Démarrer » (92×30 px)",
+      "titre": "5 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; button.win98-btn « Couper les sons rétro » (117×26 px) ; button.win98-btn « Démarrer » (92×30 px)",
       "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
-      "prompt": "Mon application web « RétroWeb+ » a ce problème, relevé par un contrôle automatique : 3 zones à toucher trop petites (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px) ; button.win98-btn « Couper les sons rétro » (117×26 px) ; button.win98-btn « Démarrer » (92×30 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « RétroWeb+ » a ce problème, relevé par un contrôle automatique : 5 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; button.win98-btn « Couper les sons rétro » (117×26 px) ; button.win98-btn « Démarrer » (92×30 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
       "gravite": "important",
       "titre": "35 textes plus petits que 12 px",
-      "detail": "span.ab-new « NEW » (11 px) ; span.font-retro-mono « Heure système 10:36 » (11 px) ; span « 24/24 sites actifs » (11 px)",
+      "detail": "span.ab-new « NEW » (11 px) ; span.font-retro-mono « Heure système 10:17 » (11 px) ; span « 24/24 sites actifs » (11 px)",
       "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
-      "prompt": "Mon application web « RétroWeb+ » a ce problème, relevé par un contrôle automatique : 35 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span.font-retro-mono « Heure système 10:36 » (11 px) ; span « 24/24 sites actifs » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « RétroWeb+ » a ce problème, relevé par un contrôle automatique : 35 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span.font-retro-mono « Heure système 10:17 » (11 px) ; span « 24/24 sites actifs » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
       "gravite": "conseil",
-      "titre": "2 boutons trop serrés (moins de 8 px d'écart)",
-      "detail": "a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »",
+      "titre": "4 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »",
       "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
-      "prompt": "Mon application web « RétroWeb+ » a ce problème, relevé par un contrôle automatique : 2 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « RétroWeb+ » a ce problème, relevé par un contrôle automatique : 4 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "phare",
@@ -65,12 +65,12 @@
     }
   ],
   "mesures": {
-    "poids_ko": 302,
-    "js_ko": 271,
+    "poids_ko": 318,
+    "js_ko": 282,
     "requetes": 23,
-    "dom": 3338,
-    "ecoindex": 45.4,
-    "chargement_ms": 1748,
+    "dom": 3340,
+    "ecoindex": 45.3,
+    "chargement_ms": 1475,
     "tiers": [],
     "traceurs": [],
     "contraste_ok_pct": 100,
@@ -108,11 +108,11 @@
       "HotmailHotmail 1999",
       "SSkyblogSkyblog"
     ],
-    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner RétroWeb+ LE WEB DE 1998 À 2006 ♥ BIG ☀️ 🔊 ⋯ Bureau RétroWeb — Années 90-2000 10:36 24/24 sites actifs 🔊 Sons rétro : ON G ! Google 98 Lycos 99 Caramail YouTube 05 MSN Hotmail S Skyblog AV98 AltaVista Voila.fr W! Wanadoo Y! Yahoo! FR AOL FR ICQ MySpace Copains eMule Napster Winamp JV JV.com eBay eBay 00 W Wikipédia Prizee L’ÉQ L'Équipe 3615 3615 Démarrer 56k 10:36 RétroWeb — Écosystème Alphabette • Bureau 4×6 (24/24 sites actifs) • 100 % local sans tracking"
+    "debut": "alphabette ▦ NEW 💬 S’abonner RétroWeb+ LE WEB DE 1998 À 2006 ♥ BIG ☀️ 🔊 ⋯ Bureau RétroWeb — Années 90-2000 10:17 24/24 sites actifs 🔊 Sons rétro : ON G ! Google 98 Lycos 99 Caramail YouTube 05 MSN Hotmail S Skyblog AV98 AltaVista Voila.fr W! Wanadoo Y! Yahoo! FR AOL FR ICQ MySpace Copains eMule Napster Winamp JV JV.com eBay eBay 00 W Wikipédia Prizee L’ÉQ L'Équipe 3615 3615 Démarrer 56k 10:17 RétroWeb — Écosystème Alphabette • Bureau 4×6 (24/24 sites actifs) • 100 % local sans tracking"
   },
   "temoin": {
     "capture": "captures/retrowebplus.jpg",
-    "changement": null,
+    "changement": 56,
     "blanc": false
   }
 }

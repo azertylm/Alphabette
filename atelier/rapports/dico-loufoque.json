@@ -4,40 +4,40 @@
   "url": "https://alphabette.eu/dico-loufoque/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-05T10:35:07.187Z",
+  "date": "2026-12-06T10:16:06.577Z",
   "scores": {
     "douanier": 100,
-    "pouce": 93,
+    "pouce": 83,
     "opticien": 99,
     "poids_plume": 95,
     "phare": 80,
     "parapluie": 96
   },
-  "controle_technique": 96,
-  "note": 94,
+  "controle_technique": 92,
+  "note": 92,
   "apte": true,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
-    "important": 0,
-    "conseil": 5
+    "important": 1,
+    "conseil": 4
   },
   "problemes": [
     {
       "agent": "pouce",
-      "gravite": "conseil",
-      "titre": "1 zone à toucher trop petite (moins de 44 px)",
-      "detail": "button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)",
+      "gravite": "important",
+      "titre": "3 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px)",
       "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
-      "prompt": "Mon application web « LE DICO LOUFOQUE » a ce problème, relevé par un contrôle automatique : 1 zone à toucher trop petite (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « LE DICO LOUFOQUE » a ce problème, relevé par un contrôle automatique : 3 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
       "gravite": "conseil",
-      "titre": "2 boutons trop serrés (moins de 8 px d'écart)",
-      "detail": "a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »",
+      "titre": "4 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »",
       "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
-      "prompt": "Mon application web « LE DICO LOUFOQUE » a ce problème, relevé par un contrôle automatique : 2 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « LE DICO LOUFOQUE » a ce problème, relevé par un contrôle automatique : 4 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
@@ -65,16 +65,16 @@
     }
   ],
   "mesures": {
-    "poids_ko": 95,
-    "js_ko": 67,
+    "poids_ko": 111,
+    "js_ko": 78,
     "requetes": 22,
-    "dom": 120,
-    "ecoindex": 87.8,
-    "chargement_ms": 1333,
+    "dom": 122,
+    "ecoindex": 87.6,
+    "chargement_ms": 1063,
     "tiers": [],
     "traceurs": [],
     "contraste_ok_pct": 100,
-    "contraste_aaa_pct": 89,
+    "contraste_aaa_pct": 88,
     "accessibilite": {
       "sans_alt": 0,
       "sans_etiquette": 0,
@@ -103,11 +103,11 @@
       "← Tous les Petits Jeux",
       "Alphabette"
     ],
-    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner Le Dico Loufoque LE JEU DES MOTS RARES ♥ BIG ☀️ 🔊 ⋯ Un mot rare, quatre définitions. Une seule est vraie. Les trois autres sont inventées pour vous faire sourire. Saurez-vous trouver la bonne ? 10 mots par partie. Tous existent vraiment dans les dictionnaires. Jouer Les vraies définitions suivent l'usage des dictionnaires courants. Les fausses sont de pures inventions. ← Tous les Petits Jeux · Écosystème Alphabette."
+    "debut": "alphabette ▦ NEW 💬 S’abonner Le Dico Loufoque LE JEU DES MOTS RARES ♥ BIG ☀️ 🔊 ⋯ Un mot rare, quatre définitions. Une seule est vraie. Les trois autres sont inventées pour vous faire sourire. Saurez-vous trouver la bonne ? 10 mots par partie. Tous existent vraiment dans les dictionnaires. Jouer Les vraies définitions suivent l'usage des dictionnaires courants. Les fausses sont de pures inventions. ← Tous les Petits Jeux · Écosystème Alphabette."
   },
   "temoin": {
     "capture": "captures/dico-loufoque.jpg",
-    "changement": 0,
+    "changement": 25,
     "blanc": false
   }
 }

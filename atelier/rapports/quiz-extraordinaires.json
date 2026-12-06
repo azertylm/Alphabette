@@ -4,40 +4,40 @@
   "url": "https://alphabette.eu/quiz-extraordinaires/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-05T10:34:33.432Z",
+  "date": "2026-12-06T10:15:32.720Z",
   "scores": {
     "douanier": 100,
-    "pouce": 93,
+    "pouce": 83,
     "opticien": 99,
     "poids_plume": 95,
     "phare": 66,
     "parapluie": 96
   },
-  "controle_technique": 96,
-  "note": 92,
+  "controle_technique": 92,
+  "note": 90,
   "apte": true,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
-    "important": 0,
-    "conseil": 7
+    "important": 1,
+    "conseil": 6
   },
   "problemes": [
     {
       "agent": "pouce",
-      "gravite": "conseil",
-      "titre": "1 zone à toucher trop petite (moins de 44 px)",
-      "detail": "button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)",
+      "gravite": "important",
+      "titre": "3 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px)",
       "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
-      "prompt": "Mon application web « GENS EXTRAORDINAIRES » a ce problème, relevé par un contrôle automatique : 1 zone à toucher trop petite (moins de 44 px) (button.ab-eco__avis « Donner mon avis en 10 secondes » (64×34 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « GENS EXTRAORDINAIRES » a ce problème, relevé par un contrôle automatique : 3 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
       "gravite": "conseil",
-      "titre": "2 boutons trop serrés (moins de 8 px d'écart)",
-      "detail": "a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »",
+      "titre": "4 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »",
       "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
-      "prompt": "Mon application web « GENS EXTRAORDINAIRES » a ce problème, relevé par un contrôle automatique : 2 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » ↔ button.ab-eco__avis « Donner mon avis en 10 secondes » ; button.ab-eco__avis « Donner mon avis en 10 secondes » ↔ a.ab-abonner « ⭐ S’abonner »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « GENS EXTRAORDINAIRES » a ce problème, relevé par un contrôle automatique : 4 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
@@ -81,12 +81,12 @@
     }
   ],
   "mesures": {
-    "poids_ko": 123,
-    "js_ko": 91,
+    "poids_ko": 140,
+    "js_ko": 102,
     "requetes": 23,
-    "dom": 143,
-    "ecoindex": 86.8,
-    "chargement_ms": 1328,
+    "dom": 145,
+    "ecoindex": 86.6,
+    "chargement_ms": 1092,
     "tiers": [],
     "traceurs": [],
     "contraste_ok_pct": 100,
@@ -118,11 +118,11 @@
       "C'est parti !",
       "← Tous les petits jeux"
     ],
-    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner Gens extraordinaires ANECDOTES QUE PERSONNE NE CONNAÎT ♥ BIG ☀️ 🔊 ⋯ Gens extraordinaires. Ce que les livres n'ont pas dit. Un seul écran, chacun son tour. De Gaulle, Mitterrand, Martin Luther King, Bourvil, de Funès, Simone Veil… Des anecdotes vraies et croustillantes que presque personne ne connaît, et une piste pour creuser à chaque réponse. Combien de joueurs ? 1 2 3 4 5 6 Les prénoms Quelle partie ? Un peu de tout (239 questions) 🏛️ Histoire et politique (68) ✊ Engagés et courageux (55) 🎬 Cinéma, arts et spectacle (53) 🔬 Sciences et exploits (63) Combien de tours ? 2 questions chacun 3 questions chacun 4 questions chacun 5 questions chacun 8 quest"
+    "debut": "alphabette ▦ NEW 💬 S’abonner Gens extraordinaires ANECDOTES QUE PERSONNE NE CONNAÎT ♥ BIG ☀️ 🔊 ⋯ Gens extraordinaires. Ce que les livres n'ont pas dit. Un seul écran, chacun son tour. De Gaulle, Mitterrand, Martin Luther King, Bourvil, de Funès, Simone Veil… Des anecdotes vraies et croustillantes que presque personne ne connaît, et une piste pour creuser à chaque réponse. Combien de joueurs ? 1 2 3 4 5 6 Les prénoms Quelle partie ? Un peu de tout (239 questions) 🏛️ Histoire et politique (68) ✊ Engagés et courageux (55) 🎬 Cinéma, arts et spectacle (53) 🔬 Sciences et exploits (63) Combien de tours ? 2 questions chacun 3 questions chacun 4 questions chacun 5 questions chacun 8 questions ch"
   },
   "temoin": {
     "capture": "captures/quiz-extraordinaires.jpg",
-    "changement": 0,
+    "changement": 20,
     "blanc": false
   }
 }
