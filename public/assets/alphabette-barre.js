@@ -114,7 +114,7 @@
     'Lire à voix haute': 'Read aloud', 'Arrêter la lecture': 'Stop reading', 'Plus d’options': 'More options', 'Taille du texte': 'Text size',
     'Normale': 'Normal', 'Grande': 'Large', 'Très grande': 'Extra large', 'Épingler cette appli': 'Pin this app', 'Retirer de mes favoris': 'Remove from favorites',
     'Mode simple': 'Simple mode', 'Quitter le mode simple': 'Leave simple mode', 'Installer sur mon téléphone': 'Install on my phone', 'Donner mon avis': 'Send feedback',
-    'Imprimer': 'Print', 'Partager cette appli': 'Share this app', 'Langue': 'Language', 'Fermer': 'Close', 'Mes favoris': 'My favorites', 'Gratuit': 'Free',
+    'Imprimer': 'Print', 'Partager cette appli': 'Share this app', 'Retour à l’accueil de l’appli': 'Back to the app home', 'Langue': 'Language', 'Fermer': 'Close', 'Mes favoris': 'My favorites', 'Gratuit': 'Free',
   };
   var langue = prefs.lang === 'en' ? 'en' : 'fr';
   // Page sans langue déclarée : on dit au navigateur qu'elle est en français (sinon il peut proposer de la « traduire »).
@@ -335,13 +335,14 @@ function appliquerCouleursBarre(accent, racine) {
     '.ab-abonner--membre{background:rgba(245,181,10,.18);color:#fff;border:1px solid rgba(245,181,10,.7);max-width:150px;overflow:hidden;text-overflow:ellipsis;}',
     '.ab-abonner--membre:hover{background:rgba(245,181,10,.32);}',
     '.ab-bar{position:relative;display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--ab-bar-fond);color:var(--ab-bar-encre);border-bottom:1px solid var(--ab-bar-trait);}',
-    '.ab-bar__titres{display:flex;flex-direction:column;min-width:0;}',
+    '.ab-bar__titres{display:flex;flex-direction:row;align-items:center;gap:8px;min-width:0;}.ab-bar__txt{display:flex;flex-direction:column;min-width:0;}',
     '.ab-bar__nom{font-size:20px;font-weight:800;line-height:1.1;color:var(--ab-accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
     ':root[data-ab-theme="nuit"] .ab-bar__nom{color:color-mix(in oklab,var(--ab-accent) 55%,#fff);}',
     '.ab-bar__sous{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ab-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
     '.ab-bar__actions{display:flex;align-items:center;gap:8px;margin-left:auto;position:relative;}',
     '.ab-pico{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;height:44px;padding:0 8px;border:1px solid var(--ab-bar-trait);border-radius:12px;background:var(--ab-chip);color:var(--ab-bar-encre);font:inherit;font-size:19px;font-weight:800;line-height:1;cursor:pointer;}',
     '.ab-pico:hover{background:var(--ab-chip-h);}',
+    '#ab-retour{flex-shrink:0;}#ab-retour[hidden]{display:none;}',
     '@media (max-width:400px){.ab-bar__actions{gap:4px;}.ab-pico{min-width:40px;padding:0 6px;}}',
     '.ab-pico--don{background:#e11d5b;border-color:transparent;color:#fff;}.ab-pico--don:hover{background:#be184d;}',
     '.ab-pico--big{background:var(--ab-accent);border-color:transparent;color:#fff;font-size:14px;letter-spacing:.04em;}.ab-pico--big:hover{background:color-mix(in oklab,var(--ab-accent) 85%,#000);}',
@@ -744,6 +745,7 @@ function appliquerCouleursBarre(accent, racine) {
     menuEl.appendChild(entreeMenu('🧘', T(simple ? 'Quitter le mode simple' : 'Mode simple'), function () { simple = !simple; ecrirePrefs({ simple: simple }); appliquerSimple(); }, simple));
     menuEl.appendChild(entreeMenu('📲', T('Installer sur mon téléphone'), installer));
     menuEl.appendChild(entreeMenu('💬', T('Donner mon avis'), donnerAvis));
+    menuEl.appendChild(entreeMenu('🔗', T('Partager cette appli'), partager));
     if (surLabo && window.AlphabetteTiroir) menuEl.appendChild(entreeMenu('⚙️', T('Réglages et confort'), function () { window.AlphabetteTiroir.ouvrir(); }));
     if (surLabo && octetReglable()) {
       var enPause = btnOctet('btn-octet-pause').getAttribute('aria-pressed') === 'true', masque = btnOctet('btn-octet-hide').getAttribute('aria-pressed') === 'true';
@@ -786,6 +788,10 @@ function appliquerCouleursBarre(accent, racine) {
   }
   function tip(b, mot) { b.dataset.abTip = mot; b.setAttribute('aria-label', mot); return b; }
 
+  // Retour : une appli à plusieurs écrans l'active avec window.alphabetteBarre.retour(function () { … }) et le retire avec retour(null).
+  var retourFn = null;
+  window.alphabetteBarre = window.alphabetteBarre || {};
+  window.alphabetteBarre.retour = function (fn) { retourFn = typeof fn === 'function' ? fn : null; var b = document.getElementById('ab-retour'); if (b) b.hidden = !retourFn; };
   function construire() {
     favorisZone = el('nav', { class: 'ab-eco__favoris', 'aria-label': T('Mes favoris') });
     var point = el('span', { class: 'ab-eco__point', id: 'ab-point', 'aria-hidden': 'true' }); point.hidden = true;
@@ -818,7 +824,9 @@ function appliquerCouleursBarre(accent, racine) {
     // Même nom de transition que la carte cliquée sur le hub : la vignette « vole » jusqu'au titre (View Transitions).
     var vt = (app.cle || '').replace(/[^a-z0-9-]/gi, '');
     var titres = [el('span', vt ? { class: 'ab-bar__nom', text: app.nom, style: 'view-transition-name:vt-' + vt } : { class: 'ab-bar__nom', text: app.nom })]; if (app.sousTitre) titres.push(el('span', { class: 'ab-bar__sous', text: app.sousTitre }));
-    var barre = el('div', { class: 'ab-bar' }, [el('div', { class: 'ab-bar__titres' }, titres), actions]);
+    var retour = el('button', { type: 'button', class: 'ab-pico', id: 'ab-retour', text: '←', onclick: function () { if (retourFn) retourFn(); } });
+    retour.setAttribute('aria-label', T('Retour à l’accueil de l’appli')); retour.dataset.abTip = T('Retour à l’accueil de l’appli'); retour.hidden = !retourFn;
+    var barre = el('div', { class: 'ab-bar' }, [el('div', { class: 'ab-bar__titres' }, [retour, el('div', { class: 'ab-bar__txt' }, titres)]), actions]);
     var r = el('div', { id: 'ab-barres', translate: 'no' }); r.appendChild(eco); r.appendChild(barre);
     return r;
   }
