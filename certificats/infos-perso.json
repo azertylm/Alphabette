@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-06T23:11:48.606Z",
-  "empreinte_page_sha256": "15cb512acdc890bf1d42a523be7af1fa6d7b31790447438396397ddb95998884",
+  "audite_le": "2026-12-06T23:28:24.328Z",
+  "empreinte_page_sha256": "9a4c018eb83c15b9333471605be27207cc49009d3cc3848c62e0a90fec192b93",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,8 +63,8 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 976,
-      "bloquees": 976,
+      "requetes": 989,
+      "bloquees": 989,
       "types": [
         "image",
         "fetch"
@@ -73,23 +73,23 @@
     {
       "hote": "i.f1g.fr",
       "classe": "tierce",
-      "requetes": 4,
-      "bloquees": 4,
-      "types": [
-        "image"
-      ]
-    },
-    {
-      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
-      "classe": "tierce",
-      "requetes": 2,
-      "bloquees": 2,
+      "requetes": 3,
+      "bloquees": 3,
       "types": [
         "image"
       ]
     },
     {
       "hote": "www.franceinfo.fr",
+      "classe": "tierce",
+      "requetes": 3,
+      "bloquees": 3,
+      "types": [
+        "image"
+      ]
+    },
+    {
+      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
       "classe": "tierce",
       "requetes": 2,
       "bloquees": 2,
@@ -133,13 +133,13 @@
     "tiers_contactes": [
       "images.unsplash.com",
       "i.f1g.fr",
-      "io-fsly-bfmtv.cdn.nextradiotv.com",
       "www.franceinfo.fr",
+      "io-fsly-bfmtv.cdn.nextradiotv.com",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
       "www.google.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "89e6352c2a5b848ecc8843bc7bf3b8d12507459c38c5c75c0dc6fc4bc8d2b3ca"
+  "empreinte_certificat_sha256": "8df53f2b277af985cc64f239d83122a4f46c3d632dbb498545addd2e13fbf558"
 }
