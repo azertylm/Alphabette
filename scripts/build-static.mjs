@@ -158,6 +158,9 @@ ${REGLES_DOMAINES || '  # (aucun)'}
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^api/ - [R=404,L]
 
+  # La clé de l'autre — 5e porte (adresse imprimée sur le QR code du livre) : avec ou sans « / » final, réponse 200 sans .html
+  RewriteRule ^la-cle-de-lautre/?$ la-cle-de-lautre/index.html [L]
+
   # Applications publiées dans apps/<clé>/ : servies telles quelles
   RewriteRule ^apps/ - [L]
 
