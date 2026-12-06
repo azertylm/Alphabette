@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-05T03:03:47.014Z",
+  "date": "2026-12-06T02:44:08.390Z",
   "alertes": [
     {
       "agent": "concierge",
       "gravite": "important",
-      "titre": "Sauvegarde des avis arrêtée depuis 22 h",
-      "detail": "dernier export : 2026-12-04T04:46:39Z",
-      "correction": "Relancer le workflow « labo-avis » et vérifier que feedback.php répond."
+      "titre": "Le service des avis ne répond pas",
+      "detail": "https://alphabette.eu/api/feedback.php?etat=1",
+      "correction": "Vérifier la dernière publication (journal du workflow « Publier alphabette.fr »)."
     }
   ]
 }
