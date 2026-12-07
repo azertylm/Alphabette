@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-07T11:07:46.618Z",
-  "empreinte_page_sha256": "9bc7f185030b0bf183b8315e1f2a21822b00e41c1f3a61d3e00d3f3d7231ba35",
+  "audite_le": "2026-12-07T11:24:24.975Z",
+  "empreinte_page_sha256": "b1187dfb2feb34fbcab8df1593507552cc94f2e62d7c77609e305cc8abc09815",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,18 +63,27 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 481,
-      "bloquees": 481,
+      "requetes": 944,
+      "bloquees": 944,
       "types": [
         "image",
         "fetch"
       ]
     },
     {
+      "hote": "www.franceinfo.fr",
+      "classe": "tierce",
+      "requetes": 4,
+      "bloquees": 4,
+      "types": [
+        "image"
+      ]
+    },
+    {
       "hote": "i.f1g.fr",
       "classe": "tierce",
-      "requetes": 5,
-      "bloquees": 5,
+      "requetes": 3,
+      "bloquees": 3,
       "types": [
         "image"
       ]
@@ -114,32 +123,32 @@
       "types": [
         "image"
       ]
-    },
-    {
-      "hote": "www.franceinfo.fr",
-      "classe": "tierce",
-      "requetes": 1,
-      "bloquees": 1,
-      "types": [
-        "image"
-      ]
     }
   ],
   "resultat": {
-    "conforme": true,
-    "verdict": "CONFORME — aucune donnée locale ni saisie envoyée à un tiers non autorisé",
-    "fuites_tierces": [],
+    "conforme": false,
+    "verdict": "NON CONFORME — données envoyées à un tiers non autorisé",
+    "fuites_tierces": [
+      {
+        "vers": "io-fsly-bfmtv.cdn.nextradiotv.com",
+        "classe": "tierce",
+        "type": "image",
+        "methode": "GET",
+        "donnee": "localStorage « infoperso_offline_articles_cache » (écrit par l'appli)",
+        "interceptee": true
+      }
+    ],
     "envois_autorises": [],
     "tiers_contactes": [
       "images.unsplash.com",
+      "www.franceinfo.fr",
       "i.f1g.fr",
       "io-fsly-bfmtv.cdn.nextradiotv.com",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
-      "www.google.com",
-      "www.franceinfo.fr"
+      "www.google.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "311061004e75454f30f45d4cc00586eb0689f1a8e280fbf8f9922232e5909214"
+  "empreinte_certificat_sha256": "1291943193afabacd929f1790cbe5dc01b2390c5cdb97cb40a53f09ed717d6bb"
 }
