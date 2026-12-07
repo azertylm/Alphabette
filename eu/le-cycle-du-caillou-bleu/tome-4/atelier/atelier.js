@@ -41,6 +41,31 @@
 
   // ---------------------------------------------------------------- données
   function uid() { return 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  /* Les cinq portes de la fin du Tome 3 : chaque porte propose un point de départ et des pistes pour écrire la suite. */
+  var PORTES = [
+    null,
+    { titre: 'La faille dans l’alliance',
+      resume: 'Vingt-Huit refuse de tirer, Nyr ouvre la mémoire cachée dans les machines, Quatre et Sept reviennent. Les flottes s’arrêtent, et Kairn se retrouve seul devant la question de Sept : que voulait-il vraiment en revenant ?',
+      pistes: ['Que devient Kairn, désarmé et sans flotte ?', 'Comment les deux mondes accueillent-ils des machines qui ont failli les attaquer ?', 'Quelle place pour la mémoire de Nyr et la tendresse glissée dans le métal ?', 'Qui parle le premier, et comment ?'],
+      chapitres: ['Le pardon de Kairn', 'Les machines à la table', 'Ce que la mémoire a sauvé', 'Un premier mot à l’autre monde'] },
+    { titre: 'Le retournement de la clé',
+      resume: 'Lou et Maïa envoient un message de paix par le pont de synchronisation. Vérya répond en offrant à son tour sa clé. Les deux humanités endorment les flottes sans une victime, et se voient pour la première fois.',
+      pistes: ['Comment deux peuples qui viennent de se rencontrer apprennent-ils à se comprendre ?', 'Que faire des huit nefs endormies, et des machines libérées ?', 'Qu’est-ce que chacun a peur de montrer à l’autre ?', 'Quelle est la première chose que l’on apprend de l’autre monde ?'],
+      chapitres: ['Bonjour', 'Les nefs endormies', 'Ce qu’on n’ose pas montrer', 'La première visite'] },
+    { titre: 'L’avertissement froid',
+      resume: 'Aucun miracle : les flottes mêlées reprennent les deux mondes sans haine et sans cri. Les vivants gardent leurs maisons mais perdent le ciel. La leçon reste : aucune paix ne tient avec des verrous seulement.',
+      pistes: ['Comment la vie continue-t-elle sous la surveillance des gardiens ?', 'Qui garde l’espoir, et où se cache-t-il (la cloche de verre, le martinet de tilleul) ?', 'Quel lien sans verrou pourrait un jour s’inventer ?', 'Une machine peut-elle changer de camp de l’intérieur ?'],
+      chapitres: ['Sous le ciel fermé', 'L’espoir caché', 'Un lien sans verrou', 'La clé qui fait sauter la serrure'] },
+    { titre: 'L’éveil du vivant',
+      resume: 'Les mondes, prévenus pendant onze ans, tiennent tête aux flottes hybrides. Ils sont devenus forts et lucides, et regardent déjà vers l’autre peuple vivant : choisiront-ils la guerre ou la non-guerre ? C’est la porte que suit le Tome 4 de Valentin Richaud, « Se parler dans le noir ».',
+      pistes: ['Vous pouvez lire le Tome 4, puis écrire une autre suite possible.', 'Que se passe-t-il si la première rencontre tourne mal ?', 'Et si un seul personnage devinait la paix avant tous les autres ?', 'Quel objet ou quel geste montrerait la bonne volonté ?'],
+      chapitres: ['Le premier signal', 'La peur de la première seconde', 'Le portrait de l’autre', 'La non-guerre'] },
+    { titre: 'La vôtre',
+      resume: 'Aucune des quatre fins ne vous suffit. Cette porte s’ouvre à deux : vous, et une intelligence artificielle de votre choix, avec la clé de dialogue du Tome 3.',
+      pistes: ['Récupérez d’abord la clé de dialogue sur la page « La clé de l’autre ».', 'Racontez ici la fin que vous avez imaginée, puis ce qui se passe ensuite.', 'Gardez dans vos brouillons les passages écrits avec l’IA, ils restent sur votre appareil.'],
+      chapitres: ['Ma cinquième fin', 'Ce qui change ensuite', 'La rencontre', 'Ce qui reste'] }
+  ];
   function nouveau() { return { id: uid(), cree: new Date().toISOString(), maj: new Date().toISOString(), porte: null, porteNom: '', idee: '', titre: '', ambiance: '', chapitres: [{ titre: '', texte: '' }] }; }
   function s(v, n) { return typeof v === 'string' ? v.slice(0, n) : ''; }
   function propre(b) {
@@ -83,11 +108,37 @@
       li.appendChild(m); li.appendChild(o); ul.appendChild(li);
     });
   }
+
+  function dessinerGuide() {
+    var g = $('guide-porte'); g.textContent = '';
+    var n = etat.cur && etat.cur.porte; var p = n && PORTES[n];
+    if (!p) { g.hidden = true; return; }
+    g.hidden = false;
+    g.appendChild(el('p', null, 'Porte ' + n + ' — ' + p.titre)).style.fontWeight = '700';
+    g.appendChild(el('p', null, p.resume));
+    g.appendChild(el('p', null, 'Pour vous lancer :'));
+    var ul = el('ul'); p.pistes.forEach(function (t) { ul.appendChild(el('li', null, t)); }); g.appendChild(ul);
+    if (n === 5) {
+      var a = el('a', { 'class': 'btn sec', href: 'https://alphabette.fr/la-cle-de-lautre/' }, 'Récupérer la clé de dialogue'); g.appendChild(a);
+    }
+    if (n === 4) {
+      var b4 = el('a', { 'class': 'btn sec', href: 'https://alphabette.fr/le-cycle-du-caillou-bleu/tome-4/' }, 'Lire le Tome 4'); g.appendChild(b4);
+    }
+    var bt = el('button', { 'class': 'btn', type: 'button' }, 'Préparer mon brouillon avec cette porte');
+    bt.addEventListener('click', function () {
+      var c = etat.cur;
+      if (!c.porteNom) c.porteNom = p.titre;
+      if (!c.idee) c.idee = 'Ma porte : ' + p.titre + '\n\n' + p.pistes.map(function (t) { return '- ' + t + '\n  Ma réponse : '; }).join('\n');
+      if (c.chapitres.length === 1 && !c.chapitres[0].titre && !c.chapitres[0].texte) c.chapitres = p.chapitres.map(function (t) { return { titre: t, texte: '' }; });
+      afficher(); programmer(); statut('Brouillon préparé : vous pouvez tout modifier.');
+    });
+    g.appendChild(bt);
+  }
   function dessinerPortes() {
     var g = $('portes'); g.textContent = '';
     for (var i = 1; i <= 5; i++) (function (n) {
       var b = el('button', { type: 'button', role: 'radio', 'aria-checked': etat.cur && etat.cur.porte === n ? 'true' : 'false' }, 'Porte ' + n);
-      b.addEventListener('click', function () { etat.cur.porte = etat.cur.porte === n ? null : n; dessinerPortes(); programmer(); });
+      b.addEventListener('click', function () { etat.cur.porte = etat.cur.porte === n ? null : n; dessinerPortes(); dessinerGuide(); programmer(); });
       g.appendChild(b);
     })(i);
   }
@@ -121,7 +172,7 @@
     if (!etat.cur) { dessinerListe(); return; }
     try { localStorage.setItem(LSC, etat.cur.id); } catch (e) { /* rien */ }
     $('porte-nom').value = etat.cur.porteNom; $('idee').value = etat.cur.idee; $('titre').value = etat.cur.titre; $('ambiance').value = etat.cur.ambiance;
-    dessinerPortes(); dessinerChapitres(); dessinerListe(); majCourriel();
+    dessinerPortes(); dessinerGuide(); dessinerChapitres(); dessinerListe(); majCourriel();
     statut(etat.cur.maj ? 'Dernier enregistrement : ' + heure(etat.cur.maj) : '');
   }
   function ouvrir(id) {

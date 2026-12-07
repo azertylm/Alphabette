@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-07T01:32:13.461Z",
-  "empreinte_page_sha256": "758faea233925541adb815c02fc5ef428a8169095f28b8b4b8b5b68480228de5",
+  "audite_le": "2026-12-07T09:56:53.628Z",
+  "empreinte_page_sha256": "fcfb236b57fcd602ddfb18f1d8d0fb55cf5e24b6ca22bf53bb69c15c4a4570a7",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,18 +63,18 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 687,
-      "bloquees": 687,
+      "requetes": 576,
+      "bloquees": 576,
       "types": [
         "image",
         "fetch"
       ]
     },
     {
-      "hote": "www.franceinfo.fr",
+      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
       "classe": "tierce",
-      "requetes": 3,
-      "bloquees": 3,
+      "requetes": 4,
+      "bloquees": 4,
       "types": [
         "image"
       ]
@@ -82,17 +82,8 @@
     {
       "hote": "i.f1g.fr",
       "classe": "tierce",
-      "requetes": 2,
-      "bloquees": 2,
-      "types": [
-        "image"
-      ]
-    },
-    {
-      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
-      "classe": "tierce",
-      "requetes": 2,
-      "bloquees": 2,
+      "requetes": 3,
+      "bloquees": 3,
       "types": [
         "image"
       ]
@@ -125,7 +116,16 @@
       ]
     },
     {
-      "hote": "img.lemde.fr",
+      "hote": "www.franceinfo.fr",
+      "classe": "tierce",
+      "requetes": 1,
+      "bloquees": 1,
+      "types": [
+        "image"
+      ]
+    },
+    {
+      "hote": "focus.telerama.fr",
       "classe": "tierce",
       "requetes": 1,
       "bloquees": 1,
@@ -141,15 +141,15 @@
     "envois_autorises": [],
     "tiers_contactes": [
       "images.unsplash.com",
-      "www.franceinfo.fr",
-      "i.f1g.fr",
       "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "i.f1g.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
       "www.google.com",
-      "img.lemde.fr"
+      "www.franceinfo.fr",
+      "focus.telerama.fr"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "f89e1c37dacaee0c60659cd7f6710a2af0804a2f911232d6ef742f1ec99d0960"
+  "empreinte_certificat_sha256": "b497f7ee65f555bb526dc1307b66aa5324f206be6cc94640be086ff06383c803"
 }
