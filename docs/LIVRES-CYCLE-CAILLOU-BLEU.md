@@ -15,4 +15,7 @@ Barre : `alphabette-barre.js` avec **un seul** hexadécimal, `data-accent` ; `cy
 Le texte vient de `scripts/livres/tome4/tome4.json` (produit par `nettoyer.py` depuis l'export HTML du Google Doc). Le QR est régénéré en PNG et relu avant écriture ; « Valentin Richaud » est toujours insécable.
 
 ## Atelier lecteur
-Brouillons dans IndexedDB (repli localStorage), export .txt/.md/.json, import .json, contact vr@alphabette.fr / contact@alphabette.fr. Rien n'est envoyé automatiquement ; aucun faux avis ni consensus affiché.
+Brouillons dans IndexedDB (repli localStorage), export .txt/.md/.json, import .json, contact contact@alphabette.fr. Rien n'est envoyé automatiquement ; aucun faux avis ni consensus affiché.
+
+## Tomes 1 à 3
+Éditions faites à partir des HTML d'auteur : `python3 -I scripts/livres/tomes123/construire.py` puis `python3 -I scripts/livres/tomes123/fiches.py` (sources dans `scripts/livres/tomes123/sources/`). Pages : `/le-cycle-du-caillou-bleu/tome-1/`, `tome-2/`, `tome-3/`. Contact public : contact@alphabette.fr uniquement.
