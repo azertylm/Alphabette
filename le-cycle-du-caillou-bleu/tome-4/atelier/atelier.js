@@ -202,7 +202,7 @@
     var b = etat.cur; if (!b) return;
     var sujet = 'Mon Tome 4 : ' + (b.titre || 'sans titre') + (b.porte ? ' (porte ' + b.porte + ')' : '');
     var corps = 'Bonjour Valentin,\n\nJ’ai écrit ma version du Tome 4 à partir de la porte ' + (b.porte || '…') + ' du Tome 3. Je joins le fichier exporté depuis l’atelier (ou je colle le texte ci-dessous).\n\n';
-    $('courriel').setAttribute('href', 'mailto:vr@alphabette.fr?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps));
+    $('courriel').setAttribute('href', 'mailto:contact@alphabette.fr?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps));
   }
 
   // ---------------------------------------------------------------- initialisation
