@@ -166,6 +166,9 @@ ${REGLES_DOMAINES || '  # (aucun)'}
   # L'atelier lecteur vit sur alphabette.eu : alphabette.fr y renvoie.
   RewriteRule ^le-cycle-du-caillou-bleu/tome-4/atelier/?$ https://alphabette.eu/le-cycle-du-caillou-bleu/tome-4/atelier/ [R=302,L]
   RewriteRule ^le-cycle-du-caillou-bleu/?$ le-cycle-du-caillou-bleu/index.html [L]
+  RewriteRule ^le-cycle-du-caillou-bleu/tome-1/?$ le-cycle-du-caillou-bleu/tome-1/index.html [L]
+  RewriteRule ^le-cycle-du-caillou-bleu/tome-2/?$ le-cycle-du-caillou-bleu/tome-2/index.html [L]
+  RewriteRule ^le-cycle-du-caillou-bleu/tome-3/?$ le-cycle-du-caillou-bleu/tome-3/index.html [L]
   RewriteRule ^le-cycle-du-caillou-bleu/tome-4/?$ le-cycle-du-caillou-bleu/tome-4/index.html [L]
   # Anciennes adresses des fichiers du Tome 4 (titre provisoire) : renvoyées vers « Se parler dans le noir »
   RewriteRule ^le-cycle-du-caillou-bleu/tome-4/les-vivants-s-affrontent-ou-pas-tome4\.html$ /le-cycle-du-caillou-bleu/tome-4/se_parler_dans_le_noir_tome4.html [R=301,L]
@@ -246,6 +249,9 @@ AddType application/epub+zip .epub
   RewriteRule ^la-cle-de-lautre/?$ la-cle-de-lautre/index.html [L]
   # Le Cycle du Caillou Bleu : fiche du Tome 4 et atelier lecteur (alphabette.eu), avec ou sans « / » final
   RewriteRule ^le-cycle-du-caillou-bleu/?$ le-cycle-du-caillou-bleu/index.html [L]
+  RewriteRule ^le-cycle-du-caillou-bleu/tome-1/?$ le-cycle-du-caillou-bleu/tome-1/index.html [L]
+  RewriteRule ^le-cycle-du-caillou-bleu/tome-2/?$ le-cycle-du-caillou-bleu/tome-2/index.html [L]
+  RewriteRule ^le-cycle-du-caillou-bleu/tome-3/?$ le-cycle-du-caillou-bleu/tome-3/index.html [L]
   RewriteRule ^le-cycle-du-caillou-bleu/tome-4/?$ le-cycle-du-caillou-bleu/tome-4/index.html [L]
   RewriteRule ^le-cycle-du-caillou-bleu/tome-4/atelier/?$ le-cycle-du-caillou-bleu/tome-4/atelier/index.html [L]
   # Anciennes adresses des fichiers du Tome 4 (titre provisoire) : renvoyées vers « Se parler dans le noir »

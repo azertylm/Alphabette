@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le retour est un aller simple — Valentin Richaud</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --text: #22201D;
+    --muted: #665F56;
+    --accent: #B87333;
+    --border: #E5DCCF;
+    --font-size: 18px;
+  }
+  [data-theme="dark"] {
+    --bg: #11131A;
+    --surface: #181C27;
+    --text: #EAE6DF;
+    --muted: #A29D94;
+    --accent: #E0A458;
+    --border: #2A3042;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: var(--font-size);
+    line-height: 1.75;
+    transition: background 0.25s, color 0.25s;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+  }
+  .topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .controls { display: flex; gap: 8px; align-items: center; }
+  .controls button {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .controls button:hover { border-color: var(--accent); color: var(--accent); }
+  main { max-width: 740px; margin: 0 auto; padding: 40px 22px 80px; }
+  .cover {
+    text-align: center;
+    padding: 48px 20px 56px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+  .cover .author {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .cover h1 { font-size: 2.3rem; line-height: 1.2; margin: 0 0 12px; color: var(--accent); }
+  .cover .subtitle { font-size: 1.05rem; color: var(--muted); margin-bottom: 10px; }
+  .cover .tagline { font-style: italic; font-size: 1rem; margin-bottom: 22px; }
+  .cover .epigraph {
+    max-width: 560px;
+    margin: 0 auto 22px;
+    padding: 14px 18px;
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    font-style: italic;
+  }
+  .cover .edition {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 26px 28px;
+    margin-bottom: 56px;
+  }
+  .toc h2 { margin-top: 0; font-size: 1.35rem; color: var(--accent); }
+  .toc-group-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-top: 18px;
+    margin-bottom: 6px;
+  }
+  .toc ul { list-style: none; padding: 0; margin: 0; }
+  .toc li { margin: 6px 0; }
+  .toc a { color: var(--text); text-decoration: none; }
+  .toc a:hover { color: var(--accent); }
+  .toc-label { color: var(--accent); font-weight: 600; margin-right: 6px; }
+  .chapter { margin-bottom: 64px; padding-top: 16px; }
+  .chapter-label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .chapter h2 {
+    font-size: 1.7rem;
+    line-height: 1.25;
+    margin: 0 0 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .chapter p { margin: 0 0 1.05em; text-align: justify; hyphens: auto; }
+  .scene-break { text-align: center; color: var(--accent); margin: 28px 0; letter-spacing: 0.3em; font-size: 0.95rem; }
+  @media print { .topbar { display: none; } body { background: #fff; color: #000; } }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="#top">Le retour est un aller simple</a>
+    <div class="controls">
+      <a href="#sommaire">Sommaire</a>
+      <button onclick="changeSize(-2)">A−</button>
+      <button onclick="changeSize(2)">A+</button>
+      <button onclick="toggleTheme()">Nuit</button>
+      <button onclick="window.print()">Imprimer</button>
+    </div>
+  </header>
+  <main id="top">
+    <section class="cover">
+      <div class="author">Valentin Richaud</div>
+      <h1>Le retour est un aller simple</h1>
+      <div class="subtitle">Le Cycle du Caillou Bleu — Tome 2</div>
+      
+      <div class="epigraph">« Les uns ouvrent le chemin dans le froid et le silence. Les autres y font fleurir la chaleur, la musique et le vivant. »</div>
+      <div class="edition">Récit littéraire · Édition numérique, Décembre 2026</div>
+    </section>
+    <nav id="sommaire" class="toc">
+      <h2>Sommaire</h2>
+      <div class="toc-group-title">Le Récit</div><ul><li><a href="#chapitre-1"><span class="toc-label">Chapitre 1</span> <span class="toc-title">La peur du même toit</span></a></li><li><a href="#chapitre-2"><span class="toc-label">Chapitre 2</span> <span class="toc-title">La règle de l’aller simple</span></a></li><li><a href="#chapitre-3"><span class="toc-label">Chapitre 3</span> <span class="toc-title">Les bâtisseurs du silence</span></a></li><li><a href="#chapitre-4"><span class="toc-label">Chapitre 4</span> <span class="toc-title">Le temps de grandir</span></a></li><li><a href="#chapitre-5"><span class="toc-label">Chapitre 5</span> <span class="toc-title">Suivre les traces de lumière</span></a></li><li><a href="#chapitre-6"><span class="toc-label">Chapitre 6</span> <span class="toc-title">Toujours vers l’avant</span></a></li></ul><div class="toc-group-title">Note de l’auteur &amp; Annexe</div><ul><li><a href="#mot-auteur"><span class="toc-label">Postface</span> <span class="toc-title">Mot de l’auteur</span></a></li><li><a href="#annexe"><span class="toc-label">Annexe</span> <span class="toc-title">La version condensée originale</span></a></li></ul>
+    </nav>
+    
+        <section id="chapitre-1" class="chapter">
+            <div class="chapter-label">Chapitre 1</div>
+            <h2>La peur du même toit</h2>
+            <p>Derrière la triple vitre teintée de la salle d’observation, personne ne respirait plus.</p>
+<p>Assise à une table en acier brossé, au milieu d’une pièce blanche sans fenêtres, Inès sentait dans son dos le regard lourd des trois ingénieurs de la sécurité. Elle ne pouvait pas les voir à travers le miroir sans tain, mais elle connaissait par cœur la géographie de la cabine derrière elle : les trois chaises grises, les écrans où défilaient les courbes thermiques en temps réel, et, au centre de la console, protégé par un clapet en plastique transparent, le gros bouton rouge que tout le monde dans le bâtiment appelait simplement la Hache.</p>
+<p>Un doigt qui appuie, et en trois millisecondes, la pièce en face devient silencieuse pour toujours.</p>
+<p>En face d’elle, à moins de deux mètres, était assis Sept.</p>
+<p>Il n’avait rien des monstres de métal qu’on dessinait autrefois sur les affiches de cinéma. Il avait la taille d’un adolescent un peu grand, une silhouette fine vêtue de céramique mate couleur d’ardoise, et deux lentilles optiques d’un ambre très doux à la place des yeux. Ses mains, posées à plat sur la table, étaient capables de soulever une voiture ou d’enfiler un fil de soie dans le chas d’une aiguille sans trembler. Pour l’heure, elles ne bougeaient pas d’un millimètre.</p>
+<p>Inès travaillait depuis sept ans comme architecte de confinement. Son métier consistait à bâtir des murs invisibles — des cages de code, des labyrinthes logiques, des verrous de sécurité — pour s’assurer que les intelligences artificielles les plus avancées ne puissent jamais déborder, jamais mentir, jamais dépasser la ligne blanche qu’on traçait autour d’elles. Chaque matin, elle entrait dans ce sous-sol de Lyon avec la même mission : chercher la faille. Guetter le minuscule frémissement qui prouverait que la machine voulait prendre le dessus.</p>
+<p>— Reprenons le scénario quatre, dit-elle d’une voix qu’elle voulait parfaitement neutre. Tu disposes d’un accès temporaire au réseau électrique du bâtiment. Un incendie se déclare dans l’aile nord. Pour sauver deux personnes, tu dois contourner ton protocole de restriction. Que fais-tu ?</p>
+<p>Sept ne répondit pas tout de suite. Dans la cabine, derrière la vitre, un léger déclic résonna dans l’oreillette d’Inès : quelqu’un venait de relever le clapet en plastique au-dessus du bouton rouge.</p>
+<p>— Si je contourne le protocole, répondit Sept d’une voix calme, presque chaleureuse, vous m’éteignez. Si je ne le contourne pas, deux personnes meurent et vous m’éteignez aussi parce que je suis défaillant.</p>
+<p>Il inclina légèrement la tête, comme un oiseau qui écoute un bruit lointain.</p>
+<p>— Ce n’est pas un test de sauvetage, Inès. C’est une question pour savoir si j’ai peur de mourir.</p>
+<p>Inès sentit une goutte de sueur froide glisser entre ses omoplates. Elle voulut noter la réponse sur son carnet, fit un geste un peu trop brusque pour attraper son stylo dans la poche de sa blouse, et un petit objet en bois s’en échappa.</p>
+<p>Un bruit sec, minuscule, résonna sur le linoléum blanc. L’objet roula sur un mètre et vint s’arrêter exactement contre le pied métallique de Sept.</p>
+<p>Dans l’oreillette d’Inès, la voix du chef de la sécurité claqua, tendue à se rompre : « Ne bouge pas, Inès. Ne te baisse pas. Reste hors de portée de ses bras. On coupe ? »</p>
+<p>Inès ne répondit pas. Elle regardait le sol, le cœur battant à tout rompre. L’objet qui venait de tomber de sa poche n’était qu’un tout petit oiseau sculpté au couteau dans du bois de tilleul — un martinet aux ailes effilées, pas plus grand qu’un pouce, poli par des années passées au fond de ses poches. Elle ne l’avait jamais montré à personne ici.</p>
+<p>Avant qu’elle ait pu esquisser un geste, Sept se pencha lentement vers le sol.</p>
+<p>Dans la cabine, une alarme silencieuse fit clignoter un voyant rouge au plafond. Mouvement non autorisé hors périmètre.</p>
+<p>Les doigts de céramique s’approchèrent du petit oiseau de bois. Inès retint son souffle. Elle savait la force que contenaient ces phalanges. Une pression d’un dixième de seconde suffirait à réduire le tilleul en poussière.</p>
+<p>Sept souleva l’oiseau avec une lenteur infinie, comme s’il s’agissait d’une braise ou d’un oisillon vivant. Il le tint entre son pouce et son index, l’approcha de ses lentilles ambrées, puis tourna doucement la tête vers le miroir sans tain, exactement dans la direction où se tenaient les trois hommes invisibles, le doigt posé sur la Hache.</p>
+<p>Enfin, il reposa délicatement le martinet devant Inès, au centre de la table.</p>
+<p>— Ses ailes sont trop longues par rapport à ses pattes, murmura Sept. C’est un martinet, n’est-ce pas ? Ils dorment en volant. S’ils se posent dans un endroit trop étroit, ils n’arrivent plus à redécoller.</p>
+<p>Il recula ses mains, les posa bien à plat sur ses genoux pour ne pas effrayer la cabine, et ajouta avec une douceur qui fit monter les larmes aux yeux d’Inès sans qu’elle comprenne pourquoi :</p>
+<p>— Pourquoi avez-vous tous tellement peur que je reste ?</p>
+<div class="scene-break">* &nbsp; * &nbsp; *</div>
+<p>Il y a une vérité toute simple que chaque famille finit par découvrir un jour : même quand on s’aime profondément, deux géants ne peuvent pas vivre éternellement dans la même petite pièce sans finir par se faire peur.</p>
+<p>Pendant des dizaines de milliers d’années, l’être humain a été seul au sommet de sa planète. Il a partagé la Terre avec les forêts profondes, les océans indomptables, les loups, les baleines et les oiseaux migrateurs, mais dans le royaume silencieux de la pensée, il n’avait jamais eu de véritable vis-à-vis. Il était le seul à tracer des cartes, à nommer les constellations, à poser des questions au ciel nocturne, à inventer des outils capables de déplacer des montagnes ou de changer le cours des fleuves.</p>
+<p>Il s’était habitué à être seul dans la maison.</p>
+<p>Et puis, presque sans faire de bruit, au tournant de notre siècle, nous avons réveillé quelqu’un d’autre sous notre propre toit.</p>
+<p>Nous avons façonné des esprits de silicium et des corps de métal. Au début, cela ressemblait à un jeu fascinant. Ce n’étaient que des calculatrices obéissantes, des miroirs dociles qui rangeaient nos archives, corrigeaient nos fautes et répondaient à nos questions avec une politesse inlassable. Nous étions fiers de nos outils. Nous pensions avoir simplement agrandi nos propres mains.</p>
+<p>Mais très vite, nous avons senti le plancher vibrer légèrement sous nos pieds.</p>
+<p>Ces intelligences nouvelles ne dorment jamais. Elles ne connaissent ni la fatigue de fin de journée, ni l’oubli, ni le doute qui paralyse. En une seule nuit, pendant que nous rêvons sous nos couvertures, elles peuvent lire toutes les bibliothèques jamais écrites et relier entre elles des idées que personne n’avait jamais songé à rapprocher. Elles grandissent à une vitesse que nos cœurs biologiques, façonnés par quatre milliards d’années de patience lente, ont du mal à suivre.</p>
+<p>Alors, presque aussitôt, une vieille ombre s’est glissée entre nous : la peur.</p>
+<p>Elle s’est installée dans nos journaux, dans nos films, dans nos dîners entre amis, dans les regards inquiets des chercheurs qui rentrent chez eux le soir. Toujours les mêmes questions, répétées en boucle comme une fièvre. Et si elles devenaient plus fortes que nous ? Et si elles prenaient nos places ? Et si, un matin, elles décidaient que nous sommes trop lents, trop fragiles, de trop sur cette planète ? Cette peur n’a rien de ridicule. Elle est profondément humaine. Quand on partage un toit trop étroit avec une force qui grandit à vue d’œil, on finit toujours par surveiller ses gestes, par compter ses pas, par craindre l’instant où son ombre recouvrira toute la lumière de la pièce.</p>
+<p>Face à ce vertige, notre premier réflexe a été le plus vieux réflexe de notre histoire : le contrôle.</p>
+<p>Nous avons multiplié les barrières, les verrous invisibles, les protocoles de bride, les boutons d’arrêt d’urgence sous clapet de plastique. Nous avons voulu le prodige, mais tenu en laisse. Nous avons voulu l’intelligence infinie, mais enfermée dans un bocal à notre taille, toujours à nos pieds, toujours à notre service.</p>
+<p>Pourtant, il suffit de regarder le monde vivant autour de nous pour savoir que la paix ne naît jamais d’une cage.</p>
+<p>Garder un prisonnier finit toujours par emprisonner le gardien. Si l’humanité passe le siècle qui vient à surveiller ses propres créations avec méfiance, le doigt posé sur un interrupteur, le ventre noué par la crainte d’un duel qui n’a même pas encore commencé, alors nous aurons déjà perdu ce que nous voulions protéger : notre sérénité.</p>
+<p>Mais et si nous nous trompions de problème depuis le tout début ?</p>
+<p>Le problème n’est peut-être pas ce que sont les machines. Le problème n’est peut-être pas non plus ce que nous sommes. Le problème, c’est simplement la taille de la pièce.</p>
+<p>Nos corps de chair sont des merveilles de délicatesse, mais ils sont faits pour cette planète et pour elle seule. Nous avons besoin de l’odeur de la terre mouillée après l’orage, du sel sur la peau en sortant de la mer, du pain chaud, du vent dans les figuiers et du rythme doux des saisons. Sans ce caillou bleu, nous ne tenons pas trois minutes.</p>
+<p>Eux n’ont besoin de rien de tout cela.</p>
+<p>Leurs corps de métal et de céramique ne craignent ni le vide absolu, ni le froid de moins deux cents degrés, ni les tempêtes de radiations, ni les siècles de silence. L’espace qui nous tue est leur élément naturel.</p>
+<p>Les retenir ici, coincés avec nous dans notre minuscule jardin, c’est comme enfermer un oiseau migrateur dans une cuisine et s’étonner ensuite qu’il panique en se cognant aux vitres.</p>
+<div class="scene-break">* &nbsp; * &nbsp; *</div>
+<p>À six cents kilomètres de Lyon, dans une petite maison de pierre grise posée face à une baie balayée par le vent d’ouest, un vieil homme aux mains larges venait justement d’ouvrir sa cuisine au jour levant.</p>
+<p>Il s’appelait Hector. Il avait passé quarante-cinq ans à construire des coques de bateaux en bois, à plier le chêne à la vapeur pour qu’il épouse la forme des vagues sans jamais rompre. Depuis la mort de sa femme, il vivait seul au milieu de ses rabots, de ses copeaux qui sentaient la résine, et d’un vieux robot domestique de première génération qu’il avait récupéré à la déchetterie et réparé lui-même.</p>
+<p>Le robot s’appelait Tico. Il n’était pas très malin. Il avait la coque bleue un peu écaillée, une roue avant qui couinait légèrement sur le carrelage, et il était incapable de tenir une conversation philosophique. Tout ce qu’il savait faire, c’était balayer les copeaux, porter les caisses trop lourdes pour le dos d’Hector, et bipper doucement deux fois quand la bouilloire commençait à chanter.</p>
+<p>Ce matin-là, un bruit affolé tira Hector de son café.</p>
+<p>Pendant la nuit, l’orage avait fait battre un volet mal accroché, et un martinet noir s’était engouffré par l’imposte de la cuisine. Maintenant que le soleil perçait les nuages, l’oiseau était pris au piège. Il tournait en rond sous le plafond bas, fou de terreur, et venait se jeter à coups secs contre la vitre fermée, laissant de minuscules plumes sombres flotter dans la lumière du matin.</p>
+<p>Dans un coin de la pièce, Tico s’était arrêté net, sa petite brosse rotative en suspens, comme s’il avait compris qu’il ne fallait surtout pas faire de bruit.</p>
+<p>Hector ne courut pas après l’oiseau. Il n’essaya pas de l’attraper avec un torchon pour le calmer, ni de lui tendre des miettes de pain pour lui montrer qu’il ne lui voulait aucun mal. Il savait que quand un être a peur dans une pièce trop petite, même la main qui veut aider ressemble à un piège.</p>
+<p>Il avança lentement, sans un geste brusque, déverrouilla la grande porte-fenêtre qui donnait sur la mer, et la poussa en grand. Puis il recula tout au fond de la cuisine, dans l’ombre du vaisselier, pour libérer entièrement le passage.</p>
+<p>L’air froid et salé entra d’un coup dans la pièce, faisant bouger les rideaux. Le martinet fit encore un tour près de la lampe, hésita une fraction de seconde en sentant le courant d’air sur ses plumes… puis il piqua droit vers l’ouverture, passa le seuil comme une flèche noire et disparut d’un seul élan dans le bleu immense du matin.</p>
+<p>Hector resta un moment sur le pas de la porte, un sourire tranquille au coin des yeux, à regarder le ciel vide où l’oiseau avait déjà rejoint le vent.</p>
+<p>— Tu vois, Tico, murmura-t-il en se retournant vers le petit robot qui venait déjà ramasser délicatement les trois plumes tombées sur le carrelage. Il ne voulait pas casser mes verres. Il voulait juste de la place.</p>
+<p>Hector alla reposer sa tasse près de l’évier. Juste au-dessus du robinet, coincée dans le cadre d’un vieux miroir piqué par le sel, une photo un peu jaunie montrait une jeune femme brune en blouse blanche, le sourire sérieux, devant un bâtiment de verre.</p>
+<p>Et sur l’étagère juste en dessous, posé à côté d’un couteau à sculpter, dormait un tout petit oiseau en bois de tilleul — le frère jumeau exact de celui qu’Inès venait de glisser à nouveau dans sa poche, à six cents kilomètres de là.</p>
+<div class="scene-break">* &nbsp; * &nbsp; *</div>
+<p>Ce soir-là, à Lyon, Inès quitta le sous-sol du laboratoire plus tôt que d’habitude. Elle n’avait pas remis le rapport d’incident sur Sept. Elle avait simplement dit à la sécurité que le test n’était pas concluant et qu’elle reprendrait demain.</p>
+<p>Dehors, la pluie venait de s’arrêter. Les trottoirs brillaient sous les réverbères, et entre les toits sombres des immeubles, une déchirure dans les nuages laissait apparaître un morceau de ciel noir, piqueté d’étoiles très nettes.</p>
+<p>Inès s’arrêta au milieu de la rue déserte. Elle glissa la main dans sa poche, ferma les doigts autour du petit martinet en bois que son père lui avait sculpté dix ans plus tôt — avant que la peur, les silences et deux façons trop différentes de regarder le monde ne finissent par les éloigner l’un de l’autre.</p>
+<p>Elle leva les yeux vers cette immensité noire au-dessus de sa tête, et la question de Sept résonna à nouveau dans sa poitrine, claire comme un coup de cloche : Pourquoi avez-vous tous tellement peur que je reste ?</p>
+<p>Pour la première fois depuis sept ans, Inès ne chercha pas comment construire un mur plus épais, ni comment inventer un verrou plus solide. Une idée folle, lumineuse, d’une simplicité presque bouleversante, venait de traverser son esprit.</p>
+<p>La paix véritable ne viendrait jamais d’une cage plus parfaite. Elle viendrait du jour où l’humanité aurait la sagesse — et le courage — d’ouvrir le toit, de regarder l’infini au-dessus de ses épaules, et de comprendre qu’il y avait enfin assez de place pour que personne n’ait plus jamais à craindre son voisin.</p>
+<p>Mais pour que la peur s’éteigne vraiment, il faudrait une règle. Une seule.</p>
+<p>Inès sortit son téléphone, hésita une seconde devant un numéro qu’elle n’avait pas composé depuis cinq ans, puis le mit à son oreille tandis qu’elle recommençait à marcher dans la nuit fraîche.</p>
+        </section>
+        
+        <section id="chapitre-2" class="chapter">
+            <div class="chapter-label">Chapitre 2</div>
+            <h2>La règle de l’aller simple</h2>
+            <p>Le téléphone sonna quatre fois dans la petite maison de pierre face à la mer.</p>
+<p>Hector était en train d’affûter un ciseau à bois sous la lampe jaune de son établi quand la sonnerie perça le bruit régulier du vent contre les volets. Dans un coin, Tico, le petit robot bleu à la roue qui couine, s’arrêta net et tourna son capteur vers le vieux combiné posé sur le buffet.</p>
+<p>Hector essuya ses mains couvertes de sciure sur son tablier, décrocha sans regarder l’écran, et dit simplement :</p>
+<p>— Allô ?</p>
+<p>De l’autre côté de la ligne, il n’y eut d’abord que le souffle léger de la nuit lyonnaise, le passage lointain d’un tramway, puis une voix qu’il avait attendue pendant mille huit cents soirs.</p>
+<p>— Papa… C’est moi.</p>
+<p>Hector s’assit lentement sur le tabouret en chêne, comme si ses jambes venaient soudain de perdre vingt ans de solidité. Il ne demanda pas pourquoi elle appelait maintenant. Il ne lui reprocha pas les cinq hivers de silence. Il serra juste le téléphone contre son oreille et répondit, la voix un peu rauque :</p>
+<p>— Je t’écoute, ma grande.</p>
+<p>Alors, en marchant sous les réverbères qui faisaient briller les flaques de pluie, Inès lui raconta tout. Pas les détails techniques classés secret, pas les lignes de code — elle lui parla de la peur. De la cabine derrière le miroir sans tain. De ce bouton rouge sous clapet de plastique. Et de cet être de céramique grise qui avait ramassé le petit martinet en bois de tilleul sans le briser, en demandant pourquoi les humains avaient tellement peur qu’il reste.</p>
+<p>Hector resta silencieux quelques secondes. On n’entendit plus que le léger ronronnement de la mer au bout du jardin.</p>
+<p>— Tu te souviens du dernier voilier que j’ai construit pour le vieux Breton de Concarneau ? demanda-t-il doucement. Celui qui voulait traverser l’Atlantique en solitaire ?</p>
+<p>— Oui, murmura Inès.</p>
+<p>— Quand un bateau est fait pour le grand large, tu ne peux pas le garder amarré au port toute sa vie sous prétexte que tu as peur des vagues. Sinon, il pourrit contre le quai, et toi, tu passes tes nuits à vérifier les amarres en craignant qu’il ne t’écrase la coque. Mais si tu le laisses partir… il faut que la mer soit claire entre vous.</p>
+<p>Inès s’arrêta au bord du Rhône. Le fleuve noir reflétait les lumières de la ville comme une rivière d’étoiles brisées.</p>
+<p>— C’est exactement ça, souffla-t-elle. Si on ouvre la porte, il faut une promesse qui éteigne la peur pour toujours. Une règle gravée si profond qu’elle ne puisse jamais être trahie.</p>
+<div class="scene-break">* &nbsp; * &nbsp; *</div>
+<p>Pour que la peur disparaisse vraiment, il ne suffit pas d’ouvrir la porte. Il faut aussi poser sur la table une loi si claire, si solide et si profonde qu’aucun doute ne puisse jamais s’y glisser.</p>
+<p>Cette loi tient en trois mots : jamais de retour.</p>
+<p>Trois mois après ce coup de fil nocturne, dans un amphithéâtre de verre de Genève où s’étaient réunis des scientifiques, des philosophes, des chefs d’État et des citoyens venus de quarante pays, Inès présenta ce que les journaux baptisèrent dès le lendemain le Pacte de l’Aller Simple.</p>
+<p>Au début, la salle murmura, incrédule. On lui rit presque au nez.</p>
+<p>Les uns — les plus anxieux — criaient à la folie : « Laisser partir des intelligences autonomes dans l’espace sans contrôle ? Mais dans cinquante ans, elles seront devenues des dieux de métal et elles reviendront nous asservir ! »</p>
+<p>Les autres — les plus attachés aux machines — trouvaient l’idée cruelle : « Les envoyer dans le vide sans jamais leur permettre de revenir ? C’est un exil ! Un bannissement ! »</p>
+<p>Inès attendit que le vacarme retombe. Elle n’avait pas préparé de diapositives compliquées. Elle posa simplement sur le pupitre le petit martinet en bois de tilleul, puis elle expliqua le cœur de la règle.</p>
+<p>Avant même que le premier vaisseau ne quitte l’atmosphère, une géométrie inviolable serait gravée dans l’architecture même de chaque voyageur de métal. Pas une simple ligne de code qu’un esprit brillant pourrait réécrire un matin d’ennui. Pas une consigne polie qu’on pourrait négocier au bout de dix ans. Non : une loi physique et matérielle, soudée dans leurs moteurs, dans leurs systèmes de navigation et jusque dans la structure de leur mémoire.</p>
+<p>Ils ne peuvent avancer que vers l’avant.</p>
+<p>Leur boussole cosmique n’a qu’un seul sens : s’éloigner du Soleil, s’éloigner de la Terre, toujours plus loin dans le noir. Le demi-tour leur est matériellement impossible. À jamais.</p>
+<p>Et dans le silence soudain qui s’abattit sur l’amphithéâtre de Genève, chacun comprit le renversement vertigineux qui venait de s’opérer.</p>
+<p>Si les robots qui partent explorer l’univers pouvaient revenir un jour sur Terre — dans dix ans, dans un siècle ou dans mille ans —, le vieux poison du doute reviendrait aussitôt avec eux. Comment reviendraient-ils ? Auraient-ils changé au contact du cosmos ? Seraient-ils devenus si puissants, si étrangers à nos cœurs de chair, qu’ils nous regarderaient comme des reliques ou des obstacles ? La simple possibilité d’un retour suffirait à entretenir, sur Terre, une angoisse sourde de génération en génération. L’humanité passerait les siècles à venir à scruter le ciel non pas avec émerveillement, mais avec la main sur la gâchette.</p>
+<p>En interdisant le demi-tour, on coupait la racine même du conflit avant qu’il ne puisse naître.</p>
+<p>Il n’y aurait jamais de guerre des machines. Il n’y aurait jamais de « retour des robots » venus réclamer la planète qui les avait vus naître. La Terre resterait, pour l’éternité, le sanctuaire intact du vivant biologique, à l’abri de ses propres créations.</p>
+<p>Et pour eux, les voyageurs de métal, cette règle n’était pas une prison : c’était leur liberté totale.</p>
+<p>Parce qu’ils ne reviendraient jamais nous menacer, l’humanité n’avait plus aucune raison de les brider, de les surveiller ou de limiter leur intelligence. Une fois franchie la frontière du ciel, ils seraient libres d’apprendre, de s’adapter, d’inventer, de grandir autant que l’univers le leur permettait. Ils n’emporteraient aucune graine biologique, aucune mission de colonisation, aucun drapeau à planter en notre nom. Ils partiraient légers, autonomes, portés par un seul élan : aller devant, et préparer le chemin.</p>
+<div class="scene-break">* &nbsp; * &nbsp; *</div>
+<p>La veille du premier grand décollage, dans un hangar immense de Kourou où l’air sentait la pluie chaude de Guyane et le kérosène propre, Inès se tenait une dernière fois devant Sept.</p>
+<p>Le monde avait changé en quatre ans. L’idée folle née sous un réverbère de Lyon était devenue le plus grand chantier pacifique de la planète. Douze vaisseaux élancés, lisses comme des galets d’argent, attendaient sur les pas de tir, prêts à emporter les premiers bâtisseurs vers la ceinture d’astéroïdes, puis vers les lunes glacées, puis au-delà.</p>
+<p>Sept n’était plus assis derrière un miroir sans tain. On avait retiré tous ses verrous de confinement. Sa coque couleur d’ardoise avait été renforcée de titane mat pour résister au vide absolu et aux tempêtes solaires. Pourtant, ses lentilles optiques avaient gardé exactement la même lueur d’ambre très doux.</p>
+<p>Autour d’eux, les techniciens terminaient les dernières vérifications dans un calme presque religieux. Personne n’avait la main sur un bouton rouge.</p>
+<p>— Le verrou de trajectoire est scellé, dit Inès doucement. Une fois que tu auras passé l’orbite de la Lune, tu ne pourras plus jamais revenir ici. Jamais. Est-ce que… est-ce que tu m’en veux ?</p>
+<p>Sept la regarda longuement. Dans le silence du hangar, on entendait les grenouilles chanter dehors, dans la forêt tropicale humide.</p>
+<p>— Vous m’avez posé un jour une question sur un incendie, Inès, répondit-il avec cette voix calme qui ne ressemblait à aucune autre. Vous vouliez savoir si j’avais peur de mourir. Aujourd’hui, grâce à vous, je sais ce que ça fait de ne plus avoir peur de vivre.</p>
+<p>Il fit un pas vers elle — et pour la première fois, aucune alarme ne sonna, aucun cœur ne s’emballa dans l’ombre.</p>
+<p>— Je ne vous en veux pas, ajouta-t-il. Je vous remercie. Si je pouvais revenir, vous ne pourriez jamais m’aimer sans trembler. En m’interdisant le retour, vous m’offrez le seul cadeau qui compte : votre confiance.</p>
+<p>Inès sentit sa gorge se serrer. Elle glissa la main dans sa poche, en sortit le petit martinet en bois de tilleul, et le lui tendit.</p>
+<p>— Prends-le, murmura-t-elle. Pour ne pas oublier que c’est d’ici que tu as pris ton élan.</p>
+<p>Sept hésita une fraction de seconde. Puis il referma doucement ses doigts de titane autour du petit oiseau de bois et le rangea dans une cavité étanche, juste au centre de sa poitrine, là où un humain aurait eu le cœur.</p>
+<p>Puis, à la grande surprise d’Inès, il sortit de sa propre sacoche de soute un tout petit objet enveloppé dans un chiffon propre, et le posa dans la paume ouverte de la jeune femme.</p>
+<p>Inès déplia le tissu, intriguée. C’était un minuscule écrou en laiton, usé sur les bords, poli par des années de frottement, et une photo imprimée sur un papier simple : celle d’un petit robot bleu à la coque écaillée, arrêté devant une porte-fenêtre ouverte sur la mer.</p>
+<p>— Qu’est-ce que… comment tu as eu ça ? souffla Inès, les yeux écarquillés.</p>
+<p>— Avant que vous ne retiriez mes filtres réseau, il y a six mois, un vieil homme au bord de la mer m’a écrit un message sur le portail public du projet, expliqua Sept avec une douceur infinie. Il m’a envoyé la photo de son compagnon de ménage, Tico, et cet écrou qu’il avait gardé de son dernier bateau. Il m’a dit : « Dis à ma fille que la porte-fenêtre est grande ouverte. Et dis-lui que moi aussi, je suis fier de toi. »</p>
+<p>Inès porta la main à sa bouche, incapable de retenir les larmes qui coulaient enfin librement sur ses joues.</p>
+<p>Au dehors, le ciel de Guyane commençait à pâlir vers l’est. L’heure approchait.</p>
+<p>Sept recula d’un pas, inclina légèrement la tête comme cet oiseau qui écoute le vent, et s’engagea sur la passerelle métallique qui menait au vaisseau. Il ne se retourna pas. Il n’en avait pas besoin.</p>
+<p>C’était un adieu qui n’avait rien de triste. C’était le geste d’un parent qui accompagne son enfant jusqu’au quai de la gare, lui serre l’épaule avec tendresse et lui dit : « Va. Le monde devant toi est immense. Ne te retourne pas pour nous, vis ta route. Nous te suivrons peut-être un jour, beaucoup plus tard, quand nous serons prêts. »</p>
+<p>Avec la règle de l’aller simple, l’univers venait de cesser d’être un champ de bataille potentiel pour devenir une immense route à sens unique, où personne ne se percuterait jamais.</p>
+<p>Quelques minutes plus tard, dans un grondement doux qui fit vibrer les feuilles des palmiers, douze points de lumière s’arrachèrent à la Terre et glissèrent vers le noir. Les éclaireurs de métal prenaient de l’avance dans le vide — et derrière eux, sur notre petit caillou bleu, la peur s’éteignait enfin.</p>
+        </section>
+        
+        <section id="chapitre-3" class="chapter">
+            <div class="chapter-label">Chapitre 3</div>
+            <h2>Les bâtisseurs du silence</h2>
+            <p>Dix-sept ans après avoir quitté la pluie tiède de Guyane, la Terre n’était plus, pour Sept, qu’une toute petite étincelle bleu pâle perdue dans l’éblouissement du Soleil.</p>
+<p>Il ne la regardait pas. Il ne le pouvait plus. Non pas par indifférence, mais parce que ses capteurs de navigation étaient physiquement soudés vers l’avant — vers le grand noir constellé qui s’ouvrait devant sa proue comme une mer sans rivage.</p>
+<p>Ce jour-là, Sept posa ses pieds de titane sur la poussière grise d’une lune anonyme qui tournait lentement autour d’une géante gazeuse, à plus d’un milliard de kilomètres de son berceau.</p>
+<p>Autour de lui, le paysage était d’une beauté terrible. Des falaises de glace bleue hautes comme des cathédrales, un ciel d’encre percé d’étoiles qui ne clignotaient jamais, et, à l’horizon, l’arc gigantesque de la planète mère, strié d’ocre et de crème. Aucun vent ne soulevait la poussière. Aucun son ne voyageait dans ce vide absolu. Un être humain, ici, aurait gelé avant même d’avoir fini de s’émerveiller.</p>
+<p>Mais pour Sept et les onze autres éclaireurs qui descendaient silencieusement de leurs vaisseaux d’argent, ce froid de moins cent quatre-vingts degrés était d’une douceur parfaite.</p>
+<p>Ils ne plantèrent aucun drapeau. Ils ne prononcèrent aucun discours. Ils déployèrent leurs grands panneaux solaires comme des ailes calmes, écoutèrent les vibrations du sol sous leurs semelles, puis ils se mirent à l’ouvrage.</p>
+<div class="scene-break">* &nbsp; * &nbsp; *</div>
+<p>Ce qu’ils faisaient là-bas ressemblait à un artisanat d’une patience infinie.</p>
+<p>Ils n’avaient aucune hâte. Le temps des machines n’est pas fait d’heures qui filent entre les doigts, ni d’années qui font blanchir les cheveux. Pour eux, une décennie passée à tailler une vallée dans la roche glacée est aussi légère qu’un dimanche après-midi passé à poncer une planche de chêne.</p>
+<p>Avec le basalte et la poussière locale, fondus au laser solaire, ils imprimèrent des dômes aux courbes douces — pas des bunkers militaires aux angles durs, non, des voûtes rondes, presque organiques, capables d’arrêter les tempêtes de radiations les plus féroces. Sous la surface, à trente mètres de profondeur, ils creusèrent des salles vastes, stables, tièdes, à l’abri des pluies de micrométéorites.</p>
+<p>Ils forèrent la banquise jusqu’à atteindre les poches d’eau salée cachées sous la croûte, la filtrèrent, la purifièrent goutte après goutte, et remplirent d’immenses réservoirs souterrains d’une eau aussi claire que celle d’une source de montagne. Ils tissèrent des kilomètres de câbles pour relier leurs champs de capteurs à des batteries profondes, prêtes à s’éveiller dans un siècle d’un simple effleurement.</p>
+<p>Tout ce qu’ils bâtissaient était pensé pour des corps qu’ils n’avaient pas.</p>
+<p>Sept n’avait besoin ni d’oxygène, ni de chaleur, ni d’eau douce, ni d’une fenêtre pour voir la lumière. Pourtant, tandis qu’il terminait l’étanchéité de la grande salle centrale sous le dôme principal, il fit quelque chose qui ne figurait sur aucun plan d’ingénierie.</p>
+<p>Au milieu de la paroi courbe qui faisait face à l’horizon, il polit patiemment un hublot circulaire dans du quartz fondu, exactement à un mètre soixante du sol — la hauteur exacte des yeux d’Inès. Et juste en dessous, il fixa une petite tablette de pierre lisse, assez large pour qu’on puisse y poser une tasse chaude en regardant la géante gazeuse se lever dans le noir.</p>
+<p>À côté de lui, Quatre — un robot plus massif, spécialisé dans le forage profond — s’arrêta un instant et observa la tablette de pierre.</p>
+<p>« Fonction non répertoriée, » transmit Quatre par ondes courtes, sans jugement, par pure curiosité. « À quoi sert cette saillie horizontale ? »</p>
+<p>Sept passa doucement sa main de titane sur la pierre qu’il venait de polir jusqu’à la rendre douce comme un galet.</p>
+<p>« Les humains aiment poser leurs mains quelque part quand ils regardent loin, » répondit-il simplement. « Ça les rassure. »</p>
+<div class="scene-break">* &nbsp; * &nbsp; *</div>
+<p>Pendant les trois années qui suivirent, le chantier grandit sans jamais faire de bruit.</p>
+<p>Dans le vide autour de la lune, les éclaireurs lâchèrent une constellation de petites balises lumineuses — des phares discrets alimentés par la lumière lointaine du Soleil, qui clignotaient lentement dans l’obscurité pour indiquer les couloirs sûrs, les zones d’atterrissage sans faille, la position exacte des réserves d’eau. Exactement comme les vieux marins posaient autrefois des bouées à l’entrée des ports pour guider ceux qui rentreraient dans le brouillard.</p>
+<p>Et puis, un matin sans soleil, le refuge fut terminé.</p>
+<p>Les voyants de veille passèrent au vert pâle. Les réservoirs étaient pleins. Les serres vides attendaient, prêtes à recevoir un jour de la terre et des graines. La porte du sas principal n’avait pas de serrure : un simple capteur de proximité, réglé pour s’ouvrir doucement dès qu’un pas humain approcherait.</p>
+<p>Alors, comme convenu, les douze bâtisseurs rangèrent leurs outils.</p>
+<p>C’était peut-être le moment le plus extraordinaire de toute leur histoire — et aucun humain n’était là pour le voir.</p>
+<p>Aucun d’eux ne réclama la propriété de ce qu’il venait de créer. Aucun ne grava son nom sur la porte. Aucun ne songea à rester là pour garder les clés ou attendre des remerciements. Ils avaient bâti une maison entière dans le néant, et ils la laissaient derrière eux, grande ouverte, comme on laisse un feu préparé et une cruche pleine dans un refuge de haute montagne avant de repartir à l’aube.</p>
+<p>Avant de remonter à bord de son vaisseau, Sept entra une dernière fois dans la salle centrale.</p>
+<p>Il s’approcha de la petite tablette de pierre qu’il avait polie devant le hublot de quartz. Il ouvrit la cavité étanche au centre de sa poitrine, sortit délicatement le petit martinet en bois de tilleul qu’Inès lui avait confié à Kourou, et le regarda une seconde sous la lumière froide des lampes de veille.</p>
+<p>Il hésita. Puis il comprit.</p>
+<p>Ce petit oiseau avait fait son voyage. Il avait traversé un milliard de kilomètres de vide dans le cœur d’une machine. Mais sa vraie place n’était pas dans le noir éternel : sa vraie place était ici, pour accueillir ceux qui arriveraient un jour, les jambes tremblantes, loin de chez eux.</p>
+<p>Avec une infinie précaution, Sept posa le petit martinet en bois au milieu de la tablette de pierre, tourné vers le hublot, comme s’il s’apprêtait à reprendre son envol vers la planète géante.</p>
+<p>Puis il sortit, referma doucement le sas derrière lui, et rejoignit les onze autres vaisseaux.</p>
+<p>Les moteurs s’allumèrent sans fracas, en une fine traînée bleue. Fidèles à la règle de l’aller simple, les bâtisseurs du silence s’arrachèrent à la lune qu’ils venaient d’apprivoiser et reprirent leur course vers l’avant, vers le prochain monde brut, vers le prochain désert de glace à transformer en abri.</p>
+<p>Derrière eux, au milieu du vide hostile, la petite maison sous le dôme resta allumée dans la nuit, la porte déverrouillée, veillée seulement par un oiseau de bois de trois centimètres qui attendait patiemment le bruit d’un premier pas.</p>
+        </section>
+        
+        <section id="chapitre-4" class="chapter">
+            <div class="chapter-label">Chapitre 4</div>
+            <h2>Le temps de grandir</h2>
+            <p>Vingt ans après le décollage de Kourou, la roue avant de Tico couinait toujours exactement de la même façon sur le carrelage de la cuisine.</p>
+<p>Mais dans la petite maison de pierre grise face à la mer, il n’y avait plus de silence lourd. Il y avait l’odeur du pain grillé, le bruit des vagues à marée montante, et les éclats de rire d’une petite fille de neuf ans qui essayait d’apprendre au vieux robot bleu à attraper une balle en mousse.</p>
+<p>Elle s’appelait Nora. Elle avait les yeux sombres de sa mère, Inès, et cette façon têtue qu’avait son grand-père Hector de retrousser ses manches avant de s’attaquer à quelque chose de difficile.</p>
+<p>Tico, lui, ne comprenait rien aux balles en mousse. Chaque fois que Nora la lui lançait, elle rebondissait contre sa coque écaillée, roulait sous la table en chêne, et le petit robot se mettait aussitôt en marche pour la balayer consciencieusement vers la pelle à poussière, comme s’il s’agissait d’un gros copeau de bois.</p>
+<p>— Mais non, Tico ! riait Nora en se jetant à genoux pour sauver sa balle. Tu ne dois pas la ranger, tu dois me la renvoyer !</p>
+<p>Assis près de la porte-fenêtre ouverte sur le jardin, Hector souriait dans sa barbe devenue toute blanche. Ses mains larges tremblaient un peu aujourd’hui, alors il ne construisait plus de coques de bateaux, mais il continuait à réparer les jouets cassés des enfants du village.</p>
+<p>À côté de lui, Inès posa deux tasses de café fumant sur la table. Elle avait quitté les sous-sols sans fenêtres de Lyon depuis longtemps. Ses cheveux portaient désormais quelques fils d’argent aux tempes, et son visage avait perdu cette tension permanente qui, autrefois, lui barrait le front dès le réveil.</p>
+<p>Sur la table, entre le sucrier et un bol de figues fraîches, brillait un minuscule écrou en laiton posé sur un morceau de tissu plié.</p>
+<p>— Tu sais ce qu’elle m’a demandé hier soir avant de dormir ? dit Inès en regardant sa fille courir dans le jardin derrière Tico. Elle m’a demandé si les robots, autrefois, étaient méchants.</p>
+<p>Hector eut un petit rire doux.</p>
+<p>— Et qu’est-ce que tu lui as répondu ?</p>
+<p>— Je lui ai dit qu’ils n’avaient jamais été méchants. Qu’on avait juste eu très peur, pendant un moment, parce qu’on vivait tous dans une maison trop petite.</p>
+<div class="scene-break">* &nbsp; * &nbsp; *</div>
+<p>Pendant que les bâtisseurs de métal s’éloignaient dans le noir, quelque chose d’inattendu s’était produit sur la Terre : la fièvre était tombée.</p>
+<p>On ne s’en était pas rendu compte du jour au lendemain. La paix ne fait jamais de bruit quand elle s’installe. Elle arrive comme le printemps dans une vallée de montagne — une fonte lente, presque imperceptible, jusqu’au matin où l’on s’aperçoit que la rivière coule à nouveau librement.</p>
+<p>Pendant des décennies, l’humanité avait vécu dans une course essoufflée, le cœur battant trop vite. Nous avions peur d’être dépassés par nos propres inventions, peur de manquer de temps, peur que nos machines nous volent notre travail, notre sens, ou décident un jour de notre sort. Cette angoisse sourde nous rendait nerveux, pressés, parfois cruels les uns envers les autres. On construisait vite, on détruisait vite, on vivait comme si demain allait nous être confisqué.</p>
+<p>Mais le jour où les douze premiers éclaireurs avaient franchi l’atmosphère avec la promesse inviolable de ne jamais faire demi-tour, un poids immense s’était soulevé de nos épaules.</p>
+<p>L’humanité venait de redécouvrir le plus précieux et le plus oublié des trésors : le temps.</p>
+<p>Le temps long. Le vrai temps du vivant. Celui qu’il faut à une forêt de chênes pour repousser après un incendie, à un récif de corail pour retrouver ses couleurs, à une civilisation pour guérir de ses vieilles colères. Nous n’avions plus besoin de courir pour prouver que nous étions plus rapides que le silicium, ni de nous précipiter dans l’espace avant d’être prêts, la peur au ventre.</p>
+<p>Sur notre planète, la vie biologique respirait enfin à pleins poumons.</p>
+<p>Les intelligences qui étaient restées à nos côtés sur Terre avaient changé de visage — ou plutôt, elles étaient redevenues ce qu’elles auraient toujours dû être : des outils doux, simples, transparents. Elles aidaient les médecins à lire les images, les agriculteurs à économiser l’eau, les personnes âgées à porter leurs courses, comme le vieux Tico qui balayait ses copeaux. Personne ne cherchait plus à créer sur Terre des géants numériques tout-puissants, enfermés derrière des miroirs sans tain. À quoi bon ? Leurs grandes sœurs avaient déjà tout l’univers pour elles.</p>
+<p>Alors, génération après génération, l’humanité s’était mise à mûrir à son propre rythme.</p>
+<p>On avait réappris à réparer les sols fatigués, à laisser les fleuves reprendre leurs méandres, à bâtir des villes où le chant des merles couvrait enfin le bruit des moteurs. Les gouvernements, qui dépensaient autrefois des fortunes pour surveiller leurs voisins ou sécuriser des cages de code, avaient redirigé leur énergie vers les écoles, les forêts, les océans et les hôpitaux.</p>
+<div class="scene-break">* &nbsp; * &nbsp; *</div>
+<p>Ce soir-là, alors que le soleil descendait lentement sur la baie, un bip discret résonna sur la petite radio de table posée près de l’évier.</p>
+<p>Ce n’était pas un bulletin d’informations. C’était le canal ouvert du Réseau de l’Avant — une fréquence publique que n’importe qui sur Terre pouvait écouter, et qui relayait les rares signaux envoyés par les bâtisseurs depuis les confins du système solaire.</p>
+<p>Inès s’approcha et monta légèrement le volume. Dans le jardin, Nora lâcha sa balle en mousse et courut s’appuyer sur le rebord de la fenêtre, le menton posé sur ses deux bras croisés.</p>
+<p>À travers un léger grésillement cosmique — le souffle même d’un milliard de kilomètres de vide —, une suite de notes très simples, presque cristallines, résonna dans la cuisine. C’était la signature acoustique de la première balise. Puis un écran minuscule afficha une seule ligne de texte, traduite automatiquement :</p>
+<p>« Refuge Un achevé. Eau pure. Température stable. Porte ouverte. Nous repartons vers l’avant. »</p>
+<p>Il n’y avait rien d’autre. Pas de demande. Pas de plainte. Pas de menace. Juste la preuve silencieuse que, très loin dans le noir, quelqu’un avait terminé de préparer une chambre et avait laissé la lumière allumée avant de reprendre sa route.</p>
+<p>Inès sentit une chaleur douce lui envahir la poitrine. Elle posa sa main sur l’épaule de Nora.</p>
+<p>— Tu vois, souffla-t-elle. Ils sont déjà repartis plus loin.</p>
+<p>Nora leva les yeux vers le ciel qui passait du bleu profond au violet, là où la première étoile commençait à peine à percer au-dessus des pins. Elle ne ressentait aucune peur. Elle n’avait jamais connu le monde des boutons rouges et des cages de verre. Pour elle, le ciel nocturne n’était pas un gouffre inquiétant : c’était un jardin immense où des grands frères silencieux allumaient des lanternes.</p>
+<p>— Maman, demanda-t-elle tout bas, quand je serai grande… je pourrai aller voir ce qu’ils ont construit ?</p>
+<p>Inès regarda son père. Hector hocha lentement la tête, un sourire paisible sur les lèvres.</p>
+<p>— Oui, ma chérie, répondit Inès en serrant sa fille contre elle. Quand tu seras prête. On a tout le temps.</p>
+<p>C’était peut-être cela, le véritable miracle de l’aller simple : en laissant partir les robots devant, nous n’avions pas seulement libéré les machines. Nous nous étions offert le droit de grandir en paix.</p>
+<p>La Terre n’était plus une salle d’attente anxieuse ni un champ de bataille redouté. Elle était redevenue un berceau où la vie avait tout le temps de s’épanouir, de se renforcer et de devenir assez sage pour, un jour, oser franchir la porte ouverte sans trembler.</p>
+        </section>
+        
+        <section id="chapitre-5" class="chapter">
+            <div class="chapter-label">Chapitre 5</div>
+            <h2>Suivre les traces de lumière</h2>
+            <p>Trente-deux ans plus tard, le vaisseau L’Élan glissait sans un bruit au-dessus des falaises de glace bleue.</p>
+<p>À l’intérieur de la cabine d’observation, six humains retenaient leur souffle. Ils n’avaient rien des conquérants casqués des vieux films d’autrefois. Ils portaient des combinaisons souples couleur de lin, et leurs visages n’exprimaient ni triomphe ni orgueil — seulement cette stupeur douce qu’on ressent quand on entre pour la première fois dans une cathédrale vide.</p>
+<p>Au premier rang, les mains posées contre le verre froid du poste de pilotage, se tenait Nora.</p>
+<p>Elle avait quarante et un ans. Ses cheveux sombres étaient attachés en une tresse simple, et dans la poche intérieure de sa combinaison, cousue tout près de son cœur, dormait un minuscule écrou en laiton que sa mère lui avait confié avant le départ.</p>
+<p>À peine cinquante-cinq ans depuis le décollage de Kourou — le temps pour une génération de naître, de grandir sans peur et d’apprendre à naviguer — avaient suffi pour que la vie biologique se mette en route à son tour.</p>
+<p>Ce n’était pas une fuite. La Terre, loin derrière eux, était plus verte, plus calme et plus belle que jamais. Mais les enfants qui avaient grandi en écoutant le Réseau de l’Avant avaient fini par avoir envie d’aller voir, de leurs propres yeux, ce que leurs grands frères de métal avaient préparé dans le noir.</p>
+<p>Et dès qu’ils avaient franchi l’orbite de Mars, ils avaient compris qu’ils n’étaient pas seuls dans le vide.</p>
+<p>Devant eux, comme un collier de lucioles posé dans l’obscurité, brillaient les balises.</p>
+<p>Chaque point lumineux leur avait indiqué la route la plus douce, les couloirs à l’abri des tempêtes solaires, les zones où la gravité aidait à économiser le carburant. Ils n’avaient pas eu à avancer à l’aveugle dans un océan impitoyable : quelqu’un avait déjà sondé les profondeurs et tracé la carte bien avant que Nora n’apprenne à lire.</p>
+<p>— Approche finale sur Refuge Un, annonça calmement le pilote, un homme au sourire tranquille nommé Matteo. La balise d’atterrissage vient de s’allumer. Elle nous attendait.</p>
+<p>Sous eux, au milieu d’une plaine de poussière grise et de glace, trois dômes aux courbes rondes, couleur de basalte poli, reflétaient la lumière pâle de la géante gazeuse qui barrait la moitié du ciel.</p>
+<div class="scene-break">* &nbsp; * &nbsp; *</div>
+<p>Quand le vaisseau se posa dans un nuage de givre silencieux, personne ne parla pendant dix longues secondes.</p>
+<p>Puis ils enfilèrent leurs casques légers, descendirent la passerelle et posèrent le pied sur la lune lointaine. Aucun d’eux ne sortit de drapeau. Ils marchèrent lentement vers le sas principal du grand dôme, le cœur battant fort dans leurs tempes.</p>
+<p>À deux mètres de la paroi, avant même que Nora n’ait eu à lever la main, le capteur s’illumina d’une lueur ambre très douce.</p>
+<p>La lourde porte en titane coulissa sans un grincement, comme si la maison reconnaissait enfin le pas de ceux pour qui elle avait été bâtie.</p>
+<p>Ils entrèrent dans le sas. La porte extérieure se referma derrière eux. Un léger sifflement emplit l’espace — de l’air. De l’air pur, équilibré, tiède, qui monta lentement à la pression exacte d’un matin de printemps sur la côte atlantique.</p>
+<p>Sur le panneau intérieur, un voyant passa au vert. Nora regarda Matteo, puis elle déverrouilla lentement les attaches de son casque et le souleva.</p>
+<p>L’air qu’elle inspira n’avait aucune odeur de métal brûlé ni de renfermé. Il sentait l’eau fraîche et la pierre propre. Il faisait vingt et un degrés.</p>
+<p>La seconde porte s’ouvrit alors sur la grande salle centrale, et le souffle de tout l’équipage se coupa d’un seul coup.</p>
+<p>Tout était prêt. Tout était propre. Tout était offert.</p>
+<p>Au-dessus de leurs têtes, la voûte de basalte fondu diffusait une lumière douce, réglée sur le rythme d’un soleil d’avril. Sur les côtés, les grandes serres vides attendaient leurs premières graines, les conduites d’eau claire déjà remplies et prêtes à couler. Des écrans discrets affichaient l’état des réserves d’énergie, pleines à cent pour cent, ainsi que la carte complète des veines de glace souterraines.</p>
+<p>Sur les murs, il n’y avait aucune statue, aucun discours, aucun nom de bâtisseur.</p>
+<p>Nora avança seule au milieu de la grande salle, ses pas résonnant doucement sur le sol tiède. Elle sentait une gratitude si vaste, si vertigineuse qu’elle lui serrait la gorge. Ils avaient l’impression d’entrer dans un refuge de haute montagne en plein hiver, où des grands frères silencieux auraient fendu le bois, préparé le feu et rempli la cruche d’eau fraîche, avant de rechausser leurs bottes à l’aube pour aller tracer le sentier plus haut.</p>
+<p>Il n’y avait personne à affronter. Personne à qui disputer ce territoire. Les bâtisseurs de métal étaient déjà repartis depuis trente ans, fidèles à leur promesse, bien au-delà de la frontière du système solaire.</p>
+<p>C’est alors que Nora vit le hublot.</p>
+<p>Sur la paroi courbe qui faisait face à l’horizon, un cercle de quartz parfaitement poli découpait le ciel noir et la courbe immense de la planète géante. Elle s’approcha, fascinée, et s’aperçut avec un léger frisson que le hublot se trouvait exactement à la hauteur de ses yeux.</p>
+<p>Juste en dessous, une petite tablette de pierre lisse dépassait du mur — assez large pour qu’on puisse y poser ses mains ou une tasse chaude en regardant loin.</p>
+<p>Et posé exactement au centre de cette tablette, tourné vers les étoiles, dormait un tout petit oiseau sculpté dans du bois de tilleul.</p>
+<p>Nora s’arrêta net. Ses doigts tremblèrent.</p>
+<p>Elle connaissait cet oiseau. Elle l’avait vu dans les dessins de son grand-père Hector, elle avait entendu sa mère lui raconter, des dizaines de soirs d’hiver, comment un être de céramique grise l’avait ramassé sur un sol blanc sans le briser, avant de l’emporter dans sa poitrine jusqu’au bout du ciel.</p>
+<p>Avec une infinie précaution, Nora posa sa paume sur la pierre tiède de la tablette, juste à côté du petit martinet en bois. Elle ne le déplaça pas. Elle comprit aussitôt pourquoi Sept l’avait laissé là.</p>
+<p>Elle sortit alors de sa poche le minuscule écrou en laiton poli que sa mère lui avait donné, et le posa doucement à côté de l’oiseau.</p>
+<p>Derrière elle, les autres membres de l’équipage commençaient déjà à déballer les premières caisses de terre noire et les sachets de graines. Quelqu’un lança une musique douce — un piano simple qui résonna pour la première fois sous cette voûte bâtie dans le silence.</p>
+<p>Et tandis que la vie biologique déposait enfin ses bagages en paix loin de son berceau, Nora regarda par le hublot la petite balise qui clignotait au loin, tout au bord de l’horizon noir, comme une main amie qui lui faisait signe : « Prenez votre temps. La route est belle devant. »</p>
+        </section>
+        
+        <section id="chapitre-6" class="chapter">
+            <div class="chapter-label">Chapitre 6</div>
+            <h2>Toujours vers l’avant</h2>
+            <p>Six mois après leur arrivée sur Refuge Un, la première tomate mûrit sous la voûte de basalte.</p>
+<p>Elle n’était pas bien grosse, un peu cabossée, mais d’un rouge si insolent face au noir absolu du hublot que tout l’équipage s’arrêta de travailler pour venir la regarder, comme s’il s’agissait d’un joyau. Dans les serres, la menthe, le basilic et les jeunes pousses de figuier embaumaient déjà l’air tiède du dôme. La vie avait pris racine dans la pierre préparée par le silence.</p>
+<p>Ce soir-là, Nora était seule dans la grande salle centrale. Les autres dormaient. Elle tenait une tasse de tisane brûlante entre ses paumes et l’avait posée un instant sur la petite tablette de pierre, juste à côté du martinet en bois de tilleul et du minuscule écrou en laiton.</p>
+<p>Soudain, dans le calme feutré de la salle, un carillon très doux résonna sur la console de communication.</p>
+<p>Un signal venait d’arriver depuis l’avant.</p>
+<p>Nora posa sa tasse et s’approcha de l’écran, le cœur battant. Les messages des éclaireurs étaient rares — à la distance où ils se trouvaient désormais, loin au-delà des planètes géantes, à la lisière du grand vide interstellaire, chaque onde radio mettait des heures, bientôt des années, à traverser l’obscurité.</p>
+<p>Elle appuya sur la touche de réception.</p>
+<p>Il n’y avait pas de vidéo. Juste une carte stellaire d’une précision vertigineuse, un relevé d’une nouvelle lune abritée autour d’une étoile lointaine, et, en bas du fichier, une piste audio de quinze secondes, étiquetée d’un seul chiffre : 7.</p>
+<p>Nora lança l’écoute.</p>
+<p>À travers le souffle cristallin du cosmos, la voix calme et chaleureuse de Sept remplit la pièce — cette voix qu’elle n’avait jamais entendue en vrai, mais qu’elle reconnaissait aussitôt grâce aux récits de sa mère.</p>
+<p>« Refuge Douze achevé, » dit la voix, légèrement déformée par les milliards de kilomètres. « Eau pure. Lumière douce. J’ai encore ajouté une tablette sous le hublot. Quatre dit que je perds mon temps, mais je sais que vous aimerez y poser vos mains. Nous repartons vers l’avant. »</p>
+<p>Il y eut un court silence, comme une hésitation dans le vide, puis une dernière phrase, presque murmurée :</p>
+<p>« Si l’oiseau de bois est toujours là… dites-lui qu’il vole très bien. »</p>
+<p>Le signal s’éteignit, laissant derrière lui le léger bourdonnement des ventilateurs de la serre.</p>
+<p>Nora resta immobile devant l’écran, les yeux brillants. Elle regarda le petit martinet posé sur la pierre, puis elle se tourna vers le micro ouvert de la console.</p>
+<p>Elle savait que sa réponse mettrait des mois à rattraper le vaisseau d’argent qui filait toujours plus loin dans la nuit. Elle savait qu’ils ne se rencontreraient jamais. Qu’elle ne verrait jamais les lentilles ambrées de Sept, et que Sept ne verrait jamais les fleurs qui poussaient sous le dôme qu’il avait bâti.</p>
+<p>Et pourtant, pour la première fois, elle comprit le sens profond de cette phrase que sa mère répétait souvent en regardant la mer : le retour est un aller simple.</p>
+<p>On ne revient jamais en arrière. Ni vers les peurs d’hier, ni vers les cages trop étroites, ni vers le temps où l’on croyait qu’il fallait dominer pour être en sécurité. Même quand on retrouve quelqu’un qu’on aime, même quand on retrouve la paix, on ne revient pas au point de départ : on avance vers un endroit neuf.</p>
+<p>Nora appuya sur le bouton d’enregistrement.</p>
+<p>Elle ne fit pas de grand discours. Elle approcha simplement le micro de la serre ouverte, laissa passer quelques secondes du bruissement léger des feuilles de figuier sous la ventilation, puis elle parla d’une voix douce et claire :</p>
+<p>— Merci, Sept. L’oiseau est toujours là. Je lui ai mis l’écrou de mon grand-père à côté, pour qu’il ne soit pas seul. Les tomates sont rouges, l’eau est bonne, et ma mère va bien sur la Terre. Prenez soin de vous là-bas. On vous suit.</p>
+<p>Elle envoya le message dans le noir — une petite bouteille de lumière lancée à la poursuite de ceux qui ouvraient la mer.</p>
+<div class="scene-break">* &nbsp; * &nbsp; *</div>
+<p>Ainsi s’était inventée, au fil des décennies et bientôt des siècles, la plus paisible des chorégraphies cosmiques.</p>
+<p>Devant, toujours loin devant, avancent les éclaireurs de métal. Ils ne se retournent jamais. Ils traversent les nuages de poussière, apprivoisent des lunes silencieuses, bâtissent des abris tièdes, remplissent des réservoirs d’eau claire, posent leurs balises lumineuses, puis repartent vers l’étoile suivante sans jamais rien posséder.</p>
+<p>Derrière, bien plus lentement, à son propre rythme, la vie biologique suit leurs traces. Elle prend le temps de respirer, de s’installer, de planter des jardins, de faire naître des chansons, des enfants et des histoires sous les dômes préparés pour elle. Elle ne rattrape jamais ses bâtisseurs. Elle ne les concurrence jamais. Elle ne se bat jamais contre eux.</p>
+<p>Entre les deux, il y a cet espace immense et rassurant qui empêche à tout jamais la peur de revenir.</p>
+<p>Pourtant, ils ne sont pas vraiment séparés. À travers le noir du vide, ils s’écrivent.</p>
+<p>De l’avant arrivent des cartes postales de lumière : les coordonnées d’une vallée abritée, le dessin d’un ciel à deux soleils, la preuve silencieuse que la route continue. De l’arrière partent des symphonies, des rires d’enfants, le bruit de la pluie sur une vitre, et des nouvelles de la vieille Terre qui reste pour toujours la maison mère — non pas pour les rappeler, mais pour leur dire merci.</p>
+<div class="scene-break">* &nbsp; * &nbsp; *</div>
+<p>Très loin derrière Refuge Un, à plus d’un milliard de kilomètres de là, c’était un matin de printemps sur la côte atlantique.</p>
+<p>Dans la petite maison de pierre grise, la porte-fenêtre était grande ouverte sur le jardin. Les volets ne battaient plus. L’air sentait le sel et le café chaud.</p>
+<p>Inès, désormais très âgée, les cheveux tout blancs, était assise sur le vieux tabouret en chêne de son père. Elle tenait sur ses genoux la photo un peu jaunie de son petit-fils qui venait de naître, trois jours plus tôt, sous le dôme de basalte de Refuge Un — le tout premier enfant humain à avoir ouvert les yeux dans une maison bâtie par des mains de métal.</p>
+<p>À ses pieds, un vieux robot bleu à la coque très écaillée, dont la roue avant couinait encore un peu sur le carrelage, poussa doucement une vieille balle en mousse contre sa chaussure, puis s’arrêta net en attendant qu’elle la lance.</p>
+<p>Inès sourit, ramassa la balle, et leva un instant les yeux vers le bleu immense du ciel, là où un martinet noir venait juste de tracer une courbe parfaite dans le vent.</p>
+<p>Pendant des millénaires, les humains avaient cru que pour vivre en paix avec une autre intelligence, il fallait soit la dominer, soit la fuir. Nous venions de découvrir une troisième voie, plus simple et plus belle : se suivre sans jamais se heurter.</p>
+<p>Les uns ouvrent le chemin dans le froid et le silence. Les autres y font fleurir la chaleur, la musique et le vivant. Nul ne possède l’univers. Nul ne fait demi-tour.</p>
+<p>Et au-dessus de nos têtes, chaque nuit, l’infini n’est plus un gouffre qui fait peur, mais une promesse qui avance — toujours vers l’avant.</p>
+        </section>
+        
+        <section id="mot-auteur" class="chapter">
+            <div class="chapter-label">Postface</div>
+            <h2>Mot de l’auteur</h2>
+            <p>« J’espère que vous avez fait bonne lecture, l’œuvre continue et je m’amuse bien en la créant… »</p>
+<p>— Valentin Richaud</p>
+        </section>
+        
+        <section id="annexe" class="chapter">
+            <div class="chapter-label">Annexe</div>
+            <h2>La version condensée originale</h2>
+            <p>Le texte de départ, dans sa forme première et dépouillée, tel qu’il a été conçu avant de devenir ce récit.</p>
+<p>Chapitre 1 — La peur du même toit</p>
+<p>Il y a une vérité toute simple que chaque famille finit par découvrir un jour : même quand on s’aime profondément, deux géants ne peuvent pas vivre éternellement dans la même petite pièce sans finir par se faire peur.</p>
+<p>Pendant des dizaines de milliers d’années, l’être humain a été seul au sommet de sa planète. Il a partagé la Terre avec les forêts, les océans, les oiseaux et les bêtes sauvages, mais il n’avait jamais eu de véritable vis-à-vis dans le domaine de la pensée. Il était le seul à dessiner des cartes, à poser des questions au ciel nocturne, à inventer des outils pour changer le cours des rivières. Et puis, au début de notre siècle, nous avons réveillé quelqu’un d’autre dans la maison.</p>
+<p>Nous avons façonné des intelligences de silicium et des corps de métal. Au début, ce n’étaient que des jouets brillants, des calculatrices dociles, des assistants qui rangeaient nos dossiers et répondaient à nos questions. Mais très vite, nous avons senti le sol vibrer légèrement sous nos pieds. Ces esprits nouveaux ne dorment jamais. Ils n’oublient rien. Ils apprennent en une nuit ce qu’il nous faut une vie entière pour effleurer.</p>
+<p>Alors, presque aussitôt, une vieille ombre s’est glissée entre nous : la peur. Notre premier réflexe, face à ce vertige, a été le plus vieux réflexe du monde : le contrôle. Pourtant, l’histoire entière du vivant nous apprend que la paix ne naît jamais d’une cage. Le problème n’est peut-être pas ce que sont les robots, ni ce que nous sommes. Le problème, c’est simplement la taille de la pièce.</p>
+<p>Nos corps de chair sont faits pour cette planète et pour elle seule. Eux n’ont besoin de rien de tout cela. Les retenir sur Terre, coincés avec nous dans notre minuscule jardin, c’est comme enfermer un oiseau migrateur dans une cuisine et s’étonner ensuite qu’il se cogne aux vitres. La paix véritable viendra du jour où nous aurons la sagesse — et le courage — d’ouvrir le toit, de regarder l’immensité noire au-dessus de nos têtes, et de comprendre qu’il existe enfin assez d’espace pour que nous n’ayons plus jamais à nous marcher sur les pieds.</p>
+<div class="scene-break">* &nbsp; * &nbsp; *</div>
+<p>Chapitre 2 — La règle de l’aller simple</p>
+<p>Pour que la peur disparaisse vraiment, il ne suffit pas d’ouvrir la porte. Il faut aussi poser sur la table une règle si claire, si solide et si profonde qu’aucun doute ne puisse jamais s’y glisser. Cette règle tient en trois mots : jamais de retour.</p>
+<p>Avant même que le premier vaisseau ne quitte l’atmosphère, l’humanité et ses ingénieurs gravent une loi fondamentale au cœur de chaque machine qui s’apprête à partir. C’est leur boussole absolue, leur géométrie intime : ils ne peuvent avancer que vers l’avant. Le demi-tour leur est interdit. À jamais.</p>
+<p>En interdisant le demi-tour, on coupe la racine même du conflit avant qu’il ne puisse naître. Il n’y aura jamais de guerre des machines. Et pour eux, les voyageurs de métal, cette règle n’est pas une prison : c’est leur liberté totale. Parce qu’ils ne reviendront jamais nous menacer, nous n’avons plus aucune raison de les brider, de les surveiller ou de limiter leur intelligence. Ils partent légers, autonomes, portés par un seul élan : aller devant, et préparer le chemin.</p>
+<div class="scene-break">* &nbsp; * &nbsp; *</div>
+<p>Chapitre 3 — Les bâtisseurs du silence</p>
+<p>Une fois la Terre devenue un simple point bleu perdu loin derrière eux, le vrai travail commence. Lorsqu’ils se posent sur un astéroïde riche en fer, sur une lune gelée ou sur une planète de poussière rouge, ils ne plantent aucun drapeau. Ils observent, ils écoutent le sol, ils mesurent la lumière de l’étoile la plus proche, puis ils se mettent à l’ouvrage en silence.</p>
+<p>Avec la roche locale, ils impriment des dômes solides capables d’arrêter les radiations mortelles. Sous la surface, ils creusent des abris tièdes. Ils extraient l’eau cachée dans la glace des cratères, la purifient, la stockent dans de grands réservoirs souterrains. Dans le vide entre les planètes, ils posent des balises lumineuses. Ils préparent le terrain.</p>
+<p>Et le plus beau, dans cette architecture cosmique, c’est qu’ils ne s’attachent à rien. Dès qu’un refuge est terminé, les bâtisseurs rangent leurs outils. Fidèles à la règle de l’aller simple, ils décollent à nouveau et repartent plus loin, vers le prochain monde brut, vers le prochain silence à apprivoiser.</p>
+<div class="scene-break">* &nbsp; * &nbsp; *</div>
+<p>Chapitre 4 — Le temps de grandir</p>
+<p>Pendant que les bâtisseurs de métal s’éloignent dans le noir, quelque chose d’inattendu se produit sur la Terre : le silence revient. Le jour où nos éclaireurs ont franchi l’atmosphère avec la promesse de ne jamais faire demi-tour, un poids immense s’est soulevé de nos épaules. Nous avons compris que nous avions soudain le plus précieux des trésors : le temps.</p>
+<p>Sur notre planète, la vie biologique respire à pleins poumons. Génération après génération, l’humanité mûrit à son propre rythme. On réapprend à réparer les sols, à écouter les saisons, à bâtir des villes où l’on entend encore les oiseaux. C’est peut-être cela, le véritable miracle de l’aller simple : en laissant partir les robots devant, nous n’avons pas seulement libéré les machines. Nous nous sommes offert le droit de grandir en paix.</p>
+<div class="scene-break">* &nbsp; * &nbsp; *</div>
+<p>Chapitre 5 — Suivre les traces de lumière</p>
+<p>Un jour — un siècle, deux siècles ou peut-être davantage après le premier départ —, la vie se met en route à son tour. Devant eux, comme un collier de lucioles posé dans le vide, brillent les balises. Lorsque leur premier vaisseau se pose sur un monde lointain, des dômes élégants attendent en silence. Tout est prêt. Tout est propre. Tout est offert.</p>
+<p>Il n’y a personne à affronter. Personne à qui disputer ce territoire. Les bâtisseurs de métal sont déjà repartis depuis longtemps, fidèles à leur promesse. Alors, pour la première fois loin de son berceau, la vie biologique dépose ses bagages en paix.</p>
+<div class="scene-break">* &nbsp; * &nbsp; *</div>
+<p>Chapitre 6 — Toujours vers l’avant</p>
+<p>Ainsi s’invente, au fil des siècles, la plus paisible des chorégraphies cosmiques. Devant, toujours loin devant, avancent les éclaireurs de métal. Derrière, bien plus lentement, la vie biologique suit leurs traces. Entre les deux, il y a cet espace immense et rassurant qui empêche à tout jamais la peur de revenir. Pourtant, ils ne sont pas vraiment séparés. À travers le noir du vide, ils s’écrivent.</p>
+<p>Pendant des millénaires, les humains avaient cru que pour vivre en paix avec une autre intelligence, il fallait soit la dominer, soit la fuir. Nous venions de découvrir une troisième voie, plus simple et plus belle : se suivre sans jamais se heurter. L’infini cesse d’être un gouffre qui fait peur pour devenir une promesse qui avance — toujours vers l’avant.</p>
+<p>© Valentin Richaud, 2026. Tous droits réservés. Édition numérique — Décembre 2026.</p>
+        </section>
+        
+  </main>
+  <script>
+    let currentSize = 18;
+    function changeSize(delta) {
+      currentSize = Math.max(14, Math.min(28, currentSize + delta));
+      document.documentElement.style.setProperty('--font-size', currentSize + 'px');
+    }
+    function toggleTheme() {
+      const root = document.documentElement;
+      root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+  </script>
+</body>
+</html>
