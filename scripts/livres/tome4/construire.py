@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Fabrique les éditions du Tome 4 « Les vivants s'affrontent… ou pas » (Cycle du Caillou Bleu, Valentin Richaud).
+"""Fabrique les éditions du Tome 4 « Se parler dans le noir » (Cycle du Caillou Bleu, Valentin Richaud).
 
 Entrée  : scripts/livres/tome4/tome4.json (texte nettoyé par nettoyer.py), assets/fond-couverture.jpg
 Sortie  : public/le-cycle-du-caillou-bleu/tome-4/
-            les-vivants-s-affrontent-ou-pas-tome4.html   (édition HTML autonome, zéro requête externe)
-            les-vivants-s-affrontent-ou-pas-tome4-A5.pdf (148 x 210 mm)
-            les-vivants-s-affrontent-ou-pas-tome4-A4.pdf (210 x 297 mm)
-            les-vivants-s-affrontent-ou-pas-tome4.epub   (ePub 3)
+            se_parler_dans_le_noir_tome4.html   (édition HTML autonome, zéro requête externe)
+            Se_parler_dans_le_noir_A5.pdf       (148 x 210 mm)
+            Se_parler_dans_le_noir_A4.pdf       (210 x 297 mm)
+            Se_parler_dans_le_noir_Tome4.epub   (ePub 3)
+Couverture : si scripts/livres/tome4/assets/couverture-finale.(jpg|png) existe (illustration aquarelle finale,
+            titre et nom d'auteur inclus), elle est utilisée telle quelle ; sinon une couverture sobre est composée.
             qr-tome4.png (QR code PNG net, jamais SVG seul) et couverture-tome4.jpg
 
 Usage : python3 -I scripts/livres/tome4/construire.py
@@ -20,7 +22,9 @@ RACINE = ICI.parents[2]
 SORTIE = RACINE / 'public' / 'le-cycle-du-caillou-bleu' / 'tome-4'
 POLICE = RACINE / 'public' / 'assets' / 'fonts' / 'source-serif-4-latin-hZJW1gb8tc.woff2'
 URL = 'https://alphabette.fr/le-cycle-du-caillou-bleu/tome-4'
-BASE = 'les-vivants-s-affrontent-ou-pas-tome4'
+FICHIERS = {'html': 'se_parler_dans_le_noir_tome4.html', 'A5': 'Se_parler_dans_le_noir_A5.pdf',
+            'A4': 'Se_parler_dans_le_noir_A4.pdf', 'epub': 'Se_parler_dans_le_noir_Tome4.epub'}
+COUVERTURE_FINALE = [p for p in (ICI / 'assets' / 'couverture-finale.jpg', ICI / 'assets' / 'couverture-finale.png') if p.exists()]
 M = json.load(open(ICI / 'tome4.json', encoding='utf8'))
 TITRE = M['titre']
 TITRE_SANS_DEBUT = re.sub(r'\s+', ' ', TITRE)
@@ -51,7 +55,16 @@ def chrome(*args):
         sys.stderr.write(r.stderr[-1500:])
         raise SystemExit('chrome a échoué')
 
+def couverture_depuis_finale(src, dest):
+    from PIL import Image
+    im = Image.open(src).convert('RGB')
+    im = im.resize((1333, round(im.height * 1333 / im.width)), Image.LANCZOS)
+    im.save(dest, 'JPEG', quality=86, optimize=True, progressive=True)
+    return dest
+
 def faire_couverture(tmp, dest):
+    if COUVERTURE_FINALE:
+        return couverture_depuis_finale(COUVERTURE_FINALE[0], dest)
     fond = ICI / 'assets' / 'fond-couverture.jpg'
     page = tmp / 'couv.html'
     page.write_text(f'''<!doctype html><meta charset="utf-8"><style>
@@ -59,10 +72,10 @@ def faire_couverture(tmp, dest):
 html,body{{margin:0;width:1333px;height:1999px;overflow:hidden}}
 body{{background:url(file://{fond}) center/cover;font-family:SS4,Georgia,serif;color:#25323d;text-align:center;position:relative}}
 .k{{position:absolute;top:150px;left:0;right:0;font-size:34px;letter-spacing:.32em;text-transform:uppercase;color:{ACCENT}}}
-h1{{position:absolute;top:240px;left:110px;right:110px;margin:0;font-size:112px;line-height:1.12;font-weight:600}}
+h1{{position:absolute;top:240px;left:110px;right:110px;margin:0;font-size:150px;line-height:1.12;font-weight:600}}
 .a{{position:absolute;bottom:170px;left:0;right:0;font-size:58px;letter-spacing:.06em}}
 .vr{{white-space:nowrap}}.t{{position:absolute;bottom:260px;left:0;right:0;font-size:30px;letter-spacing:.28em;text-transform:uppercase;color:#8a5d2c}}
-</style><div class="k">Le Cycle du Caillou Bleu</div><h1>Les vivants s’affrontent… ou&nbsp;pas</h1>
+</style><div class="k">Le Cycle du Caillou Bleu</div><h1>{esc(TITRE)}</h1>
 <div class="t">Tome 4</div><div class="a"><span class="vr">Valentin&nbsp;Richaud</span></div>''', encoding='utf8')
     png = tmp / 'couv.png'
     chrome(f'--screenshot={png}', '--window-size=1333,1999', page.as_uri())
@@ -179,6 +192,8 @@ figure.qr figcaption{{font:.85rem system-ui,sans-serif;color:var(--doux);margin-
 @media print{{:root{{--fond:#fff;--encre:#000;--t:1}}html{{font-size:11pt}}.outils{{display:none}}.couv{{box-shadow:none;break-after:page}}section{{break-inside:auto}}.chap{{break-before:page;border:0}}nav.toc{{break-after:page}}a{{color:inherit}}}}
 '''
 
+CSS_COUV_FINALE = '.couv{aspect-ratio:auto;background-size:100% 100%;background-repeat:no-repeat;padding:0;display:block}.couv>*{position:absolute;left:-9999px}.couv::before{content:"";display:block;padding-top:150%}\n'
+
 JS_ECRAN = '''(function(){var r=document.documentElement,K='t4-prefs',E=[.85,1,1.15,1.3,1.5,1.75];
 function lire(){try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}}
 function ecrire(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
@@ -193,8 +208,8 @@ bn.onclick=function(){p.theme=p.theme==='nuit'?'jour':'nuit';appliquer()};
 document.getElementById('bi').onclick=function(){window.print()};
 appliquer()})();'''
 
-def html_autonome(qr_png):
-    fond = b64(ICI / 'assets' / 'fond-couverture.jpg')
+def html_autonome(qr_png, cover=None):
+    fond = b64(cover if COUVERTURE_FINALE else ICI / 'assets' / 'fond-couverture.jpg')
     police = b64(POLICE)
     qr = 'data:image/png;base64,' + b64(qr_png)
     desc = f"{M['sous_titre']} de {M['auteur']} — édition littéraire complète, {M['edition'].split('·')[-1].strip()}."
@@ -208,7 +223,7 @@ def html_autonome(qr_png):
 <meta name="description" content="{esc(desc)}">
 <meta name="color-scheme" content="light dark">
 <style>@font-face{{font-family:'Source Serif 4';font-weight:200 900;font-style:normal;src:url(data:font/woff2;base64,{police}) format('woff2')}}
-{CSS_ECRAN.replace('__FOND__', fond)}</style>
+{CSS_ECRAN.replace('__FOND__', fond)}{CSS_COUV_FINALE if COUVERTURE_FINALE else ''}</style>
 </head>
 <body>
 <nav class="outils" aria-label="Réglages de lecture">
@@ -411,15 +426,16 @@ def maj_fiche():
 # ---------------------------------------------------------------- main
 def main():
     SORTIE.mkdir(parents=True, exist_ok=True)
+    for ancien in SORTIE.glob('les-vivants-s-affrontent-ou-pas-tome4*'): ancien.unlink()
     with tempfile.TemporaryDirectory() as t:
         tmp = pathlib.Path(t)
         qr = faire_qr(SORTIE / 'qr-tome4.png')
         cover = faire_couverture(tmp, SORTIE / 'couverture-tome4.jpg')
-        (SORTIE / f'{BASE}.html').write_text(html_autonome(qr), encoding='utf8')
+        (SORTIE / FICHIERS['html']).write_text(html_autonome(qr, cover), encoding='utf8')
         for fmt in ('A5', 'A4'):
-            pg = faire_pdf(fmt, tmp, qr, cover, SORTIE / f'{BASE}-{fmt}.pdf')
+            pg = faire_pdf(fmt, tmp, qr, cover, SORTIE / FICHIERS[fmt])
             print(fmt, 'sommaire →', pg)
-        faire_epub(tmp, qr, cover, SORTIE / f'{BASE}.epub')
+        faire_epub(tmp, qr, cover, SORTIE / FICHIERS['epub'])
     maj_fiche()
     for p in sorted(SORTIE.iterdir()): print(f'{p.stat().st_size/1024:8.0f} Ko  {p.name}')
 
