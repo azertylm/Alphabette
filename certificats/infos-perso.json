@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-06T23:28:24.328Z",
-  "empreinte_page_sha256": "9a4c018eb83c15b9333471605be27207cc49009d3cc3848c62e0a90fec192b93",
+  "audite_le": "2026-12-07T01:32:13.461Z",
+  "empreinte_page_sha256": "758faea233925541adb815c02fc5ef428a8169095f28b8b4b8b5b68480228de5",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,15 +63,15 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 989,
-      "bloquees": 989,
+      "requetes": 687,
+      "bloquees": 687,
       "types": [
         "image",
         "fetch"
       ]
     },
     {
-      "hote": "i.f1g.fr",
+      "hote": "www.franceinfo.fr",
       "classe": "tierce",
       "requetes": 3,
       "bloquees": 3,
@@ -80,10 +80,10 @@
       ]
     },
     {
-      "hote": "www.franceinfo.fr",
+      "hote": "i.f1g.fr",
       "classe": "tierce",
-      "requetes": 3,
-      "bloquees": 3,
+      "requetes": 2,
+      "bloquees": 2,
       "types": [
         "image"
       ]
@@ -123,6 +123,15 @@
       "types": [
         "image"
       ]
+    },
+    {
+      "hote": "img.lemde.fr",
+      "classe": "tierce",
+      "requetes": 1,
+      "bloquees": 1,
+      "types": [
+        "image"
+      ]
     }
   ],
   "resultat": {
@@ -132,14 +141,15 @@
     "envois_autorises": [],
     "tiers_contactes": [
       "images.unsplash.com",
-      "i.f1g.fr",
       "www.franceinfo.fr",
+      "i.f1g.fr",
       "io-fsly-bfmtv.cdn.nextradiotv.com",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
-      "www.google.com"
+      "www.google.com",
+      "img.lemde.fr"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "8df53f2b277af985cc64f239d83122a4f46c3d632dbb498545addd2e13fbf558"
+  "empreinte_certificat_sha256": "f89e1c37dacaee0c60659cd7f6710a2af0804a2f911232d6ef742f1ec99d0960"
 }

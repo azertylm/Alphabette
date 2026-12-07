@@ -73,6 +73,11 @@ AddType application/epub+zip .epub
   RewriteRule ^le-cycle-du-caillou-bleu/?$ le-cycle-du-caillou-bleu/index.html [L]
   RewriteRule ^le-cycle-du-caillou-bleu/tome-4/?$ le-cycle-du-caillou-bleu/tome-4/index.html [L]
   RewriteRule ^le-cycle-du-caillou-bleu/tome-4/atelier/?$ le-cycle-du-caillou-bleu/tome-4/atelier/index.html [L]
+  # Anciennes adresses des fichiers du Tome 4 (titre provisoire) : renvoyées vers « Se parler dans le noir »
+  RewriteRule ^le-cycle-du-caillou-bleu/tome-4/les-vivants-s-affrontent-ou-pas-tome4.html$ /le-cycle-du-caillou-bleu/tome-4/se_parler_dans_le_noir_tome4.html [R=301,L]
+  RewriteRule ^le-cycle-du-caillou-bleu/tome-4/les-vivants-s-affrontent-ou-pas-tome4-A5.pdf$ /le-cycle-du-caillou-bleu/tome-4/Se_parler_dans_le_noir_A5.pdf [R=301,L]
+  RewriteRule ^le-cycle-du-caillou-bleu/tome-4/les-vivants-s-affrontent-ou-pas-tome4-A4.pdf$ /le-cycle-du-caillou-bleu/tome-4/Se_parler_dans_le_noir_A4.pdf [R=301,L]
+  RewriteRule ^le-cycle-du-caillou-bleu/tome-4/les-vivants-s-affrontent-ou-pas-tome4.epub$ /le-cycle-du-caillou-bleu/tome-4/Se_parler_dans_le_noir_Tome4.epub [R=301,L]
   RewriteRule ^(apps|labo|createurs|atelier)/ - [L]
 
   # Créateurs (alphabette.eu) : page d'un créateur, cadre isolé d'une appli, lien de transfert, console d'administration
