@@ -24,6 +24,8 @@ def chrome(*a):
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
 
 def couverture(n, t, dest, src):
+    fournie = ICI / 'assets' / f'couverture-tome{n}.jpg'
+    if fournie.exists(): shutil.copyfile(fournie, dest); return
     m = re.search(r'data:image/jpeg;base64,([A-Za-z0-9+/=]+)', src)
     from PIL import Image
     if m:
