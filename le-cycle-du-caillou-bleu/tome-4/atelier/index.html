@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr" data-ab-theme="jour">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier lecteur — Écrivez votre propre Tome 4 · Le Cycle du Caillou Bleu</title>
+<meta name="description" content="Atelier du lecteur : écrivez votre propre Tome 4 du Cycle du Caillou Bleu à partir de la porte choisie à la fin du Tome 3. Brouillons gardés sur votre appareil, rien n’est envoyé.">
+<link rel="canonical" href="https://alphabette.eu/le-cycle-du-caillou-bleu/tome-4/atelier/">
+<meta name="theme-color" content="#2f6f8f">
+<link rel="stylesheet" href="/le-cycle-du-caillou-bleu/cycle.css">
+</head>
+<body>
+<script src="https://alphabette.fr/assets/alphabette-barre.js" data-cle="le-cycle-du-caillou-bleu-atelier" data-nom="Atelier Tome 4" data-sous-titre="Écrivez votre suite" data-accent="#2f6f8f" data-app="Atelier lecteur — Tome 4" data-masquer="defilement"></script>
+<script src="/le-cycle-du-caillou-bleu/cycle.js"></script>
+<main>
+<a class="retour" href="https://alphabette.fr/le-cycle-du-caillou-bleu/tome-4/">← Le Tome 4 : lire et télécharger</a>
+<p class="kicker">Le Cycle du Caillou Bleu — Atelier lecteur</p>
+<h1>Écrivez votre propre Tome 4</h1>
+<p>Au bout du Tome 3, vous avez choisi une porte. Racontez ici ce qu’il y a derrière. Le Tome 4 de <span class="vr">Valentin&nbsp;Richaud</span> prolonge la 4e porte, « L’éveil du vivant » : vous pouvez suivre la même ou en choisir une autre.</p>
+<div class="carte">
+<p><strong>Vos textes restent chez vous.</strong> Les brouillons sont enregistrés dans ce navigateur (IndexedDB, ou localStorage à défaut), sur cet appareil seulement : aucun compte, aucun serveur, aucun envoi automatique, aucun avis ni témoignage affiché ici. Si vous videz les données du navigateur, ils disparaissent : pensez à les <a href="#garder">exporter</a>.</p>
+</div>
+<noscript><p class="carte">Cet atelier a besoin de JavaScript pour enregistrer vos brouillons sur votre appareil. Rien n’est envoyé nulle part.</p></noscript>
+
+<h2>Mes brouillons</h2>
+<ul class="brouillons" id="liste" aria-live="polite"></ul>
+<div class="rang"><button class="btn" id="nouveau" type="button">Nouveau brouillon</button></div>
+
+<div id="editeur" hidden>
+<h2>1 · Ma porte</h2>
+<span class="lbl" id="l-porte">Porte choisie à la fin du Tome 3</span>
+<div class="portes" id="portes" role="radiogroup" aria-labelledby="l-porte"></div>
+<label for="porte-nom">Nom de la porte (tel qu’il figure à la fin du Tome 3)</label>
+<input type="text" id="porte-nom" maxlength="200" autocomplete="off">
+<label for="idee">Mes réflexions de départ</label>
+<textarea id="idee" maxlength="20000" placeholder="Ce qui m’a touché, ce que je voudrais explorer, les personnages que je retrouve…"></textarea>
+
+<h2>2 · Mon Tome 4</h2>
+<label for="titre">Titre</label>
+<input type="text" id="titre" maxlength="200" autocomplete="off">
+<label for="ambiance">Ambiance</label>
+<input type="text" id="ambiance" maxlength="200" autocomplete="off" placeholder="poétique, tendu, lumineux…">
+<div id="chapitres"></div>
+<div class="rang"><button class="btn sec" id="ajout-chap" type="button">+ Ajouter un chapitre</button></div>
+<p class="statut" id="statut" role="status" aria-live="polite"></p>
+
+<h2 id="garder">3 · Garder et partager</h2>
+<div class="rang">
+  <button class="btn sec" id="ex-txt" type="button">Télécharger (.txt)</button>
+  <button class="btn sec" id="ex-md" type="button">Télécharger (.md)</button>
+  <button class="btn sec" id="ex-json" type="button">Sauvegarde (.json)</button>
+  <button class="btn sec" id="copier" type="button">Copier le texte</button>
+</div>
+<div class="rang">
+  <a class="btn" id="courriel" href="mailto:vr@alphabette.fr">Écrire à <span class="vr">Valentin&nbsp;Richaud</span></a>
+</div>
+<p class="doux">Le bouton prépare un courriel vide de votre texte : joignez le fichier téléchargé, ou collez le texte copié. Vous pouvez aussi écrire à <a href="mailto:contact@alphabette.fr">contact@alphabette.fr</a>. <span class="vr">Valentin&nbsp;Richaud</span> lit tout ce qu’on lui envoie, mais rien ne part sans vous.</p>
+
+<h2>Reprendre une sauvegarde</h2>
+<label for="import">Fichier .json exporté depuis cet atelier</label>
+<input type="file" id="import" accept="application/json,.json">
+
+<h2>Effacer</h2>
+<div class="rang">
+  <button class="btn sec danger" id="suppr" type="button">Supprimer ce brouillon</button>
+  <button class="btn sec danger" id="tout-suppr" type="button">Tout effacer de cet appareil</button>
+</div>
+</div>
+
+<p class="pied">© <span class="vr">Valentin&nbsp;Richaud</span>, 2026 · Écosystème Alphabette — <a href="https://alphabette.fr">alphabette.fr</a> · <a href="https://alphabette.eu">alphabette.eu</a><br>Page 100 % statique · zéro cookie · zéro traceur · stockage local uniquement.</p>
+</main>
+<script src="/le-cycle-du-caillou-bleu/tome-4/atelier/atelier.js"></script>
+</body>
+</html>
