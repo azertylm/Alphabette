@@ -38,7 +38,7 @@ export async function referencerVitrine({ sortie, vitrine, pagesFr, jour = new D
     path.join(sortie, 'robots.txt'),
     `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nDisallow: /merci/\n\nSitemap: ${ORIGINE}/sitemap.xml\n`
   );
-  const chemins = new Set(['/', ...pagesFr.map((p) => `/${p}/`)]);
+  const chemins = new Set(['/', ...pagesFr.map((p) => `/${p}/`), '/le-cycle-du-caillou-bleu/', '/le-cycle-du-caillou-bleu/tome-4/']);
   for (const app of vitrine) {
     const c = cheminSurFr(app.url);
     if (c) chemins.add(c);
@@ -142,6 +142,7 @@ export async function referencerVitrine({ sortie, vitrine, pagesFr, jour = new D
       <ul>
 ${apps.map((a) => `        <li><a href="${echapper(a.url)}">${echapper(a.nom)}</a>${a.desc ? ` — ${echapper(a.desc)}` : ''}</li>`).join('\n')}
 ${liensPages.map(([p, t]) => `        <li><a href="/${p}/">${echapper(t)}</a></li>`).join('\n')}
+        <li><a href="/le-cycle-du-caillou-bleu/tome-4/">Le Cycle du Caillou Bleu — Tome 4 : lire et télécharger</a></li>
       </ul>
       <p>Les nouveautés à tester en avant-première sont sur <a href="https://alphabette.eu/">alphabette.eu</a>.</p>
     </noscript>`;

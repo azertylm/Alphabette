@@ -78,6 +78,7 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 ${ENTETES_SECURITE}# PWA : le manifeste a son type MIME, et le service worker / le manifeste ne restent jamais longtemps en cache.
 AddType application/manifest+json .webmanifest
+AddType application/epub+zip .epub
 <IfModule mod_headers.c>
   <FilesMatch "^(sw\\.js|manifest\\.webmanifest|alphabette-(barre|pop|ui|effets)\\.(js|css))$">
     Header set Cache-Control "no-cache"
@@ -161,6 +162,12 @@ ${REGLES_DOMAINES || '  # (aucun)'}
   # La clé de l'autre — 5e porte (adresse imprimée sur le QR code du livre) : avec ou sans « / » final, réponse 200 sans .html
   RewriteRule ^la-cle-de-lautre/?$ la-cle-de-lautre/index.html [L]
 
+  # Le Cycle du Caillou Bleu (adresse imprimée sur le QR code du Tome 4) : avec ou sans « / » final, réponse 200 sans .html.
+  # L'atelier lecteur vit sur alphabette.eu : alphabette.fr y renvoie.
+  RewriteRule ^le-cycle-du-caillou-bleu/tome-4/atelier/?$ https://alphabette.eu/le-cycle-du-caillou-bleu/tome-4/atelier/ [R=302,L]
+  RewriteRule ^le-cycle-du-caillou-bleu/?$ le-cycle-du-caillou-bleu/index.html [L]
+  RewriteRule ^le-cycle-du-caillou-bleu/tome-4/?$ le-cycle-du-caillou-bleu/tome-4/index.html [L]
+
   # Applications publiées dans apps/<clé>/ : servies telles quelles
   RewriteRule ^apps/ - [L]
 
@@ -182,6 +189,7 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 ${ENTETES_SECURITE}# PWA : le manifeste a son type MIME, et le service worker / le manifeste ne restent jamais longtemps en cache.
 AddType application/manifest+json .webmanifest
+AddType application/epub+zip .epub
 <IfModule mod_headers.c>
   <FilesMatch "^(sw\\.js|manifest\\.webmanifest|alphabette-(barre|pop|ui|effets)\\.(js|css))$">
     Header set Cache-Control "no-cache"
@@ -231,6 +239,10 @@ AddType application/manifest+json .webmanifest
   # Applications, fichiers du laboratoire, applis hébergées des créateurs (bac à sable) et rapports de l'atelier : servis tels quels
   # La clé de l'autre — 5e porte : avec ou sans « / » final, réponse 200 sans .html
   RewriteRule ^la-cle-de-lautre/?$ la-cle-de-lautre/index.html [L]
+  # Le Cycle du Caillou Bleu : fiche du Tome 4 et atelier lecteur (alphabette.eu), avec ou sans « / » final
+  RewriteRule ^le-cycle-du-caillou-bleu/?$ le-cycle-du-caillou-bleu/index.html [L]
+  RewriteRule ^le-cycle-du-caillou-bleu/tome-4/?$ le-cycle-du-caillou-bleu/tome-4/index.html [L]
+  RewriteRule ^le-cycle-du-caillou-bleu/tome-4/atelier/?$ le-cycle-du-caillou-bleu/tome-4/atelier/index.html [L]
   RewriteRule ^(apps|labo|createurs|atelier)/ - [L]
 
   # Créateurs (alphabette.eu) : page d'un créateur, cadre isolé d'une appli, lien de transfert, console d'administration
