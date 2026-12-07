@@ -4,48 +4,56 @@
   "url": "https://alphabette.eu/apps/promptmagic/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-06T10:16:53.160Z",
+  "date": "2026-12-07T11:27:04.040Z",
   "scores": {
     "douanier": 100,
-    "pouce": 60,
+    "pouce": 20,
     "opticien": 90,
     "poids_plume": 78,
     "phare": 75,
     "parapluie": 96
   },
-  "controle_technique": 76,
-  "note": 83,
+  "controle_technique": 63,
+  "note": 77,
   "apte": false,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
-    "important": 2,
+    "important": 3,
     "conseil": 5
   },
   "problemes": [
     {
       "agent": "pouce",
       "gravite": "important",
-      "titre": "45 zones à toucher trop petites (moins de 44 px)",
-      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » (95×16 px) ; button.ab-eco__icone « Toutes les applis » (32×32 px) ; button.ab-eco__icone « Nouveautés » (32×32 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (44×32 px) ; button.ab-meteo__pastille « Météo du Labo : Labo OK » (32×32 px) ; button.ab-abonner « ⭐ S’abonner » (123×32 px)",
+      "titre": "La page dépasse de l'écran sur téléphone (18 px de trop)",
+      "detail": "button.ab-pico « Plus d’options » (378 px)",
+      "correction": "Empêche ces éléments de dépasser : max-width: 100 %, images en width: 100 %, grilles en minmax(0, 1fr), et retours à la ligne pour les textes longs (overflow-wrap: anywhere).",
+      "prompt": "Mon application web « PROMPT MAGIC » a ce problème, relevé par un contrôle automatique : La page dépasse de l'écran sur téléphone (18 px de trop) (button.ab-pico « Plus d’options » (378 px)). Empêche ces éléments de dépasser : max-width: 100 %, images en width: 100 %, grilles en minmax(0, 1fr), et retours à la ligne pour les textes longs (overflow-wrap: anywhere). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "important",
+      "titre": "39 zones à toucher trop petites (moins de 44 px)",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » (79×18 px) ; button.ab-eco__icone « Toutes les applis » (32×32 px) ; button.ab-eco__icone « Nouveautés » (32×32 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (44×32 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (65×32 px) ; button.ab-abonner « ⭐ S’abonner » (93×32 px)",
       "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
-      "prompt": "Mon application web « PROMPT MAGIC » a ce problème, relevé par un contrôle automatique : 45 zones à toucher trop petites (moins de 44 px) (a.ab-eco__logo « Aller sur alphabette.fr » (95×16 px) ; button.ab-eco__icone « Toutes les applis » (32×32 px) ; button.ab-eco__icone « Nouveautés » (32×32 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (44×32 px) ; button.ab-meteo__pastille « Météo du Labo : Labo OK » (32×32 px) ; button.ab-abonner « ⭐ S’abonner » (123×32 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « PROMPT MAGIC » a ce problème, relevé par un contrôle automatique : 39 zones à toucher trop petites (moins de 44 px) (a.ab-eco__logo « Aller sur alphabette.fr » (79×18 px) ; button.ab-eco__icone « Toutes les applis » (32×32 px) ; button.ab-eco__icone « Nouveautés » (32×32 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (44×32 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (65×32 px) ; button.ab-abonner « ⭐ S’abonner » (93×32 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
       "gravite": "important",
       "titre": "148 textes plus petits que 12 px",
-      "detail": "span « alphabette » (11.52 px) ; span.pm-etiquette « 🤍 Tech for Good · Conception web & mobi » (11.52 px) ; div.pm-stat-lib « 🧠 Idées intégrées » (11.52 px)",
+      "detail": "span.ab-new « NEW » (11 px) ; span.pm-etiquette « 🤍 Tech for Good · Conception web & mobi » (11.52 px) ; div.pm-stat-lib « 🧠 Idées intégrées » (11.52 px)",
       "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
-      "prompt": "Mon application web « PROMPT MAGIC » a ce problème, relevé par un contrôle automatique : 148 textes plus petits que 12 px (span « alphabette » (11.52 px) ; span.pm-etiquette « 🤍 Tech for Good · Conception web & mobi » (11.52 px) ; div.pm-stat-lib « 🧠 Idées intégrées » (11.52 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « PROMPT MAGIC » a ce problème, relevé par un contrôle automatique : 148 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span.pm-etiquette « 🤍 Tech for Good · Conception web & mobi » (11.52 px) ; div.pm-stat-lib « 🧠 Idées intégrées » (11.52 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
       "gravite": "conseil",
       "titre": "27 boutons trop serrés (moins de 8 px d'écart)",
-      "detail": "button.ab-meteo__pastille « Météo du Labo : Labo OK » ↔ button.ab-abonner « ⭐ S’abonner » ; button.ab-pico « Faire un don » ↔ button.ab-pico « BIG, Taille du texte : Normale » ; button.ab-pico « BIG, Taille du texte : Normale » ↔ button.ab-pico « Passer en mode nuit »",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »",
       "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
-      "prompt": "Mon application web « PROMPT MAGIC » a ce problème, relevé par un contrôle automatique : 27 boutons trop serrés (moins de 8 px d'écart) (button.ab-meteo__pastille « Météo du Labo : Labo OK » ↔ button.ab-abonner « ⭐ S’abonner » ; button.ab-pico « Faire un don » ↔ button.ab-pico « BIG, Taille du texte : Normale » ; button.ab-pico « BIG, Taille du texte : Normale » ↔ button.ab-pico « Passer en mode nuit »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « PROMPT MAGIC » a ce problème, relevé par un contrôle automatique : 27 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "poids_plume",
@@ -81,16 +89,16 @@
     }
   ],
   "mesures": {
-    "poids_ko": 1001,
-    "js_ko": 137,
+    "poids_ko": 1024,
+    "js_ko": 158,
     "requetes": 10,
-    "dom": 860,
-    "ecoindex": 58.2,
-    "chargement_ms": 1207,
+    "dom": 875,
+    "ecoindex": 57.8,
+    "chargement_ms": 920,
     "tiers": [],
     "traceurs": [],
-    "contraste_ok_pct": 99,
-    "contraste_aaa_pct": 25,
+    "contraste_ok_pct": 100,
+    "contraste_aaa_pct": 61,
     "accessibilite": {
       "sans_alt": 0,
       "sans_etiquette": 0,
@@ -106,14 +114,15 @@
       "1 440 idées et leurs prompts"
     ],
     "boutons": [
-      "αalphabette",
+      "alphabette",
       "▦",
-      "🆕",
+      "NEW",
       "Laboratoire",
-      "☀️Labo OK",
+      "💬Avis",
       "⭐ S’abonner",
       "☰",
       "♥",
+      "Partager cette appli",
       "BIG",
       "☀️",
       "Lire à voix haute",
@@ -124,14 +133,13 @@
       "📚 Bibliothèque",
       "✨ Inspirer une app utile au hasard",
       "📚 Parcourir les 20 idées",
-      "🌳 Arbre de catégories",
-      "Tous20"
+      "🌳 Arbre de catégories"
     ],
-    "debut": "α alphabette ▦ 🆕 ☀️ Labo OK ⭐ S’abonner ☰ Prompt Magic ♥ BIG ☀️ ⋯ 🧳 Catalogue (20 idées) 🌳 Explorateur (20 niveaux) ✨ Atelier & Prompts 📚 Bibliothèque 🤍 TECH FOR GOOD · CONCEPTION WEB & MOBILE-FIRST Créez des applications qui changent vraiment le quotidien. Explorez 20 idées d'applications citoyennes et humaines déjà intégrées, descendez jusqu'à 20 niveaux de précision thématique dans l'explorateur, puis générez d'un clic le cahier des charges, le prompt développeur et un aperçu de maquette (mobile, tablette, bureau). Prompt Magic écrit des prompts : il ne fabrique pas l'application. ✨ Inspirer une app utile au hasard 📚 Parcourir les 20 idées 🌳 Arbre de catégories 🧠 IDÉES INTÉGRÉES 2"
+    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner ☰ Prompt Magic ♥ BIG ☀️ ⋯ 🧳 Catalogue (20 idées) 🌳 Explorateur (20 niveaux) ✨ Atelier & Prompts 📚 Bibliothèque 🤍 TECH FOR GOOD · CONCEPTION WEB & MOBILE-FIRST Créez des applications qui changent vraiment le quotidien. Explorez 20 idées d'applications citoyennes et humaines déjà intégrées, descendez jusqu'à 20 niveaux de précision thématique dans l'explorateur, puis générez d'un clic le cahier des charges, le prompt développeur et un aperçu de maquette (mobile, tablette, bureau). Prompt Magic écrit des prompts : il ne fabrique pas l'application. ✨ Inspirer une app utile au hasard 📚 Parcourir les 20 idées 🌳 Arbre de catégories 🧠 IDÉES INTÉGRÉES 20 ap"
   },
   "temoin": {
     "capture": "captures/promptmagic.jpg",
-    "changement": 0,
+    "changement": 39,
     "blanc": false
   }
 }

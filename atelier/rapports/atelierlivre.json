@@ -1,0 +1,156 @@
+{
+  "id": "atelierlivre",
+  "nom": "Atelier Livre",
+  "url": "https://alphabette.eu/apps/atelierlivre/",
+  "communaute": false,
+  "heberge": false,
+  "date": "2026-12-07T11:25:28.422Z",
+  "scores": {
+    "douanier": 100,
+    "pouce": 60,
+    "opticien": 98,
+    "poids_plume": 84,
+    "phare": 83,
+    "parapluie": 88
+  },
+  "controle_technique": 81,
+  "note": 86,
+  "apte": false,
+  "erreurs_js": 0,
+  "compte": {
+    "bloquant": 0,
+    "important": 1,
+    "conseil": 8
+  },
+  "problemes": [
+    {
+      "agent": "pouce",
+      "gravite": "important",
+      "titre": "54 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; summary.cursor-pointer « Clé Gemini — nécessaire pour l’aide à l’ » (328×40 px) ; input.flex-1 « Clé Gemini » (328×38 px) ; button.rounded-lg « Enregistrer » (328×36 px)",
+      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
+      "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : 54 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; summary.cursor-pointer « Clé Gemini — nécessaire pour l’aide à l’ » (328×40 px) ; input.flex-1 « Clé Gemini » (328×38 px) ; button.rounded-lg « Enregistrer » (328×36 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "20 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »",
+      "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
+      "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : 20 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "opticien",
+      "gravite": "conseil",
+      "titre": "1 texte plus petit que 12 px",
+      "detail": "span.ab-new « NEW » (11 px)",
+      "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
+      "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : 1 texte plus petit que 12 px (span.ab-new « NEW » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "poids_plume",
+      "gravite": "conseil",
+      "titre": "Polices chargées depuis un service externe",
+      "detail": "fonts.googleapis.com, fonts.gstatic.com",
+      "correction": "Héberge les polices avec l'application (fichiers .woff2) : plus rapide, et aucune adresse IP envoyée à un tiers.",
+      "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : Polices chargées depuis un service externe (fonts.googleapis.com, fonts.gstatic.com). Héberge les polices avec l'application (fichiers .woff2) : plus rapide, et aucune adresse IP envoyée à un tiers. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "phare",
+      "gravite": "conseil",
+      "titre": "Titre de page trop long (67 caractères)",
+      "detail": "Atelier Livre — Concevoir, écrire, illustrer et publier votre livre",
+      "correction": "Vise un titre de 10 à 65 caractères.",
+      "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : Titre de page trop long (67 caractères) (Atelier Livre — Concevoir, écrire, illustrer et publier votre livre). Vise un titre de 10 à 65 caractères. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "phare",
+      "gravite": "conseil",
+      "titre": "Aperçu de partage incomplet",
+      "detail": "manque og:image",
+      "correction": "Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries.",
+      "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : Aperçu de partage incomplet (manque og:image). Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Google Fonts reçoit l'adresse IP des visiteurs",
+      "detail": "",
+      "correction": "Héberge la police avec ton application : les autorités européennes considèrent ce transfert comme une donnée personnelle.",
+      "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : Google Fonts reçoit l'adresse IP des visiteurs. Héberge la police avec ton application : les autorités européennes considèrent ce transfert comme une donnée personnelle. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Aucun lien vers les mentions légales ni la confidentialité",
+      "detail": "",
+      "correction": "Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont).",
+      "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : Aucun lien vers les mentions légales ni la confidentialité. Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Pas d'avertissement sur les réponses de l'IA",
+      "detail": "",
+      "correction": "Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. »",
+      "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : Pas d'avertissement sur les réponses de l'IA. Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. » Fais le plus petit changement possible et ne modifie rien d'autre."
+    }
+  ],
+  "mesures": {
+    "poids_ko": 360,
+    "js_ko": 218,
+    "requetes": 28,
+    "dom": 486,
+    "ecoindex": 71.3,
+    "chargement_ms": 1066,
+    "tiers": [
+      "fonts.googleapis.com",
+      "fonts.gstatic.com"
+    ],
+    "traceurs": [],
+    "contraste_ok_pct": 98,
+    "contraste_aaa_pct": 80,
+    "accessibilite": {
+      "sans_alt": 0,
+      "sans_etiquette": 0,
+      "sans_nom": 0,
+      "focus_visible": 1
+    }
+  },
+  "plume": {
+    "titre": "Atelier Livre — Concevoir, écrire, illustrer et publier votre livre",
+    "h1": "L’Étincelle & l’Identité du Livre",
+    "h2": [
+      "Titre retenu",
+      "Plan détaillé en chapitres (4)"
+    ],
+    "boutons": [
+      "alphabette",
+      "▦",
+      "NEW",
+      "Laboratoire",
+      "💬Avis",
+      "⭐ S’abonner",
+      "♥",
+      "Partager cette appli",
+      "BIG",
+      "☀️",
+      "🔊",
+      "⋯",
+      "Enregistrer",
+      "aistudio.google.com/apikey",
+      "Nouveau livre",
+      "Sauvegarde .jsonExport .json",
+      "Importer",
+      "1. Étincelle",
+      "2. Premier jet",
+      "3. Grande édition"
+    ],
+    "debut": "alphabette ▦ NEW 💬 S’abonner Atelier Livre ÉCRIRE ET PUBLIER SON LIVRE ♥ BIG ☀️ 🔊 ⋯ Clé Gemini — nécessaire pour l’aide à l’écriture Enregistrer Clé gratuite : aistudio.google.com/apikey. Elle reste sur votre appareil. Choisir un livre enregistré Les Veilleurs de l'Aube 4 chap. · 1 235 mots · ~15 pages Nouveau livre Export .json Importer 1. Étincelle 2. Premier jet 3. Grande édition 4. Couverture 5. 4e de couv. 6. Habillage 7. Export Étape 1 sur 7 · Fondation de l’œuvre L’Étincelle & l’Identité du Livre Posez ici l’âme de votre ouvrage, au clavier ou à la voix. Nous ne cherchons jamais à faire la leçon au lecteur : nous préparons des lieux, des visages et des fils rouges qui feront vivre v"
+  },
+  "temoin": {
+    "capture": "captures/atelierlivre.jpg",
+    "changement": null,
+    "blanc": false
+  }
+}

@@ -4,16 +4,16 @@
   "url": "https://alphabette.eu/apps/goatchevretheking/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-06T10:15:36.978Z",
+  "date": "2026-12-07T11:25:53.986Z",
   "scores": {
     "douanier": 100,
     "pouce": 60,
-    "opticien": 89,
+    "opticien": 90,
     "poids_plume": 74,
     "phare": 78,
     "parapluie": 92
   },
-  "controle_technique": 74,
+  "controle_technique": 75,
   "note": 82,
   "apte": false,
   "erreurs_js": 0,
@@ -26,26 +26,26 @@
     {
       "agent": "pouce",
       "gravite": "important",
-      "titre": "138 zones à toucher trop petites (moins de 44 px)",
-      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » (95×17 px) ; button.ab-eco__icone « Toutes les applis » (32×32 px) ; button.ab-eco__icone « Nouveautés » (32×32 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (32×32 px) ; button.ab-meteo__pastille « Météo du Labo : Labo OK » (32×32 px) ; button.ab-abonner « ⭐ S’abonner » (123×32 px)",
+      "titre": "133 zones à toucher trop petites (moins de 44 px)",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » (79×20 px) ; button.ab-eco__icone « Toutes les applis » (32×32 px) ; button.ab-eco__icone « Nouveautés » (32×32 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (32×32 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (65×32 px) ; button.ab-abonner « ⭐ S’abonner » (93×32 px)",
       "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
-      "prompt": "Mon application web « Goat Chèvre The King » a ce problème, relevé par un contrôle automatique : 138 zones à toucher trop petites (moins de 44 px) (a.ab-eco__logo « Aller sur alphabette.fr » (95×17 px) ; button.ab-eco__icone « Toutes les applis » (32×32 px) ; button.ab-eco__icone « Nouveautés » (32×32 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (32×32 px) ; button.ab-meteo__pastille « Météo du Labo : Labo OK » (32×32 px) ; button.ab-abonner « ⭐ S’abonner » (123×32 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « Goat Chèvre The King » a ce problème, relevé par un contrôle automatique : 133 zones à toucher trop petites (moins de 44 px) (a.ab-eco__logo « Aller sur alphabette.fr » (79×20 px) ; button.ab-eco__icone « Toutes les applis » (32×32 px) ; button.ab-eco__icone « Nouveautés » (32×32 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (32×32 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (65×32 px) ; button.ab-abonner « ⭐ S’abonner » (93×32 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
       "gravite": "important",
       "titre": "252 textes plus petits que 12 px",
-      "detail": "span « alphabette » (11.52 px) ; div.inline-flex « Le classement ultime » (10 px) ; span.inline-flex « Gratuit, sans compte pour jouer » (11 px)",
+      "detail": "span.ab-new « NEW » (11 px) ; div.inline-flex « Le classement ultime » (10 px) ; span.inline-flex « Gratuit, sans compte pour jouer » (11 px)",
       "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
-      "prompt": "Mon application web « Goat Chèvre The King » a ce problème, relevé par un contrôle automatique : 252 textes plus petits que 12 px (span « alphabette » (11.52 px) ; div.inline-flex « Le classement ultime » (10 px) ; span.inline-flex « Gratuit, sans compte pour jouer » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « Goat Chèvre The King » a ce problème, relevé par un contrôle automatique : 252 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; div.inline-flex « Le classement ultime » (10 px) ; span.inline-flex « Gratuit, sans compte pour jouer » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
       "gravite": "conseil",
       "titre": "61 boutons trop serrés (moins de 8 px d'écart)",
-      "detail": "button.ab-meteo__pastille « Météo du Labo : Labo OK » ↔ button.ab-abonner « ⭐ S’abonner » ; button.ab-pico « Faire un don » ↔ button.ab-pico « BIG, Taille du texte : Normale » ; button.ab-pico « BIG, Taille du texte : Normale » ↔ button.ab-pico « Passer en mode jour »",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »",
       "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
-      "prompt": "Mon application web « Goat Chèvre The King » a ce problème, relevé par un contrôle automatique : 61 boutons trop serrés (moins de 8 px d'écart) (button.ab-meteo__pastille « Météo du Labo : Labo OK » ↔ button.ab-abonner « ⭐ S’abonner » ; button.ab-pico « Faire un don » ↔ button.ab-pico « BIG, Taille du texte : Normale » ; button.ab-pico « BIG, Taille du texte : Normale » ↔ button.ab-pico « Passer en mode jour »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « Goat Chèvre The King » a ce problème, relevé par un contrôle automatique : 61 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "poids_plume",
@@ -97,18 +97,18 @@
     }
   ],
   "mesures": {
-    "poids_ko": 272,
-    "js_ko": 203,
+    "poids_ko": 295,
+    "js_ko": 224,
     "requetes": 31,
-    "dom": 1673,
-    "ecoindex": 47.6,
-    "chargement_ms": 1277,
+    "dom": 1687,
+    "ecoindex": 47.3,
+    "chargement_ms": 1000,
     "tiers": [
       "fonts.googleapis.com"
     ],
     "traceurs": [],
-    "contraste_ok_pct": 98,
-    "contraste_aaa_pct": 98,
+    "contraste_ok_pct": 100,
+    "contraste_aaa_pct": 100,
     "accessibilite": {
       "sans_alt": 0,
       "sans_etiquette": 0,
@@ -127,13 +127,14 @@
       "Jauge de Controverse"
     ],
     "boutons": [
-      "αalphabette",
+      "alphabette",
       "▦",
-      "🆕",
+      "NEW",
       "Laboratoire",
-      "☀️Labo OK",
+      "💬Avis",
       "⭐ S’abonner",
       "♥",
+      "Partager cette appli",
       "BIG",
       "🌙",
       "Lire à voix haute",
@@ -145,14 +146,13 @@
       "Surprise",
       "Jeux",
       "Sons",
-      "⚽Football500 joueurs",
-      "🏀Basket0 joueurs"
+      "⚽Football500 joueurs"
     ],
-    "debut": "α alphabette ▦ 🆕 ☀️ Labo OK ⭐ S’abonner Goat Chèvre The King ♥ BIG 🌙 ⋯ LE CLASSEMENT ULTIME Goat Chèvre The King Football, basket, tennis, natation, rugby… 30 disciplines et des milliers de légendes : construis ta pyramide des plus grands athlètes de tous les temps, du GOAT ultime jusqu'à l'étage des 8. Gratuit, sans compte pour jouer un compte pour publier ta pyramide 🐐 🪙 0 🧀 Communauté Bêê 30 disciplines ⚽ Football 500 joueurs 🏀 Basket 0 joueurs 🎾 Tennis À découvrir 🏊 Natation À découvrir 🏓 Ping-pong À découvrir 🏉 Rugby À découvrir 🤾 Handball À découvrir 🏃 Athlé À découvrir 🚴 Cyclisme À découvrir 🥋 Judo À découvrir 🥊 Boxe À découvrir 🏎️ F1 À découvrir 🏐 Volley À découvrir "
+    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner Goat Chèvre The King ♥ BIG 🌙 ⋯ LE CLASSEMENT ULTIME Goat Chèvre The King Football, basket, tennis, natation, rugby… 30 disciplines et des milliers de légendes : construis ta pyramide des plus grands athlètes de tous les temps, du GOAT ultime jusqu'à l'étage des 8. Gratuit, sans compte pour jouer un compte pour publier ta pyramide 🐐 🪙 0 🧀 Communauté Bêê 30 disciplines ⚽ Football 500 joueurs 🏀 Basket 0 joueurs 🎾 Tennis À découvrir 🏊 Natation À découvrir 🏓 Ping-pong À découvrir 🏉 Rugby À découvrir 🤾 Handball À découvrir 🏃 Athlé À découvrir 🚴 Cyclisme À découvrir 🥋 Judo À découvrir 🥊 Boxe À découvrir 🏎️ F1 À découvrir 🏐 Volley À découvrir ⛳ Go"
   },
   "temoin": {
     "capture": "captures/goat-chevre-the-king.jpg",
-    "changement": 0,
+    "changement": 18,
     "blanc": false
   }
 }

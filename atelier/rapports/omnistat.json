@@ -4,48 +4,56 @@
   "url": "https://alphabette.eu/apps/omnistat/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-06T10:16:19.365Z",
+  "date": "2026-12-07T11:26:32.465Z",
   "scores": {
     "douanier": 100,
     "pouce": 60,
-    "opticien": 90,
-    "poids_plume": 74,
+    "opticien": 88,
+    "poids_plume": 73,
     "phare": 80,
     "parapluie": 92
   },
-  "controle_technique": 75,
-  "note": 83,
+  "controle_technique": 74,
+  "note": 82,
   "apte": false,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
     "important": 2,
-    "conseil": 6
+    "conseil": 7
   },
   "problemes": [
     {
       "agent": "pouce",
       "gravite": "important",
-      "titre": "217 zones à toucher trop petites (moins de 44 px)",
-      "detail": "a.inline-flex « Portail Alphabette.fr » (109×28 px) ; a.inline-flex « Laboratoire Alphabette.eu » (31×31 px) ; button.inline-flex « Toutes les applis de la suite Alphabette » (31×31 px) ; button.inline-flex « Nouveautés de la suite Alphabette » (31×31 px) ; button.inline-flex « Informations sur l'abonnement Alphabette » (113×32 px) ; button.inline-flex « Retour à l'accueil OmniStats » (131×19 px)",
+      "titre": "209 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; button.inline-flex « Statut de fraîcheur des données : Base i » (226×27 px) ; button.px-2 « Dernière saison » (105×27 px) ; button.px-2 « 5 ans » (47×27 px)",
       "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
-      "prompt": "Mon application web « OmniStats » a ce problème, relevé par un contrôle automatique : 217 zones à toucher trop petites (moins de 44 px) (a.inline-flex « Portail Alphabette.fr » (109×28 px) ; a.inline-flex « Laboratoire Alphabette.eu » (31×31 px) ; button.inline-flex « Toutes les applis de la suite Alphabette » (31×31 px) ; button.inline-flex « Nouveautés de la suite Alphabette » (31×31 px) ; button.inline-flex « Informations sur l'abonnement Alphabette » (113×32 px) ; button.inline-flex « Retour à l'accueil OmniStats » (131×19 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « OmniStats » a ce problème, relevé par un contrôle automatique : 209 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; button.inline-flex « Statut de fraîcheur des données : Base i » (226×27 px) ; button.px-2 « Dernière saison » (105×27 px) ; button.px-2 « 5 ans » (47×27 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
       "gravite": "important",
-      "titre": "159 textes plus petits que 12 px",
-      "detail": "a.inline-flex « Laboratoire Alphabette.eu » (11.5 px) ; span.inline-flex « NEW » (8.5 px) ; span.font-bold « Abonnement » (11.5 px)",
+      "titre": "156 textes plus petits que 12 px",
+      "detail": "span.ab-new « NEW » (11 px) ; span.truncate « Base intégrée · 1358 entrées » (11 px) ; button.px-2 « Dernière saison » (11.5 px)",
       "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
-      "prompt": "Mon application web « OmniStats » a ce problème, relevé par un contrôle automatique : 159 textes plus petits que 12 px (a.inline-flex « Laboratoire Alphabette.eu » (11.5 px) ; span.inline-flex « NEW » (8.5 px) ; span.font-bold « Abonnement » (11.5 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « OmniStats » a ce problème, relevé par un contrôle automatique : 156 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span.truncate « Base intégrée · 1358 entrées » (11 px) ; button.px-2 « Dernière saison » (11.5 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "temoin",
+      "gravite": "conseil",
+      "titre": "L'écran d'accueil a beaucoup changé depuis le dernier contrôle",
+      "detail": "98 % de l'image différente",
+      "correction": "Si ce changement n'est pas voulu, reviens à la version précédente de la page d'accueil.",
+      "prompt": "Mon application web « OmniStats » a ce problème, relevé par un contrôle automatique : L'écran d'accueil a beaucoup changé depuis le dernier contrôle (98 % de l'image différente). Si ce changement n'est pas voulu, reviens à la version précédente de la page d'accueil. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
       "gravite": "conseil",
-      "titre": "39 boutons trop serrés (moins de 8 px d'écart)",
-      "detail": "a.inline-flex « Portail Alphabette.fr » ↔ a.inline-flex « Laboratoire Alphabette.eu » ; a.inline-flex « Laboratoire Alphabette.eu » ↔ button.inline-flex « Toutes les applis de la suite Alphabette » ; button.inline-flex « Toutes les applis de la suite Alphabette » ↔ button.inline-flex « Nouveautés de la suite Alphabette »",
+      "titre": "35 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »",
       "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
-      "prompt": "Mon application web « OmniStats » a ce problème, relevé par un contrôle automatique : 39 boutons trop serrés (moins de 8 px d'écart) (a.inline-flex « Portail Alphabette.fr » ↔ a.inline-flex « Laboratoire Alphabette.eu » ; a.inline-flex « Laboratoire Alphabette.eu » ↔ button.inline-flex « Toutes les applis de la suite Alphabette » ; button.inline-flex « Toutes les applis de la suite Alphabette » ↔ button.inline-flex « Nouveautés de la suite Alphabette »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « OmniStats » a ce problème, relevé par un contrôle automatique : 35 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "poids_plume",
@@ -89,19 +97,19 @@
     }
   ],
   "mesures": {
-    "poids_ko": 198,
-    "js_ko": 126,
-    "requetes": 7,
-    "dom": 2745,
-    "ecoindex": 48.3,
-    "chargement_ms": 992,
+    "poids_ko": 283,
+    "js_ko": 197,
+    "requetes": 26,
+    "dom": 2770,
+    "ecoindex": 45,
+    "chargement_ms": 1162,
     "tiers": [
       "fonts.googleapis.com",
       "fonts.gstatic.com"
     ],
     "traceurs": [],
-    "contraste_ok_pct": 100,
-    "contraste_aaa_pct": 98,
+    "contraste_ok_pct": 96,
+    "contraste_aaa_pct": 96,
     "accessibilite": {
       "sans_alt": 0,
       "sans_etiquette": 0,
@@ -116,17 +124,18 @@
       "Classement Maître · Clubs & Équipes"
     ],
     "boutons": [
-      "aalphabette",
-      ".eu",
-      "Toutes les applis",
+      "alphabette",
+      "▦",
       "NEW",
-      "Abonnement",
-      "OmniStats",
-      "Soutenir Alphabette par un don",
+      "Laboratoire",
+      "💬Avis",
+      "⭐ S’abonner",
+      "♥",
+      "Partager cette appli",
       "BIG",
-      "Passer en mode jour haute lisibilité",
-      "Lire la page à haute voix",
-      "Plus d'options",
+      "☀️",
+      "🔊",
+      "⋯",
       "Base intégrée · 1358 entrées",
       "Dernière saison",
       "5 ans",
@@ -134,14 +143,13 @@
       "Années 2010",
       "Années 2000",
       "Depuis 1990",
-      "All-Time",
-      "Clubs & Équipes"
+      "All-Time"
     ],
-    "debut": "a alphabette .eu NEW Abonnement OmniStats STATS MULTI-SPORTS BIG Base intégrée · 1358 entrées 1995 — 2026 (32 ans) Dernière saison 5 ans 10 ans Années 2010 Années 2000 Depuis 1990 All-Time Clubs & Équipes Pays & Nations Favoris (3) 🌐 Tous les sports ⚽ Football 🏀 Basketball 🏎️ Formule 1 🏒 Hockey 🎾 Tennis 🏉 Rugby 🏅 Jeux Olympiques 🤾 Handball 🚴 Cyclisme Palmarès Domination Stats pures Coefficients Podium & Classement Évolution & Bar Race Comparateur Versus (2/4) Fiche Entité Hall of Records Sources & Sync Titres analysés 221 558 entrées · 1995–2026 Sport le plus disputé ⚽ Football 243 podiums recensés Entité dominante Scuderia Ferrari Score 1531 · Elo pic 1964 Plus forte progression Me"
+    "debut": "alphabette ▦ NEW 💬 S’abonner OmniStats ♥ BIG ☀️ 🔊 ⋯ Base intégrée · 1358 entrées 1995 — 2026 (32 ans) Dernière saison 5 ans 10 ans Années 2010 Années 2000 Depuis 1990 All-Time Clubs & Équipes Pays & Nations Favoris (3) 🌐 Tous les sports ⚽ Football 🏀 Basketball 🏎️ Formule 1 🏒 Hockey 🎾 Tennis 🏉 Rugby 🏅 Jeux Olympiques 🤾 Handball 🚴 Cyclisme Palmarès Domination Stats pures Coefficients Podium & Classement Évolution & Bar Race Comparateur Versus (2/4) Fiche Entité Hall of Records Sources & Sync Titres analysés 221 558 entrées · 1995–2026 Sport le plus disputé ⚽ Football 243 podiums recensés Entité dominante Scuderia Ferrari Score 1531 · Elo pic 1964 Plus forte progression Mercedes-AMG "
   },
   "temoin": {
     "capture": "captures/omnistat.jpg",
-    "changement": 0,
+    "changement": 98,
     "blanc": false
   }
 }
