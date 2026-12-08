@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-08T05:45:39.954Z",
-  "empreinte_page_sha256": "fd0e76b81bc72bddc1aabfcedf4bfc81b02005776efc7cb833b9aa86c294271f",
+  "audite_le": "2026-12-08T20:27:10.340Z",
+  "empreinte_page_sha256": "67c52eada36ac5e80b729b2d494bc1ff725e215b82a6fc3f7c43879a04bc85e5",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,8 +63,8 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 483,
-      "bloquees": 483,
+      "requetes": 308,
+      "bloquees": 308,
       "types": [
         "image",
         "fetch"
@@ -82,8 +82,17 @@
     {
       "hote": "i.f1g.fr",
       "classe": "tierce",
-      "requetes": 4,
-      "bloquees": 4,
+      "requetes": 3,
+      "bloquees": 3,
+      "types": [
+        "image"
+      ]
+    },
+    {
+      "hote": "www.franceinfo.fr",
+      "classe": "tierce",
+      "requetes": 2,
+      "bloquees": 2,
       "types": [
         "image"
       ]
@@ -114,15 +123,6 @@
       "types": [
         "image"
       ]
-    },
-    {
-      "hote": "www.franceinfo.fr",
-      "classe": "tierce",
-      "requetes": 1,
-      "bloquees": 1,
-      "types": [
-        "image"
-      ]
     }
   ],
   "resultat": {
@@ -134,12 +134,12 @@
       "images.unsplash.com",
       "io-fsly-bfmtv.cdn.nextradiotv.com",
       "i.f1g.fr",
+      "www.franceinfo.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
-      "www.google.com",
-      "www.franceinfo.fr"
+      "www.google.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "d56911a250164b25aefc661d5c4f9a87a1d17a62ed6deab16f516763ce2adb8b"
+  "empreinte_certificat_sha256": "cb104acf5cb83d7018e5c484433d6adc9063a290673eefa06367ba21869601b9"
 }
