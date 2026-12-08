@@ -4,23 +4,23 @@
   "url": "https://alphabette.eu/apps/revolution/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-07T11:27:34.772Z",
+  "date": "2026-12-08T13:08:29.671Z",
   "scores": {
     "douanier": 92,
     "pouce": 60,
     "opticien": 90,
-    "poids_plume": 91,
+    "poids_plume": 86,
     "phare": 80,
-    "parapluie": 100
+    "parapluie": 96
   },
-  "controle_technique": 80,
-  "note": 86,
+  "controle_technique": 79,
+  "note": 84,
   "apte": false,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
     "important": 2,
-    "conseil": 5
+    "conseil": 7
   },
   "problemes": [
     {
@@ -34,10 +34,10 @@
     {
       "agent": "opticien",
       "gravite": "important",
-      "titre": "45 textes plus petits que 12 px",
-      "detail": "span.ab-new « NEW » (11 px) ; span.text-[11px] « mis à jour il y a 8 min · plusieurs fois » (11 px) ; span.inline-flex « 🚆 Transports » (11 px)",
+      "titre": "46 textes plus petits que 12 px",
+      "detail": "span.ab-new « NEW » (11 px) ; span.text-[11px] « mis à jour il y a 7 h · plusieurs fois p » (11 px) ; span.inline-flex « 🌱 Environnement & climat » (11 px)",
       "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
-      "prompt": "Mon application web « RÉVOLUTION » a ce problème, relevé par un contrôle automatique : 45 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span.text-[11px] « mis à jour il y a 8 min · plusieurs fois » (11 px) ; span.inline-flex « 🚆 Transports » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « RÉVOLUTION » a ce problème, relevé par un contrôle automatique : 46 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span.text-[11px] « mis à jour il y a 7 h · plusieurs fois p » (11 px) ; span.inline-flex « 🌱 Environnement & climat » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "douanier",
@@ -64,6 +64,14 @@
       "prompt": "Mon application web « RÉVOLUTION » a ce problème, relevé par un contrôle automatique : 5 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
+      "agent": "poids_plume",
+      "gravite": "conseil",
+      "titre": "Fichiers texte envoyés sans compression",
+      "detail": "actu.json",
+      "correction": "Active la compression gzip ou brotli chez l'hébergeur.",
+      "prompt": "Mon application web « RÉVOLUTION » a ce problème, relevé par un contrôle automatique : Fichiers texte envoyés sans compression (actu.json). Active la compression gzip ou brotli chez l'hébergeur. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
       "agent": "phare",
       "gravite": "conseil",
       "titre": "Aperçu de partage incomplet",
@@ -78,15 +86,23 @@
       "detail": "",
       "correction": "Mets le nom ou l'action principale dans une balise <h1>.",
       "prompt": "Mon application web « RÉVOLUTION » a ce problème, relevé par un contrôle automatique : Pas de grand titre (h1) visible. Mets le nom ou l'action principale dans une balise <h1>. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Pas d'avertissement sur les réponses de l'IA",
+      "detail": "",
+      "correction": "Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. »",
+      "prompt": "Mon application web « RÉVOLUTION » a ce problème, relevé par un contrôle automatique : Pas d'avertissement sur les réponses de l'IA. Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. » Fais le plus petit changement possible et ne modifie rien d'autre."
     }
   ],
   "mesures": {
-    "poids_ko": 578,
+    "poids_ko": 589,
     "js_ko": 495,
     "requetes": 20,
-    "dom": 364,
+    "dom": 363,
     "ecoindex": 76.7,
-    "chargement_ms": 1083,
+    "chargement_ms": 1702,
     "tiers": [
       "apis.google.com",
       "gen-lang-client-0692358943.firebaseapp.com",
@@ -95,7 +111,7 @@
     ],
     "traceurs": [],
     "contraste_ok_pct": 100,
-    "contraste_aaa_pct": 88,
+    "contraste_aaa_pct": 86,
     "accessibilite": {
       "sans_alt": 0,
       "sans_etiquette": 0,
@@ -107,7 +123,7 @@
     "titre": "Révolution — alphabette.fr",
     "h1": "",
     "h2": [
-      "Ce matin, l’actualité"
+      "Cet après-midi, l’actualité"
     ],
     "boutons": [
       "alphabette",
@@ -131,11 +147,11 @@
       "Déjà répondu (0)",
       "Lire l’article ↗"
     ],
-    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner Révolution ♥ BIG 🌙 ⋯ RÉVOLUTION L’actualité, ton avis, celui des autres. Comment ça marche ? RÉVOLUTION REPART DE ZÉRO. Ici, pas de faux votes : chaque question vient de l’actualité du jour ou d’une organisation qui veut connaître ton avis. Tu réponds en un geste, les résultats s’affichent ensuite. CHOISIR MA RÉGION ET MES SUJETS PLUS TARD CE MATIN, L’ACTUALITÉ mis à jour il y a 8 min · plusieurs fois par jour Pour toi Ma région National Déjà répondu (0) 🚆 TRANSPORTS 🎒 ÉCOLE & JEUNESSE 📍 AUVERGNE-RHÔNE-ALPES \"Je suis en train de mourir\" : les parents de Morgane, morte à 28 ans d'une embolie pulmonaire à Grenoble après un appel au Samu, portent plainte"
+    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner Révolution ♥ BIG 🌙 ⋯ RÉVOLUTION L’actualité, ton avis, celui des autres. Comment ça marche ? RÉVOLUTION REPART DE ZÉRO. Ici, pas de faux votes : chaque question vient de l’actualité du jour ou d’une organisation qui veut connaître ton avis. Tu réponds en un geste, les résultats s’affichent ensuite. CHOISIR MA RÉGION ET MES SUJETS PLUS TARD CET APRÈS-MIDI, L’ACTUALITÉ mis à jour il y a 7 h · plusieurs fois par jour Pour toi Ma région National Déjà répondu (0) 🌱 ENVIRONNEMENT & CLIMAT 🎒 ÉCOLE & JEUNESSE 📍 BOURGOGNE-FRANCHE-COMTÉ REPORTAGE. \"C'est inédit d'être en mesure de fabriquer autant de composants pour le nouveau nucléaire\" : comment la France rel"
   },
   "temoin": {
     "capture": "captures/revolution.jpg",
-    "changement": 23,
+    "changement": 6,
     "blanc": false
   }
 }

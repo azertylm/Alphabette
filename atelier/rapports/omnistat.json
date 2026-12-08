@@ -4,7 +4,7 @@
   "url": "https://alphabette.eu/apps/omnistat/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-07T11:26:32.465Z",
+  "date": "2026-12-08T13:07:15.509Z",
   "scores": {
     "douanier": 100,
     "pouce": 60,
@@ -20,7 +20,7 @@
   "compte": {
     "bloquant": 0,
     "important": 2,
-    "conseil": 7
+    "conseil": 6
   },
   "problemes": [
     {
@@ -38,14 +38,6 @@
       "detail": "span.ab-new « NEW » (11 px) ; span.truncate « Base intégrée · 1358 entrées » (11 px) ; button.px-2 « Dernière saison » (11.5 px)",
       "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
       "prompt": "Mon application web « OmniStats » a ce problème, relevé par un contrôle automatique : 156 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span.truncate « Base intégrée · 1358 entrées » (11 px) ; button.px-2 « Dernière saison » (11.5 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
-    },
-    {
-      "agent": "temoin",
-      "gravite": "conseil",
-      "titre": "L'écran d'accueil a beaucoup changé depuis le dernier contrôle",
-      "detail": "98 % de l'image différente",
-      "correction": "Si ce changement n'est pas voulu, reviens à la version précédente de la page d'accueil.",
-      "prompt": "Mon application web « OmniStats » a ce problème, relevé par un contrôle automatique : L'écran d'accueil a beaucoup changé depuis le dernier contrôle (98 % de l'image différente). Si ce changement n'est pas voulu, reviens à la version précédente de la page d'accueil. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
@@ -97,12 +89,12 @@
     }
   ],
   "mesures": {
-    "poids_ko": 283,
+    "poids_ko": 289,
     "js_ko": 197,
     "requetes": 26,
     "dom": 2770,
     "ecoindex": 45,
-    "chargement_ms": 1162,
+    "chargement_ms": 1774,
     "tiers": [
       "fonts.googleapis.com",
       "fonts.gstatic.com"
@@ -149,7 +141,7 @@
   },
   "temoin": {
     "capture": "captures/omnistat.jpg",
-    "changement": 98,
+    "changement": 0,
     "blanc": false
   }
 }
