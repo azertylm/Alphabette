@@ -4,22 +4,22 @@
   "url": "https://alphabette.eu/apps/infosperso/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-08T13:06:42.159Z",
+  "date": "2026-12-09T14:43:33.914Z",
   "scores": {
     "douanier": 92,
     "pouce": 50,
     "opticien": 74,
-    "poids_plume": 33,
+    "poids_plume": 50,
     "phare": 90,
     "parapluie": 88
   },
-  "controle_technique": 52,
-  "note": 71,
+  "controle_technique": 58,
+  "note": 74,
   "apte": false,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
-    "important": 4,
+    "important": 3,
     "conseil": 13
   },
   "problemes": [
@@ -34,10 +34,10 @@
     {
       "agent": "opticien",
       "gravite": "important",
-      "titre": "315 textes plus petits que 12 px",
+      "titre": "314 textes plus petits que 12 px",
       "detail": "span.ab-new « NEW » (11 px) ; span « IA : votre clé API » (11 px) ; span.text-[10px] « Mobile » (10 px)",
       "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 315 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span « IA : votre clé API » (11 px) ; span.text-[10px] « Mobile » (10 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 314 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span « IA : votre clé API » (11 px) ; span.text-[10px] « Mobile » (10 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
@@ -46,14 +46,6 @@
       "detail": "button.p-1.5",
       "correction": "Donne un nom à chaque bouton-icône (aria-label=\"…\") : un lecteur d'écran doit pouvoir l'annoncer.",
       "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 1 bouton sans nom lisible (button.p-1.5). Donne un nom à chaque bouton-icône (aria-label=\"…\") : un lecteur d'écran doit pouvoir l'annoncer. Fais le plus petit changement possible et ne modifie rien d'autre."
-    },
-    {
-      "agent": "poids_plume",
-      "gravite": "important",
-      "titre": "Page très lourde (2.5 Mo au chargement)",
-      "detail": "",
-      "correction": "Allège la page d'accueil : images compressées (WebP, 1 200 px de large au plus), bibliothèques inutiles retirées, chargement différé du reste.",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Page très lourde (2.5 Mo au chargement). Allège la page d'accueil : images compressées (WebP, 1 200 px de large au plus), bibliothèques inutiles retirées, chargement différé du reste. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "douanier",
@@ -66,10 +58,10 @@
     {
       "agent": "douanier",
       "gravite": "conseil",
-      "titre": "Appels vers 7 services tiers non déclarés",
-      "detail": "apis.google.com, io-fsly-bfmtv.cdn.nextradiotv.com, franceinfo.fr, i.f1g.fr, gen-lang-client-0692358943.firebaseapp.com, firestore.googleapis.com",
+      "titre": "Appels vers 6 services tiers non déclarés",
+      "detail": "apis.google.com, gen-lang-client-0692358943.firebaseapp.com, io-fsly-bfmtv.cdn.nextradiotv.com, franceinfo.fr, googleapis.com, firestore.googleapis.com",
       "correction": "Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle.",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Appels vers 7 services tiers non déclarés (apis.google.com, io-fsly-bfmtv.cdn.nextradiotv.com, franceinfo.fr, i.f1g.fr, gen-lang-client-0692358943.firebaseapp.com, firestore.googleapis.com). Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Appels vers 6 services tiers non déclarés (apis.google.com, gen-lang-client-0692358943.firebaseapp.com, io-fsly-bfmtv.cdn.nextradiotv.com, franceinfo.fr, googleapis.com, firestore.googleapis.com). Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
@@ -106,10 +98,10 @@
     {
       "agent": "poids_plume",
       "gravite": "conseil",
-      "titre": "2 images de plus de 300 Ko",
-      "detail": "i.f1g.[masqué].jpg (387 Ko), i.f1g.[masqué].JPG (403 Ko)",
-      "correction": "Recompresse ces images (WebP ou AVIF, largeur adaptée à l'écran).",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 2 images de plus de 300 Ko (i.f1g.[masqué].jpg (387 Ko), i.f1g.[masqué].JPG (403 Ko)). Recompresse ces images (WebP ou AVIF, largeur adaptée à l'écran). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "titre": "Page lourde (1.4 Mo au chargement)",
+      "detail": "",
+      "correction": "Vise moins de 1 Mo pour l'écran d'accueil : compresse les images et charge le reste plus tard.",
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Page lourde (1.4 Mo au chargement). Vise moins de 1 Mo pour l'écran d'accueil : compresse les images et charge le reste plus tard. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "poids_plume",
@@ -161,22 +153,21 @@
     }
   ],
   "mesures": {
-    "poids_ko": 2600,
+    "poids_ko": 1390,
     "js_ko": 876,
     "requetes": 41,
     "dom": 2487,
-    "ecoindex": 32.4,
-    "chargement_ms": 2012,
+    "ecoindex": 36.3,
+    "chargement_ms": 2316,
     "tiers": [
       "fonts.googleapis.com",
       "fonts.gstatic.com",
       "apis.google.com",
+      "gen-lang-client-0692358943.firebaseapp.com",
       "io-fsly-bfmtv.cdn.nextradiotv.com",
       "franceinfo.fr",
-      "i.f1g.fr",
-      "gen-lang-client-0692358943.firebaseapp.com",
-      "firestore.googleapis.com",
-      "googleapis.com"
+      "googleapis.com",
+      "firestore.googleapis.com"
     ],
     "traceurs": [],
     "contraste_ok_pct": 76,
