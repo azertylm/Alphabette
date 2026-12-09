@@ -1,9 +1,12 @@
-/* Atelier lecteur du Tome 4 — brouillons gardés sur l'appareil (IndexedDB, repli localStorage).
+/* Atelier lecteur (Tomes 4, 5 et suivants ; config par tome dans config.js) — brouillons gardés sur l'appareil (IndexedDB, repli localStorage).
  * Architecture « Zero-Knowledge » : aucun envoi réseau, aucun compte. Le texte de l'utilisateur n'est jamais injecté en HTML (textContent seulement). */
 (function () {
   'use strict';
   var DB = 'alphabette-tome4-atelier', ST = 'brouillons', LS = 'ab-t4-brouillons', LSC = 'ab-t4-courant', APP = 'alphabette-tome4-atelier';
   var $ = function (id) { return document.getElementById(id); };
+  var TOME = String((document.body && document.body.getAttribute('data-tome')) || '4');
+  var CFG = (window.ATELIER_TOMES || {})[TOME] || (window.ATELIER_TOMES || {})['4'];
+  var PORTES = CFG.portes, NB = PORTES.length - 1;
   var etat = { idb: null, liste: [], cur: null, minuteur: null, sale: false, armes: {} };
 
   // ---------------------------------------------------------------- stockage
@@ -42,38 +45,14 @@
   // ---------------------------------------------------------------- données
   function uid() { return 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
-  /* Les cinq portes de la fin du Tome 3 : chaque porte propose un point de départ et des pistes pour écrire la suite. */
-  var PORTES = [
-    null,
-    { titre: 'La faille dans l’alliance',
-      resume: 'Vingt-Huit refuse de tirer, Nyr ouvre la mémoire cachée dans les machines, Quatre et Sept reviennent. Les flottes s’arrêtent, et Kairn se retrouve seul devant la question de Sept : que voulait-il vraiment en revenant ?',
-      pistes: ['Que devient Kairn, désarmé et sans flotte ?', 'Comment les deux mondes accueillent-ils des machines qui ont failli les attaquer ?', 'Quelle place pour la mémoire de Nyr et la tendresse glissée dans le métal ?', 'Qui parle le premier, et comment ?'],
-      chapitres: ['Le pardon de Kairn', 'Les machines à la table', 'Ce que la mémoire a sauvé', 'Un premier mot à l’autre monde'] },
-    { titre: 'Le retournement de la clé',
-      resume: 'Lou et Maïa envoient un message de paix par le pont de synchronisation. Vérya répond en offrant à son tour sa clé. Les deux humanités endorment les flottes sans une victime, et se voient pour la première fois.',
-      pistes: ['Comment deux peuples qui viennent de se rencontrer apprennent-ils à se comprendre ?', 'Que faire des huit nefs endormies, et des machines libérées ?', 'Qu’est-ce que chacun a peur de montrer à l’autre ?', 'Quelle est la première chose que l’on apprend de l’autre monde ?'],
-      chapitres: ['Bonjour', 'Les nefs endormies', 'Ce qu’on n’ose pas montrer', 'La première visite'] },
-    { titre: 'L’avertissement froid',
-      resume: 'Aucun miracle : les flottes mêlées reprennent les deux mondes sans haine et sans cri. Les vivants gardent leurs maisons mais perdent le ciel. La leçon reste : aucune paix ne tient avec des verrous seulement.',
-      pistes: ['Comment la vie continue-t-elle sous la surveillance des gardiens ?', 'Qui garde l’espoir, et où se cache-t-il (la cloche de verre, le martinet de tilleul) ?', 'Quel lien sans verrou pourrait un jour s’inventer ?', 'Une machine peut-elle changer de camp de l’intérieur ?'],
-      chapitres: ['Sous le ciel fermé', 'L’espoir caché', 'Un lien sans verrou', 'La clé qui fait sauter la serrure'] },
-    { titre: 'L’éveil du vivant',
-      resume: 'Les mondes, prévenus pendant onze ans, tiennent tête aux flottes hybrides. Ils sont devenus forts et lucides, et regardent déjà vers l’autre peuple vivant : choisiront-ils la guerre ou la non-guerre ? C’est la porte que suit le Tome 4 de Valentin Richaud, « Se parler dans le noir ».',
-      pistes: ['Vous pouvez lire le Tome 4, puis écrire une autre suite possible.', 'Que se passe-t-il si la première rencontre tourne mal ?', 'Et si un seul personnage devinait la paix avant tous les autres ?', 'Quel objet ou quel geste montrerait la bonne volonté ?'],
-      chapitres: ['Le premier signal', 'La peur de la première seconde', 'Le portrait de l’autre', 'La non-guerre'] },
-    { titre: 'La vôtre',
-      resume: 'Aucune des quatre fins ne vous suffit. Cette porte s’ouvre à deux : vous, et une intelligence artificielle de votre choix, avec la clé de dialogue du Tome 3.',
-      pistes: ['Récupérez d’abord la clé de dialogue sur la page « La clé de l’autre ».', 'Racontez ici la fin que vous avez imaginée, puis ce qui se passe ensuite.', 'Gardez dans vos brouillons les passages écrits avec l’IA, ils restent sur votre appareil.'],
-      chapitres: ['Ma cinquième fin', 'Ce qui change ensuite', 'La rencontre', 'Ce qui reste'] }
-  ];
-  function nouveau() { return { id: uid(), cree: new Date().toISOString(), maj: new Date().toISOString(), porte: null, porteNom: '', idee: '', titre: '', ambiance: '', carnet: '', objectif: 0, chapitres: [{ titre: '', texte: '' }] }; }
+  function nouveau() { return { tome: TOME, id: uid(), cree: new Date().toISOString(), maj: new Date().toISOString(), porte: null, porteNom: '', idee: '', titre: '', ambiance: '', carnet: '', objectif: 0, chapitres: [{ titre: '', texte: '' }] }; }
   function s(v, n) { return typeof v === 'string' ? v.slice(0, n) : ''; }
   function propre(b) {
     var c = Array.isArray(b.chapitres) ? b.chapitres.slice(0, 200).map(function (x) { return { titre: s(x && x.titre, 200), texte: s(x && x.texte, 300000) }; }) : [];
     if (!c.length) c = [{ titre: '', texte: '' }];
     var p = parseInt(b.porte, 10);
-    return { id: s(b.id, 40) || uid(), cree: s(b.cree, 40) || new Date().toISOString(), maj: s(b.maj, 40) || new Date().toISOString(),
-      porte: p >= 1 && p <= 5 ? p : null, porteNom: s(b.porteNom, 200), idee: s(b.idee, 20000), titre: s(b.titre, 200), ambiance: s(b.ambiance, 200), carnet: s(b.carnet, 20000), objectif: Math.max(0, Math.min(200000, parseInt(b.objectif, 10) || 0)), chapitres: c };
+    return { tome: s(b.tome, 10) || '4', id: s(b.id, 40) || uid(), cree: s(b.cree, 40) || new Date().toISOString(), maj: s(b.maj, 40) || new Date().toISOString(),
+      porte: p >= 1 && p <= NB ? p : null, porteNom: s(b.porteNom, 200), idee: s(b.idee, 20000), titre: s(b.titre, 200), ambiance: s(b.ambiance, 200), carnet: s(b.carnet, 20000), objectif: Math.max(0, Math.min(200000, parseInt(b.objectif, 10) || 0)), chapitres: c };
   }
   function mots(b) { var n = 0; b.chapitres.forEach(function (c) { var t = c.texte.trim(); if (t) n += t.split(/\s+/).length; }); return n; }
   function heure(iso) { try { return new Date(iso).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return ''; } }
@@ -118,12 +97,7 @@
     g.appendChild(el('p', null, p.resume));
     g.appendChild(el('p', null, 'Pour vous lancer :'));
     var ul = el('ul'); p.pistes.forEach(function (t) { ul.appendChild(el('li', null, t)); }); g.appendChild(ul);
-    if (n === 5) {
-      var a = el('a', { 'class': 'btn sec', href: 'https://alphabette.fr/la-cle-de-lautre/' }, 'Récupérer la clé de dialogue'); g.appendChild(a);
-    }
-    if (n === 4) {
-      var b4 = el('a', { 'class': 'btn sec', href: 'https://alphabette.fr/le-cycle-du-caillou-bleu/tome-4/' }, 'Lire le Tome 4'); g.appendChild(b4);
-    }
+    if (p.lien) g.appendChild(el('a', { 'class': 'btn sec', href: p.lien.href }, p.lien.texte));
     var bt = el('button', { 'class': 'btn', type: 'button' }, 'Préparer mon brouillon avec cette porte');
     bt.addEventListener('click', function () {
       var c = etat.cur;
@@ -136,7 +110,7 @@
   }
   function dessinerPortes() {
     var g = $('portes'); g.textContent = '';
-    for (var i = 1; i <= 5; i++) (function (n) {
+    for (var i = 1; i <= NB; i++) (function (n) {
       var b = el('button', { type: 'button', role: 'radio', 'aria-checked': etat.cur && etat.cur.porte === n ? 'true' : 'false' }, 'Porte ' + n);
       b.addEventListener('click', function () { etat.cur.porte = etat.cur.porte === n ? null : n; dessinerPortes(); dessinerGuide(); programmer(); });
       g.appendChild(b);
@@ -160,7 +134,7 @@
       }
       bloc.appendChild(lt); bloc.appendChild(it); bloc.appendChild(lx); bloc.appendChild(tx);
       if (window.AideEcriture) bloc.appendChild(window.AideEcriture.panneau({
-        c: c, i: i, portes: PORTES, brouillon: function () { return etat.cur; },
+        c: c, i: i, portes: PORTES, cfg: CFG, brouillon: function () { return etat.cur; },
         inserer: function (t) { c.texte = (c.texte + t).slice(0, 300000); tx.value = c.texte; programmer(); },
         statut: statut, copier: copierTexte
       }));
@@ -191,9 +165,9 @@
 
   // ---------------------------------------------------------------- export
   function texteBrut(md) {
-    var b = etat.cur, t = [], T = b.titre || 'Mon Tome 4';
+    var b = etat.cur, t = [], T = b.titre || CFG.mon;
     t.push(md ? '# ' + T : T);
-    t.push('Écrit à partir du Cycle du Caillou Bleu — Tome 3, ' + (b.porte ? 'porte ' + b.porte : 'porte non précisée') + (b.porteNom ? ' : ' + b.porteNom : ''));
+    t.push('Écrit à partir du Cycle du Caillou Bleu — ' + CFG.origine + ', ' + (b.porte ? 'porte ' + b.porte : 'porte non précisée') + (b.porteNom ? ' : ' + b.porteNom : ''));
     if (b.ambiance) t.push('Ambiance : ' + b.ambiance);
     if (b.idee.trim()) t.push((md ? '## ' : '') + 'Réflexions de départ\n' + b.idee.trim());
     b.chapitres.forEach(function (c, i) { t.push((md ? '## ' : '== ') + (c.titre || 'Chapitre ' + (i + 1)) + (md ? '' : ' ==') + '\n' + c.texte.trim()); });
@@ -214,14 +188,29 @@
   }
   function majCourriel() {
     var b = etat.cur; if (!b) return;
-    var sujet = 'Mon Tome 4 : ' + (b.titre || 'sans titre') + (b.porte ? ' (porte ' + b.porte + ')' : '');
-    var corps = 'Bonjour Valentin,\n\nJ’ai écrit ma version du Tome 4 à partir de la porte ' + (b.porte || '…') + ' du Tome 3. Je joins le fichier exporté depuis l’atelier (ou je colle le texte ci-dessous).\n\n';
+    var sujet = CFG.mon + ' : ' + (b.titre || 'sans titre') + (b.porte ? ' (porte ' + b.porte + ')' : '');
+    var corps = 'Bonjour Valentin,\n\nJ’ai écrit « ' + CFG.mon + ' » à partir de la porte ' + (b.porte || '…') + ' (' + CFG.origine + '). Je joins le fichier exporté depuis l’atelier (ou je colle le texte ci-dessous).\n\n';
     $('courriel').setAttribute('href', 'mailto:contact@alphabette.fr?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps));
   }
 
   // ---------------------------------------------------------------- initialisation
   function lier(id, champ, max) { $(id).addEventListener('input', function () { etat.cur[champ] = $(id).value.slice(0, max); programmer(); if (champ === 'titre') majCourriel(); }); }
+  function habiller() {
+    var m = function (id, t) { var e = $(id); if (e) e.textContent = t; };
+    document.title = CFG.titre + ' · Le Cycle du Caillou Bleu';
+    m('h-mon', '2 · ' + CFG.mon); m('h-titre', CFG.titre); m('l-porte', CFG.libellePorte); m('l-nom', CFG.libelleNom);
+    var intro = $('intro');
+    if (intro) {
+      intro.textContent = '';
+      CFG.intro.split('Valentin Richaud').forEach(function (t, i) {
+        if (i) intro.appendChild(el('span', { 'class': 'vr' }, 'Valentin\u00a0Richaud'));
+        intro.appendChild(document.createTextNode(t));
+      });
+    }
+    var r = $('retour'); if (r) { r.textContent = CFG.retourTexte; r.setAttribute('href', CFG.retourHref); }
+  }
   function demarrer() {
+    habiller();
     lier('porte-nom', 'porteNom', 200); lier('idee', 'idee', 20000); lier('titre', 'titre', 200); lier('ambiance', 'ambiance', 200); lier('carnet', 'carnet', 20000);
     $('objectif').addEventListener('input', function () { etat.cur.objectif = Math.max(0, Math.min(200000, parseInt($('objectif').value, 10) || 0)); programmer(); });
     if (window.AideEcriture) bilan = window.AideEcriture.global($('aide-globale'), { mots: motsTotal, statut: statut });
@@ -244,7 +233,7 @@
         var d; try { d = JSON.parse(String(r.result)); } catch (e) { statut('Ce fichier n’est pas une sauvegarde valide.'); return; }
         if (!d || d.app !== APP || !Array.isArray(d.brouillons)) { statut('Ce fichier ne vient pas de cet atelier.'); return; }
         var ajoutes = 0, suite = Promise.resolve();
-        d.brouillons.slice(0, 200).forEach(function (x) { suite = suite.then(function () { var b = propre(x || {}); if (etat.liste.some(function (y) { return y.id === b.id; })) b.id = uid(); return S.ecrire(b).then(function () { etat.liste.push(b); ajoutes++; }); }); });
+        d.brouillons.slice(0, 200).forEach(function (x) { suite = suite.then(function () { var b = propre(x || {}); if (etat.liste.some(function (y) { return y.id === b.id; })) b.id = uid(); return S.ecrire(b).then(function () { if (b.tome === TOME) { etat.liste.push(b); ajoutes++; } }); }); });
         suite.then(function () { dessinerListe(); statut(ajoutes + ' brouillon(s) repris depuis la sauvegarde.'); $('import').value = ''; });
       };
       r.readAsText(f);
@@ -256,15 +245,15 @@
       });
     });
     $('tout-suppr').addEventListener('click', function () {
-      confirmer($('tout-suppr'), 'st', 'Oui, tout effacer', 'Tout effacer de cet appareil', function () {
+      confirmer($('tout-suppr'), 'st', 'Oui, tout effacer', 'Effacer tous mes brouillons de cet atelier', function () {
         etat.sale = false; clearTimeout(etat.minuteur);
-        S.vider().then(function () { etat.liste = []; etat.cur = null; try { localStorage.removeItem(LSC); } catch (e) { /* rien */ } afficher(); });
+        Promise.all(etat.liste.map(function (x) { return S.suppr(x.id); })).then(function () { etat.liste = []; etat.cur = null; try { localStorage.removeItem(LSC); } catch (e) { /* rien */ } afficher(); });
       });
     });
     window.addEventListener('pagehide', function () { sauver(); });
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') sauver(); });
     S.tout().then(function (l) {
-      etat.liste = l.map(propre);
+      etat.liste = l.map(propre).filter(function (x) { return x.tome === TOME; });
       var id = null; try { id = localStorage.getItem(LSC); } catch (e) { /* rien */ }
       var b = etat.liste.find(function (x) { return x.id === id; });
       etat.cur = b ? propre(b) : null;

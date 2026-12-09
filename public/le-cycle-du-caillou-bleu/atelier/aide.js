@@ -1,4 +1,4 @@
-/* Aide à l'écriture de l'atelier du Tome 4 — 100 % locale : aucun envoi réseau, aucune IA intégrée, aucun compte.
+/* Aide à l'écriture de l'atelier lecteur (Tomes 4, 5 et suivants) — 100 % locale : aucun envoi réseau, aucune IA intégrée, aucun compte.
  * Fournit : relecture automatique d'un chapitre (répétitions, phrases longues, mots creux…), coups de pouce,
  * plan en 4 temps, sprint d'écriture chronométré, suivi d'objectif et « demande prête à copier » pour l'IA
  * de son choix (le lecteur la colle lui-même ailleurs). Le texte du lecteur n'est jamais injecté en HTML (textContent seulement). */
@@ -101,12 +101,13 @@
   ];
 
   // ------------------------------------------------------------------ demande prête à copier (le lecteur la colle où il veut)
-  function demande(b, i, mode, portes) {
+  function demande(b, i, mode, portes, cfg) {
+    cfg = cfg || { contexte: 'j’écris ma propre suite', origine: 'le tome précédent' };
     var p = b.porte && portes[b.porte], c = b.chapitres[i] || { titre: '', texte: '' }, L = [];
-    L.push('Je suis lecteur du « Cycle du Caillou Bleu » de Valentin Richaud et j’écris ma propre suite du Tome 3 dans l’atelier du lecteur.');
-    if (p) L.push('Porte choisie à la fin du Tome 3 : « ' + p.titre + ' ». Résumé : ' + p.resume);
-    else L.push('Je n’ai pas encore choisi de porte. Les quatre fins écrites du Tome 3 sont : la faille dans l’alliance, le retournement de la clé, l’avertissement froid, l’éveil du vivant ; la cinquième est à inventer.');
-    if (b.porte === 5) L.push('Pour la cinquième porte, je dialogue avec toi à l’aide de la clé de dialogue du Tome 3 (https://alphabette.fr/la-cle-de-lautre/).');
+    L.push('Je suis lecteur du « Cycle du Caillou Bleu » de Valentin Richaud et ' + cfg.contexte + ' dans l’atelier du lecteur.');
+    if (p) L.push('Porte choisie à la fin de ' + cfg.origine + ' : « ' + p.titre + ' ». Résumé : ' + p.resume);
+    else L.push('Je n’ai pas encore choisi de porte. Les portes proposées sont : ' + portes.filter(Boolean).map(function (x) { return x.titre; }).join(' ; ') + '.');
+    if (p && p.lien && /la-cle-de-lautre/.test(p.lien.href)) L.push('Pour cette porte, je dialogue avec toi à l’aide de la clé de dialogue du Tome 3 (' + p.lien.href + ').');
     if (b.titre) L.push('Titre de mon texte : ' + b.titre + '.');
     if (b.ambiance) L.push('Ambiance voulue : ' + b.ambiance + '.');
     if (b.carnet && b.carnet.trim()) L.push('Mon carnet (personnages, lieux, règles du monde) :\n' + b.carnet.trim().slice(0, 3000));
@@ -154,7 +155,7 @@
     var rang2 = el('div', { 'class': 'rang' });
     [['questions', 'Copier : « pose-moi des questions »'], ['relecture', 'Copier : « relis mon chapitre »'], ['suite', 'Copier : « trois pistes pour la suite »']].forEach(function (m) {
       var b = el('button', { 'class': 'btn sec', type: 'button' }, m[1]);
-      b.addEventListener('click', function () { ctx.copier(demande(ctx.brouillon(), ctx.i, m[0], ctx.portes), 'Demande copiée : collez-la dans l’IA de votre choix.'); });
+      b.addEventListener('click', function () { ctx.copier(demande(ctx.brouillon(), ctx.i, m[0], ctx.portes, ctx.cfg), 'Demande copiée : collez-la dans l’IA de votre choix.'); });
       rang2.appendChild(b);
     });
     corps.appendChild(rang2);

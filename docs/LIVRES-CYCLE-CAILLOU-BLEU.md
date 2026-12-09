@@ -19,3 +19,10 @@ Brouillons dans IndexedDB (repli localStorage), export .txt/.md/.json, import .j
 
 ## Tomes 1 à 3
 Éditions faites à partir des HTML d'auteur : `python3 -I scripts/livres/tomes123/construire.py` puis `python3 -I scripts/livres/tomes123/fiches.py` (sources dans `scripts/livres/tomes123/sources/`). Pages : `/le-cycle-du-caillou-bleu/tome-1/`, `tome-2/`, `tome-3/`. Contact public : contact@alphabette.fr uniquement.
+
+## Tomes 5 et suivants (atelier lecteur commun)
+- Tome 5 : `public/le-cycle-du-caillou-bleu/tome-5/` (fiche, HTML autonome, PDF A5/A4, ePub, Word, couverture, QR) et `tome-5/atelier/`.
+- Les règles d'adresse de `scripts/build-static.mjs` couvrent déjà `tome-5` à `tome-99` (fiche, et atelier sur .eu / redirection .fr → .eu) : rien à ajouter pour un nouveau tome.
+- **Ajouter l'atelier d'un nouveau tome N** : (1) ajouter l'entrée `'N'` dans `public/le-cycle-du-caillou-bleu/atelier/config.js` (titre, introduction, portes avec résumé, pistes et chapitres : uniquement ce qui est écrit dans le livre) ; (2) copier `tome-5/atelier/index.html` en `tome-N/atelier/index.html` et changer `data-tome="N"`, le titre, `data-cle`, `data-nom`, les liens ; (3) créer la fiche `tome-N/index.html` sur le modèle de `tome-5/index.html` ; (4) ajouter le tome à `scripts/labo/referencement-fr.mjs`.
+- Scripts communs : `atelier/config.js`, `atelier/aide.js`, `atelier/atelier.js` (versionnés par `?v=`). Les brouillons de chaque tome sont séparés (champ `tome`) dans la même base locale ; les anciens brouillons sans `tome` appartiennent au Tome 4.
+- **Aide à l'écriture (100 % locale, aucun envoi, aucune IA intégrée)** : relecture d'un chapitre (phrases longues, répétitions proches, mots creux, adverbes, débuts de phrases, dialogue), coups de pouce, plan en 4 temps, carnet (personnages, lieux, règles du monde), objectif de mots, sprint chronométré, et trois « demandes prêtes à copier » que le lecteur colle lui-même dans l'IA de son choix.

@@ -170,6 +170,9 @@ ${REGLES_DOMAINES || '  # (aucun)'}
   RewriteRule ^le-cycle-du-caillou-bleu/tome-2/?$ le-cycle-du-caillou-bleu/tome-2/index.html [L]
   RewriteRule ^le-cycle-du-caillou-bleu/tome-3/?$ le-cycle-du-caillou-bleu/tome-3/index.html [L]
   RewriteRule ^le-cycle-du-caillou-bleu/tome-4/?$ le-cycle-du-caillou-bleu/tome-4/index.html [L]
+  # Tomes suivants (5, 6, 7…) : fiche et atelier lecteur, sans règle à ajouter pour chaque nouveau tome
+  RewriteRule ^le-cycle-du-caillou-bleu/tome-([5-9]|[1-9][0-9])/atelier/?$ https://alphabette.eu/le-cycle-du-caillou-bleu/tome-$1/atelier/ [R=302,L]
+  RewriteRule ^le-cycle-du-caillou-bleu/tome-([5-9]|[1-9][0-9])/?$ le-cycle-du-caillou-bleu/tome-$1/index.html [L]
   # Anciennes adresses des fichiers du Tome 4 (titre provisoire) : renvoyées vers « Se parler dans le noir »
   RewriteRule ^le-cycle-du-caillou-bleu/tome-4/les-vivants-s-affrontent-ou-pas-tome4\.html$ /le-cycle-du-caillou-bleu/tome-4/se_parler_dans_le_noir_tome4.html [R=301,L]
   RewriteRule ^le-cycle-du-caillou-bleu/tome-4/les-vivants-s-affrontent-ou-pas-tome4-A5\.pdf$ /le-cycle-du-caillou-bleu/tome-4/Se_parler_dans_le_noir_A5.pdf [R=301,L]
@@ -254,6 +257,8 @@ AddType application/epub+zip .epub
   RewriteRule ^le-cycle-du-caillou-bleu/tome-3/?$ le-cycle-du-caillou-bleu/tome-3/index.html [L]
   RewriteRule ^le-cycle-du-caillou-bleu/tome-4/?$ le-cycle-du-caillou-bleu/tome-4/index.html [L]
   RewriteRule ^le-cycle-du-caillou-bleu/tome-4/atelier/?$ le-cycle-du-caillou-bleu/tome-4/atelier/index.html [L]
+  RewriteRule ^le-cycle-du-caillou-bleu/tome-([5-9]|[1-9][0-9])/?$ le-cycle-du-caillou-bleu/tome-$1/index.html [L]
+  RewriteRule ^le-cycle-du-caillou-bleu/tome-([5-9]|[1-9][0-9])/atelier/?$ le-cycle-du-caillou-bleu/tome-$1/atelier/index.html [L]
   # Anciennes adresses des fichiers du Tome 4 (titre provisoire) : renvoyées vers « Se parler dans le noir »
   RewriteRule ^le-cycle-du-caillou-bleu/tome-4/les-vivants-s-affrontent-ou-pas-tome4\.html$ /le-cycle-du-caillou-bleu/tome-4/se_parler_dans_le_noir_tome4.html [R=301,L]
   RewriteRule ^le-cycle-du-caillou-bleu/tome-4/les-vivants-s-affrontent-ou-pas-tome4-A5\.pdf$ /le-cycle-du-caillou-bleu/tome-4/Se_parler_dans_le_noir_A5.pdf [R=301,L]
