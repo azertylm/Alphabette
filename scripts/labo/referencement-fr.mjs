@@ -38,7 +38,7 @@ export async function referencerVitrine({ sortie, vitrine, pagesFr, jour = new D
     path.join(sortie, 'robots.txt'),
     `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nDisallow: /merci/\n\nSitemap: ${ORIGINE}/sitemap.xml\n`
   );
-  const chemins = new Set(['/', ...pagesFr.map((p) => `/${p}/`), '/le-cycle-du-caillou-bleu/', '/le-cycle-du-caillou-bleu/tome-1/', '/le-cycle-du-caillou-bleu/tome-2/', '/le-cycle-du-caillou-bleu/tome-3/', '/le-cycle-du-caillou-bleu/tome-4/']);
+  const chemins = new Set(['/', ...pagesFr.map((p) => `/${p}/`), '/le-cycle-du-caillou-bleu/', '/le-cycle-du-caillou-bleu/tome-1/', '/le-cycle-du-caillou-bleu/tome-2/', '/le-cycle-du-caillou-bleu/tome-3/', '/le-cycle-du-caillou-bleu/tome-4/', '/le-cycle-du-caillou-bleu/tome-5/']);
   for (const app of vitrine) {
     const c = cheminSurFr(app.url);
     if (c) chemins.add(c);
@@ -146,6 +146,7 @@ ${liensPages.map(([p, t]) => `        <li><a href="/${p}/">${echapper(t)}</a></l
         <li><a href="/le-cycle-du-caillou-bleu/tome-2/">Le Cycle du Caillou Bleu — Tome 2 : lire et télécharger</a></li>
         <li><a href="/le-cycle-du-caillou-bleu/tome-3/">Le Cycle du Caillou Bleu — Tome 3 : lire et télécharger</a></li>
         <li><a href="/le-cycle-du-caillou-bleu/tome-4/">Le Cycle du Caillou Bleu — Tome 4 : lire et télécharger</a></li>
+        <li><a href="/le-cycle-du-caillou-bleu/tome-5/">Le Cycle du Caillou Bleu — Tome 5 : lire et télécharger</a></li>
       </ul>
       <p>Les nouveautés à tester en avant-première sont sur <a href="https://alphabette.eu/">alphabette.eu</a>.</p>
     </noscript>`;
