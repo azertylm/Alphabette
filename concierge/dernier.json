@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-08T07:16:40.568Z",
+  "date": "2026-12-09T06:07:57.595Z",
   "points": [
     {
       "agent": "concierge",
       "gravite": "important",
-      "titre": "Certificat HTTPS de alphabette.fr expire dans 20 jours",
+      "titre": "Certificat HTTPS de alphabette.fr expire dans 19 jours",
       "detail": "2026-12-28T08:04:29.000Z",
       "correction": "Le renouvellement automatique de Let's Encrypt aurait dû passer : vérifier le multisite OVH."
     },
@@ -12,13 +12,13 @@
       "agent": "concierge",
       "gravite": "important",
       "titre": "Certificat HTTPS illisible : proxilien.eu",
-      "detail": "ECONNREFUSED",
+      "detail": "ECONNRESET",
       "correction": "Vérifier dans l'espace OVH (Hébergement → Multisite) que le domaine est rattaché avec le SSL activé."
     },
     {
       "agent": "concierge",
       "gravite": "important",
-      "titre": "Sauvegarde des avis arrêtée depuis 99 h",
+      "titre": "Sauvegarde des avis arrêtée depuis 121 h",
       "detail": "dernier export : 2026-12-04T04:46:39Z",
       "correction": "Relancer le workflow « labo-avis » et vérifier que feedback.php répond."
     }
@@ -27,7 +27,7 @@
     {
       "hote": "alphabette.eu",
       "certificat_fin": "2027-02-16T12:49:33.000Z",
-      "certificat_jours": 70,
+      "certificat_jours": 69,
       "emetteur": "Let's Encrypt",
       "erreur": null,
       "domaine_fin": null,
@@ -37,37 +37,37 @@
     {
       "hote": "alphabette.fr",
       "certificat_fin": "2026-12-28T08:04:29.000Z",
-      "certificat_jours": 20,
+      "certificat_jours": 19,
       "emetteur": "Let's Encrypt",
       "erreur": null,
       "domaine_fin": "2029-09-29T08:41:42.851001Z",
-      "domaine_jours": 1026
+      "domaine_jours": 1025
     },
     {
       "hote": "atelier.alphabette.fr",
       "certificat_fin": "2027-02-08T12:49:06.000Z",
-      "certificat_jours": 62,
+      "certificat_jours": 61,
       "emetteur": "Let's Encrypt",
       "erreur": null
     },
     {
       "hote": "iadebat.alphabette.fr",
       "certificat_fin": "2027-02-08T12:49:05.000Z",
-      "certificat_jours": 62,
+      "certificat_jours": 61,
       "emetteur": "Let's Encrypt",
       "erreur": null
     },
     {
       "hote": "infosperso.alphabette.fr",
       "certificat_fin": "2027-02-08T12:49:06.000Z",
-      "certificat_jours": 62,
+      "certificat_jours": 61,
       "emetteur": "Let's Encrypt",
       "erreur": null
     },
     {
       "hote": "proxilien.alphabette.fr",
       "certificat_fin": "2027-02-08T12:49:19.000Z",
-      "certificat_jours": 62,
+      "certificat_jours": 61,
       "emetteur": "Let's Encrypt",
       "erreur": null
     },
@@ -75,7 +75,7 @@
       "hote": "proxilien.eu",
       "certificat_fin": null,
       "certificat_jours": null,
-      "erreur": "ECONNREFUSED",
+      "erreur": "ECONNRESET",
       "domaine_fin": null,
       "domaine_jours": null,
       "domaine_info": "registre RDAP inconnu"
@@ -83,22 +83,22 @@
     {
       "hote": "proxilien.fr",
       "certificat_fin": "2027-02-08T12:31:05.000Z",
-      "certificat_jours": 62,
+      "certificat_jours": 61,
       "emetteur": "Let's Encrypt",
       "erreur": null,
       "domaine_fin": "2029-09-29T08:41:53.921791Z",
-      "domaine_jours": 1026
+      "domaine_jours": 1025
     }
   ],
   "sauvegarde": {
     "derniere": "2026-12-04T04:46:39Z",
-    "heures": 99
+    "heures": 121
   },
   "econome": {
-    "date": "2026-12-08T07:16:40.568Z",
+    "date": "2026-12-09T06:07:57.594Z",
     "sante": {
       "actif": true,
-      "jour": "2026-12-08",
+      "jour": "2026-12-09",
       "visiteurs": 0,
       "debats_gratuits": 0,
       "debats_premium": 0,
@@ -107,7 +107,7 @@
       "credit": {
         "etat": "ok",
         "compte_gratuit": false,
-        "verifie": "2026-12-08T07:16:40+00:00"
+        "verifie": "2026-12-09T06:07:57+00:00"
       }
     }
   }
