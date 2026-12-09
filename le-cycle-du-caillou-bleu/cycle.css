@@ -41,7 +41,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .pied{margin-top:3rem;color:var(--doux);font:.85rem/1.5 system-ui,sans-serif;text-align:center}
 /* Atelier lecteur */
 label,.lbl{display:block;margin:1rem 0 .3rem;font:600 .95rem system-ui,sans-serif}
-input[type=text],textarea,select{width:100%;min-height:48px;padding:.6rem .8rem;border:1px solid var(--trait);border-radius:10px;background:var(--carte);color:var(--encre);font:1rem/1.5 inherit;font-family:inherit}
+input[type=text],input[type=number],textarea,select{width:100%;min-height:48px;padding:.6rem .8rem;border:1px solid var(--trait);border-radius:10px;background:var(--carte);color:var(--encre);font:1rem/1.5 inherit;font-family:inherit}
 textarea{min-height:11rem;resize:vertical}
 .portes{display:flex;flex-wrap:wrap;gap:.5rem}
 .portes button{min-width:48px;min-height:48px;padding:.4rem .9rem;border:1px solid var(--trait);border-radius:12px;background:var(--carte);color:var(--encre);font:600 1rem system-ui,sans-serif;cursor:pointer}
@@ -57,3 +57,13 @@ textarea{min-height:11rem;resize:vertical}
 :root[data-ab-theme="nuit"] .danger{color:#ff9d9d}
 .sr{position:absolute;left:-9999px}
 @media print{.retour,.rang,.tel{display:none}body{background:#fff;color:#000}}
+
+.aide{margin:.8rem 0 0;border:1px dashed var(--trait);border-radius:12px;padding:.2rem .9rem .8rem}
+.aide>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font:600 1rem system-ui,sans-serif}
+.aide-sortie{margin-top:.6rem}
+.aide-sortie:empty{display:none}
+.aide-titre{font-weight:700;margin:.2rem 0}
+.aide-prog{font-weight:600;margin:.2rem 0}
+.aide-chrono{margin:.2rem 0}
+button:disabled{opacity:.55;cursor:default}
+input[type=number]{max-width:14rem}

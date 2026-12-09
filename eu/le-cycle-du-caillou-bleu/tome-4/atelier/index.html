@@ -41,6 +41,11 @@
 <input type="text" id="titre" maxlength="200" autocomplete="off">
 <label for="ambiance">Ambiance</label>
 <input type="text" id="ambiance" maxlength="200" autocomplete="off" placeholder="poétique, tendu, lumineux…">
+<label for="carnet">Mon carnet : personnages, lieux, règles du monde</label>
+<textarea id="carnet" maxlength="20000" placeholder="Qui sont mes personnages ? Où se passe l’histoire ? Qu’est-ce qui est vrai dans ce monde ?"></textarea>
+<label for="objectif">Objectif de mots (facultatif)</label>
+<input type="number" id="objectif" min="0" max="200000" step="100" inputmode="numeric" placeholder="par exemple 3000">
+<div class="carte" id="aide-globale"></div>
 <div id="chapitres"></div>
 <div class="rang"><button class="btn sec" id="ajout-chap" type="button">+ Ajouter un chapitre</button></div>
 <p class="statut" id="statut" role="status" aria-live="polite"></p>
@@ -70,6 +75,7 @@
 
 <p class="pied">© <span class="vr">Valentin&nbsp;Richaud</span>, 2026 · Écosystème Alphabette — <a href="https://alphabette.fr">alphabette.fr</a> · <a href="https://alphabette.eu">alphabette.eu</a><br>Page 100 % statique · zéro cookie · zéro traceur · stockage local uniquement.</p>
 </main>
+<script src="/le-cycle-du-caillou-bleu/tome-4/atelier/aide.js"></script>
 <script src="/le-cycle-du-caillou-bleu/tome-4/atelier/atelier.js"></script>
 </body>
 </html>

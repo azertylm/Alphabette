@@ -66,21 +66,21 @@
       pistes: ['Récupérez d’abord la clé de dialogue sur la page « La clé de l’autre ».', 'Racontez ici la fin que vous avez imaginée, puis ce qui se passe ensuite.', 'Gardez dans vos brouillons les passages écrits avec l’IA, ils restent sur votre appareil.'],
       chapitres: ['Ma cinquième fin', 'Ce qui change ensuite', 'La rencontre', 'Ce qui reste'] }
   ];
-  function nouveau() { return { id: uid(), cree: new Date().toISOString(), maj: new Date().toISOString(), porte: null, porteNom: '', idee: '', titre: '', ambiance: '', chapitres: [{ titre: '', texte: '' }] }; }
+  function nouveau() { return { id: uid(), cree: new Date().toISOString(), maj: new Date().toISOString(), porte: null, porteNom: '', idee: '', titre: '', ambiance: '', carnet: '', objectif: 0, chapitres: [{ titre: '', texte: '' }] }; }
   function s(v, n) { return typeof v === 'string' ? v.slice(0, n) : ''; }
   function propre(b) {
     var c = Array.isArray(b.chapitres) ? b.chapitres.slice(0, 200).map(function (x) { return { titre: s(x && x.titre, 200), texte: s(x && x.texte, 300000) }; }) : [];
     if (!c.length) c = [{ titre: '', texte: '' }];
     var p = parseInt(b.porte, 10);
     return { id: s(b.id, 40) || uid(), cree: s(b.cree, 40) || new Date().toISOString(), maj: s(b.maj, 40) || new Date().toISOString(),
-      porte: p >= 1 && p <= 5 ? p : null, porteNom: s(b.porteNom, 200), idee: s(b.idee, 20000), titre: s(b.titre, 200), ambiance: s(b.ambiance, 200), chapitres: c };
+      porte: p >= 1 && p <= 5 ? p : null, porteNom: s(b.porteNom, 200), idee: s(b.idee, 20000), titre: s(b.titre, 200), ambiance: s(b.ambiance, 200), carnet: s(b.carnet, 20000), objectif: Math.max(0, Math.min(200000, parseInt(b.objectif, 10) || 0)), chapitres: c };
   }
   function mots(b) { var n = 0; b.chapitres.forEach(function (c) { var t = c.texte.trim(); if (t) n += t.split(/\s+/).length; }); return n; }
   function heure(iso) { try { return new Date(iso).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return ''; } }
   function statut(t) { $('statut').textContent = t; }
 
   // ---------------------------------------------------------------- enregistrement automatique
-  function programmer() { etat.sale = true; statut('Modification en cours…'); clearTimeout(etat.minuteur); etat.minuteur = setTimeout(sauver, 600); }
+  function programmer() { majBilan(); etat.sale = true; statut('Modification en cours…'); clearTimeout(etat.minuteur); etat.minuteur = setTimeout(sauver, 600); }
   function sauver() {
     clearTimeout(etat.minuteur);
     if (!etat.cur || !etat.sale) return Promise.resolve();
@@ -90,7 +90,7 @@
       var i = etat.liste.findIndex(function (x) { return x.id === copie.id; });
       if (i >= 0) etat.liste[i] = copie; else etat.liste.push(copie);
       statut('Enregistré sur cet appareil à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ' · ' + mots(copie) + ' mots');
-      dessinerListe();
+      dessinerListe(); majBilan();
     }, function () { etat.sale = true; statut('Enregistrement impossible (stockage du navigateur plein ou bloqué) : exportez votre texte ci-dessous.'); });
   }
 
@@ -158,7 +158,13 @@
         sp.addEventListener('click', function () { confirmer(sp, 'cc' + i, 'Oui, supprimer ce chapitre', 'Supprimer ce chapitre', function () { etat.cur.chapitres.splice(i, 1); dessinerChapitres(); programmer(); }); });
         r.appendChild(sp);
       }
-      bloc.appendChild(lt); bloc.appendChild(it); bloc.appendChild(lx); bloc.appendChild(tx); bloc.appendChild(r); z.appendChild(bloc);
+      bloc.appendChild(lt); bloc.appendChild(it); bloc.appendChild(lx); bloc.appendChild(tx);
+      if (window.AideEcriture) bloc.appendChild(window.AideEcriture.panneau({
+        c: c, i: i, portes: PORTES, brouillon: function () { return etat.cur; },
+        inserer: function (t) { c.texte = (c.texte + t).slice(0, 300000); tx.value = c.texte; programmer(); },
+        statut: statut, copier: copierTexte
+      }));
+      bloc.appendChild(r); z.appendChild(bloc);
     });
   }
   /* Confirmation en deux temps, sans boîte de dialogue du navigateur. */
@@ -171,8 +177,8 @@
     $('editeur').hidden = !etat.cur;
     if (!etat.cur) { dessinerListe(); return; }
     try { localStorage.setItem(LSC, etat.cur.id); } catch (e) { /* rien */ }
-    $('porte-nom').value = etat.cur.porteNom; $('idee').value = etat.cur.idee; $('titre').value = etat.cur.titre; $('ambiance').value = etat.cur.ambiance;
-    dessinerPortes(); dessinerGuide(); dessinerChapitres(); dessinerListe(); majCourriel();
+    $('porte-nom').value = etat.cur.porteNom; $('idee').value = etat.cur.idee; $('titre').value = etat.cur.titre; $('ambiance').value = etat.cur.ambiance; $('carnet').value = etat.cur.carnet; $('objectif').value = etat.cur.objectif || '';
+    dessinerPortes(); dessinerGuide(); dessinerChapitres(); dessinerListe(); majCourriel(); majBilan();
     statut(etat.cur.maj ? 'Dernier enregistrement : ' + heure(etat.cur.maj) : '');
   }
   function ouvrir(id) {
@@ -193,6 +199,14 @@
     b.chapitres.forEach(function (c, i) { t.push((md ? '## ' : '== ') + (c.titre || 'Chapitre ' + (i + 1)) + (md ? '' : ' ==') + '\n' + c.texte.trim()); });
     return t.join('\n\n') + '\n';
   }
+  function copierTexte(t, ok) {
+    var fin = function (bon) { statut(bon ? ok : 'Copie impossible : sélectionnez et copiez le texte vous-même.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { fin(true); }, function () { fin(false); });
+    else fin(false);
+  }
+  var bilan = null;
+  function motsTotal() { return etat.cur ? mots(etat.cur) : 0; }
+  function majBilan() { if (bilan) bilan.maj(etat.cur ? etat.cur.objectif : 0); }
   function slug(t) { return (t || 'mon-tome-4').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'mon-tome-4'; }
   function telecharger(nom, contenu, type) {
     var u = URL.createObjectURL(new Blob([contenu], { type: type + ';charset=utf-8' }));
@@ -208,7 +222,9 @@
   // ---------------------------------------------------------------- initialisation
   function lier(id, champ, max) { $(id).addEventListener('input', function () { etat.cur[champ] = $(id).value.slice(0, max); programmer(); if (champ === 'titre') majCourriel(); }); }
   function demarrer() {
-    lier('porte-nom', 'porteNom', 200); lier('idee', 'idee', 20000); lier('titre', 'titre', 200); lier('ambiance', 'ambiance', 200);
+    lier('porte-nom', 'porteNom', 200); lier('idee', 'idee', 20000); lier('titre', 'titre', 200); lier('ambiance', 'ambiance', 200); lier('carnet', 'carnet', 20000);
+    $('objectif').addEventListener('input', function () { etat.cur.objectif = Math.max(0, Math.min(200000, parseInt($('objectif').value, 10) || 0)); programmer(); });
+    if (window.AideEcriture) bilan = window.AideEcriture.global($('aide-globale'), { mots: motsTotal, statut: statut });
     $('nouveau').addEventListener('click', function () { sauver().then(function () { etat.cur = nouveau(); etat.sale = true; afficher(); sauver(); $('titre').focus(); }); });
     $('ajout-chap').addEventListener('click', function () { etat.cur.chapitres.push({ titre: '', texte: '' }); dessinerChapitres(); programmer(); var l = etat.cur.chapitres.length - 1; $('ct' + l).focus(); });
     $('ex-txt').addEventListener('click', function () { sauver(); telecharger(slug(etat.cur.titre) + '.txt', texteBrut(false), 'text/plain'); });
