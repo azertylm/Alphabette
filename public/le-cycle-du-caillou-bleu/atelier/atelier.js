@@ -7,7 +7,7 @@
   var TOME = String((document.body && document.body.getAttribute('data-tome')) || '4');
   var CFG = (window.ATELIER_TOMES || {})[TOME] || (window.ATELIER_TOMES || {})['4'];
   var PORTES = CFG.portes, NB = PORTES.length - 1;
-  var etat = { idb: null, liste: [], cur: null, minuteur: null, sale: false, armes: {} };
+  var etat = { idb: null, liste: [], cur: null, chap: 0, minuteur: null, sale: false, armes: {} };
 
   // ---------------------------------------------------------------- stockage
   function ouvrirIDB() {
@@ -77,12 +77,12 @@
   function el(tag, attrs, texte) { var e = document.createElement(tag); if (attrs) Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); }); if (texte != null) e.textContent = texte; return e; }
   function dessinerListe() {
     var ul = $('liste'); ul.textContent = '';
-    if (!etat.liste.length) { ul.appendChild(el('li', null, 'Aucun brouillon pour l’instant.')); return; }
+    $('reprendre').hidden = !etat.liste.length;
     etat.liste.slice().sort(function (a, b) { return a.maj < b.maj ? 1 : -1; }).forEach(function (b) {
       var li = el('li'); if (etat.cur && etat.cur.id === b.id) li.setAttribute('aria-current', 'true');
       var m = el('div', { 'class': 'meta' }); m.appendChild(el('strong', null, b.titre || 'Sans titre'));
       m.appendChild(el('small', null, (b.porte ? 'Porte ' + b.porte + ' · ' : '') + mots(b) + ' mots · ' + heure(b.maj)));
-      var o = el('button', { 'class': 'btn sec', type: 'button' }, etat.cur && etat.cur.id === b.id ? 'Ouvert' : 'Ouvrir');
+      var o = el('button', { 'class': 'btn', type: 'button' }, 'Continuer');
       o.addEventListener('click', function () { ouvrir(b.id); });
       li.appendChild(m); li.appendChild(o); ul.appendChild(li);
     });
@@ -93,20 +93,44 @@
     var n = etat.cur && etat.cur.porte; var p = n && PORTES[n];
     if (!p) { g.hidden = true; return; }
     g.hidden = false;
-    g.appendChild(el('p', null, 'Porte ' + n + ' — ' + p.titre)).style.fontWeight = '700';
+    g.appendChild(el('summary', null, 'Ma porte : ' + p.titre));
     g.appendChild(el('p', null, p.resume));
-    g.appendChild(el('p', null, 'Pour vous lancer :'));
     var ul = el('ul'); p.pistes.forEach(function (t) { ul.appendChild(el('li', null, t)); }); g.appendChild(ul);
     if (p.lien) g.appendChild(el('a', { 'class': 'btn sec', href: p.lien.href }, p.lien.texte));
-    var bt = el('button', { 'class': 'btn', type: 'button' }, 'Préparer mon brouillon avec cette porte');
-    bt.addEventListener('click', function () {
-      var c = etat.cur;
-      if (!c.porteNom) c.porteNom = p.titre;
-      if (!c.idee) c.idee = 'Ma porte : ' + p.titre + '\n\n' + p.pistes.map(function (t) { return '- ' + t + '\n  Ma réponse : '; }).join('\n');
-      if (c.chapitres.length === 1 && !c.chapitres[0].titre && !c.chapitres[0].texte) c.chapitres = p.chapitres.map(function (t) { return { titre: t, texte: '' }; });
-      afficher(); programmer(); statut('Brouillon préparé : vous pouvez tout modifier.');
+  }
+  function dessinerCartes() {
+    var z = $('cartes-portes'); z.textContent = '';
+    for (var i = 1; i <= NB; i++) (function (n) {
+      var p = PORTES[n], c = el('button', { type: 'button', 'class': 'at-porte' });
+      c.appendChild(el('span', { 'class': 'at-num' }, 'Porte ' + n));
+      c.appendChild(el('strong', null, p.titre));
+      c.appendChild(el('span', { 'class': 'at-res' }, p.resume));
+      c.appendChild(el('span', { 'class': 'at-go' }, 'Écrire cette suite →'));
+      c.addEventListener('click', function () { commencer(n); });
+      z.appendChild(c);
+    })(i);
+  }
+  function commencer(n) {
+    sauver().then(function () {
+      var p = PORTES[n];
+      etat.cur = nouveau(); etat.chap = 0;
+      etat.cur.porte = n; etat.cur.porteNom = p.titre;
+      etat.cur.chapitres = p.chapitres.map(function (t) { return { titre: t, texte: '' }; });
+      etat.sale = true; afficher(); sauver(); window.scrollTo(0, 0);
     });
-    g.appendChild(bt);
+  }
+  /* Passage vers Atelier Livre (même site) : le brouillon est déposé sur l'appareil, jamais envoyé. */
+  function faireLivre() {
+    var b = etat.cur;
+    if (!mots(b)) { statut('Écrivez d’abord quelques lignes, puis créez votre livre.'); $('cx' + etat.chap).focus(); return; }
+    sauver().then(function () {
+      var p = b.porte && PORTES[b.porte];
+      try {
+        localStorage.setItem('ab_vers_atelier_livre', JSON.stringify({ brouillon: b.id, tome: TOME, porte: b.porteNom || (p ? p.titre : ''), titre: b.titre,
+          idee: [b.idee, b.carnet].filter(function (x) { return x.trim(); }).join('\n\n'), ambiance: b.ambiance, chapitres: b.chapitres }));
+      } catch (e) { statut('Le navigateur manque de place : téléchargez votre texte (.txt), il reste intact ici.'); return; }
+      window.location.href = '/apps/atelierlivre/';
+    });
   }
   function dessinerPortes() {
     var g = $('portes'); g.textContent = '';
@@ -116,20 +140,34 @@
       g.appendChild(b);
     })(i);
   }
+  function dessinerOnglets() {
+    var g = $('onglets-chap'); g.textContent = '';
+    etat.cur.chapitres.forEach(function (c, i) {
+      var b = el('button', { type: 'button', 'aria-pressed': i === etat.chap ? 'true' : 'false', 'aria-label': 'Chapitre ' + (i + 1) + (c.titre ? ' : ' + c.titre : '') }, String(i + 1));
+      b.addEventListener('click', function () { etat.chap = i; dessinerChapitres(); });
+      g.appendChild(b);
+    });
+    var plus = el('button', { type: 'button', id: 'ajout-chap' }, '+ Chapitre');
+    plus.addEventListener('click', function () { etat.cur.chapitres.push({ titre: '', texte: '' }); etat.chap = etat.cur.chapitres.length - 1; dessinerChapitres(); programmer(); $('ct' + etat.chap).focus(); });
+    g.appendChild(plus);
+  }
   function dessinerChapitres() {
     var z = $('chapitres'); z.textContent = '';
-    etat.cur.chapitres.forEach(function (c, i) {
+    etat.chap = Math.max(0, Math.min(etat.chap, etat.cur.chapitres.length - 1));
+    dessinerOnglets();
+    [etat.cur.chapitres[etat.chap]].forEach(function (c) {
+      var i = etat.chap;
       var bloc = el('div', { 'class': 'chap-bloc' });
       var lt = el('label', { 'for': 'ct' + i }, 'Chapitre ' + (i + 1) + ' — titre');
       var it = el('input', { type: 'text', id: 'ct' + i, maxlength: '200', autocomplete: 'off' }); it.value = c.titre;
       it.addEventListener('input', function () { c.titre = it.value; programmer(); });
-      var lx = el('label', { 'for': 'cx' + i }, 'Chapitre ' + (i + 1) + ' — texte');
-      var tx = el('textarea', { id: 'cx' + i, maxlength: '300000' }); tx.value = c.texte;
+      var lx = el('label', { 'for': 'cx' + i }, 'Mon texte');
+      var tx = el('textarea', { id: 'cx' + i, maxlength: '300000', 'class': 'at-texte', placeholder: 'Commencez par une phrase, même imparfaite…' }); tx.value = c.texte;
       tx.addEventListener('input', function () { c.texte = tx.value; programmer(); });
       var r = el('div', { 'class': 'rang' });
       if (etat.cur.chapitres.length > 1) {
         var sp = el('button', { 'class': 'btn sec danger', type: 'button' }, 'Supprimer ce chapitre');
-        sp.addEventListener('click', function () { confirmer(sp, 'cc' + i, 'Oui, supprimer ce chapitre', 'Supprimer ce chapitre', function () { etat.cur.chapitres.splice(i, 1); dessinerChapitres(); programmer(); }); });
+        sp.addEventListener('click', function () { confirmer(sp, 'cc' + i, 'Oui, supprimer ce chapitre', 'Supprimer ce chapitre', function () { etat.cur.chapitres.splice(i, 1); etat.chap = Math.max(0, i - 1); dessinerChapitres(); programmer(); }); });
         r.appendChild(sp);
       }
       bloc.appendChild(lt); bloc.appendChild(it); bloc.appendChild(lx); bloc.appendChild(tx);
@@ -149,6 +187,9 @@
   }
   function afficher() {
     $('editeur').hidden = !etat.cur;
+    $('accueil-atelier').hidden = !!etat.cur;
+    $('et-1')[etat.cur ? 'removeAttribute' : 'setAttribute']('aria-current', 'step');
+    $('et-2')[etat.cur ? 'setAttribute' : 'removeAttribute']('aria-current', 'step');
     if (!etat.cur) { dessinerListe(); return; }
     try { localStorage.setItem(LSC, etat.cur.id); } catch (e) { /* rien */ }
     $('porte-nom').value = etat.cur.porteNom; $('idee').value = etat.cur.idee; $('titre').value = etat.cur.titre; $('ambiance').value = etat.cur.ambiance; $('carnet').value = etat.cur.carnet; $('objectif').value = etat.cur.objectif || '';
@@ -158,8 +199,8 @@
   function ouvrir(id) {
     sauver().then(function () {
       var b = etat.liste.find(function (x) { return x.id === id; }); if (!b) return;
-      etat.cur = propre(b); try { localStorage.setItem(LSC, id); } catch (e) { /* rien */ }
-      afficher(); $('editeur').scrollIntoView({ block: 'start' });
+      etat.cur = propre(b); etat.chap = 0; try { localStorage.setItem(LSC, id); } catch (e) { /* rien */ }
+      afficher(); window.scrollTo(0, 0);
     });
   }
 
@@ -198,7 +239,7 @@
   function habiller() {
     var m = function (id, t) { var e = $(id); if (e) e.textContent = t; };
     document.title = CFG.titre + ' · Le Cycle du Caillou Bleu';
-    m('h-mon', '2 · ' + CFG.mon); m('h-titre', CFG.titre); m('l-porte', CFG.libellePorte); m('l-nom', CFG.libelleNom);
+    m('h-titre', CFG.titre);
     var intro = $('intro');
     if (intro) {
       intro.textContent = '';
@@ -214,8 +255,11 @@
     lier('porte-nom', 'porteNom', 200); lier('idee', 'idee', 20000); lier('titre', 'titre', 200); lier('ambiance', 'ambiance', 200); lier('carnet', 'carnet', 20000);
     $('objectif').addEventListener('input', function () { etat.cur.objectif = Math.max(0, Math.min(200000, parseInt($('objectif').value, 10) || 0)); programmer(); });
     if (window.AideEcriture) bilan = window.AideEcriture.global($('aide-globale'), { mots: motsTotal, statut: statut });
-    $('nouveau').addEventListener('click', function () { sauver().then(function () { etat.cur = nouveau(); etat.sale = true; afficher(); sauver(); $('titre').focus(); }); });
-    $('ajout-chap').addEventListener('click', function () { etat.cur.chapitres.push({ titre: '', texte: '' }); dessinerChapitres(); programmer(); var l = etat.cur.chapitres.length - 1; $('ct' + l).focus(); });
+    dessinerCartes();
+    $('faire-livre').addEventListener('click', faireLivre);
+    $('autres').addEventListener('click', function () {
+      sauver().then(function () { etat.cur = null; try { localStorage.removeItem(LSC); } catch (e) { /* rien */ } afficher(); window.scrollTo(0, 0); });
+    });
     $('ex-txt').addEventListener('click', function () { sauver(); telecharger(slug(etat.cur.titre) + '.txt', texteBrut(false), 'text/plain'); });
     $('ex-md').addEventListener('click', function () { sauver(); telecharger(slug(etat.cur.titre) + '.md', texteBrut(true), 'text/markdown'); });
     $('ex-json').addEventListener('click', function () { sauver(); telecharger('sauvegarde-atelier-tome4.json', JSON.stringify({ app: APP, version: 1, exporte: new Date().toISOString(), brouillons: etat.liste }, null, 1), 'application/json'); });

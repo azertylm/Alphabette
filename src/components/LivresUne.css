@@ -1,0 +1,12 @@
+.livres-une{background:#182c3a;color:#fff;border-radius:20px;padding:1.1rem;margin:0 0 1.2rem;text-align:left}
+.livres-une h2{margin:.1rem 0 .4rem;font-size:1.6rem;line-height:1.2;color:#fff}
+.livres-une p{margin:0 0 .8rem;color:#e6eef3}
+.livres-une .livres-une__sur{margin:0;font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#9fd3ea}
+.livres-une__nom{white-space:nowrap}
+.livres-une ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;list-style:none;margin:0 0 .9rem;padding:0}
+.livres-une li a{display:block;color:#e6eef3;text-decoration:none;text-align:center;font-size:.72rem;font-weight:600}
+.livres-une img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:5px;margin-bottom:.25rem;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.livres-une__actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.livres-une__actions a{flex:1 1 11rem;display:flex;align-items:center;justify-content:center;min-height:48px;padding:.4rem 1rem;border-radius:12px;border:2px solid #fff;color:#fff;font-weight:700;text-decoration:none}
+.livres-une__actions a.livres-une__principal{background:#fff;color:#182c3a}
+@media (max-width:420px){.livres-une ul{grid-template-columns:repeat(3,minmax(0,1fr))}}

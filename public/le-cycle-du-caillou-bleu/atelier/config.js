@@ -4,14 +4,14 @@
 window.ATELIER_TOMES = {
   '4': {
     numero: 4,
-    titre: 'Écrivez votre propre Tome 4',
-    intro: 'Au bout du Tome 3, vous avez choisi une porte. Racontez ici ce qu’il y a derrière. Le Tome 4 de Valentin Richaud prolonge la 4e porte, « L’éveil du vivant » : vous pouvez suivre la même ou en choisir une autre.',
+    titre: 'Écrivez votre Tome 4',
+    intro: 'Le Tome 3 s’arrête devant cinq portes. Touchez la vôtre : vous écrivez la suite, puis vous en faites un vrai livre.',
     libellePorte: 'Porte choisie à la fin du Tome 3',
     libelleNom: 'Nom de la porte (tel qu’il figure à la fin du Tome 3)',
     mon: 'Mon Tome 4',
     origine: 'Tome 3',
     contexte: 'j’écris ma propre suite du Tome 3 (mon Tome 4 à moi)',
-    retourTexte: '← Le Tome 4 : lire et télécharger',
+    retourTexte: 'Le Tome 4 : lire et télécharger',
     retourHref: 'https://alphabette.fr/le-cycle-du-caillou-bleu/tome-4/',
     portes: [
         null,
@@ -39,14 +39,14 @@ window.ATELIER_TOMES = {
   },
   '5': {
     numero: 5,
-    titre: 'Écrivez votre suite du Tome 5',
-    intro: 'Le Tome 5 s’achève sur trois voix ouvertes par l’Anneau et sur une assemblée commune qui doit décider vers laquelle tendre la main en premier. Choisissez une porte et racontez ce qui se passe ensuite : à vous d’écrire la suite.',
+    titre: 'Écrivez la suite du Tome 5',
+    intro: 'Le Tome 5 s’arrête devant trois voix venues des étoiles. Touchez une porte : vous écrivez la suite, puis vous en faites un vrai livre.',
     libellePorte: 'Porte choisie à la fin du Tome 5',
     libelleNom: 'Nom de la porte (tel qu’il figure à la fin du Tome 5)',
     mon: 'Ma suite du Tome 5',
     origine: 'Tome 5',
     contexte: 'j’écris ma propre suite du Tome 5',
-    retourTexte: '← Le Tome 5 : lire et télécharger',
+    retourTexte: 'Le Tome 5 : lire et télécharger',
     retourHref: 'https://alphabette.fr/le-cycle-du-caillou-bleu/tome-5/',
     portes: [
       null,
