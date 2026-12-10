@@ -1,8 +1,8 @@
 /* Le Cycle du Caillou Bleu — pages statiques (hub, fiche du Tome 4, atelier lecteur).
  * Mobile-first 360 px, cibles tactiles >= 48 px, aucun défilement horizontal, compatible BIG (zoom de la barre).
  * L'accent vient de data-accent (cycle.js) : un seul hexadécimal pour tout le site du Cycle. */
-:root{--fond:#faf6ef;--encre:#1f2a33;--doux:#56626b;--trait:#ddd3c3;--carte:#fffdf8;--accent:CanvasText;--accent-vif:var(--accent);--sur-accent:#fff}
-:root[data-ab-theme="nuit"]{--fond:#10161d;--encre:#e6ebef;--doux:#a3afb8;--trait:#27333e;--carte:#161e27;--accent-vif:color-mix(in oklab,var(--accent) 55%,#fff)}
+:root{--fond:#f4e8cf;--encre:#2c1a0e;--doux:#4a2e1b;--trait:#9c7b55;--carte:#efe0c2;--accent:#7a2e22;--accent-vif:var(--accent);--sur-accent:#fff8ea}
+:root[data-ab-theme="nuit"]{--fond:#20140b;--encre:#f4e8cf;--doux:#e6d3ae;--trait:#7d6240;--carte:#2c1d11;--accent-vif:#f0b8a8}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--fond);color:var(--encre);font:1.0625rem/1.65 'Source Serif 4',Georgia,'Times New Roman',serif;overflow-wrap:anywhere}

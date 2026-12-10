@@ -13,7 +13,7 @@ import { chargerSoutiens, dejaSoutenu, soutenir } from '../labo/collectif';
 import { useVotesFr } from '../labo/votesFr';
 import { RecapVotesFr } from '../labo/RecapVotesFr';
 import { installerRetourTest, BadgeMetal, CarteSquelette, EcranVide, FioleLabo, NutriBadge, celebrerSiNouveau, cleCategorie, resultatPour, useNutri } from '@alphabette/shell';
-import { LivresUne } from './LivresUne';
+import { LivresIntro } from './LivresUne';
 import { SurprendsMoi } from './SurprendsMoi';
 import { CommentCaMarche } from './CommentCaMarche';
 
@@ -199,10 +199,10 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
               <img src="/assets/alphabette-banniere.webp" width={1200} height={670} fetchPriority="high" decoding="async"
                 alt="Alphabette — L'atelier collectif des applications utiles et indépendantes." />
             </h1>
-            <LivresUne />
             <p className="accueil__promesse-labo">
               Testez les applis du Laboratoire et donnez votre avis en 10 secondes : vos retours guident directement leurs prochaines améliorations.
             </p>
+            <LivresIntro />
             <div className="collectif-actions">
               <a className="labo__bouton labo__bouton--envoyer" href="/proposer/">
                 ＋ Proposer une application
