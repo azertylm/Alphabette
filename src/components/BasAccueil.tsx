@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BoutonModeCalme, GRATUIT_JUSQU_AU, useShell } from '@alphabette/shell';
 import { MODE_LABO } from '../labo/labo';
+import { LivresUne } from './LivresUne';
 import { dateLongue, decouverteDejaOuverte, decouverteTerminee, etatOffres, lancerDecouverte, passActif, tempsRestant } from '../labo/pass';
 
 /**
@@ -120,6 +121,8 @@ export const BasAccueil: React.FC<BasAccueilProps> = ({ gratuites }) => {
           ♥ Faire un don
         </button>
       </section>
+
+      {MODE_LABO && <LivresUne />}
 
       <footer className="accueil__pied">
         <p>

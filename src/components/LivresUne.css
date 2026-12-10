@@ -1,12 +1,15 @@
-.livres-une{background:#182c3a;color:#fff;border-radius:20px;padding:1.1rem;margin:0 0 1.2rem;text-align:left}
-.livres-une h2{margin:.1rem 0 .4rem;font-size:1.6rem;line-height:1.2;color:#fff}
-.livres-une p{margin:0 0 .8rem;color:#e6eef3}
-.livres-une .livres-une__sur{margin:0;font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#9fd3ea}
+/* Couleurs : uniquement les jetons de l'accueil (--acc*), qui suivent le parchemin, la nuit et le mode du site. */
+.livres-intro{margin:.8rem 0;padding:.1rem 0 .1rem .8rem;border-left:3px solid var(--acc-trait);max-width:46rem;font-size:.95rem;line-height:1.55;color:var(--acc-doux);text-align:left}
+.livres-intro a{color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.livres-une{background:var(--acc-carte);border:1px solid var(--acc-trait);border-radius:1.25rem;padding:1.125rem;color:var(--acc-encre)}
+.livres-une h2{font-family:Georgia,'Times New Roman',serif;color:var(--acc-encre);margin:0 0 .5rem}
+.livres-une p{margin:0 0 1rem;color:var(--acc-doux);line-height:1.5}
 .livres-une__nom{white-space:nowrap}
-.livres-une ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;list-style:none;margin:0 0 .9rem;padding:0}
-.livres-une li a{display:block;color:#e6eef3;text-decoration:none;text-align:center;font-size:.72rem;font-weight:600}
-.livres-une img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:5px;margin-bottom:.25rem;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.livres-une ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;list-style:none;margin:0 0 1rem;padding:0;max-width:36rem}
+.livres-une li a{display:block;color:var(--acc-encre);text-decoration:none;text-align:center;font-size:.75rem;font-weight:700}
+.livres-une img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border:1px solid var(--acc-trait);border-radius:4px;margin-bottom:.25rem}
 .livres-une__actions{display:flex;flex-wrap:wrap;gap:.6rem}
-.livres-une__actions a{flex:1 1 11rem;display:flex;align-items:center;justify-content:center;min-height:48px;padding:.4rem 1rem;border-radius:12px;border:2px solid #fff;color:#fff;font-weight:700;text-decoration:none}
-.livres-une__actions a.livres-une__principal{background:#fff;color:#182c3a}
+.livres-une__actions a{flex:1 1 11rem;display:flex;align-items:center;justify-content:center;min-height:48px;padding:.4rem 1rem;border-radius:12px;border:1.5px solid var(--acc);color:var(--acc);font-weight:700;text-decoration:none}
+.livres-une__actions a.livres-une__principal{background:var(--acc);color:var(--pop-sur-acc,#fff8ea)}
+.livres-une a:focus-visible,.livres-intro a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 @media (max-width:420px){.livres-une ul{grid-template-columns:repeat(3,minmax(0,1fr))}}

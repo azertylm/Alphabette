@@ -28,7 +28,7 @@ COUVERTURE_FINALE = [p for p in (ICI / 'assets' / 'couverture-finale.jpg', ICI /
 M = json.load(open(ICI / 'tome4.json', encoding='utf8'))
 TITRE = M['titre']
 TITRE_SANS_DEBUT = re.sub(r'\s+', ' ', TITRE)
-ACCENT = '#2f6f8f'   # l'unique accent du Tome 4 (aussi data-accent des pages du site)
+ACCENT = '#7a2e22'   # l'unique accent du Tome 4 (aussi data-accent des pages du site)
 
 def b64(p): return base64.b64encode(pathlib.Path(p).read_bytes()).decode()
 def esc(t): return html.escape(t, quote=True)

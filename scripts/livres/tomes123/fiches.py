@@ -55,12 +55,12 @@ for n, d in F.items():
 <meta property="og:type" content="book">
 <meta property="og:image" content="https://alphabette.fr{U}/couverture-tome{n}.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2f6f8f">
-<link rel="stylesheet" href="/le-cycle-du-caillou-bleu/cycle.css">
+<meta name="theme-color" content="#7a2e22">
+<link rel="stylesheet" href="/le-cycle-du-caillou-bleu/cycle.css?v=4">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<script src="https://alphabette.fr/assets/alphabette-barre.js" data-cle="le-cycle-du-caillou-bleu-tome-{n}" data-nom="Caillou Bleu" data-sous-titre="Tome {n}" data-accent="#2f6f8f" data-app="{e(d['titre'])} — Tome {n}" data-masquer="defilement"></script>
+<script src="https://alphabette.fr/assets/alphabette-barre.js" data-cle="le-cycle-du-caillou-bleu-tome-{n}" data-nom="Caillou Bleu" data-sous-titre="Tome {n}" data-accent="#7a2e22" data-app="{e(d['titre'])} — Tome {n}" data-masquer="defilement"></script>
 <script src="/le-cycle-du-caillou-bleu/cycle.js"></script>
 <main>
 <a class="retour" href="/le-cycle-du-caillou-bleu/">← Le Cycle du Caillou Bleu</a>
