@@ -16,6 +16,7 @@ const AC: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 const MAJ = 'Dernière mise à jour : 5 décembre 2026';
+const MAJ_CGV = 'Dernière mise à jour : 10 décembre 2026';
 const MAIL = 'contact@alphabette.fr';
 const Mail = () => <a href={`mailto:${MAIL}`}>{MAIL}</a>;
 
@@ -93,7 +94,7 @@ export const ConditionsVente: React.FC = () => (
       Le paiement en ligne n'est pas encore ouvert : aucune vente n'est possible sur le site pour l'instant. Ces
       conditions s'appliqueront dès son ouverture.
     </p>
-    <p className="legal__maj">{MAJ}</p>
+    <p className="legal__maj">{MAJ_CGV}</p>
 
     <h2>Article 1 — Objet et champ d'application</h2>
     <p>
@@ -107,11 +108,11 @@ export const ConditionsVente: React.FC = () => (
     <h2>Article 2 — Offres et services</h2>
     <p>Selon les offres affichées au moment de la commande :</p>
     <ul>
-      <li><strong>Pass Application (annuel) — 15 € / an :</strong> accès complet pendant 12 mois à une application de l'écosystème Alphabette, sans publicité.</li>
+      <li><strong>Abonnement individuel (Pass Application) — 15 € / an par application :</strong> accès complet pendant 12 mois à une seule application d'Alphabette, sans publicité et sans renouvellement automatique.</li>
+      <li><strong>Offre de lancement :</strong> toutes les applications de l'écosystème sont gratuites <strong>au moins jusqu'au 7 mai 2027 inclus</strong>. Aucun Pass ni pack de crédits n'est vendu avant cette date ; les dons restent possibles. Le Vendeur peut prolonger cette période, jamais la raccourcir.</li>
       <li><strong>Essai :</strong> 7 jours d'essai offerts.</li>
       {MODE_LABO ? (
         <>
-        <li><strong>Offre de lancement :</strong> toutes les applications de l'écosystème sont gratuites <strong>au moins jusqu'au 7 mai 2027 inclus</strong>. Aucun Pass ni pack de crédits n'est vendu avant cette date ; les dons restent possibles. Le Vendeur peut prolonger cette période, jamais la raccourcir.</li>
         <li><strong>Pass Découverte — gratuit, 48 heures :</strong> sur alphabette.eu, accès découverte aux fonctions Premium (notamment quelques débats Premium par jour sur <em>IA Débat</em>) pendant exactement 48 heures sur l'appareil où il est ouvert, sans carte bancaire. Il s'arrête seul et ne devient jamais payant.</li>
         <li><strong>Pass Cadeau (15 €) :</strong> le même Pass annuel, payé par le Client pour un tiers. Le Client reçoit un code et une carte cadeau à imprimer. Le code s'active dans les 12 mois suivant l'achat ; les 12 mois du Pass commencent le jour de l'activation.</li>
         <li><strong>Packs de crédits IA Débat :</strong> achat ponctuel, sans abonnement, de crédits pour des débats en mode Premium sur <em>IA Débat</em>, au-delà du quota gratuit quotidien (par exemple 5 € pour 50 débats Premium ; 1 crédit est décompté par débat Premium lancé). Les crédits n'expirent pas tant que le service est exploité.</li>
@@ -159,8 +160,9 @@ export const ConditionsVente: React.FC = () => (
 
     <h2>Article 5 — Durée, sans renouvellement automatique</h2>
     <p className="legal__encart">
-      Le Pass annuel (15 € par application) dure <strong>12 mois</strong>. <strong>Il n'y a aucun renouvellement
-      automatique</strong> : le Pass expire à l'issue des 12 mois, sans prélèvement. Le Client reste libre de le
+      Toutes les applications sont <strong>gratuites jusqu'au 7 mai 2027 inclus</strong> au moins. L'abonnement
+      individuel (15 € / an par application) dure <strong>12 mois</strong>. <strong>Il n'y a aucun renouvellement
+      automatique</strong> : il expire à l'issue des 12 mois, sans prélèvement. Le Client reste libre de le
       renouveler lui-même.
     </p>
 
