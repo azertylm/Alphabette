@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-09T20:26:03.002Z",
-  "empreinte_page_sha256": "9db6d34c2a60c8a106b80e9a049f55138ff3b582c5b5aed81dfce863be4c83e3",
+  "audite_le": "2026-12-10T08:53:55.560Z",
+  "empreinte_page_sha256": "4680ca341739bcb64fe8062d84b156f24642d671dc3a07af2b1119c13d14f3c3",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,15 +63,15 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 691,
-      "bloquees": 691,
+      "requetes": 1278,
+      "bloquees": 1278,
       "types": [
         "image",
         "fetch"
       ]
     },
     {
-      "hote": "i.f1g.fr",
+      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
       "classe": "tierce",
       "requetes": 4,
       "bloquees": 4,
@@ -80,10 +80,10 @@
       ]
     },
     {
-      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "hote": "i.f1g.fr",
       "classe": "tierce",
-      "requetes": 3,
-      "bloquees": 3,
+      "requetes": 2,
+      "bloquees": 2,
       "types": [
         "image"
       ]
@@ -108,6 +108,15 @@
     },
     {
       "hote": "www.google.com",
+      "classe": "tierce",
+      "requetes": 1,
+      "bloquees": 1,
+      "types": [
+        "image"
+      ]
+    },
+    {
+      "hote": "cdn8.futura-sciences.com",
       "classe": "tierce",
       "requetes": 1,
       "bloquees": 1,
@@ -141,15 +150,16 @@
     "envois_autorises": [],
     "tiers_contactes": [
       "images.unsplash.com",
-      "i.f1g.fr",
       "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "i.f1g.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
       "www.google.com",
+      "cdn8.futura-sciences.com",
       "media.lesechos.com",
       "www.franceinfo.fr"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "907b815e008c41d653345f3723087ec7202eb122793f747271b9cc5f89a3b002"
+  "empreinte_certificat_sha256": "70059980fe62ac88eba378795b76889ab7f2704ec414c2aecf89ac4cf17aecfa"
 }

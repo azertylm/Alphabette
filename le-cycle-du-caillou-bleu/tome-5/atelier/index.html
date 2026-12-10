@@ -7,76 +7,101 @@
 <meta name="description" content="Atelier du lecteur : écrivez votre suite du Tome 5 du Cycle du Caillou Bleu à partir de la porte de votre choix. Brouillons gardés sur votre appareil, rien n’est envoyé.">
 <link rel="canonical" href="https://alphabette.eu/le-cycle-du-caillou-bleu/tome-5/atelier/">
 <meta name="theme-color" content="#2f6f8f">
-<link rel="stylesheet" href="/le-cycle-du-caillou-bleu/cycle.css">
+<link rel="stylesheet" href="/le-cycle-du-caillou-bleu/cycle.css?v=3">
 </head>
 <body data-tome="5">
 <script src="https://alphabette.fr/assets/alphabette-barre.js" data-cle="le-cycle-du-caillou-bleu-atelier-5" data-nom="Atelier Tome 5" data-sous-titre="Écrivez votre suite" data-accent="#2f6f8f" data-app="Atelier lecteur — Tome 5" data-masquer="defilement"></script>
 <script src="/le-cycle-du-caillou-bleu/cycle.js"></script>
-<main>
-<a class="retour" id="retour" href="https://alphabette.fr/le-cycle-du-caillou-bleu/tome-5/">← Le Tome 5 : lire et télécharger</a>
-<p class="kicker">Le Cycle du Caillou Bleu — Atelier lecteur</p>
-<h1 id="h-titre">Écrivez votre suite du Tome 5</h1>
-<p id="intro">Le Tome 5 s’achève sur trois voix ouvertes par l’Anneau. Choisissez une porte et racontez ce qui se passe ensuite.</p>
-<div class="carte">
-<p><strong>Vos textes restent chez vous.</strong> Les brouillons sont enregistrés dans ce navigateur (IndexedDB, ou localStorage à défaut), sur cet appareil seulement : aucun compte, aucun serveur, aucun envoi automatique, aucun avis ni témoignage affiché ici. Si vous videz les données du navigateur, ils disparaissent : pensez à les <a href="#garder">exporter</a>.</p>
-</div>
-<noscript><p class="carte">Cet atelier a besoin de JavaScript pour enregistrer vos brouillons sur votre appareil. Rien n’est envoyé nulle part.</p></noscript>
+<main class="atelier">
+<nav class="at-onglets" aria-label="Choisir le point de départ">
+  <a href="/le-cycle-du-caillou-bleu/tome-4/atelier/">Après le Tome 3</a>
+  <a href="/le-cycle-du-caillou-bleu/tome-5/atelier/" aria-current="page">Après le Tome 5</a>
+</nav>
+<header class="at-tete">
+  <img src="/le-cycle-du-caillou-bleu/tome-5/couverture-tome5.jpg" width="96" height="140" alt="Couverture du Tome 5">
+  <div>
+    <p class="kicker">Le Cycle du Caillou Bleu</p>
+    <h1 id="h-titre">Écrivez la suite du Tome 5</h1>
+  </div>
+</header>
+<ol class="at-etapes" aria-label="Les trois étapes">
+  <li id="et-1" aria-current="step"><b>1</b> Ma porte</li>
+  <li id="et-2"><b>2</b> J’écris</li>
+  <li id="et-3"><b>3</b> Mon livre</li>
+</ol>
+<noscript><p class="carte">Cet atelier a besoin de JavaScript pour enregistrer votre texte sur votre appareil.</p></noscript>
 
-<h2>Mes brouillons</h2>
-<ul class="brouillons" id="liste" aria-live="polite"></ul>
-<div class="rang"><button class="btn" id="nouveau" type="button">Nouveau brouillon</button></div>
+<div id="accueil-atelier">
+  <section id="reprendre" hidden>
+    <h2>Reprendre mon texte</h2>
+    <ul class="brouillons" id="liste" aria-live="polite"></ul>
+  </section>
+  <p id="intro">Le Tome 5 s’arrête devant trois voix venues des étoiles. Touchez une porte : vous écrivez la suite, puis vous en faites un vrai livre.</p>
+  <div class="at-portes" id="cartes-portes"></div>
+  <p><a id="relire" href="/le-cycle-du-caillou-bleu/tome-5/">📖 Relire la fin du Tome 5</a></p>
+  <p class="doux">🔒 Votre texte reste sur cet appareil. Sans compte, rien n’est envoyé.</p>
+</div>
 
 <div id="editeur" hidden>
-<h2>1 · Ma porte</h2>
-<span class="lbl" id="l-porte">Porte choisie à la fin du Tome 5</span>
-<div class="portes" id="portes" role="radiogroup" aria-labelledby="l-porte"></div>
-<div class="carte" id="guide-porte" aria-live="polite" hidden></div>
-<label for="porte-nom" id="l-nom">Nom de la porte (tel qu’il figure à la fin du Tome 5)</label>
-<input type="text" id="porte-nom" maxlength="200" autocomplete="off">
-<label for="idee">Mes réflexions de départ</label>
-<textarea id="idee" maxlength="20000" placeholder="Ce qui m’a touché, ce que je voudrais explorer, les personnages que je retrouve…"></textarea>
+<button class="at-lien" id="autres" type="button">← Mes textes et les autres portes</button>
+<details class="at-bloc" id="guide-porte" hidden></details>
 
-<h2 id="h-mon">2 · Ma suite du Tome 5</h2>
-<label for="titre">Titre</label>
-<input type="text" id="titre" maxlength="200" autocomplete="off">
-<label for="ambiance">Ambiance</label>
-<input type="text" id="ambiance" maxlength="200" autocomplete="off" placeholder="poétique, tendu, lumineux…">
-<label for="carnet">Mon carnet : personnages, lieux, règles du monde</label>
-<textarea id="carnet" maxlength="20000" placeholder="Qui sont mes personnages ? Où se passe l’histoire ? Qu’est-ce qui est vrai dans ce monde ?"></textarea>
-<label for="objectif">Objectif de mots (facultatif)</label>
-<input type="number" id="objectif" min="0" max="200000" step="100" inputmode="numeric" placeholder="par exemple 3000">
-<div class="carte" id="aide-globale"></div>
+<label for="titre">Titre de mon livre</label>
+<input type="text" id="titre" maxlength="200" autocomplete="off" placeholder="Ma suite du Tome 5">
+<div class="at-chaps" id="onglets-chap" role="group" aria-label="Chapitres"></div>
 <div id="chapitres"></div>
-<div class="rang"><button class="btn sec" id="ajout-chap" type="button">+ Ajouter un chapitre</button></div>
 <p class="statut" id="statut" role="status" aria-live="polite"></p>
 
-<h2 id="garder">3 · Garder et partager</h2>
-<div class="rang">
-  <button class="btn sec" id="ex-txt" type="button">Télécharger (.txt)</button>
-  <button class="btn sec" id="ex-md" type="button">Télécharger (.md)</button>
-  <button class="btn sec" id="ex-json" type="button">Sauvegarde (.json)</button>
-  <button class="btn sec" id="copier" type="button">Copier le texte</button>
-</div>
-<div class="rang">
-  <a class="btn" id="courriel" href="mailto:contact@alphabette.fr">Écrire à <span class="vr">Valentin&nbsp;Richaud</span></a>
-</div>
-<p class="doux">Le bouton prépare un courriel vide de votre texte : joignez le fichier téléchargé, ou collez le texte copié. Vous pouvez aussi écrire à <a href="mailto:contact@alphabette.fr">contact@alphabette.fr</a>. <span class="vr">Valentin&nbsp;Richaud</span> lit tout ce qu’on lui envoie, mais rien ne part sans vous.</p>
+<section class="at-livre">
+  <h2>3 · En faire un vrai livre</h2>
+  <p>Votre texte part dans <strong>Atelier Livre</strong> : couverture, quatrième de couverture et fichier ePub. Vous pourrez revenir écrire ici à tout moment.</p>
+  <button class="btn" id="faire-livre" type="button">📘 Créer mon livre</button>
+</section>
 
-<h2>Reprendre une sauvegarde</h2>
-<label for="import">Fichier .json exporté depuis cet atelier</label>
-<input type="file" id="import" accept="application/json,.json">
+<details class="at-bloc">
+  <summary>Mon carnet, ambiance et défi d’écriture</summary>
+  <label for="carnet">Personnages, lieux, règles du monde</label>
+  <textarea id="carnet" maxlength="20000"></textarea>
+  <label for="idee">Mes idées de départ</label>
+  <textarea id="idee" maxlength="20000"></textarea>
+  <label for="ambiance">Ambiance</label>
+  <input type="text" id="ambiance" maxlength="200" autocomplete="off" placeholder="poétique, tendu, lumineux…">
+  <label for="objectif">Objectif de mots</label>
+  <input type="number" id="objectif" min="0" max="200000" step="100" inputmode="numeric" placeholder="3000">
+  <div id="aide-globale"></div>
+  <span class="lbl" id="l-porte">Changer de porte</span>
+  <div class="portes" id="portes" role="radiogroup" aria-labelledby="l-porte"></div>
+  <label for="porte-nom" id="l-nom">Nom de ma porte</label>
+  <input type="text" id="porte-nom" maxlength="200" autocomplete="off">
+</details>
 
-<h2>Effacer</h2>
-<div class="rang">
-  <button class="btn sec danger" id="suppr" type="button">Supprimer ce brouillon</button>
-  <button class="btn sec danger" id="tout-suppr" type="button">Effacer tous mes brouillons de cet atelier</button>
-</div>
+<details class="at-bloc" id="garder">
+  <summary>Télécharger ou envoyer à l’auteur</summary>
+  <div class="rang">
+    <button class="btn sec" id="ex-txt" type="button">Télécharger (.txt)</button>
+    <button class="btn sec" id="ex-md" type="button">Télécharger (.md)</button>
+    <button class="btn sec" id="ex-json" type="button">Sauvegarde (.json)</button>
+    <button class="btn sec" id="copier" type="button">Copier le texte</button>
+  </div>
+  <div class="rang"><a class="btn" id="courriel" href="mailto:contact@alphabette.fr">Écrire à <span class="vr">Valentin&nbsp;Richaud</span></a></div>
+  <p class="doux">Joignez le fichier téléchargé, ou collez le texte copié. Rien ne part sans vous.</p>
+</details>
+
+<details class="at-bloc">
+  <summary>Reprendre une sauvegarde ou effacer</summary>
+  <label for="import">Fichier .json exporté depuis cet atelier</label>
+  <input type="file" id="import" accept="application/json,.json">
+  <div class="rang">
+    <button class="btn sec danger" id="suppr" type="button">Supprimer ce brouillon</button>
+    <button class="btn sec danger" id="tout-suppr" type="button">Effacer tous mes brouillons de cet atelier</button>
+  </div>
+</details>
 </div>
 
-<p class="pied">© <span class="vr">Valentin&nbsp;Richaud</span>, 2026 · Écosystème Alphabette — <a href="https://alphabette.fr">alphabette.fr</a> · <a href="https://alphabette.eu">alphabette.eu</a><br>Page 100 % statique · zéro cookie · zéro traceur · stockage local uniquement.</p>
+<p class="pied"><a id="retour" href="https://alphabette.fr/le-cycle-du-caillou-bleu/tome-5/">Le Tome 5 : lire et télécharger</a> · <a href="/le-cycle-du-caillou-bleu/">Tous les tomes</a><br>© <span class="vr">Valentin&nbsp;Richaud</span>, 2026 · zéro cookie · zéro traceur</p>
 </main>
-<script src="/le-cycle-du-caillou-bleu/atelier/config.js?v=2"></script>
-<script src="/le-cycle-du-caillou-bleu/atelier/aide.js?v=2"></script>
-<script src="/le-cycle-du-caillou-bleu/atelier/atelier.js?v=2"></script>
+<script src="/le-cycle-du-caillou-bleu/atelier/config.js?v=3"></script>
+<script src="/le-cycle-du-caillou-bleu/atelier/aide.js?v=3"></script>
+<script src="/le-cycle-du-caillou-bleu/atelier/atelier.js?v=3"></script>
 </body>
 </html>
