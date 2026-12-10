@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-10T10:51:49.567Z",
-  "empreinte_page_sha256": "8913768889493649caf6241405a3d6f8d7bb28c2eea61d7d87d0e6ef883e0e8d",
+  "audite_le": "2026-12-10T13:19:41.304Z",
+  "empreinte_page_sha256": "697b2822637980dee9ff54c9f5c3baef9456e935d18742cdd5c5df6b55d784bc",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,20 +63,11 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 491,
-      "bloquees": 491,
+      "requetes": 367,
+      "bloquees": 367,
       "types": [
         "image",
         "fetch"
-      ]
-    },
-    {
-      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
-      "classe": "tierce",
-      "requetes": 3,
-      "bloquees": 3,
-      "types": [
-        "image"
       ]
     },
     {
@@ -89,10 +80,19 @@
       ]
     },
     {
-      "hote": "www.franceinfo.fr",
+      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
       "classe": "tierce",
       "requetes": 3,
       "bloquees": 3,
+      "types": [
+        "image"
+      ]
+    },
+    {
+      "hote": "img.lemde.fr",
+      "classe": "tierce",
+      "requetes": 2,
+      "bloquees": 2,
       "types": [
         "image"
       ]
@@ -123,6 +123,15 @@
       "types": [
         "image"
       ]
+    },
+    {
+      "hote": "cdn8.futura-sciences.com",
+      "classe": "tierce",
+      "requetes": 1,
+      "bloquees": 1,
+      "types": [
+        "image"
+      ]
     }
   ],
   "resultat": {
@@ -132,14 +141,15 @@
     "envois_autorises": [],
     "tiers_contactes": [
       "images.unsplash.com",
-      "io-fsly-bfmtv.cdn.nextradiotv.com",
       "i.f1g.fr",
-      "www.franceinfo.fr",
+      "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "img.lemde.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
-      "www.google.com"
+      "www.google.com",
+      "cdn8.futura-sciences.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "c02de6c3b7271f35e2e3c351f8339a32dcf366e9d85819b0d59a0330b7a7f34f"
+  "empreinte_certificat_sha256": "1372b290541047678e8bd07d1cee0ebf1881d0870ea962f360ff72ec18f910e0"
 }

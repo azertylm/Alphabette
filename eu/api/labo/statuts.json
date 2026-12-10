@@ -1,6 +1,6 @@
 {
   "_aide": "Calculé par scripts/labo/gouvernance.mjs depuis data/labo/gouvernance.json. Publié sur alphabette.eu/api/labo/statuts.json. Ne pas modifier à la main.",
-  "genere_le": "2026-12-10T13:14:40.849Z",
+  "genere_le": "2026-12-10T20:14:44.977Z",
   "version": 1,
   "regle": {
     "titre": "Qui peut aller sur alphabette.fr ?",
@@ -264,7 +264,7 @@
         "accessibilite": {
           "ok": false,
           "mesure": {
-            "contraste_aaa_pct": 76,
+            "contraste_aaa_pct": 75,
             "sans_alt": 0,
             "sans_etiquette": 1,
             "sans_nom": 1,
@@ -274,7 +274,7 @@
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "contraste AAA sur 76 % des textes (objectif 95 %)",
+            "contraste AAA sur 75 % des textes (objectif 95 %)",
             "1 champ sans étiquette",
             "1 bouton ou lien sans nom"
           ]
@@ -298,7 +298,7 @@
       },
       "prochaine_etape": [
         "0/3 contrôles quotidiens réussis cette semaine",
-        "contraste AAA sur 76 % des textes (objectif 95 %)",
+        "contraste AAA sur 75 % des textes (objectif 95 %)",
         "1 champ sans étiquette",
         "1 bouton ou lien sans nom"
       ]
@@ -454,9 +454,9 @@
           ]
         },
         "accessibilite": {
-          "ok": false,
+          "ok": true,
           "mesure": {
-            "contraste_aaa_pct": 84,
+            "contraste_aaa_pct": 100,
             "sans_alt": 0,
             "sans_etiquette": 0,
             "sans_nom": 0,
@@ -465,9 +465,7 @@
           "seuil": {
             "contraste_aaa_pct": 95
           },
-          "manque": [
-            "contraste AAA sur 84 % des textes (objectif 95 %)"
-          ]
+          "manque": []
         },
         "communaute": {
           "ok": false,
@@ -487,8 +485,7 @@
         }
       },
       "prochaine_etape": [
-        "0/3 contrôles quotidiens réussis cette semaine",
-        "contraste AAA sur 84 % des textes (objectif 95 %)"
+        "0/3 contrôles quotidiens réussis cette semaine"
       ]
     },
     "bonplansenior": {
@@ -1887,7 +1884,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 5,
+            "controles_aptes_7j": 6,
             "bugs_ouverts": 0
           },
           "seuil": {
