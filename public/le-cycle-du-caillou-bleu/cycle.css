@@ -67,3 +67,32 @@ textarea{min-height:11rem;resize:vertical}
 .aide-chrono{margin:.2rem 0}
 button:disabled{opacity:.55;cursor:default}
 input[type=number]{max-width:14rem}
+
+/* Atelier lecteur v3 : porte → écriture → livre */
+.atelier [hidden]{display:none!important}
+.at-onglets{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-bottom:1rem}
+.at-onglets a{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--trait);border-radius:12px;background:var(--carte);color:var(--encre);font:600 .95rem system-ui,sans-serif;text-decoration:none;text-align:center}
+.at-onglets a[aria-current]{background:var(--accent);color:var(--sur-accent);border-color:transparent}
+.at-tete{display:flex;gap:1rem;align-items:center}
+.at-tete img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.at-tete h1{margin:.2rem 0 0;font-size:clamp(1.5rem,6.5vw,2.3rem);overflow-wrap:normal}
+.at-etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem;list-style:none;padding:0;margin:1rem 0;font:600 .85rem system-ui,sans-serif;color:var(--doux);text-align:center}
+.at-etapes li{border-top:4px solid var(--trait);padding-top:.35rem}
+.at-etapes li[aria-current]{border-color:var(--accent-vif);color:var(--encre)}
+.at-portes{display:grid;gap:.8rem;margin-bottom:1rem}
+.at-porte{display:flex;flex-direction:column;gap:.35rem;align-items:flex-start;text-align:left;width:100%;padding:1rem 1.1rem;border:1px solid var(--trait);border-left:6px solid var(--accent);border-radius:14px;background:var(--carte);color:var(--encre);font:inherit;cursor:pointer}
+.at-porte strong{font-size:1.25rem;line-height:1.25}
+.at-num{font:600 .75rem system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-vif)}
+.at-res{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--doux);font-size:.98rem;line-height:1.5}
+.at-go{font:600 1rem system-ui,sans-serif;color:var(--accent-vif);margin-top:.2rem}
+.at-lien{min-height:48px;padding:0;border:0;background:none;color:var(--accent-vif);font:600 .95rem system-ui,sans-serif;cursor:pointer}
+.at-bloc{border:1px solid var(--trait);border-radius:14px;background:var(--carte);padding:.2rem 1rem;margin:.8rem 0}
+.at-bloc>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font:600 1rem system-ui,sans-serif}
+.at-bloc>:last-child{margin-bottom:.9rem}
+.at-chaps{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0}
+.at-chaps button{min-width:48px;min-height:48px;padding:0 .8rem;border:1px solid var(--trait);border-radius:12px;background:var(--carte);color:var(--encre);font:600 1rem system-ui,sans-serif;cursor:pointer}
+.at-chaps button[aria-pressed="true"]{background:var(--accent);color:var(--sur-accent);border-color:transparent}
+.at-texte{min-height:45vh;font-size:1.1rem}
+.at-livre{border:2px solid var(--accent-vif);border-radius:16px;padding:0 1.1rem 1.1rem;margin:1.4rem 0}
+.at-livre h2{margin-top:1rem}
+.at-livre .btn{width:100%;font-size:1.1rem}
