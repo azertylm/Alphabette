@@ -4,23 +4,23 @@
   "url": "https://alphabette.eu/apps/atelierlivre/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-09T14:42:50.239Z",
+  "date": "2026-12-10T16:45:48.641Z",
   "scores": {
     "douanier": 100,
     "pouce": 60,
     "opticien": 98,
-    "poids_plume": 84,
+    "poids_plume": 78,
     "phare": 83,
     "parapluie": 88
   },
-  "controle_technique": 81,
-  "note": 86,
+  "controle_technique": 79,
+  "note": 85,
   "apte": false,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
     "important": 1,
-    "conseil": 8
+    "conseil": 9
   },
   "problemes": [
     {
@@ -46,6 +46,14 @@
       "detail": "span.ab-new « NEW » (11 px)",
       "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
       "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : 1 texte plus petit que 12 px (span.ab-new « NEW » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "poids_plume",
+      "gravite": "conseil",
+      "titre": "1 image de plus de 300 Ko",
+      "detail": "alphabette.[masqué].jpg (369 Ko)",
+      "correction": "Recompresse ces images (WebP ou AVIF, largeur adaptée à l'écran).",
+      "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : 1 image de plus de 300 Ko (alphabette.[masqué].jpg (369 Ko)). Recompresse ces images (WebP ou AVIF, largeur adaptée à l'écran). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "poids_plume",
@@ -97,12 +105,12 @@
     }
   ],
   "mesures": {
-    "poids_ko": 363,
-    "js_ko": 218,
-    "requetes": 28,
-    "dom": 486,
-    "ecoindex": 71.3,
-    "chargement_ms": 1748,
+    "poids_ko": 733,
+    "js_ko": 219,
+    "requetes": 29,
+    "dom": 492,
+    "ecoindex": 68.9,
+    "chargement_ms": 1608,
     "tiers": [
       "fonts.googleapis.com",
       "fonts.gstatic.com"
@@ -137,20 +145,20 @@
       "☀️",
       "🔊",
       "⋯",
+      "Écrire ma suite",
       "Enregistrer",
       "aistudio.google.com/apikey",
       "Nouveau livre",
       "Sauvegarde .jsonExport .json",
       "Importer",
       "1. Étincelle",
-      "2. Premier jet",
-      "3. Grande édition"
+      "2. Premier jet"
     ],
-    "debut": "alphabette ▦ NEW 💬 S’abonner Atelier Livre ÉCRIRE ET PUBLIER SON LIVRE ♥ BIG ☀️ 🔊 ⋯ Clé Gemini — nécessaire pour l’aide à l’écriture Enregistrer Clé gratuite : aistudio.google.com/apikey. Elle reste sur votre appareil. Choisir un livre enregistré Les Veilleurs de l'Aube 4 chap. · 1 235 mots · ~15 pages Nouveau livre Export .json Importer 1. Étincelle 2. Premier jet 3. Grande édition 4. Couverture 5. 4e de couv. 6. Habillage 7. Export Étape 1 sur 7 · Fondation de l’œuvre L’Étincelle & l’Identité du Livre Posez ici l’âme de votre ouvrage, au clavier ou à la voix. Nous ne cherchons jamais à faire la leçon au lecteur : nous préparons des lieux, des visages et des fils rouges qui feront vivre v"
+    "debut": "alphabette ▦ NEW 💬 S’abonner Atelier Livre ÉCRIRE ET PUBLIER SON LIVRE ♥ BIG ☀️ 🔊 ⋯ Le Cycle du Caillou Bleu : écrivez votre suite, puis faites-en un livre ici. Écrire ma suite Clé Gemini — nécessaire pour l’aide à l’écriture Enregistrer Clé gratuite : aistudio.google.com/apikey. Elle reste sur votre appareil. Choisir un livre enregistré Les Veilleurs de l'Aube 4 chap. · 1 235 mots · ~15 pages Nouveau livre Export .json Importer 1. Étincelle 2. Premier jet 3. Grande édition 4. Couverture 5. 4e de couv. 6. Habillage 7. Export Étape 1 sur 7 · Fondation de l’œuvre L’Étincelle & l’Identité du Livre Posez ici l’âme de votre ouvrage, au clavier ou à la voix. Nous ne cherchons jamais à faire la l"
   },
   "temoin": {
     "capture": "captures/atelierlivre.jpg",
-    "changement": 0,
+    "changement": 21,
     "blanc": false
   }
 }
