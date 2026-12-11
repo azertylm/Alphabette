@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-10T15:57:24.961Z",
+  "genere_le": "2026-12-11T17:05:31.148Z",
   "base": "https://alphabette.eu",
   "agent": "Agent Chaos",
   "apps": [
@@ -19,7 +19,18 @@
       "app_id": "atelierlivre",
       "nom": "Atelier Livre",
       "url": "https://alphabette.eu/apps/atelierlivre/",
-      "anomalies": []
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "chargement",
+          "detail": "Défilement horizontal de 6px à 320px de large",
+          "elements": [
+            "a.ab-abonner (326px)"
+          ],
+          "ecran": "320x568",
+          "ticket": "[Agent Chaos] Atelier Livre — debordement (chargement, 320x568) : Défilement horizontal de 6px à 320px de large"
+        }
+      ]
     },
     {
       "app_id": "bonplan",
@@ -208,5 +219,5 @@
       "anomalies": []
     }
   ],
-  "total": 0
+  "total": 1
 }
