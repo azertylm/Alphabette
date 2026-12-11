@@ -4,14 +4,14 @@
   "url": "https://alphabette.eu/apps/atelierlivre/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-10T16:45:48.641Z",
+  "date": "2026-12-11T18:00:45.037Z",
   "scores": {
     "douanier": 100,
     "pouce": 60,
-    "opticien": 98,
-    "poids_plume": 78,
+    "opticien": 89,
+    "poids_plume": 87,
     "phare": 83,
-    "parapluie": 88
+    "parapluie": 92
   },
   "controle_technique": 79,
   "note": 85,
@@ -19,49 +19,33 @@
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
-    "important": 1,
-    "conseil": 9
+    "important": 2,
+    "conseil": 5
   },
   "problemes": [
     {
       "agent": "pouce",
       "gravite": "important",
-      "titre": "54 zones à toucher trop petites (moins de 44 px)",
-      "detail": "button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; summary.cursor-pointer « Clé Gemini — nécessaire pour l’aide à l’ » (328×40 px) ; input.flex-1 « Clé Gemini » (328×38 px) ; button.rounded-lg « Enregistrer » (328×36 px)",
+      "titre": "63 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; button.ab-pico « Faire un don » (34×36 px) ; button#ab-partage.ab-pico « Partager cette appli » (34×36 px) ; button#ab-big.ab-pico « BIG, Taille du texte : Normale » (42×36 px)",
       "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
-      "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : 54 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; summary.cursor-pointer « Clé Gemini — nécessaire pour l’aide à l’ » (328×40 px) ; input.flex-1 « Clé Gemini » (328×38 px) ; button.rounded-lg « Enregistrer » (328×36 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : 63 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; button.ab-pico « Faire un don » (34×36 px) ; button#ab-partage.ab-pico « Partager cette appli » (34×36 px) ; button#ab-big.ab-pico « BIG, Taille du texte : Normale » (42×36 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "opticien",
+      "gravite": "important",
+      "titre": "10 textes plus petits que 12 px",
+      "detail": "span.ab-new « NEW » (11 px) ; span.ab-bar__sous « Écrire son livre » (9 px) ; p.sm:hidden « Étape 1 sur 7 · glissez pour voir les au » (11 px)",
+      "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
+      "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : 10 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span.ab-bar__sous « Écrire son livre » (9 px) ; p.sm:hidden « Étape 1 sur 7 · glissez pour voir les au » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
       "gravite": "conseil",
-      "titre": "20 boutons trop serrés (moins de 8 px d'écart)",
+      "titre": "26 boutons trop serrés (moins de 8 px d'écart)",
       "detail": "a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »",
       "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
-      "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : 20 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
-    },
-    {
-      "agent": "opticien",
-      "gravite": "conseil",
-      "titre": "1 texte plus petit que 12 px",
-      "detail": "span.ab-new « NEW » (11 px)",
-      "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
-      "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : 1 texte plus petit que 12 px (span.ab-new « NEW » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
-    },
-    {
-      "agent": "poids_plume",
-      "gravite": "conseil",
-      "titre": "1 image de plus de 300 Ko",
-      "detail": "alphabette.[masqué].jpg (369 Ko)",
-      "correction": "Recompresse ces images (WebP ou AVIF, largeur adaptée à l'écran).",
-      "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : 1 image de plus de 300 Ko (alphabette.[masqué].jpg (369 Ko)). Recompresse ces images (WebP ou AVIF, largeur adaptée à l'écran). Fais le plus petit changement possible et ne modifie rien d'autre."
-    },
-    {
-      "agent": "poids_plume",
-      "gravite": "conseil",
-      "titre": "Polices chargées depuis un service externe",
-      "detail": "fonts.googleapis.com, fonts.gstatic.com",
-      "correction": "Héberge les polices avec l'application (fichiers .woff2) : plus rapide, et aucune adresse IP envoyée à un tiers.",
-      "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : Polices chargées depuis un service externe (fonts.googleapis.com, fonts.gstatic.com). Héberge les polices avec l'application (fichiers .woff2) : plus rapide, et aucune adresse IP envoyée à un tiers. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : 26 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "phare",
@@ -82,14 +66,6 @@
     {
       "agent": "parapluie",
       "gravite": "conseil",
-      "titre": "Google Fonts reçoit l'adresse IP des visiteurs",
-      "detail": "",
-      "correction": "Héberge la police avec ton application : les autorités européennes considèrent ce transfert comme une donnée personnelle.",
-      "prompt": "Mon application web « Atelier Livre » a ce problème, relevé par un contrôle automatique : Google Fonts reçoit l'adresse IP des visiteurs. Héberge la police avec ton application : les autorités européennes considèrent ce transfert comme une donnée personnelle. Fais le plus petit changement possible et ne modifie rien d'autre."
-    },
-    {
-      "agent": "parapluie",
-      "gravite": "conseil",
       "titre": "Aucun lien vers les mentions légales ni la confidentialité",
       "detail": "",
       "correction": "Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont).",
@@ -105,19 +81,16 @@
     }
   ],
   "mesures": {
-    "poids_ko": 733,
-    "js_ko": 219,
-    "requetes": 29,
-    "dom": 492,
-    "ecoindex": 68.9,
-    "chargement_ms": 1608,
-    "tiers": [
-      "fonts.googleapis.com",
-      "fonts.gstatic.com"
-    ],
+    "poids_ko": 376,
+    "js_ko": 234,
+    "requetes": 30,
+    "dom": 540,
+    "ecoindex": 68.7,
+    "chargement_ms": 1646,
+    "tiers": [],
     "traceurs": [],
     "contraste_ok_pct": 98,
-    "contraste_aaa_pct": 80,
+    "contraste_aaa_pct": 78,
     "accessibilite": {
       "sans_alt": 0,
       "sans_etiquette": 0,
@@ -146,19 +119,19 @@
       "🔊",
       "⋯",
       "Écrire ma suite",
+      "✕",
       "Enregistrer",
+      "Fermer",
       "aistudio.google.com/apikey",
-      "Nouveau livre",
-      "Sauvegarde .jsonExport .json",
-      "Importer",
-      "1. Étincelle",
-      "2. Premier jet"
+      "Nouveau livreNouveau",
+      "Sauvegarde .json.json",
+      "Importer"
     ],
-    "debut": "alphabette ▦ NEW 💬 S’abonner Atelier Livre ÉCRIRE ET PUBLIER SON LIVRE ♥ BIG ☀️ 🔊 ⋯ Le Cycle du Caillou Bleu : écrivez votre suite, puis faites-en un livre ici. Écrire ma suite Clé Gemini — nécessaire pour l’aide à l’écriture Enregistrer Clé gratuite : aistudio.google.com/apikey. Elle reste sur votre appareil. Choisir un livre enregistré Les Veilleurs de l'Aube 4 chap. · 1 235 mots · ~15 pages Nouveau livre Export .json Importer 1. Étincelle 2. Premier jet 3. Grande édition 4. Couverture 5. 4e de couv. 6. Habillage 7. Export Étape 1 sur 7 · Fondation de l’œuvre L’Étincelle & l’Identité du Livre Posez ici l’âme de votre ouvrage, au clavier ou à la voix. Nous ne cherchons jamais à faire la l"
+    "debut": "alphabette ▦ NEW 💬 S’abonner Atelier Livre ÉCRIRE SON LIVRE ♥ BIG ☀️ 🔊 ⋯ Le Cycle du Caillou Bleu. Écrire ma suite ✕ Aide IA (facultative) Choisir un livre enregistré Les Veilleurs de l'Aube 4 chap. · 821 mots · ≈ 14 pages Nouveau .json Importer Versions Étape 1 sur 7 · glissez pour voir les autres → 1. Étincelle votre idée 2. Premier jet écrivez 3. Édition améliorez 4. Couverture habillez-le 5. Dos donnez envie 6. Finitions pages en plus 7. Export téléchargez Octet vous aide Étape 1 sur 7 · Fondation de l’œuvre L’Étincelle & l’Identité du Livre Posez ici l’âme de votre ouvrage, au clavier ou à la voix. Nous ne cherchons jamais à faire la leçon au lecteur : nous préparons des lieux, des vi"
   },
   "temoin": {
     "capture": "captures/atelierlivre.jpg",
-    "changement": 21,
+    "changement": 23,
     "blanc": false
   }
 }
