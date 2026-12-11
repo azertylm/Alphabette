@@ -3,6 +3,28 @@
 Écrites par le cycle du laboratoire (`/cycle-labo`) : demandes de Niveau 2 et propositions de transfert vers
 alphabette.fr. Réponse dans n'importe quelle conversation : « oui pour fb_… » ou « non pour fb_… (raison) ».
 
+## 11/12/2026 — Passage quotidien : 0 avis, 1 anomalie de l'Agent Chaos (Atelier Livre), correctif prêt mais dépôt fermé à la tâche
+
+### ⏳ Correctif prêt, en attente d'accès — Atelier Livre : « S'abonner » sort de l'écran sur petit téléphone
+- **Résumé** : depuis la mise à jour d'Atelier Livre de cet après-midi, sur un téléphone de 320 px le bouton
+  « S'abonner » dépasse de l'écran (6 px, 31 px à 280 px) et la page défile de côté ; à 280 px, le titre « Atelier Livre »
+  est aussi coupé au milieu du mot.
+- **Mon avis critique** : vrai défaut, petit mais visible, causé par la CSS de l'appli (elle forçait les barres sur une
+  seule ligne). La barre commune n'y est pour rien et n'a pas besoin d'être touchée. À partir de 320 px, rien ne change.
+- **Ce que j'ai fait** : reproduit, corrigé (CSS seulement : les barres passent à la ligne quand la place manque), 0 débordement
+  de 280 à 390 px dans les 3 tailles BIG, « OK pour publier » de qa-verifier. **Pas poussé** : le dépôt
+  `azertylm/Atelier-livre` n'est pas ouvert en écriture à cette tâche. Correctif rangé dans
+  [docs/labo/correctifs/](https://github.com/azertylm/alphabette/tree/main/docs/labo/correctifs)
+  (`atelierlivre-barres-280px-1112.patch`). Phrase à me dire dans une conversation qui a accès au dépôt :
+  « Applique le correctif atelierlivre-barres-280px-1112 sur Atelier Livre et pousse sur main ».
+  Pour que les prochains passages le fassent seuls : dans une nouvelle conversation sur [claude.ai](https://claude.ai/),
+  demande « ajoute tous les dépôts de data/apps-sources.json et recrée la tâche du Labo avec eux ».
+
+### Pour information
+- 0 avis à trier (5 au total, tous déjà traités), 0 rejeté ce passage, aucune réponse nouvelle dans `autorisations.json`,
+  aucun Niveau 2 fait. Rien ne touche alphabette.fr.
+- Leçon ajoutée à `RULES_AND_MEMORY.md` : une appli ne doit jamais forcer ses barres sur une seule ligne à hauteur fixe.
+
 ## 03/12/2026 — Passage quotidien : 3 corrections de l'Atelier qualité, barre de l'accueil trop large sur petit téléphone (correctif prêt, ton ordre)
 
 ### ✅ Fait le 04/12 sur ton ordre (« tu peux le coder ») — Accueil : le bas de page ne déborde plus à 280 px en « Très grande »

@@ -1,6 +1,8 @@
 # ⏳ En attente de l'ordre de Valentin
 
-Aucun correctif en attente.
+| Date | Correctif | Ce qu'il fait |
+|---|---|---|
+| 11/12/2026 | `atelierlivre-barres-280px-1112.patch` (dépôt `azertylm/Atelier-livre`, `src/index.css` seulement, 12 lignes de CSS) | **En attente d'accès, pas d'un choix** : le dépôt d'Atelier Livre n'est pas ouvert en écriture à la tâche planifiée. Anomalie de l'Agent Chaos du 11/12 : « S'abonner » sortait de l'écran (6 px à 320 px, 31 px à 280 px) et le titre « Atelier Livre » était coupé à 280 px, car la CSS de l'appli (commit e102afe) empêchait les barres de passer à la ligne. Remède : la barre du haut retrouve le passage à la ligne officiel ; sous 320 px, la 2e barre met le titre sur sa ligne et les boutons dessous. Mesuré : 0 débordement de 280 à 390 px dans les 3 tailles BIG, 320/360/390 px inchangés, `tsc` et `build:static` verts. « OK pour publier » de qa-verifier ; `git apply --check` OK sur 1406bc4. Appliquer (session avec accès au dépôt) : cloner `azertylm/Atelier-livre`, `git am <hub>/docs/labo/correctifs/atelierlivre-barres-280px-1112.patch`, `bun install && bunx tsc --noEmit && bun run build:static`, push sur `main`, puis relancer `labo-chaos.yml`. Ne touche pas alphabette.fr. |
 
 # ✅ Appliqué le 04/12/2026 sur ordre de Valentin — ne pas réappliquer
 

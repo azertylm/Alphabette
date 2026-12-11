@@ -1,0 +1,54 @@
+From d0a066f115f03b228fa4a49ac4cee330930ed6f6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 11 Dec 2026 21:20:52 +0100
+Subject: [PATCH] =?UTF-8?q?Barres=20sur=20petit=20t=C3=A9l=C3=A9phone=20:?=
+ =?UTF-8?q?=20plus=20de=20d=C3=A9bordement=20=C3=A0=20280-320=20px=20(Agen?=
+ =?UTF-8?q?t=20Chaos,=2011/12)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+La barre du haut garde le passage à la ligne de la barre officielle : « S'abonner »
+passe dessous au lieu de sortir de l'écran. Sous 320 px, la 2e barre met le titre
+sur sa ligne et les boutons dessous. 320, 360 et 390 px inchangés.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01L8Rt9kkZt1bGMivfeQsju8
+---
+ src/index.css | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/src/index.css b/src/index.css
+index e54c36a..251e0c3 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -137,10 +137,11 @@ body:has(textarea:focus, input[type='text']:focus, input:not([type]):focus, inpu
+   }
+ }
+ 
+-/* Sur téléphone : une seule ligne par barre (46 px puis 54 px), tous les boutons restent visibles. */
++/* Sur téléphone : une seule ligne par barre (46 px puis 54 px), tous les boutons restent visibles.
++   La barre du haut garde le passage à la ligne de la barre officielle : sur un écran trop étroit
++   (280 à 320 px), « S'abonner » passe dessous au lieu de sortir de l'écran (Agent Chaos, 11/12). */
+ @media (max-width: 480px) {
+-  html #ab-barres .ab-eco { flex-wrap: nowrap; height: 46px; }
+-  html #ab-barres .ab-eco__droite { flex-wrap: nowrap; }
++  html #ab-barres .ab-eco { min-height: 46px; }
+   html #ab-barres .ab-bar { flex-wrap: nowrap; height: 54px; min-height: 0; padding: 0 8px; gap: 5px; }
+   html #ab-barres .ab-bar__titres { flex: 1 1 0; min-width: 0; }
+   html #ab-barres .ab-bar__nom { font-size: 14.5px; }
+@@ -149,3 +150,11 @@ body:has(textarea:focus, input[type='text']:focus, input:not([type]):focus, inpu
+   html #ab-barres .ab-pico { min-width: 34px; width: 34px; height: 36px; padding: 0; }
+   html #ab-barres .ab-pico--big { width: 42px; min-width: 42px; font-size: 12px; gap: 2px; }
+ }
++
++/* Moins de 320 px : la 2e barre reprend aussi le passage à la ligne officiel
++   (titre en entier sur sa ligne, boutons dessous) au lieu d'écraser « Atelier Livre ». */
++@media (max-width: 319px) {
++  html #ab-barres .ab-bar { flex-wrap: wrap; height: auto; min-height: 54px; row-gap: 4px; padding-block: 4px; }
++  html #ab-barres .ab-bar__titres { flex: 1 1 100%; }
++  html #ab-barres .ab-bar__actions { flex: 1 1 100%; justify-content: space-between; }
++}
+-- 
+2.43.0
+
