@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-10T20:20:18.628Z",
-  "empreinte_page_sha256": "b598698bd4aaf90c4888e865f2d6d307b327dfe8fbd6f0ae24d43835cc6137c2",
+  "audite_le": "2026-12-11T04:26:57.249Z",
+  "empreinte_page_sha256": "bf6da5ebf2529fb66f0fd6a2f3c4764946b2550daf833e46e9725b2c292b5141",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,8 +63,8 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 705,
-      "bloquees": 705,
+      "requetes": 389,
+      "bloquees": 389,
       "types": [
         "image",
         "fetch"
@@ -73,14 +73,14 @@
     {
       "hote": "i.f1g.fr",
       "classe": "tierce",
-      "requetes": 6,
-      "bloquees": 6,
+      "requetes": 4,
+      "bloquees": 4,
       "types": [
         "image"
       ]
     },
     {
-      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "hote": "www.franceinfo.fr",
       "classe": "tierce",
       "requetes": 2,
       "bloquees": 2,
@@ -116,7 +116,7 @@
       ]
     },
     {
-      "hote": "www.franceinfo.fr",
+      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
       "classe": "tierce",
       "requetes": 1,
       "bloquees": 1,
@@ -133,13 +133,13 @@
     "tiers_contactes": [
       "images.unsplash.com",
       "i.f1g.fr",
-      "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "www.franceinfo.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
       "www.google.com",
-      "www.franceinfo.fr"
+      "io-fsly-bfmtv.cdn.nextradiotv.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "5c4add20cbfab2788d0b00bcd99612517a3f77d8d51704028577ea60e78bc95f"
+  "empreinte_certificat_sha256": "911c6b275cc18edf3b7f1d3ea25fed3ac2b09e897ea191b151ed26f726406bd7"
 }
