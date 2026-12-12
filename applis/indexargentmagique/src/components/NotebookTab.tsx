@@ -50,6 +50,8 @@ const RELATION_TYPES: RelationType[] = [
   'CJIP / Affaire',
 ];
 
+import { octet, useOctetTap, RAPPEL_EXPORT } from '../utils/octet';
+
 export function NotebookTab({
   dossiers,
   activeDossier,
@@ -258,7 +260,27 @@ export function NotebookTab({
     });
   }
 
+  useOctetTap(() => {
+    const noeud = activeDossier.nodes.find((n) => n.id === selectedNodeId);
+    if (!noeud)
+      return {
+        term: 'Carnet & Graphe',
+        plainText: 'Touchez un acteur du graphe, puis touchez-moi pour un résumé. Tout reste sur votre appareil.',
+      };
+    const lien = activeDossier.edges.find((e) => e.sourceId === noeud.id || e.targetId === noeud.id);
+    const autre = lien && activeDossier.nodes.find((n) => n.id === (lien.sourceId === noeud.id ? lien.targetId : lien.sourceId));
+    const source = allCases.find((c) => c.id === noeud.caseId)?.sources[0]?.url;
+    return {
+      term: noeud.label,
+      plainText: `${lien && autre ? `Lien noté : ${lien.relation} avec ${autre.label}.` : 'Aucun lien noté pour cet acteur.'} ${
+        source ? 'La fiche cite une source publique.' : 'Aucune source publique n’est jointe.'
+      }`,
+      sourceUrl: source,
+    };
+  });
+
   function handleExportPrintableHtml() {
+    octet({ type: 'deontology', message: RAPPEL_EXPORT });
     const html = buildPrintableDossierHtml(activeDossier, allCases);
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);

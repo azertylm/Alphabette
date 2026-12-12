@@ -24,8 +24,24 @@ interface ToolboxTabProps {
 
 type ToolSubTab = 'analyseur' | 'comparateur' | 'cada' | 'glossaire' | 'waserman';
 
+import { octet, useOctetTap } from '../utils/octet';
+
+const USAGE_OUTILS: Record<ToolSubTab, string> = {
+  analyseur: 'L’analyseur repère dates, montants et numéros dans votre texte, sur votre appareil.',
+  comparateur: 'Le comparateur montre les passages communs à deux textes : une ressemblance ne prouve rien.',
+  cada: 'Ce modèle sert à demander un document administratif : relisez-le avant envoi.',
+  glossaire: 'Le glossaire explique les mots de la finance en français courant.',
+  waserman: 'Cette fiche résume la protection des lanceurs d’alerte : vérifiez le texte officiel.',
+};
+
 export function ToolboxTab({ onLookupSiren }: ToolboxTabProps) {
   const [subTab, setSubTab] = useState<ToolSubTab>('analyseur');
+
+  useOctetTap(() => ({ term: 'Boîte à outils', plainText: USAGE_OUTILS[subTab] }));
+  const traitementLocal = () => {
+    octet({ type: 'loading', label: 'Traitement sur votre appareil', source: 'local' });
+    window.setTimeout(() => octet({ type: 'idle' }), 600);
+  };
 
   // 1. Document analyzer
   const [docText, setDocText] = useState('');
@@ -76,6 +92,7 @@ export function ToolboxTab({ onLookupSiren }: ToolboxTabProps) {
   }, [glossaryQuery]);
 
   function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    traitementLocal();
     const file = e.target.files?.[0];
     if (!file) return;
     setUploadedName(file.name);

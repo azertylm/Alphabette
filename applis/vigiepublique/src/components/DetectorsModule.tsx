@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronUp, ExternalLink, Search } from 'lucide-react';
 import { AXE_LABELS, DETECTORS } from '../data/detectors';
 import type { DetectorItem } from '../types';
@@ -7,6 +7,8 @@ interface DetectorsModuleProps {
   activeDetectorId: number | null;
   onApplyDetector: (detector: DetectorItem) => void;
 }
+
+import { octet, termesReleves, useOctetTap } from '../utils/octet';
 
 export function DetectorsModule({ activeDetectorId, onApplyDetector }: DetectorsModuleProps) {
   const [selectedAxe, setSelectedAxe] = useState<0 | 1 | 2 | 3 | 4 | 5>(0);
@@ -27,6 +29,32 @@ export function DetectorsModule({ activeDetectorId, onApplyDetector }: Detectors
       );
     });
   }, [selectedAxe, searchTerm]);
+
+  // Détecteurs dont le texte contient un mot réellement relevé dans votre document (analyse locale).
+  useEffect(() => {
+    const termes = termesReleves().map((t) => t.toLowerCase());
+    const touches = DETECTORS.filter((d) => {
+      const texte = [d.title, d.summary, ...d.weakSignals].join(' ').toLowerCase();
+      return termes.some((t) => texte.includes(t));
+    });
+    octet({
+      type: 'detector-signal',
+      count: touches.length,
+      selector: touches[0] ? `[data-detecteur="${touches[0].id}"]` : undefined,
+      label: `${touches.length} grille(s) partagent un mot avec votre document. Ce n’est pas une preuve.`,
+    });
+  }, []);
+
+  useOctetTap(() => {
+    const d = DETECTORS.find((x) => x.id === expandedId) ?? filtered[0];
+    if (!d) return null;
+    const mesure = d.summary.split(/(?<=[.!?])\s/)[0].replace(/[.!?]+$/, '');
+    return {
+      term: d.title,
+      plainText: `${mesure}. Un signal atypique n’est pas une preuve d’infraction.`,
+      sourceUrl: d.officialSources[0]?.url,
+    };
+  });
 
   return (
     <div className="space-y-5">
@@ -113,6 +141,7 @@ export function DetectorsModule({ activeDetectorId, onApplyDetector }: Detectors
               return (
                 <article
                   key={detector.id}
+                  data-detecteur={detector.id}
                   className={`vp-card rounded-xl overflow-hidden ${
                     isActive ? 'ring-1 ring-[var(--vp-accent-ink)]' : ''
                   }`}

@@ -126,3 +126,6 @@ Le dessin géométrique des passes 1 et 2 ne ressemblait pas à Octet : il est r
 - Détourage vérifié sur planches-contact jour et nuit : aucun reste de damier ; ventre crème et yeux intacts (une zone n'est retirée que si elle a des cases blanches ET grises) ; halo peint de la lanterne remplacé par une lueur transparente.
 - Absentes des planches (non inventées) : `bow`, `hero_land`, `inspect_loupe`, `peek_paws`, `groom`, `sleep`. Remplacées par : salut de la main, accroupie, réflexion ou longue-vue, coucou derrière le rebord, café / lecture / détente, assise détendue avec les « z ».
 - Comportements : agrippée puis hissée sur un rebord plus haut, coucou derrière le haut d'une carte, funambule sur le bord, salto sur les grands sauts et les chutes, dérapage puis essoufflement, esquive quand le curseur fonce sur elle, lanterne et halo doré la nuit, écoute pendant la lecture à voix haute, applaudissements ou pouce levé après un avis sur .eu, salut ou clin d'œil à l'ouverture du carnet, poses d'accueil sur .fr et de recherche sur .eu.
+
+## 12/12/2026 — Octet médiateur (Vigie Publique, Index)
+Mode séparé dans octet-widget.js (data-app="vigie-publique" | "index-argent-magique"), événements window « octet:event », 8 poses dans public/shared/octet-mediateur/ tirées de assets/octet/raw. Le compagnon joueur du reste du site est inchangé.
