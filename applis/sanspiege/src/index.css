@@ -1,0 +1,268 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-ab-theme="nuit"], [data-ab-theme="nuit"] *, .dark, .dark *));
+
+:root {
+  --sp-accent: #9F1239;
+  --sp-accent-hover: #881337;
+  --sp-accent-soft: #FDF2F4;
+  --sp-accent-border: #F5C2CE;
+  --sp-accent-text: #881337;
+
+  --sp-bg: #FAF7F8;
+  --sp-surface: #FFFFFF;
+  --sp-surface-muted: #F4EEF0;
+  --sp-border: #E5D9DD;
+  --sp-border-strong: #CBB7BE;
+
+  --sp-text: #1F171A;
+  --sp-text-muted: #5C4C52;
+
+  --sp-safe-bg: #ECFDF5;
+  --sp-safe-border: #A7F3D0;
+  --sp-safe-text: #14532D;
+
+  --sp-warn-bg: #FFFBEB;
+  --sp-warn-border: #FDE68A;
+  --sp-warn-text: #78350F;
+
+  --sp-danger-bg: #FEF2F2;
+  --sp-danger-border: #FECACA;
+  --sp-danger-text: #991B1B;
+
+  --sp-highlight-bg: #FCE7F3;
+  --sp-highlight-text: #831843;
+
+  --sp-shadow: 0 1px 2px rgba(31, 23, 26, 0.05);
+}
+
+:root[data-ab-theme="nuit"],
+:root.dark {
+  --sp-accent: #BE123C;
+  --sp-accent-hover: #E11D48;
+  --sp-accent-soft: #361722;
+  --sp-accent-border: #7A233E;
+  --sp-accent-text: #FDA4AF;
+
+  --sp-bg: #181316;
+  --sp-surface: #231C20;
+  --sp-surface-muted: #2D2429;
+  --sp-border: #3E3239;
+  --sp-border-strong: #594851;
+
+  --sp-text: #F7F1F3;
+  --sp-text-muted: #CBBCC3;
+
+  --sp-safe-bg: #122B20;
+  --sp-safe-border: #1F5B42;
+  --sp-safe-text: #86EFAC;
+
+  --sp-warn-bg: #322411;
+  --sp-warn-border: #6B4B19;
+  --sp-warn-text: #FCD34D;
+
+  --sp-danger-bg: #3A161D;
+  --sp-danger-border: #7F2333;
+  --sp-danger-text: #FCA5A5;
+
+  --sp-highlight-bg: #4C1D2E;
+  --sp-highlight-text: #FBCFE8;
+
+  --sp-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+@layer base {
+  html {
+    background-color: var(--sp-bg);
+    color: var(--sp-text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--sp-bg);
+    color: var(--sp-text);
+    min-height: 100dvh;
+    margin: 0;
+    overflow-x: clip;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  :root[data-ab-theme="nuit"] body,
+  :root.dark body {
+    letter-spacing: 0.008em;
+  }
+
+  /* Mode BIG à 360 px : rien ne doit pousser la page en largeur */
+  main, [role="dialog"] {
+    overflow-wrap: break-word;
+  }
+
+  main :where(div, form, fieldset, li, section, article) {
+    min-width: 0;
+  }
+
+  main :where(input, select, textarea, button) {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  h1, h2, h3 {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    color: var(--sp-text);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--sp-accent);
+    outline-offset: 2px;
+  }
+}
+
+.sp-nav-label {
+  /* reste entier même en mode BIG, où la page est agrandie */
+  font-size: calc(12px / var(--ab-zoom, 1));
+}
+
+.sp-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-card {
+  background-color: var(--sp-surface);
+  border: 1px solid var(--sp-border);
+  border-radius: 16px;
+  box-shadow: var(--sp-shadow);
+}
+
+.sp-surface-muted {
+  background-color: var(--sp-surface-muted);
+  border: 1px solid var(--sp-border);
+  border-radius: 12px;
+}
+
+.sp-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  background-color: var(--sp-surface);
+  color: var(--sp-text);
+  border: 1.5px solid var(--sp-border-strong);
+  border-radius: 12px;
+  transition: border-color 150ms ease;
+}
+
+.sp-input:focus {
+  border-color: var(--sp-accent);
+}
+
+.sp-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 18px;
+  background-color: var(--sp-accent);
+  color: #FFFFFF;
+  font-weight: 600;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.sp-btn-primary:hover {
+  background-color: var(--sp-accent-hover);
+}
+
+.sp-btn-primary:active {
+  transform: scale(0.99);
+}
+
+.sp-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 16px;
+  background-color: var(--sp-surface);
+  color: var(--sp-text);
+  font-weight: 600;
+  border: 1.5px solid var(--sp-border-strong);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.sp-btn-secondary:hover {
+  background-color: var(--sp-surface-muted);
+  border-color: var(--sp-accent);
+}
+
+.sp-highlight {
+  background-color: var(--sp-highlight-bg);
+  color: var(--sp-highlight-text);
+  padding: 1px 5px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* Zone d'impression dédiée (invisible à l'écran) */
+.sp-print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+
+  /* Masque l'interface normale et la barre Alphabette pendant l'impression ciblée */
+  body[data-print-mode] > *:not(#root),
+  body[data-print-mode] .sp-no-print {
+    display: none !important;
+  }
+
+  body[data-print-mode="stop-pub"] .sp-print-stop-pub {
+    display: block !important;
+  }
+
+  body[data-print-mode="letter"] .sp-print-letter {
+    display: block !important;
+  }
+
+  /* Si l'utilisateur lance Ctrl+P directement sans bouton dédié */
+  body:not([data-print-mode]) .sp-mobile-nav,
+  body:not([data-print-mode]) .sp-desktop-nav,
+  body:not([data-print-mode]) .sp-advanced-trigger {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
