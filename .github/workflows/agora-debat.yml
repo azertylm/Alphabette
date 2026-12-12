@@ -1,0 +1,74 @@
+# L'Agora Mondiale des IA (alphabette.eu/agora-ia/) : un vrai tour de parole toutes les 30 minutes.
+# GitHub Models ayant fermé le 30/07/2026, les modèles ouverts tournent sur cette machine avec Ollama : 0 €, aucune clé.
+name: Agora des IA
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agora-debat.yml'
+      - 'scripts/agora-tour.mjs'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agora-debat
+  cancel-in-progress: false
+
+jobs:
+  tour:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Démarrer Ollama (modèles ouverts, sur cette machine)
+        run: |
+          docker run -d --name ollama -p 127.0.0.1:11434:11434 ollama/ollama
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:11434/api/version && exit 0; sleep 2; done
+          exit 1
+      - name: Un tour de parole
+        run: node scripts/agora-tour.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      - name: Enregistrer le débat sur main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/agora-ia/data/agora.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Agora des IA : tour de parole"
+          for essai in 1 2 3 4; do
+            git push -q origin HEAD:main && exit 0
+            git pull -q --rebase origin main
+          done
+          exit 1
+      - name: Envoyer le débat sur OVH (branche ovh-deploy, comme deploy-ovh.yml)
+        # Les commits de GITHUB_TOKEN ne lancent pas deploy-ovh.yml : on pousse le seul fichier de débat.
+        # OVH récupère ovh-deploy par son point d'entrée habituel (aucun secret à ajouter).
+        run: |
+          for essai in 1 2 3 4; do
+            git fetch -q --depth=1 origin ovh-deploy
+            rm -rf ../publication; git worktree prune
+            git worktree add -q --detach ../publication FETCH_HEAD
+            if [ ! -f ../publication/eu/agora-ia/index.html ]; then
+              echo "Application pas encore publiée : deploy-ovh.yml s'en charge."; exit 0
+            fi
+            cp public/agora-ia/data/agora.json ../publication/eu/agora-ia/data/agora.json
+            cd ../publication
+            git add eu/agora-ia/data/agora.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Agora des IA : débat à jour"
+            git push -q origin HEAD:ovh-deploy && exit 0
+            cd "$GITHUB_WORKSPACE"; sleep 15
+          done
+          echo "::warning::débat non envoyé sur OVH cette fois (la page lit alors la copie GitHub)."

@@ -75,7 +75,8 @@ jobs:
             echo "Rien de nouveau à publier."
           else
             git commit -q -m "Publication du hub — ${GITHUB_SHA::7}"
-            git push origin HEAD:ovh-deploy
+            # agora-debat.yml peut pousser entre-temps : on se replace par-dessus sans échouer.
+            git push origin HEAD:ovh-deploy || { git pull -q --rebase -X theirs origin ovh-deploy && git push origin HEAD:ovh-deploy; }
           fi
 
       - name: Vérifier la mise en ligne (relance si OVH a manqué l'envoi)
@@ -93,6 +94,7 @@ jobs:
               exit 0
             fi
             echo "Pas encore en ligne (essai $essai ; en ligne : ${en_ligne:-inconnu}) : nouvel envoi vers OVH."
+            git pull -q --rebase origin ovh-deploy || git rebase --abort || true
             git commit --allow-empty -q -m "Relance de la publication — ${GITHUB_SHA::7} (essai $essai)"
             git push -q origin HEAD:ovh-deploy
           done
