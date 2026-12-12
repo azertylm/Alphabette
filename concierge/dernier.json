@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-11T11:09:07.233Z",
+  "date": "2026-12-12T11:29:41.895Z",
   "points": [
     {
       "agent": "concierge",
       "gravite": "important",
       "titre": "Certificat HTTPS illisible : proxilien.eu",
-      "detail": "ECONNRESET",
+      "detail": "ECONNREFUSED",
       "correction": "Vérifier dans l'espace OVH (Hébergement → Multisite) que le domaine est rattaché avec le SSL activé."
     },
     {
       "agent": "concierge",
       "gravite": "important",
-      "titre": "Sauvegarde des avis arrêtée depuis 174 h",
+      "titre": "Sauvegarde des avis arrêtée depuis 199 h",
       "detail": "dernier export : 2026-12-04T04:46:39Z",
       "correction": "Relancer le workflow « labo-avis » et vérifier que feedback.php répond."
     }
@@ -20,7 +20,7 @@
     {
       "hote": "alphabette.eu",
       "certificat_fin": "2027-02-16T12:49:33.000Z",
-      "certificat_jours": 67,
+      "certificat_jours": 66,
       "emetteur": "Let's Encrypt",
       "erreur": null,
       "domaine_fin": null,
@@ -30,37 +30,37 @@
     {
       "hote": "alphabette.fr",
       "certificat_fin": "2027-03-09T11:12:37.000Z",
-      "certificat_jours": 88,
+      "certificat_jours": 86,
       "emetteur": "Let's Encrypt",
       "erreur": null,
       "domaine_fin": "2029-09-29T08:41:42.851001Z",
-      "domaine_jours": 1022
+      "domaine_jours": 1021
     },
     {
       "hote": "atelier.alphabette.fr",
       "certificat_fin": "2027-02-08T12:49:06.000Z",
-      "certificat_jours": 59,
+      "certificat_jours": 58,
       "emetteur": "Let's Encrypt",
       "erreur": null
     },
     {
       "hote": "iadebat.alphabette.fr",
       "certificat_fin": "2027-02-08T12:49:05.000Z",
-      "certificat_jours": 59,
+      "certificat_jours": 58,
       "emetteur": "Let's Encrypt",
       "erreur": null
     },
     {
       "hote": "infosperso.alphabette.fr",
       "certificat_fin": "2027-02-08T12:49:06.000Z",
-      "certificat_jours": 59,
+      "certificat_jours": 58,
       "emetteur": "Let's Encrypt",
       "erreur": null
     },
     {
       "hote": "proxilien.alphabette.fr",
       "certificat_fin": "2027-02-08T12:49:19.000Z",
-      "certificat_jours": 59,
+      "certificat_jours": 58,
       "emetteur": "Let's Encrypt",
       "erreur": null
     },
@@ -68,7 +68,7 @@
       "hote": "proxilien.eu",
       "certificat_fin": null,
       "certificat_jours": null,
-      "erreur": "ECONNRESET",
+      "erreur": "ECONNREFUSED",
       "domaine_fin": null,
       "domaine_jours": null,
       "domaine_info": "registre RDAP inconnu"
@@ -76,22 +76,22 @@
     {
       "hote": "proxilien.fr",
       "certificat_fin": "2027-02-08T12:31:05.000Z",
-      "certificat_jours": 59,
+      "certificat_jours": 58,
       "emetteur": "Let's Encrypt",
       "erreur": null,
       "domaine_fin": "2029-09-29T08:41:53.921791Z",
-      "domaine_jours": 1022
+      "domaine_jours": 1021
     }
   ],
   "sauvegarde": {
     "derniere": "2026-12-04T04:46:39Z",
-    "heures": 174
+    "heures": 199
   },
   "econome": {
-    "date": "2026-12-11T11:09:07.233Z",
+    "date": "2026-12-12T11:29:41.895Z",
     "sante": {
       "actif": true,
-      "jour": "2026-12-11",
+      "jour": "2026-12-12",
       "visiteurs": 0,
       "debats_gratuits": 0,
       "debats_premium": 0,
@@ -100,7 +100,7 @@
       "credit": {
         "etat": "ok",
         "compte_gratuit": false,
-        "verifie": "2026-12-11T11:09:07+00:00"
+        "verifie": "2026-12-12T11:29:41+00:00"
       }
     }
   }
