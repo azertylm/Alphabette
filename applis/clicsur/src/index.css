@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-ab-theme="nuit"], [data-ab-theme="nuit"] *, .dark, .dark *));
+
+:root {
+  --cs-bg: #F6F8FC;
+  --cs-surface: #FFFFFF;
+  --cs-surface-subtle: #EDF2FA;
+  --cs-surface-hover: #E5ECF7;
+  --cs-text: #0F172A;
+  --cs-text-muted: #475569;
+  --cs-border: #D9E2F0;
+  --cs-border-strong: #B9C8DF;
+
+  --cs-accent: #1D4ED8;
+  --cs-accent-hover: #1E40AF;
+  --cs-accent-soft: #E8F0FE;
+  --cs-accent-text: #1D4ED8;
+
+  --cs-danger-bg: #FEF2F2;
+  --cs-danger-border: #FECACA;
+  --cs-danger-text: #B91C1C;
+
+  --cs-warning-bg: #FFFBEB;
+  --cs-warning-border: #FDE68A;
+  --cs-warning-text: #92400E;
+
+  --cs-safe-bg: #ECFDF5;
+  --cs-safe-border: #A7F3D0;
+  --cs-safe-text: #065F46;
+
+  --cs-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+html[data-ab-theme="nuit"],
+html.dark {
+  --cs-bg: #0F172A;
+  --cs-surface: #1E293B;
+  --cs-surface-subtle: #263449;
+  --cs-surface-hover: #30415B;
+  --cs-text: #F8FAFC;
+  --cs-text-muted: #CBD5E1;
+  --cs-border: #334155;
+  --cs-border-strong: #475569;
+
+  --cs-accent: #2563EB;
+  --cs-accent-hover: #3B82F6;
+  --cs-accent-soft: #172554;
+  --cs-accent-text: #93C5FD;
+
+  --cs-danger-bg: #3B1219;
+  --cs-danger-border: #7F1D1D;
+  --cs-danger-text: #FCA5A5;
+
+  --cs-warning-bg: #36250B;
+  --cs-warning-border: #78350F;
+  --cs-warning-text: #FCD34D;
+
+  --cs-safe-bg: #0B2E22;
+  --cs-safe-border: #065F46;
+  --cs-safe-text: #6EE7B7;
+
+  --cs-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+html {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--cs-bg);
+  color: var(--cs-text);
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+html[data-ab-theme="nuit"] body,
+html.dark body {
+  letter-spacing: 0.008em;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cs-bg);
+  color: var(--cs-text);
+  min-height: 100dvh;
+  overflow-x: clip;
+  overflow-wrap: anywhere;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.font-mono-clear {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-card {
+  background-color: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  box-shadow: var(--cs-shadow);
+}
+
+.cs-subtle {
+  background-color: var(--cs-surface-subtle);
+  border: 1px solid var(--cs-border);
+}
+
+.cs-input {
+  background-color: var(--cs-surface);
+  color: var(--cs-text);
+  border: 1.5px solid var(--cs-border-strong);
+}
+
+.cs-input:focus {
+  outline: none;
+  border-color: var(--cs-accent);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.22);
+}
+
+.cs-focus:focus-visible {
+  outline: 3px solid var(--cs-accent);
+  outline-offset: 2px;
+}
+
+/* Smooth safe-area bottom spacing for mobile bottom nav */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.cs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--cs-border-strong);
+  background-color: var(--cs-surface-subtle);
+  color: var(--cs-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cs-drawer {
+  max-height: calc(88dvh / var(--ab-zoom, 1));
+}
+
+.cs-tab-label {
+  font-size: 11px;
+}
+
+/* BIG « très grand » sur petit écran : les 5 noms d'onglets restent entiers. */
+@media (max-width: 420px) {
+  html[data-ab-density="large"] .cs-tab-label { font-size: 9.5px; }
+  html[data-ab-density="xlarge"] .cs-tab-label { font-size: 8px; letter-spacing: -0.02em; }
+}
+
+/* Impression : la fiche de secours seulement quand on l'a demandée. */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  html[data-cs-print="fiche"] body > *:not(#root) {
+    display: none !important;
+  }
+
+  html[data-cs-print="fiche"] .print-only {
+    display: block !important;
+  }
+
+  html:not([data-cs-print="fiche"]) .no-print {
+    display: flex !important;
+  }
+
+  html:not([data-cs-print="fiche"]) nav {
+    display: none !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
