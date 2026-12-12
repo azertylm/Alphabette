@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr" data-accent="#0F766E">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CapSerein — S’organiser au quotidien, sereinement</title>
+  <meta name="description" content="Trois essentiels par jour, des plans B, du souffle, du lien et de la joie. Sans compte, sans pistage : vos notes restent sur votre appareil.">
+  <meta property="og:title" content="CapSerein — S’organiser au quotidien, sereinement">
+  <meta property="og:description" content="Trois essentiels, des plans B et du souffle. Vos notes restent sur votre appareil.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0F766E">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icone-180.png">
+  <link rel="stylesheet" href="./capserein.css">
+  <script src="https://alphabette.fr/assets/alphabette-barre.js" data-cle="capserein" data-nom="CapSerein" data-sous-titre="Le quotidien en douceur" data-accent="#0F766E" data-masquer="defilement" defer></script>
+  <script src="./donnees.js" defer></script>
+  <script src="./capserein.js" defer></script>
+</head>
+<body>
+<main id="appli">
+  <header class="entete">
+    <h1>Avancer sereinement, un jour à la fois</h1>
+    <p>Vos notes restent sur cet appareil. Aucun compte, aucun pistage.</p>
+  </header>
+
+  <noscript><p class="carte">CapSerein a besoin de JavaScript pour fonctionner.</p></noscript>
+  <p id="alerte-memoire" class="carte alerte" role="alert" hidden>Ce navigateur refuse d’enregistrer : vos notes seront perdues à la fermeture de la page.</p>
+
+  <div class="onglets" role="tablist" aria-label="Les cinq rubriques de CapSerein">
+    <button type="button" role="tab" id="t-journee" aria-controls="journee"><span aria-hidden="true">☀️</span>Ma journée</button>
+    <button type="button" role="tab" id="t-plans" aria-controls="plans"><span aria-hidden="true">🧭</span>Plans B</button>
+    <button type="button" role="tab" id="t-souffle" aria-controls="souffle"><span aria-hidden="true">🍃</span>Souffle</button>
+    <button type="button" role="tab" id="t-liens" aria-controls="liens"><span aria-hidden="true">🤝</span>Liens</button>
+    <button type="button" role="tab" id="t-vivant" aria-controls="vivant"><span aria-hidden="true">🌱</span>Vivant</button>
+  </div>
+
+  <!-- MA JOURNÉE -->
+  <section id="journee" role="tabpanel" aria-labelledby="t-journee" tabindex="-1">
+    <article class="carte">
+      <h2>Mes 3 essentiels</h2>
+      <p class="aide" id="date-jour"></p>
+      <ol id="essentiels" class="liste"></ol>
+      <div class="marge" role="note"><strong><span aria-hidden="true">🔒 </span>Ma marge de 20 %</strong><span>Place réservée aux imprévus et au repos. On ne la remplit pas.</span></div>
+    </article>
+    <article class="carte">
+      <h2>Ce que je choisis de ne PAS faire aujourd’hui</h2>
+      <div id="pas-faire" class="pile"></div>
+    </article>
+    <article class="carte">
+      <h2>Ma météo d’énergie</h2>
+      <div id="meteo" class="choix" role="group" aria-label="Mon énergie aujourd’hui"></div>
+      <p id="meteo-mot" class="aide" aria-live="polite"></p>
+      <h3>Mes 14 derniers jours</h3>
+      <div id="frise" class="frise" role="img"></div>
+      <p class="aide legende">Barre haute : élan · moyenne : calme · basse : creux · vide : non noté.</p>
+    </article>
+    <article class="carte">
+      <h2>Effort court, repos vrai</h2>
+      <fieldset><legend>Temps d’effort</legend><div class="choix" id="duree-effort"></div></fieldset>
+      <fieldset><legend>Pause sans écran</legend><div class="choix" id="duree-pause"></div></fieldset>
+      <p id="phase" class="phase" aria-live="polite"></p>
+      <p id="chrono" class="chrono" role="timer"></p>
+      <div class="rang">
+        <button type="button" class="btn principal" id="lancer">Commencer</button>
+        <button type="button" class="btn" id="arreter" hidden>Arrêter</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- PLANS B -->
+  <section id="plans" role="tabpanel" aria-labelledby="t-plans" tabindex="-1" hidden>
+    <article class="carte">
+      <h2>Ma boîte à plans B</h2>
+      <p class="aide">Décidez à tête reposée. Tout s’enregistre pendant que vous écrivez.</p>
+      <div id="domaines" class="pile"></div>
+    </article>
+    <article class="carte">
+      <h2>Boussole « Imprévu du jour »</h2>
+      <div id="imprevus" class="pile"></div>
+      <div id="protocole" class="resultat" aria-live="polite" hidden></div>
+    </article>
+    <article class="carte">
+      <h2>Ma carte de poche</h2>
+      <p class="aide">Jusqu’à 8 numéros ou repères, sur papier, pour le jour où le téléphone lâche.</p>
+      <div id="reperes" class="pile"></div>
+      <button type="button" class="btn principal" id="imprimer">Imprimer ma carte de poche</button>
+    </article>
+  </section>
+
+  <!-- SOUFFLE -->
+  <section id="souffle" role="tabpanel" aria-labelledby="t-souffle" tabindex="-1" hidden>
+    <article class="carte">
+      <h2>Est-ce vraiment urgent ?</h2>
+      <form id="urgence" class="pile"></form>
+      <div id="verdict" class="resultat" aria-live="polite" hidden></div>
+    </article>
+    <article class="carte">
+      <h2>Dire non, poliment et sans culpabiliser</h2>
+      <div id="contextes" class="choix" role="group" aria-label="Choisir un contexte"></div>
+      <ul id="formules" class="liste"></ul>
+      <p id="copie-mot" class="aide" role="status"></p>
+    </article>
+    <article class="carte">
+      <h2>10 minutes sans écran</h2>
+      <p>Comment vous sentez-vous ?</p>
+      <div id="humeurs" class="choix" role="group" aria-label="Mon humeur"></div>
+      <p id="idee" class="resultat" aria-live="polite" hidden></p>
+    </article>
+    <article class="carte">
+      <h2>Couper le bruit</h2>
+      <p class="aide">Cinq gestes pour ne plus subir alertes et scores.</p>
+      <ul id="coupures" class="liste"></ul>
+    </article>
+  </section>
+
+  <!-- LIENS -->
+  <section id="liens" role="tabpanel" aria-labelledby="t-liens" tabindex="-1" hidden>
+    <article class="carte">
+      <h2>Mon cercle d’entraide</h2>
+      <p class="aide">De 1 à 15 proches.</p>
+      <form id="ajout-proche" class="pile">
+        <label>Prénom<input id="proche-nom" maxlength="40" autocomplete="off" required></label>
+        <label>Ce qu’on peut s’apporter (facultatif)<input id="proche-note" maxlength="100" autocomplete="off"></label>
+        <button type="submit" class="btn principal">Ajouter à mon cercle</button>
+      </form>
+      <p id="cercle-mot" class="aide" role="status"></p>
+      <ul id="cercle" class="liste"></ul>
+      <button type="button" class="btn" id="a-qui">À qui donner des nouvelles cette semaine ?</button>
+      <p id="suggestion" class="resultat" aria-live="polite" hidden></p>
+    </article>
+    <article class="carte">
+      <h2>Posture basse et dialogue apaisé</h2>
+      <p class="aide">« Posture basse » : écouter d’abord, sans chercher à avoir raison.</p>
+      <div id="postures" class="pile"></div>
+    </article>
+    <article class="carte">
+      <h2>Journal de l’exemplarité imparfaite</h2>
+      <p class="aide">On a le droit de ne pas appliquer ses propres conseils.</p>
+      <label>Ce que je n’ai pas réussi à faire comme je le voulais<textarea id="journal-fait" rows="3" maxlength="600"></textarea></label>
+      <label>Ce que j’en retiens, avec douceur<textarea id="journal-appris" rows="3" maxlength="600"></textarea></label>
+      <button type="button" class="btn principal" id="journal-garder">Garder cette note</button>
+      <p id="journal-mot" class="aide" role="status"></p>
+      <ul id="journal" class="liste"></ul>
+    </article>
+  </section>
+
+  <!-- VIVANT -->
+  <section id="vivant" role="tabpanel" aria-labelledby="t-vivant" tabindex="-1" hidden>
+    <article class="carte">
+      <h2>Mes réussites du jour</h2>
+      <p class="aide">Une à trois petites choses, même minuscules.</p>
+      <div id="reussites" class="pile"></div>
+      <p id="fil-mot" class="resultat" aria-live="polite" hidden></p>
+      <ul id="fil" class="liste"></ul>
+    </article>
+    <article class="carte">
+      <h2>École de l’improvisation</h2>
+      <p id="defi" class="resultat" aria-live="polite" hidden></p>
+      <button type="button" class="btn principal" id="tirer-defi">Tirer un micro-défi</button>
+    </article>
+    <article class="carte">
+      <h2>Mon compas de vie robuste</h2>
+      <p class="aide">Aucune note. Placez chaque curseur à l’instinct.</p>
+      <div id="compas" class="pile"></div>
+      <div id="compas-resume" class="resultat" aria-live="polite"></div>
+      <button type="button" class="btn principal" id="compas-garder">Garder le point de ce mois</button>
+      <p id="compas-mot" class="aide" role="status"></p>
+      <ul id="compas-histo" class="liste"></ul>
+    </article>
+    <article class="carte">
+      <h2>Vrai ou faux : vivant et performance</h2>
+      <div id="quiz" class="pile"></div>
+    </article>
+  </section>
+
+  <aside class="rappel" aria-label="À savoir">
+    <p>CapSerein aide à organiser le quotidien ; <strong>ce n’est pas un outil médical</strong>. Si la fatigue ou le mal-être dure, parlez-en à un proche ou à votre médecin.</p>
+    <p>Urgence : <a href="tel:15">15</a> (Samu) ou <a href="tel:112">112</a>. Idées noires : <a href="tel:3114">3114</a>, jour et nuit.</p>
+  </aside>
+
+  <details class="carte tiroir" id="outils">
+    <summary>Outils avancés</summary>
+    <h2>Compagnon de réflexion libre (facultatif)</h2>
+    <p class="aide">Il faut votre propre clé OpenRouter. Votre texte est alors envoyé à OpenRouter : n’écrivez aucun nom, aucune donnée de santé ou d’argent, rien de sensible.</p>
+    <label>Clé OpenRouter<input id="cle" type="password" autocomplete="off" spellcheck="false"></label>
+    <label>Modèle<input id="modele" autocomplete="off" spellcheck="false"></label>
+    <label>Ma question<textarea id="question" rows="3" maxlength="1500"></textarea></label>
+    <button type="button" class="btn principal" id="demander">Demander au compagnon</button>
+    <div id="reponse" class="resultat" aria-live="polite" hidden></div>
+    <h2>Mes données</h2>
+    <p class="aide">La sauvegarde est un fichier au format JSON, sans votre clé.</p>
+    <button type="button" class="btn" id="exporter">Sauvegarder dans un fichier</button>
+    <label class="btn" id="importer-label">Reprendre une sauvegarde<input id="importer" type="file" accept="application/json,.json" class="cache"></label>
+    <button type="button" class="btn" id="effacer">Tout effacer sur cet appareil</button>
+    <p id="donnees-mot" class="aide" role="status"></p>
+  </details>
+</main>
+<div id="carte-imprimable" aria-hidden="true"></div>
+</body>
+</html>
