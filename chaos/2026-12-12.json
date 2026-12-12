@@ -1,8 +1,14 @@
 {
-  "genere_le": "2026-11-27T20:21:30.758Z",
+  "genere_le": "2026-12-12T16:03:10.138Z",
   "base": "https://alphabette.eu",
   "agent": "Agent Chaos",
   "apps": [
+    {
+      "app_id": "a-reflexion-i",
+      "nom": "A réflexion I",
+      "url": "https://alphabette.eu/apps/a-reflexion-i/",
+      "anomalies": []
+    },
     {
       "app_id": "info",
       "nom": "ALPHABETTE INFO",
@@ -10,9 +16,38 @@
       "anomalies": []
     },
     {
+      "app_id": "atelierlivre",
+      "nom": "Atelier Livre",
+      "url": "https://alphabette.eu/apps/atelierlivre/",
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "chargement",
+          "detail": "Défilement horizontal de 6px à 320px de large",
+          "elements": [
+            "a.ab-abonner (326px)"
+          ],
+          "ecran": "320x568",
+          "ticket": "[Agent Chaos] Atelier Livre — debordement (chargement, 320x568) : Défilement horizontal de 6px à 320px de large"
+        }
+      ]
+    },
+    {
       "app_id": "bonplan",
       "nom": "BON PLAN",
       "url": "https://alphabette.eu/apps/bonplan/",
+      "anomalies": []
+    },
+    {
+      "app_id": "capserein",
+      "nom": "CapSerein",
+      "url": "https://alphabette.eu/apps/capserein/",
+      "anomalies": []
+    },
+    {
+      "app_id": "clicsur",
+      "nom": "ClicSûr",
+      "url": "https://alphabette.eu/apps/clicsur/",
       "anomalies": []
     },
     {
@@ -58,6 +93,18 @@
       "anomalies": []
     },
     {
+      "app_id": "agora-ia",
+      "nom": "L'AGORA DES IA",
+      "url": "https://alphabette.eu/agora-ia/",
+      "anomalies": []
+    },
+    {
+      "app_id": "indexargentmagique",
+      "nom": "L'Index de l'Argent Magique",
+      "url": "https://alphabette.eu/apps/indexargentmagique/",
+      "anomalies": []
+    },
+    {
       "app_id": "oeil-atelier",
       "nom": "L'ŒIL DE L'ATELIER",
       "url": "https://alphabette.eu/apps/atelier/",
@@ -73,6 +120,12 @@
       "app_id": "juste-chiffre",
       "nom": "LE JUSTE CHIFFRE",
       "url": "https://alphabette.eu/juste-chiffre/",
+      "anomalies": []
+    },
+    {
+      "app_id": "maisonjuste",
+      "nom": "MaisonJuste",
+      "url": "https://alphabette.eu/apps/maisonjuste/",
       "anomalies": []
     },
     {
@@ -142,9 +195,33 @@
       "anomalies": []
     },
     {
+      "app_id": "retroweb",
+      "nom": "RétroWeb",
+      "url": "https://alphabette.eu/apps/retroweb/",
+      "anomalies": []
+    },
+    {
+      "app_id": "retrowebnow",
+      "nom": "RétroWeb now",
+      "url": "https://alphabette.eu/apps/retrowebnow/",
+      "anomalies": []
+    },
+    {
+      "app_id": "retrowebplus",
+      "nom": "RétroWeb+",
+      "url": "https://alphabette.eu/apps/retrowebplus/",
+      "anomalies": []
+    },
+    {
       "app_id": "revolution",
       "nom": "RÉVOLUTION",
       "url": "https://alphabette.eu/apps/revolution/",
+      "anomalies": []
+    },
+    {
+      "app_id": "sanspiege",
+      "nom": "SansPiège",
+      "url": "https://alphabette.eu/apps/sanspiege/",
       "anomalies": []
     },
     {
@@ -157,6 +234,18 @@
       "app_id": "france-service",
       "nom": "SERVICE FRANCE",
       "url": "https://alphabette.eu/apps/franceservice/",
+      "anomalies": []
+    },
+    {
+      "app_id": "vigiepublique",
+      "nom": "Vigie Publique",
+      "url": "https://alphabette.eu/apps/vigiepublique/",
+      "anomalies": []
+    },
+    {
+      "app_id": "vraipanier",
+      "nom": "VraiPanier",
+      "url": "https://alphabette.eu/apps/vraipanier/",
       "anomalies": []
     },
     {
@@ -178,5 +267,5 @@
       "anomalies": []
     }
   ],
-  "total": 0
+  "total": 1
 }
