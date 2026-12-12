@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Plus, Search, Trash2, X } from 'lucide-react';
 import type { CaseItem, Category, LegalStatus } from '../types';
 import { LegalStatusStamp } from './LegalStatusStamp';
@@ -26,6 +26,8 @@ const STATUS_FILTERS: { id: 'Tous' | LegalStatus; label: string }[] = [
   { id: 'Mécanisme légal documenté (optimisation / rente / LBO)', label: 'Mécanisme légal' },
   { id: "Procès ou enquête en cours (présomption d'innocence)", label: 'Enquête / Procès' },
 ];
+
+import { octet } from '../utils/octet';
 
 export function WallOfNames({
   cases,
@@ -152,6 +154,23 @@ export function WallOfNames({
     setFormError('');
     setShowAddForm(false);
   }
+
+  // Aucune fiche : Octet le dit et propose de poursuivre dans Vigie Publique.
+  const rien = filteredCases.length === 0 && query.trim().length > 1;
+  useEffect(() => {
+    if (!rien) return;
+    const t = window.setTimeout(
+      () =>
+        octet({
+          type: 'empty-or-error',
+          message: 'Je n’ai aucune fiche à ce nom.',
+          targetUrl: `../vigiepublique/?q=${encodeURIComponent(query.trim().slice(0, 120))}`,
+          linkLabel: 'Chercher dans Vigie Publique',
+        }),
+      700,
+    );
+    return () => window.clearTimeout(t);
+  }, [rien, query]);
 
   return (
     <section aria-label="Le Mur des Noms" className="space-y-6">

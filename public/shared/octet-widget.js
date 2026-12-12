@@ -1,4 +1,377 @@
 /* ============================================================================
+   Mode « médiateur » (Vigie Publique et L'Index de l'Argent Magique) — Octet archiviste-observateur.
+   Activé seulement par data-app="vigie-publique" | "index-argent-magique" : le reste du site garde le moteur ci-dessous.
+   Aucune animation au hasard : Octet ne change que sur un vrai événement de l'application :
+     window.dispatchEvent(new CustomEvent('octet:event', { detail: { type, … } }))
+     loading {label,source} · detector-signal {selector,count,label} · empty-or-error {message} · deontology {message}
+     explain {term,plainText,sourceUrl} · bridge {targetApp,targetUrl,entityName} · idle
+   Au toucher d'Octet, 'octet:tap' (annulable) laisse l'application répondre par un 'explain'.
+   Octet se pose sur une place libre (Range.getClientRects) ou réserve sa propre marge : il ne recouvre rien.
+   Tout texte passe par textContent. Seule préférence enregistrée : localStorage ab_octet_mode (actif | calme | masque).
+   ============================================================================ */
+(function () {
+  "use strict";
+  var SCRIPT = document.currentScript;
+  var APP = SCRIPT && SCRIPT.getAttribute("data-app");
+  if (APP !== "vigie-publique" && APP !== "index-argent-magique") return;
+  if (window.OctetMediateur || window.self !== window.top) return;
+
+  var CLE = "ab_octet_mode", MODES = ["actif", "calme", "masque"], PROPRIO = "octet-mediateur", TAILLE = 60;
+  var BASE = new URL("octet-mediateur/", SCRIPT.src).href;
+  var ETATS = {
+    idle: ["idle", "Octet observe"], walk: ["marche", "Octet se déplace"], jump: ["saut", "Octet saute"],
+    loupe: ["loupe", "Octet examine un élément public"], balance: ["balance", "Octet rappelle la prudence"],
+    dossier: ["dossier", "Octet attend une vraie réponse"], lunettes: ["lunettes", "Octet explique en clair"],
+    inconnu: ["inconnu", "Octet n’a pas de réponse"]
+  };
+  var reduit = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var mouvement = "walk", etat = "idle", cible = null, reserve = null, dernier = null;
+  var el = {}, minuterie = 0, minuteriePose = 0, minuterieBulle = 0, retourFocus = null;
+
+  function lireMode() {
+    try { var m = localStorage.getItem(CLE); if (MODES.indexOf(m) >= 0) return m; } catch (e) {}
+    return reduit.matches ? "calme" : "actif";
+  }
+  var mode = lireMode();
+  function immobile() { return mode === "calme" || reduit.matches || document.documentElement.dataset.calme === "oui"; }
+
+  function creer(nom, attrs, texte) {
+    var n = document.createElement(nom);
+    for (var k in attrs || {}) n.setAttribute(k, attrs[k]);
+    if (texte != null) n.textContent = texte;
+    return n;
+  }
+  function borne(t, max) { return String(t == null ? "" : t).replace(/\s+/g, " ").trim().slice(0, max || 600); }
+  function deuxPhrases(t) { return borne(t).split(/(?<=[.!?…])\s+(?=[A-ZÀ-ÖØ-Ý«0-9])/).slice(0, 2).join(" "); }
+  function lienSur(u) { return /^https?:\/\//.test(String(u || "")) ? String(u) : ""; }
+  // Passerelle : adresse relative du site (../appli/?…) ou https:// ; jamais javascript:, data:, etc.
+  function lienPasserelle(u) {
+    var s = String(u || "").slice(0, 400);
+    return /^https?:\/\//.test(s) || /^\.\.?\//.test(s) || /^\/(?!\/)/.test(s) ? s : "";
+  }
+
+  var CSS = [
+    "#ab-octet-med{--om-fond:#fffdf8;--om-encre:#1c1917;--om-doux:#44403c;--om-trait:#78716c;--om-acc:" + (APP === "vigie-publique" ? "#1E3A8A" : "#991B1B") + ";--om-sur:#fff;--om-lien:var(--om-acc);position:absolute;top:0;left:0;width:0;height:0;z-index:40;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}",
+    "html[data-ab-theme='nuit'] #ab-octet-med{--om-fond:#171412;--om-encre:#f5f2ee;--om-doux:#d6d0c8;--om-trait:#8f867c;--om-lien:" + (APP === "vigie-publique" ? "#aec4ff" : "#ffb4b4") + "}",
+    "#ab-octet-med *{box-sizing:border-box}",
+    "#ab-octet-med [hidden]{display:none!important}",
+    ".om-acteur{position:absolute;width:" + TAILLE + "px;height:" + TAILLE + "px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;border-radius:14px;opacity:1;transition:left .7s ease,top .7s ease,opacity .2s}",
+    ".om-acteur img,.om-acteur svg{display:block;width:100%;height:100%;pointer-events:none}",
+    ".om-acteur[data-sens='gauche'] img,.om-acteur[data-sens='gauche'] svg{transform:scaleX(-1)}",
+    ".om-acteur[data-discret]{opacity:0;pointer-events:none}",
+    "#ab-octet-med button:focus-visible,#ab-octet-med a:focus-visible,#ab-octet-med summary:focus-visible,#ab-octet-med input:focus-visible,.om-retour:focus-visible{outline:3px solid #d97706;outline-offset:2px}",
+    "[data-octet-reserve]{margin-top:" + (TAILLE + 4) + "px!important}",
+    ".om-carte,.om-bulle{position:fixed;right:12px;bottom:12px;width:min(360px,calc(100vw / var(--ab-zoom,1) - 24px));max-height:calc(70vh / var(--ab-zoom,1));overflow:auto;padding:14px;background:var(--om-fond);color:var(--om-encre);border:2px solid var(--om-trait);border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.35);font-size:16px;line-height:1.5;z-index:50;text-align:left}",
+    ".om-carte{z-index:60}",
+    "@media (max-width:640px){.om-carte,.om-bulle{left:0;right:0;bottom:0;width:auto;border-radius:18px 18px 0 0;border-width:2px 0 0}}",
+    "html[data-om-big] .om-carte,html[data-om-big] .om-bulle{left:0;right:0;bottom:0;width:auto;border-radius:18px 18px 0 0;border-width:2px 0 0}",
+    ".om-carte h2{margin:0 0 8px;font-size:18px;line-height:1.3;color:var(--om-encre)}",
+    ".om-carte p,.om-bulle p{margin:0 0 10px;color:var(--om-encre);overflow-wrap:anywhere}",
+    ".om-rang{display:flex;flex-wrap:wrap;gap:8px}",
+    "#ab-octet-med .om-btn,.om-retour{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:8px 16px;border-radius:12px;border:2px solid var(--om-acc,#44403c);background:var(--om-acc,#fff);color:var(--om-sur,#000);font:700 15px/1.25 system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}",
+    "#ab-octet-med .om-btn--2{background:var(--om-fond);color:var(--om-encre);border-color:var(--om-trait)}",
+    "#ab-octet-med .om-source{display:inline-flex;align-items:center;min-height:48px;color:var(--om-lien);font-weight:700;text-decoration:underline}",
+    ".om-carte summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--om-doux);font-size:14px}",
+    ".om-carte label{display:flex;align-items:center;gap:10px;min-height:48px;font-size:15px}",
+    ".om-carte input{width:22px;height:22px;flex:none}",
+    ".om-retour{display:flex;margin:12px auto;background:#fffdf8;color:#1c1917;border-color:#78716c}",
+    "@media (prefers-reduced-motion:reduce){.om-acteur{transition:none!important}}",
+    "@media print{#ab-octet-med,.om-retour{display:none!important}[data-octet-reserve]{margin-top:0!important}}"
+  ].join("");
+
+  /* Secours dessiné (sépia, une seule queue, rien derrière l'oreille) si une image ne charge pas. */
+  function secours() {
+    var NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg");
+    s.setAttribute("viewBox", "0 0 100 100"); s.setAttribute("aria-hidden", "true");
+    [["path", { d: "M34 82C8 86 6 62 18 52", fill: "none", stroke: "#8a6242", "stroke-width": "3", "stroke-linecap": "round" }],
+     ["ellipse", { cx: 46, cy: 68, rx: 18, ry: 22, fill: "#e8d3b0", stroke: "#6b4a2f", "stroke-width": 2 }],
+     ["circle", { cx: 40, cy: 24, r: 12, fill: "#d9bc93", stroke: "#6b4a2f", "stroke-width": 2 }],
+     ["circle", { cx: 70, cy: 26, r: 11, fill: "#d9bc93", stroke: "#6b4a2f", "stroke-width": 2 }],
+     ["circle", { cx: 56, cy: 41, r: 17, fill: "#e8d3b0", stroke: "#6b4a2f", "stroke-width": 2 }],
+     ["circle", { cx: 51, cy: 31, r: 6, fill: "none", stroke: "#a07c35", "stroke-width": 3 }],
+     ["circle", { cx: 64, cy: 31, r: 6, fill: "none", stroke: "#a07c35", "stroke-width": 3 }],
+     ["circle", { cx: 62, cy: 43, r: 2.5, fill: "#2b1a0e" }],
+     ["rect", { x: 30, y: 66, width: 16, height: 14, rx: 3, fill: "#8a6242" }]].forEach(function (f) {
+      var n = document.createElementNS(NS, f[0]);
+      for (var k in f[1]) n.setAttribute(k, f[1][k]);
+      s.appendChild(n);
+    });
+    return s;
+  }
+
+  function poser(nouvel) {
+    var def = ETATS[nouvel] || ETATS.idle;
+    etat = ETATS[nouvel] ? nouvel : "idle";
+    if (!el.acteur) return;
+    var img = creer("img", { src: BASE + def[0] + ".webp", alt: "", width: TAILLE, height: TAILLE, decoding: "async" });
+    img.addEventListener("error", function () { if (img.parentNode) img.parentNode.replaceChild(secours(), img); });
+    el.acteur.replaceChildren(img);
+    el.acteur.dataset.etat = etat;
+    el.acteur.setAttribute("aria-label", def[1] + ". Ouvrir son carnet.");
+  }
+
+  /* ---------------- Placement : jamais sur un bouton, un champ, un onglet ni un texte ---------------- */
+  function visible(n) { return !!(n && n.isConnected && n.getClientRects().length); }
+  function titre() {
+    var l = document.querySelectorAll("main h2, main h1");
+    for (var i = 0; i < l.length; i++) if (visible(l[i])) return l[i];
+    var h = document.querySelector("h1");
+    return visible(h) ? h : document.querySelector("main") || document.body;
+  }
+  function rectsTexte(noeud) {
+    var r = document.createRange(); r.selectNodeContents(noeud);
+    return Array.prototype.filter.call(r.getClientRects(), function (c) { return c.width > 1 && c.height > 1; });
+  }
+  function croise(a, b) { return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }
+  function placeLibre(box) {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      var p = n.parentElement;
+      if (!p || !n.nodeValue.trim() || el.racine.contains(p)) continue;
+      var pr = p.getBoundingClientRect();
+      if (pr.bottom < box.top - 4 || pr.top > box.bottom + 4) continue;
+      if (rectsTexte(n).some(function (c) { return croise(box, c); })) return false;
+    }
+    return Array.prototype.every.call(
+      document.querySelectorAll("button,a[href],input,select,textarea,label,summary,[role='tab'],svg,img"),
+      function (c) { return el.racine.contains(c) || !c.getClientRects().length || !croise(box, c.getBoundingClientRect()); });
+  }
+  function liberer() { if (reserve) { reserve.removeAttribute("data-octet-reserve"); reserve = null; } }
+  function placer() {
+    if (!el.acteur || mode === "masque") return;
+    var n = !immobile() && visible(cible) ? cible : titre();
+    if (!n) return;
+    if (reserve && reserve !== n) liberer();
+    var z = parseFloat(document.documentElement.style.zoom) || 1;
+    var x = null, y = 0, sens = "droite";
+    if (/^H[1-3]$/.test(n.tagName) && reserve !== n) {
+      var lignes = rectsTexte(n), l = lignes[lignes.length - 1], r = n.getBoundingClientRect(), t = TAILLE * z;
+      if (l && r.right - l.right >= t + 12) {
+        var box = { left: r.right - t, right: r.right, top: l.bottom - t, bottom: l.bottom };
+        if (placeLibre(box)) { x = box.left; y = box.top; sens = "gauche"; }
+      }
+    }
+    if (x === null) {
+      if (reserve !== n) { n.setAttribute("data-octet-reserve", ""); reserve = n; }
+      var c = n.getBoundingClientRect();
+      x = c.left + 8 * z; y = c.top - TAILLE * z;
+    }
+    var o = el.racine.getBoundingClientRect();
+    el.acteur.dataset.sens = sens;
+    el.acteur.style.left = Math.round((x - o.left) / z) + "px";
+    el.acteur.style.top = Math.round((y - o.top) / z) + "px";
+  }
+  function replanifier() { clearTimeout(minuteriePose); minuteriePose = setTimeout(placer, 120); }
+
+  /* Rejoint une cible puis prend la posture demandée (marche ou saut seulement si le mouvement est permis). */
+  function rejoindre(noeud, final) {
+    clearTimeout(minuterie);
+    var change = noeud !== cible;
+    cible = noeud || null;
+    if (!el.acteur || mode === "masque") { etat = final; return; }
+    if (change && !immobile()) {
+      mouvement = mouvement === "walk" ? "jump" : "walk";
+      poser(mouvement);
+      placer();
+      minuterie = setTimeout(function () { poser(final); }, 750);
+    } else { poser(final); placer(); }
+  }
+  function chercher(selecteur) {
+    if (!selecteur) return null;
+    try { var l = document.querySelectorAll(selecteur); for (var i = 0; i < l.length; i++) if (visible(l[i])) return l[i]; } catch (e) {}
+    return null;
+  }
+
+  /* ---------------- Micro-bulle et carnet ---------------- */
+  function fermerBulle() { clearTimeout(minuterieBulle); if (el.bulle) { el.bulle.hidden = true; el.bulle.replaceChildren(); } }
+  function bulle(message, lien, libelle) {
+    if (!el.bulle || mode === "masque") return;
+    fermerBulle();
+    var p = creer("p", {}, borne(message, 320));
+    var rang = creer("div", { class: "om-rang" });
+    var href = lienPasserelle(lien);
+    if (href) rang.appendChild(creer("a", { class: "om-btn", href: href }, borne(libelle, 80)));
+    var f = creer("button", { type: "button", class: "om-btn om-btn--2" }, "Fermer");
+    f.addEventListener("click", fermerBulle);
+    rang.appendChild(f);
+    el.bulle.append(p, rang);
+    el.bulle.hidden = false;
+    minuterieBulle = setTimeout(fermerBulle, 12000);
+  }
+  function stopVoix() { var a = window.alphabetteAudio; if (a && a.lireEtat && a.lireEtat().proprietaire === PROPRIO) a.stop(); }
+  function fermer(rendreFocus) {
+    if (!el.carte || el.carte.hidden) return;
+    stopVoix();
+    el.carte.hidden = true;
+    el.acteur.setAttribute("aria-expanded", "false");
+    if (rendreFocus !== false) { var f = retourFocus && retourFocus.isConnected ? retourFocus : el.acteur; f.focus({ preventScroll: true }); }
+    poser("idle"); placer();
+  }
+  function ouvrir(info) {
+    if (!el.carte || mode === "masque") return;
+    fermerBulle();
+    var origine = document.activeElement;
+    if (el.carte.hidden) retourFocus = origine && origine !== document.body ? origine : el.acteur;
+    var titreTexte = borne(info && info.term, 120) || "Octet, l’archiviste";
+    var texte = deuxPhrases(info && info.plainText) ||
+      "Je montre où se trouvent les faits publics et leurs sources. Je ne juge personne : à vous de vérifier.";
+    var h = creer("h2", { id: "om-titre", tabindex: "-1" }, titreTexte);
+    var p = creer("p", {}, texte);
+    var rang = creer("div", { class: "om-rang" });
+    var ecouter = creer("button", { type: "button", class: "om-btn" }, "Écouter");
+    ecouter.addEventListener("click", function () {
+      var a = window.alphabetteAudio;
+      if (a && a.basculer) a.basculer(function () { return titreTexte + ". " + texte; }, PROPRIO);
+      else ecouter.textContent = "Voix pas encore prête";
+    });
+    var f = creer("button", { type: "button", class: "om-btn om-btn--2" }, "Fermer");
+    f.addEventListener("click", function () { fermer(); });
+    rang.append(ecouter, f);
+    var corps = [h, p, rang];
+    var source = lienSur(info && info.sourceUrl);
+    if (source) corps.push(creer("a", { class: "om-source", href: source, target: "_blank", rel: "noopener noreferrer" }, "Voir la source officielle"));
+    var reglages = creer("details", {});
+    reglages.appendChild(creer("summary", {}, "Réglages d’Octet"));
+    [["actif", "Actif : il rejoint ce qu’il montre"], ["calme", "Calme : il ne se déplace pas"], ["masque", "Masqué : il disparaît"]].forEach(function (m) {
+      var lab = creer("label", {}), r = creer("input", { type: "radio", name: "om-mode", value: m[0] });
+      r.checked = mode === m[0];
+      r.addEventListener("change", function () { changerMode(m[0]); });
+      lab.append(r, creer("span", {}, m[1]));
+      reglages.appendChild(lab);
+    });
+    corps.push(reglages);
+    el.carte.replaceChildren.apply(el.carte, corps);
+    el.carte.hidden = false;
+    el.carte.scrollTop = 0;
+    el.acteur.setAttribute("aria-expanded", "true");
+    h.focus({ preventScroll: true });
+  }
+
+  function changerMode(m) {
+    if (MODES.indexOf(m) < 0) return;
+    mode = m;
+    try { localStorage.setItem(CLE, m); } catch (e) {}
+    appliquerMode();
+  }
+  function appliquerMode() {
+    if (!el.acteur) return;
+    if (mode === "masque") {
+      stopVoix(); fermerBulle(); liberer();
+      el.carte.hidden = true; el.acteur.hidden = true;
+      el.retour.hidden = false;
+      return;
+    }
+    el.retour.hidden = true; el.acteur.hidden = false;
+    poser(etat === "walk" || etat === "jump" ? "idle" : etat);
+    placer();
+  }
+
+  /* ---------------- Événements de l'application ---------------- */
+  function traiter(d) {
+    if (!d || typeof d.type !== "string") return;
+    if (!el.acteur) { dernier = d; return; }
+    switch (d.type) {
+      case "loading": fermerBulle(); rejoindre(chercher(d.selector) || titre(), "dossier"); break;
+      case "detector-signal":
+        if (Number(d.count) > 0) {
+          rejoindre(chercher(d.selector), "loupe");
+          if (d.label) bulle(d.label);
+        } else { fermerBulle(); rejoindre(null, "idle"); }
+        break;
+      case "empty-or-error":
+        rejoindre(chercher(d.selector), "inconnu");
+        bulle(d.message || "Je n’ai rien reçu : je préfère le dire plutôt qu’inventer.", d.targetUrl, d.linkLabel);
+        break;
+      case "deontology":
+        rejoindre(chercher(d.selector), "balance");
+        bulle(d.message || "Un fait public sourcé n’est pas une preuve d’infraction.");
+        break;
+      case "explain": rejoindre(chercher(d.selector) || cible, "lunettes"); ouvrir(d); break;
+      case "bridge":
+        rejoindre(chercher(d.selector), "loupe");
+        if (lienPasserelle(d.targetUrl)) {
+          bulle(d.entityName ? "« " + borne(d.entityName, 100) + " » figure aussi dans " + borne(d.targetApp, 60) + "." : "Continuer dans " + borne(d.targetApp, 60) + " ?",
+            d.targetUrl, "Ouvrir " + borne(d.targetApp, 60));
+        } else if (d.message) bulle(d.message);
+        break;
+      case "idle": fermerBulle(); rejoindre(chercher(d.selector), "idle"); break;
+    }
+  }
+  window.addEventListener("octet:event", function (e) { traiter(e.detail); });
+
+  /* La barre Alphabette pilote « Afficher / Masquer Octet » par ce même objet (et ne charge pas un second Octet). */
+  window.AlphabetteOctet = window.AlphabetteOctet || {
+    mode: function () { return mode; },
+    basculer: function () { changerMode(mode === "masque" ? "actif" : "masque"); return mode; },
+    afficher: function () { changerMode("actif"); },
+    tacheTerminee: function () {}, memoriserAvis: function () {}
+  };
+  window.OctetMediateur = { mode: function () { return mode; }, changerMode: changerMode, etat: function () { return etat; } };
+
+  function monter() {
+    var style = creer("style", { id: "ab-octet-med-css" }, CSS);
+    document.head.appendChild(style);
+    el.racine = creer("div", { id: "ab-octet-med", translate: "no", "data-no-print": "" });
+    el.acteur = creer("button", { type: "button", class: "om-acteur", "aria-haspopup": "dialog", "aria-expanded": "false", "aria-controls": "om-carte" });
+    el.acteur.addEventListener("click", function () {
+      if (!el.carte.hidden) { fermer(); return; }
+      var ev = new CustomEvent("octet:tap", { cancelable: true, detail: { cible: cible, etat: etat } });
+      if (window.dispatchEvent(ev)) { poser("lunettes"); ouvrir(null); }
+    });
+    el.bulle = creer("div", { class: "om-bulle", role: "status", "aria-live": "polite" });
+    el.bulle.hidden = true;
+    el.carte = creer("div", { class: "om-carte", id: "om-carte", role: "dialog", "aria-modal": "false", "aria-labelledby": "om-titre" });
+    el.carte.hidden = true;
+    el.racine.append(el.acteur, el.bulle, el.carte);
+    el.retour = creer("button", { type: "button", class: "om-retour" }, "Afficher Octet");
+    el.retour.hidden = true;
+    el.retour.addEventListener("click", function () { changerMode("actif"); el.acteur.focus(); });
+    document.body.append(el.racine, el.retour);
+    // La barre du site masque « .ab-octet » sur le Laboratoire : notre racine porte un autre nom, rien à contourner.
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if (!el.carte.hidden) { e.stopPropagation(); fermer(); } else if (!el.bulle.hidden) fermerBulle();
+    });
+
+    var dernierY = window.scrollY, dernierT = 0, fin = 0;
+    window.addEventListener("scroll", function () {
+      var t = performance.now(), v = Math.abs(window.scrollY - dernierY) / Math.max(16, t - dernierT);
+      dernierY = window.scrollY; dernierT = t;
+      if (v > 1.2) el.acteur.setAttribute("data-discret", "");
+      clearTimeout(fin);
+      fin = setTimeout(function () { if (!clavier()) el.acteur.removeAttribute("data-discret"); }, 260);
+    }, { passive: true });
+
+    function clavier() { var v = window.visualViewport; return !!v && window.innerHeight - v.height * v.scale > 140; }
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", function () {
+      if (clavier()) { el.acteur.setAttribute("data-discret", ""); fermerBulle(); }
+      else { el.acteur.removeAttribute("data-discret"); replanifier(); }
+    });
+    window.addEventListener("resize", replanifier);
+    window.addEventListener("load", replanifier);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(replanifier);
+    new MutationObserver(function (l) {
+      for (var i = 0; i < l.length; i++) if (!el.racine.contains(l[i].target) && l[i].target !== el.retour) { replanifier(); return; }
+    }).observe(document.body, { childList: true, subtree: true });
+    function big() {
+      var h = document.documentElement;
+      h.toggleAttribute("data-om-big", (parseFloat(h.style.getPropertyValue("--ab-zoom")) || 1) > 1 || !!h.style.fontSize);
+      replanifier();
+    }
+    new MutationObserver(big).observe(document.documentElement, { attributes: true, attributeFilter: ["data-ab-theme", "style"] });
+    big();
+    if (reduit.addEventListener) reduit.addEventListener("change", function () { mode = lireMode(); appliquerMode(); });
+
+    poser("idle");
+    appliquerMode();
+    if (dernier) { var d = dernier; dernier = null; traiter(d); }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", monter);
+  else monter();
+})();
+
+/* ============================================================================
    OctetEngine v3 — Octet, la souris mécanicienne d'Alphabette
    Une seule balise suffit (le corps illustré, octet-engine-v4.js, est chargé à côté) :
      <script src="/shared/octet-widget.js" data-app="hub" data-site="auto" defer></script>
@@ -16,6 +389,8 @@
 (function () {
   "use strict";
   if (typeof window === "undefined" || window.self !== window.top) return;
+  // Vigie Publique et l'Index : mode « médiateur » ci-dessus, pas le compagnon joueur.
+  if (window.OctetMediateur) return;
 
   const SCRIPT = document.currentScript;
   const ATTR = (n, d) => (SCRIPT && SCRIPT.getAttribute(n)) || d;

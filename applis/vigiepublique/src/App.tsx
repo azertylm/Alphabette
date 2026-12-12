@@ -8,6 +8,7 @@ import { InvestigationModule } from './components/InvestigationModule';
 import { DetectorsModule } from './components/DetectorsModule';
 import { ToolboxModule } from './components/ToolboxModule';
 import { NotebookModule } from './components/NotebookModule';
+import { octet, parametre } from './utils/octet';
 import type {
   AiConfig,
   DetectorItem,
@@ -84,6 +85,11 @@ export default function App() {
     [setNotebook, handleLogEvent]
   );
 
+  // Déontologie : à l'ouverture, Octet se tient à la balance près du titre (sans bulle : aucune fenêtre au démarrage).
+  React.useEffect(() => {
+    if (!parametre('q', 120)) octet({ type: 'deontology', silencieux: true });
+  }, []);
+
   const tabs: { id: MainTab; label: string; shortLabel: string; icon: React.ReactNode }[] = [
     {
       id: 'enquete',
@@ -147,7 +153,10 @@ export default function App() {
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => {
+                  if (tab.id !== activeTab) octet({ type: 'idle' });
+                  setActiveTab(tab.id);
+                }}
                 className={`min-h-[48px] px-3 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 border whitespace-nowrap ${
                   active
                     ? 'vp-btn-primary border-transparent'

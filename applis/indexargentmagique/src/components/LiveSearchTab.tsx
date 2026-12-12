@@ -44,6 +44,8 @@ interface LiveSearchTabProps {
   onAddFactToNotebook: (texte: string, source: string, provenance: string) => void;
 }
 
+import { octet, useOctetTap } from '../utils/octet';
+
 export function LiveSearchTab({
   initialQuery,
   initialDetectorIds,
@@ -95,10 +97,16 @@ export function LiveSearchTab({
     }
   }, [initialContext]);
 
+  useOctetTap(() => ({
+    term: 'Recherche en direct',
+    plainText: 'Les réponses viennent des API publiques de l’État. Les pistes restent à vérifier et ne prouvent rien.',
+  }));
+
   async function runLiveSearch(term: string, addToCascade = false) {
     const clean = term.trim();
     if (!clean) return;
     setLoadingApi(true);
+    octet({ type: 'loading', label: clean, source: 'API publiques' });
     setHasSearched(true);
     setCompaniesError('');
     setBoampError('');
@@ -122,6 +130,11 @@ export function LiveSearchTab({
     if (boampRes.error) setBoampError(boampRes.error);
 
     setLoadingApi(false);
+    if (entRes.error || boampRes.error)
+      octet({ type: 'empty-or-error', message: 'Au moins une source publique n’a pas répondu : rien n’est inventé.' });
+    else if (entRes.results.length + boampRes.records.length === 0)
+      octet({ type: 'empty-or-error', message: 'Les sources publiques n’ont rien renvoyé pour ce nom.' });
+    else octet({ type: 'idle' });
   }
 
   function handleFormSubmit(e: React.FormEvent) {
@@ -142,6 +155,7 @@ export function LiveSearchTab({
 
   async function handleRunMultiAI() {
     const subject = query.trim() || 'Entité ou document fourni';
+    octet({ type: 'loading', label: 'Conseil multi-IA', source: 'IA' });
     setLoadingAI(true);
     setAiResults([]);
     const activeDets = detectors.filter((d) => selectedDetectorIds.includes(d.id));
@@ -155,6 +169,9 @@ export function LiveSearchTab({
       selectedDetectors: activeDets,
     });
     setAiResults(results);
+    if (results.every((r) => !r.ok))
+      octet({ type: 'empty-or-error', message: 'Aucune réponse d’IA : clé absente ou appel en échec, je n’invente rien.' });
+    else octet({ type: 'idle' });
     setLoadingAI(false);
   }
 

@@ -1,3 +1,6 @@
+import { useEffect } from 'react';
+import { octet, useOctetTap } from '../utils/octet';
+import { TexteClair } from './TexteClair';
 import { useState } from 'react';
 import {
   ArrowLeft,
@@ -63,6 +66,21 @@ export function CaseDetail({
   const radiusX = 205;
   const radiusY = 105;
 
+  // Fiche ouverte : Octet se pose sur son bord supérieur, loupe en main.
+  useEffect(() => {
+    const t = window.setTimeout(
+      () => octet({ type: 'detector-signal', count: item.sources.length, selector: '#fiche-entete' }),
+      150,
+    );
+    return () => window.clearTimeout(t);
+  }, [item.id]);
+
+  useOctetTap(() => ({
+    term: item.nom,
+    plainText: `Statut affiché sur cette fiche : ${item.statut}. Les sources officielles sont en bas de la fiche, à vérifier avant de citer.`,
+    sourceUrl: item.sources[0]?.url,
+  }));
+
   return (
     <article className="space-y-8 max-w-4xl mx-auto">
       {/* Always visible back button */}
@@ -91,7 +109,8 @@ export function CaseDetail({
       </div>
 
       {/* BLOC 1 — EN-TÊTE D'IDENTITÉ */}
-      <header className="app-surface border rounded-md p-5 sm:p-8 space-y-4">
+      <header
+        id="fiche-entete" className="app-surface border rounded-md p-5 sm:p-8 space-y-4">
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2 text-xs">
           <span className="font-semibold uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>
             {item.categorie}
@@ -122,7 +141,7 @@ export function CaseDetail({
             L’histoire en 30 secondes
           </h2>
           <p className="text-base leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-            {item.resume30s}
+            <TexteClair texte={item.resume30s} />
           </p>
         </div>
       </header>
@@ -442,7 +461,7 @@ export function CaseDetail({
       </section>
 
       {/* BLOC 7 — SOURCES OFFICIELLES & 3 ACTIONS */}
-      <section className="app-surface border rounded-md p-5 sm:p-8 space-y-5">
+      <section className="app-surface border rounded-md p-5 sm:p-8 space-y-5 om-sources">
         <h2 className="font-editorial text-2xl font-bold">
           Sources officielles vérifiables & Actions
         </h2>
@@ -508,6 +527,15 @@ export function CaseDetail({
             )}
             <span>{isPinned ? 'Épinglé dans mon Carnet & Graphe' : 'Épingler dans mon Carnet & Graphe'}</span>
           </button>
+        </div>
+        <div className="pt-2">
+          <a
+            id="vers-vigie"
+            href={`../vigiepublique/?q=${encodeURIComponent(item.nom.split(' (')[0])}`}
+            className="app-btn-secondary w-full min-h-[48px] px-4 py-3 rounded-md text-sm font-semibold inline-flex items-center justify-center gap-2"
+          >
+            Vérifier dans Vigie Publique
+          </a>
         </div>
       </section>
     </article>

@@ -20,7 +20,10 @@ import { downloadPrintableHtml } from '../utils/exportHtml';
 
 type ToolSubTab = 'glossaire' | 'cada' | 'comparateur' | 'lanceur';
 
+import { octet, useOctetTap, RAPPEL_EXPORT } from '../utils/octet';
+
 export function ToolboxModule() {
+  useOctetTap(() => ({ term: 'Outils', plainText: 'Tout ce que vous faites ici reste sur votre appareil : rien n’est envoyé.' }));
   const [subTab, setSubTab] = useState<ToolSubTab>('glossaire');
 
   // Glossaire state
@@ -110,6 +113,7 @@ ${sender}`;
   };
 
   const handleDownloadCadaHtml = () => {
+    octet({ type: 'deontology', message: RAPPEL_EXPORT });
     const escaped = generatedCadaLetter
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')

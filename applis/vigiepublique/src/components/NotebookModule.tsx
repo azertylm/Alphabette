@@ -30,6 +30,8 @@ function diffDays(dateA: string, dateB: string): number {
   return Math.round(Math.abs(b - a) / (1000 * 60 * 60 * 24));
 }
 
+import { octet, useOctetTap, RAPPEL_EXPORT } from '../utils/octet';
+
 export function NotebookModule({ notebook, onChangeNotebook }: NotebookModuleProps) {
   const [subTab, setSubTab] = useState<NotebookSubTab>('dossiers');
   const [confirmClearAll, setConfirmClearAll] = useState(false);
@@ -53,6 +55,22 @@ export function NotebookModule({ notebook, onChangeNotebook }: NotebookModulePro
   const [entityB, setEntityB] = useState('');
   const [relSourceUrl, setRelSourceUrl] = useState('');
   const [selectedNode, setSelectedNode] = useState<string | null>(null);
+
+  useOctetTap(() => {
+    const lien = notebook.relations.find((r) => r.entityA === selectedNode || r.entityB === selectedNode);
+    if (!lien)
+      return {
+        term: 'Carnet & Graphe',
+        plainText: 'Touchez un acteur du graphe, puis touchez-moi pour un résumé. Tout reste sur votre appareil.',
+      };
+    return {
+      term: selectedNode ?? lien.entityA,
+      plainText: `Lien noté : ${lien.entityA}, ${lien.relation}, ${lien.entityB}. ${
+        lien.sourceUrl ? 'Une source publique est jointe.' : 'Aucune source publique n’est renseignée pour ce lien.'
+      }`,
+      sourceUrl: lien.sourceUrl,
+    };
+  });
 
   const handleAddNote = (e: React.FormEvent) => {
     e.preventDefault();
@@ -174,6 +192,7 @@ export function NotebookModule({ notebook, onChangeNotebook }: NotebookModulePro
   }, [notebook.relations]);
 
   const handleExportHtml = () => {
+    octet({ type: 'deontology', message: RAPPEL_EXPORT });
     const html = buildNotebookExportHtml(notebook);
     downloadPrintableHtml(
       `vigie-publique-carnet-${new Date().toISOString().slice(0, 10)}.html`,
@@ -182,6 +201,7 @@ export function NotebookModule({ notebook, onChangeNotebook }: NotebookModulePro
   };
 
   const handleExportJson = () => {
+    octet({ type: 'deontology', message: RAPPEL_EXPORT });
     const blob = new Blob([JSON.stringify(notebook, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');

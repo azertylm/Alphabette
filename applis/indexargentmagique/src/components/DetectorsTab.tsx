@@ -12,6 +12,9 @@ interface DetectorsTabProps {
   onAddChecklistToNotebook: (detector: DetectorItem) => void;
 }
 
+import { useOctetTap } from '../utils/octet';
+import { TexteClair } from './TexteClair';
+
 export function DetectorsTab({
   detectors,
   cases,
@@ -54,6 +57,11 @@ export function DetectorsTab({
     onAddChecklistToNotebook(det);
     setAddedIds((prev) => (prev.includes(det.id) ? prev : [...prev, det.id]));
   }
+
+  useOctetTap(() => ({
+    term: '50 Mécanismes',
+    plainText: 'Touchez un mot souligné pour le lire en clair. Un mécanisme ou un signal ne prouve aucune infraction.',
+  }));
 
   return (
     <section aria-label="Les 50 Mécanismes et Détecteurs" className="space-y-6">
@@ -162,7 +170,7 @@ export function DetectorsTab({
                 <h3 className="font-editorial text-xl font-bold leading-snug">{det.titre}</h3>
 
                 <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  {det.resumeSimple}
+                  <TexteClair texte={det.resumeSimple} />
                 </p>
 
                 <div className="space-y-1.5 pt-2 border-t" style={{ borderColor: 'var(--border-hairline)' }}>

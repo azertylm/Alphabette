@@ -44,6 +44,7 @@ import { DetectorsTab } from './components/DetectorsTab';
 import { ToolboxTab } from './components/ToolboxTab';
 import { NotebookTab } from './components/NotebookTab';
 import { SettingsDrawer } from './components/SettingsDrawer';
+import { octet, parametre } from './utils/octet';
 
 const PROFILES: ProfileRole[] = ['Citoyen', 'Journaliste', 'Police financière', 'Parlementaire'];
 
@@ -64,7 +65,11 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('noms');
   const [profile, setProfile] = useState<ProfileRole>(() => loadProfile());
   const [localCases, setLocalCases] = useState<CaseItem[]>(() => loadLocalCases());
-  const [selectedCaseId, setSelectedCaseId] = useState<string | null>(null);
+  // Lien direct depuis Vigie Publique : ?entite=<identifiant de fiche>, accepté seulement s'il existe.
+  const [selectedCaseId, setSelectedCaseId] = useState<string | null>(() => {
+    const slug = parametre('entite', 80);
+    return /^[a-z0-9-]+$/.test(slug) && INITIAL_CASES.some((c) => c.id === slug) ? slug : null;
+  });
 
   const [aiSettings, setAiSettings] = useState<AISettings>(() => loadAISettings());
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -391,6 +396,7 @@ export default function App() {
                   key={tab.id}
                   type="button"
                   onClick={() => {
+                    octet({ type: 'idle' });
                     setActiveTab(tab.id);
                     if (tab.id === 'noms') setSelectedCaseId(null);
                   }}

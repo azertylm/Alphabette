@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   BookmarkPlus,
@@ -24,6 +24,8 @@ import {
   searchEntreprises,
 } from '../services/openData';
 import { buildFactualContextText, runInvestigationAnalysis } from '../services/aiClient';
+import { ficheCorrespondante } from '../data/indexFiches';
+import { memoriserTermes, octet, parametre, useOctetTap, RAPPEL_EXPORT } from '../utils/octet';
 import { buildSingleDossierHtml, downloadPrintableHtml } from '../utils/exportHtml';
 import type {
   AiAnalysisResponse,
@@ -98,6 +100,20 @@ export function InvestigationModule({
     [selectedEntity]
   );
 
+  // Sujet importé depuis L'Index (?q=) : champ prérempli, aucune requête ni appel payant sans votre clic.
+  useEffect(() => {
+    const q = parametre('q', 120);
+    if (!q) return;
+    setQuery(q);
+    octet({ type: 'bridge', message: `Sujet importé : « ${q} ». Rien n’a été envoyé : touchez « Rechercher » quand vous voulez.` });
+  }, []);
+
+  useOctetTap(() => ({
+    term: 'Enquête',
+    plainText:
+      'Les faits viennent des registres publics, les pistes restent des questions à vérifier. Aucune piste n’est une preuve d’infraction.',
+  }));
+
   const runLiveSearch = async (searchText: string) => {
     const clean = searchText.trim();
     if (!clean) return;
@@ -108,6 +124,7 @@ export function InvestigationModule({
     setAiResponses([]);
     setAiError(null);
     setSavedBanner(null);
+    octet({ type: 'loading', label: clean, source: 'API publiques', selector: '#heading-faits-verifies' });
 
     const [entRes, boampRes] = await Promise.allSettled([
       searchEntreprises(clean),
@@ -156,11 +173,40 @@ export function InvestigationModule({
     }
 
     setLoadingOpenData(false);
+
+    const trouves =
+      (entRes.status === 'fulfilled' ? entRes.value.results.length : 0) +
+      (boampRes.status === 'fulfilled' ? boampRes.value.notices.length : 0);
+    const enPanne = entRes.status === 'rejected' || boampRes.status === 'rejected';
+    const fiche = ficheCorrespondante(clean);
+    if (fiche) {
+      octet({
+        type: 'bridge',
+        selector: '#heading-faits-verifies',
+        targetApp: 'L’Index de l’Argent Magique',
+        entityName: fiche.nom,
+        targetUrl: `../indexargentmagique/?entite=${encodeURIComponent(fiche.slug)}`,
+      });
+    } else if (enPanne || trouves === 0) {
+      octet({
+        type: 'empty-or-error',
+        selector: '#heading-faits-verifies',
+        message: enPanne
+          ? 'Au moins une source publique n’a pas répondu : le résultat est incomplet, rien n’est inventé.'
+          : 'Les sources publiques n’ont rien renvoyé pour cette recherche.',
+      });
+    } else octet({ type: 'idle' });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     void runLiveSearch(query);
+  };
+
+  const traitementLocal = (termes: string[]) => {
+    memoriserTermes(termes);
+    octet({ type: 'loading', label: 'Analyse sur votre appareil', source: 'local' });
+    window.setTimeout(() => octet({ type: 'idle' }), 600);
   };
 
   const handleFileImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -172,6 +218,7 @@ export function InvestigationModule({
       setDocRawInput(text);
       const analysis = analyzeLocalDocument(text, file.name);
       setLocalDoc(analysis);
+      traitementLocal(analysis.detectedTerms);
       onLogEvent('Analyse locale', `Document « ${file.name} » analysé localement (${analysis.wordCount} mots).`, 'local');
     } catch {
       setAiError('Impossible de lire ce fichier texte localement.');
@@ -184,12 +231,17 @@ export function InvestigationModule({
     const name = docTitle.trim() || 'Document public collé';
     const analysis = analyzeLocalDocument(docRawInput, name);
     setLocalDoc(analysis);
+    traitementLocal(analysis.detectedTerms);
     onLogEvent('Analyse locale', `Texte « ${name} » analysé localement (${analysis.wordCount} mots).`, 'local');
   };
 
   const handleRunAi = async () => {
     setAiError(null);
     if (!aiConfig.apiKey.trim()) {
+      octet({
+        type: 'empty-or-error',
+        message: 'Aucune clé IA enregistrée : je ne peux pas lancer d’analyse, et je n’en invente pas.',
+      });
       setAiError(
         'Aucune clé API personnelle n’est enregistrée. Ouvrez « Réglages & Clé IA » pour connecter votre propre clé OpenRouter, Mistral ou Gemini. Vigie Publique ne génère jamais de fausse réponse IA.'
       );
@@ -197,6 +249,7 @@ export function InvestigationModule({
     }
 
     setLoadingAi(true);
+    octet({ type: 'loading', label: 'Analyse IA', source: aiConfig.provider });
     setAiResponses([]);
     try {
       const effectiveMulti = useMultiAi && aiConfig.provider === 'openrouter';
@@ -211,6 +264,9 @@ export function InvestigationModule({
         useMultiAi: effectiveMulti,
       });
       setAiResponses(responses);
+      if (responses.every((r) => r.error))
+        octet({ type: 'empty-or-error', message: 'L’IA n’a renvoyé aucune réponse exploitable (voir le message d’erreur).' });
+      else octet({ type: 'idle' });
       onLogEvent(
         effectiveMulti ? 'Conseil multi-IA OpenRouter' : `Analyse IA (${aiConfig.provider})`,
         `${responses.length} réponse(s) réelle(s) reçue(s)`,
@@ -219,6 +275,7 @@ export function InvestigationModule({
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Erreur lors de la requête IA.';
       setAiError(msg);
+      octet({ type: 'empty-or-error', message: 'La demande à l’IA a échoué (voir le message d’erreur).' });
       onLogEvent(`Analyse IA (${aiConfig.provider})`, msg, 'erreur');
     } finally {
       setLoadingAi(false);
@@ -259,6 +316,7 @@ export function InvestigationModule({
   };
 
   const handleExportDossierHtml = () => {
+    octet({ type: 'deontology', message: RAPPEL_EXPORT });
     const title = selectedEntity?.nom_complet || localDoc?.fileName || query || 'Dossier';
     const profileLabel = PROFILES.find((p) => p.id === profile)?.label || profile;
     const verifiedFactsText = buildFactualContextText(selectedEntity, boampNotices, localDoc);
