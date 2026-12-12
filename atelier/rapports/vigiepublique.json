@@ -1,0 +1,126 @@
+{
+  "id": "vigiepublique",
+  "nom": "Vigie Publique",
+  "url": "https://alphabette.eu/apps/vigiepublique/",
+  "communaute": false,
+  "heberge": false,
+  "date": "2026-12-12T16:52:56.477Z",
+  "scores": {
+    "douanier": 100,
+    "pouce": 80,
+    "opticien": 95,
+    "poids_plume": 93,
+    "phare": 83,
+    "parapluie": 96
+  },
+  "controle_technique": 89,
+  "note": 91,
+  "apte": true,
+  "erreurs_js": 0,
+  "compte": {
+    "bloquant": 0,
+    "important": 2,
+    "conseil": 4
+  },
+  "problemes": [
+    {
+      "agent": "pouce",
+      "gravite": "important",
+      "titre": "4 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; button.underline « Atos » (34×48 px)",
+      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
+      "prompt": "Mon application web « Vigie Publique » a ce problème, relevé par un contrôle automatique : 4 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; button.underline « Atos » (34×48 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "opticien",
+      "gravite": "important",
+      "titre": "5 textes plus petits que 12 px",
+      "detail": "span.ab-new « NEW » (11 px) ; span.block « Contradictoire & droit de réponse » (11 px) ; span.block « Pièces & qualifications » (11 px)",
+      "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
+      "prompt": "Mon application web « Vigie Publique » a ce problème, relevé par un contrôle automatique : 5 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span.block « Contradictoire & droit de réponse » (11 px) ; span.block « Pièces & qualifications » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "4 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »",
+      "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
+      "prompt": "Mon application web « Vigie Publique » a ce problème, relevé par un contrôle automatique : 4 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "phare",
+      "gravite": "conseil",
+      "titre": "Titre de page trop long (69 caractères)",
+      "detail": "Vigie Publique — Boussole d'Enquête sur l'Argent Public et la Finance",
+      "correction": "Vise un titre de 10 à 65 caractères.",
+      "prompt": "Mon application web « Vigie Publique » a ce problème, relevé par un contrôle automatique : Titre de page trop long (69 caractères) (Vigie Publique — Boussole d'Enquête sur l'Argent Public et la Finance). Vise un titre de 10 à 65 caractères. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "phare",
+      "gravite": "conseil",
+      "titre": "Aperçu de partage incomplet",
+      "detail": "manque og:image",
+      "correction": "Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries.",
+      "prompt": "Mon application web « Vigie Publique » a ce problème, relevé par un contrôle automatique : Aperçu de partage incomplet (manque og:image). Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Aucun lien vers les mentions légales ni la confidentialité",
+      "detail": "",
+      "correction": "Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont).",
+      "prompt": "Mon application web « Vigie Publique » a ce problème, relevé par un contrôle automatique : Aucun lien vers les mentions légales ni la confidentialité. Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont). Fais le plus petit changement possible et ne modifie rien d'autre."
+    }
+  ],
+  "mesures": {
+    "poids_ko": 311,
+    "js_ko": 251,
+    "requetes": 25,
+    "dom": 211,
+    "ecoindex": 83.3,
+    "chargement_ms": 1625,
+    "tiers": [],
+    "traceurs": [],
+    "contraste_ok_pct": 100,
+    "contraste_aaa_pct": 98,
+    "accessibilite": {
+      "sans_alt": 0,
+      "sans_etiquette": 0,
+      "sans_nom": 0,
+      "focus_visible": 1
+    }
+  },
+  "plume": {
+    "titre": "Vigie Publique — Boussole d'Enquête sur l'Argent Public et la Finance",
+    "h1": "Vigie Publique",
+    "h2": [],
+    "boutons": [
+      "alphabette",
+      "▦",
+      "NEW",
+      "Laboratoire",
+      "💬Avis",
+      "⭐ S’abonner",
+      "♥",
+      "Partager cette appli",
+      "BIG",
+      "☀️",
+      "🔊",
+      "⋯",
+      "EnquêteEnquête Open Data",
+      "50 Grilles50 Détecteurs",
+      "OutilsBoîte à Outils",
+      "CarnetCarnet (0)",
+      "Réglages & Clé IA (stockage local uniquement)Aucun",
+      "Rechercher en direct",
+      "Bpifrance",
+      "Atos"
+    ],
+    "debut": "alphabette ▦ NEW 💬 S’abonner Vigie Publique ARGENT PUBLIC, À VÉRIFIER ♥ BIG ☀️ 🔊 ⋯ Outil statique sans serveur · Données publiques françaises en direct · Présomption d’innocence Vigie Publique Boussole d’enquête sur l’argent public, les marchés publics, les conflits d’intérêts et la finance opaque. Cet outil aide à formuler des pistes d’enquête documentées à vérifier, jamais des accusations. Enquête 50 Grilles Outils Carnet Réglages & Clé IA (stockage local uniquement) Aucune clé IA enregistrée · Les recherches Open Data et la Boîte à Outils fonctionnent sans clé Interroger les registres publics français en direct Saisissez un nom d’entreprise, un numéro SIREN, un dirigeant, un fonds d’inv"
+  },
+  "temoin": {
+    "capture": "captures/vigiepublique.jpg",
+    "changement": null,
+    "blanc": false
+  }
+}

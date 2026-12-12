@@ -1,0 +1,136 @@
+{
+  "id": "indexargentmagique",
+  "nom": "L'Index de l'Argent Magique",
+  "url": "https://alphabette.eu/apps/indexargentmagique/",
+  "communaute": false,
+  "heberge": false,
+  "date": "2026-12-12T16:50:52.676Z",
+  "scores": {
+    "douanier": 100,
+    "pouce": 83,
+    "opticien": 90,
+    "poids_plume": 86,
+    "phare": 83,
+    "parapluie": 92
+  },
+  "controle_technique": 86,
+  "note": 89,
+  "apte": true,
+  "erreurs_js": 0,
+  "compte": {
+    "bloquant": 0,
+    "important": 2,
+    "conseil": 5
+  },
+  "problemes": [
+    {
+      "agent": "pouce",
+      "gravite": "important",
+      "titre": "3 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px)",
+      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
+      "prompt": "Mon application web « L'Index de l'Argent Magique » a ce problème, relevé par un contrôle automatique : 3 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "opticien",
+      "gravite": "important",
+      "titre": "29 textes plus petits que 12 px",
+      "detail": "span.ab-new « NEW » (11 px) ; span.inline-block « Enquête / Procès (présomption d'innocenc » (11 px) ; span.inline-block « Condamnation définitive » (11 px)",
+      "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
+      "prompt": "Mon application web « L'Index de l'Argent Magique » a ce problème, relevé par un contrôle automatique : 29 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span.inline-block « Enquête / Procès (présomption d'innocenc » (11 px) ; span.inline-block « Condamnation définitive » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "4 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »",
+      "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
+      "prompt": "Mon application web « L'Index de l'Argent Magique » a ce problème, relevé par un contrôle automatique : 4 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "phare",
+      "gravite": "conseil",
+      "titre": "Description trop longue (184 caractères)",
+      "detail": "",
+      "correction": "Vise 50 à 160 caractères.",
+      "prompt": "Mon application web « L'Index de l'Argent Magique » a ce problème, relevé par un contrôle automatique : Description trop longue (184 caractères). Vise 50 à 160 caractères. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "phare",
+      "gravite": "conseil",
+      "titre": "Aperçu de partage incomplet",
+      "detail": "manque og:image",
+      "correction": "Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries.",
+      "prompt": "Mon application web « L'Index de l'Argent Magique » a ce problème, relevé par un contrôle automatique : Aperçu de partage incomplet (manque og:image). Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Aucun lien vers les mentions légales ni la confidentialité",
+      "detail": "",
+      "correction": "Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont).",
+      "prompt": "Mon application web « L'Index de l'Argent Magique » a ce problème, relevé par un contrôle automatique : Aucun lien vers les mentions légales ni la confidentialité. Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Pas d'avertissement sur les réponses de l'IA",
+      "detail": "",
+      "correction": "Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. »",
+      "prompt": "Mon application web « L'Index de l'Argent Magique » a ce problème, relevé par un contrôle automatique : Pas d'avertissement sur les réponses de l'IA. Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. » Fais le plus petit changement possible et ne modifie rien d'autre."
+    }
+  ],
+  "mesures": {
+    "poids_ko": 340,
+    "js_ko": 295,
+    "requetes": 24,
+    "dom": 682,
+    "ecoindex": 64.8,
+    "chargement_ms": 1690,
+    "tiers": [],
+    "traceurs": [],
+    "contraste_ok_pct": 100,
+    "contraste_aaa_pct": 100,
+    "accessibilite": {
+      "sans_alt": 0,
+      "sans_etiquette": 0,
+      "sans_nom": 0,
+      "focus_visible": 1
+    }
+  },
+  "plume": {
+    "titre": "L'Index de l'Argent Magique — Qui profite, et comment ?",
+    "h1": "L’Index de l’Argent Magique",
+    "h2": [
+      "Cliquez sur un nom pour lire toute la mécanique"
+    ],
+    "boutons": [
+      "alphabette",
+      "▦",
+      "NEW",
+      "Laboratoire",
+      "💬Avis",
+      "⭐ S’abonner",
+      "♥",
+      "Partager cette appli",
+      "BIG",
+      "☀️",
+      "🔊",
+      "⋯",
+      "Réglages & Clé IA",
+      "Les NomsLes Noms",
+      "ChercherChercher un nom (Live)",
+      "50 clés50 Mécanismes",
+      "OutilsBoîte à outils",
+      "CarnetCarnet & Graphe",
+      "Ajouter un nom à mon index local",
+      "Tous(28)"
+    ],
+    "debut": "alphabette ▦ NEW 💬 S’abonner L'Index de l'Argent Magique QUI PROFITE, ET COMMENT ? ♥ BIG ☀️ 🔊 ⋯ L’Index de l’Argent Magique Qui profite, et comment ? · Enquête & transparence sur l’argent public en France Profil : Citoyen Journaliste Police financière Parlementaire Réglages & Clé IA Les Noms Chercher 50 clés Outils Carnet LE MUR DES NOMS · 28 DOSSIERS DOCUMENTÉS Cliquez sur un nom pour lire toute la mécanique Chaque fiche repose exclusivement sur des faits publics vérifiables (jugements, CJIP, rapports du Sénat ou de la Cour des comptes) avec distinction juridique stricte. Ajouter un nom à mon index local Tous (28) Personnes (8) Entreprises & Fonds (8) Organismes & Systèmes (5) Détournemen"
+  },
+  "temoin": {
+    "capture": "captures/indexargentmagique.jpg",
+    "changement": null,
+    "blanc": false
+  }
+}

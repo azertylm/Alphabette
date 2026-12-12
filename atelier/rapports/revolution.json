@@ -4,23 +4,23 @@
   "url": "https://alphabette.eu/apps/revolution/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-11T18:03:15.410Z",
+  "date": "2026-12-12T16:52:33.743Z",
   "scores": {
     "douanier": 92,
     "pouce": 60,
     "opticien": 90,
     "poids_plume": 86,
     "phare": 80,
-    "parapluie": 100
+    "parapluie": 96
   },
   "controle_technique": 79,
-  "note": 85,
+  "note": 84,
   "apte": false,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
     "important": 2,
-    "conseil": 6
+    "conseil": 7
   },
   "problemes": [
     {
@@ -34,10 +34,10 @@
     {
       "agent": "opticien",
       "gravite": "important",
-      "titre": "50 textes plus petits que 12 px",
-      "detail": "span.ab-new « NEW » (11 px) ; span.text-[11px] « mis à jour il y a 1 h · plusieurs fois p » (11 px) ; span.inline-flex « 🏥 Santé » (11 px)",
+      "titre": "46 textes plus petits que 12 px",
+      "detail": "span.ab-new « NEW » (11 px) ; span.text-[11px] « mis à jour il y a 1 h · plusieurs fois p » (11 px) ; span.inline-flex « 💶 Pouvoir d'achat & prix » (11 px)",
       "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
-      "prompt": "Mon application web « RÉVOLUTION » a ce problème, relevé par un contrôle automatique : 50 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span.text-[11px] « mis à jour il y a 1 h · plusieurs fois p » (11 px) ; span.inline-flex « 🏥 Santé » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « RÉVOLUTION » a ce problème, relevé par un contrôle automatique : 46 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span.text-[11px] « mis à jour il y a 1 h · plusieurs fois p » (11 px) ; span.inline-flex « 💶 Pouvoir d'achat & prix » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "douanier",
@@ -86,15 +86,23 @@
       "detail": "",
       "correction": "Mets le nom ou l'action principale dans une balise <h1>.",
       "prompt": "Mon application web « RÉVOLUTION » a ce problème, relevé par un contrôle automatique : Pas de grand titre (h1) visible. Mets le nom ou l'action principale dans une balise <h1>. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Pas d'avertissement sur les réponses de l'IA",
+      "detail": "",
+      "correction": "Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. »",
+      "prompt": "Mon application web « RÉVOLUTION » a ce problème, relevé par un contrôle automatique : Pas d'avertissement sur les réponses de l'IA. Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. » Fais le plus petit changement possible et ne modifie rien d'autre."
     }
   ],
   "mesures": {
-    "poids_ko": 593,
+    "poids_ko": 585,
     "js_ko": 496,
     "requetes": 20,
-    "dom": 368,
+    "dom": 367,
     "ecoindex": 76.5,
-    "chargement_ms": 1600,
+    "chargement_ms": 1499,
     "tiers": [
       "apis.google.com",
       "gen-lang-client-0692358943.firebaseapp.com",
@@ -103,7 +111,7 @@
     ],
     "traceurs": [],
     "contraste_ok_pct": 100,
-    "contraste_aaa_pct": 86,
+    "contraste_aaa_pct": 87,
     "accessibilite": {
       "sans_alt": 0,
       "sans_etiquette": 0,
@@ -115,7 +123,7 @@
     "titre": "Révolution — alphabette.fr",
     "h1": "",
     "h2": [
-      "Ce soir, l’actualité"
+      "Cet après-midi, l’actualité"
     ],
     "boutons": [
       "alphabette",
@@ -139,7 +147,7 @@
       "Déjà répondu (0)",
       "Lire l’article ↗"
     ],
-    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner Révolution ♥ BIG 🌙 ⋯ RÉVOLUTION L’actualité, ton avis, celui des autres. Comment ça marche ? RÉVOLUTION REPART DE ZÉRO. Ici, pas de faux votes : chaque question vient de l’actualité du jour ou d’une organisation qui veut connaître ton avis. Tu réponds en un geste, les résultats s’affichent ensuite. CHOISIR MA RÉGION ET MES SUJETS PLUS TARD CE SOIR, L’ACTUALITÉ mis à jour il y a 1 h · plusieurs fois par jour Pour toi Ma région National Déjà répondu (0) 🏥 SANTÉ 🎒 ÉCOLE & JEUNESSE 🇫🇷 NATIONAL Les Islettes. Les résidents de l’Ehpad racontent l’école d’autrefois aux écoliers L'Est Républicain · il y a 1 h · Lire l’article ↗ Ce sujet compte-t-il pour vous "
+    "debut": "alphabette ▦ NEW 💬 Avis ⭐ S’abonner Révolution ♥ BIG 🌙 ⋯ RÉVOLUTION L’actualité, ton avis, celui des autres. Comment ça marche ? RÉVOLUTION REPART DE ZÉRO. Ici, pas de faux votes : chaque question vient de l’actualité du jour ou d’une organisation qui veut connaître ton avis. Tu réponds en un geste, les résultats s’affichent ensuite. CHOISIR MA RÉGION ET MES SUJETS PLUS TARD CET APRÈS-MIDI, L’ACTUALITÉ mis à jour il y a 1 h · plusieurs fois par jour Pour toi Ma région National Déjà répondu (0) 💶 POUVOIR D'ACHAT & PRIX 🏠 LOGEMENT 📍 HAUTS-DE-FRANCE Taxe foncière : qui va payer davantage ? En France, sauf exception, les propriétaires risquent de voir leur taxe foncière augmenter en 2027. L"
   },
   "temoin": {
     "capture": "captures/revolution.jpg",

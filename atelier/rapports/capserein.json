@@ -1,0 +1,124 @@
+{
+  "id": "capserein",
+  "nom": "CapSerein",
+  "url": "https://alphabette.eu/apps/capserein/",
+  "communaute": false,
+  "heberge": false,
+  "date": "2026-12-12T16:49:51.572Z",
+  "scores": {
+    "douanier": 100,
+    "pouce": 83,
+    "opticien": 94,
+    "poids_plume": 89,
+    "phare": 90,
+    "parapluie": 96
+  },
+  "controle_technique": 89,
+  "note": 92,
+  "apte": true,
+  "erreurs_js": 0,
+  "compte": {
+    "bloquant": 0,
+    "important": 2,
+    "conseil": 3
+  },
+  "problemes": [
+    {
+      "agent": "pouce",
+      "gravite": "important",
+      "titre": "3 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px)",
+      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
+      "prompt": "Mon application web « CapSerein » a ce problème, relevé par un contrôle automatique : 3 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "opticien",
+      "gravite": "important",
+      "titre": "6 textes plus petits que 12 px",
+      "detail": "span.ab-new « NEW » (11 px) ; b « 29 » (9.6 px) ; b « 30 » (9.6 px)",
+      "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
+      "prompt": "Mon application web « CapSerein » a ce problème, relevé par un contrôle automatique : 6 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; b « 29 » (9.6 px) ; b « 30 » (9.6 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "4 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »",
+      "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
+      "prompt": "Mon application web « CapSerein » a ce problème, relevé par un contrôle automatique : 4 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "phare",
+      "gravite": "conseil",
+      "titre": "Aperçu de partage incomplet",
+      "detail": "manque og:image",
+      "correction": "Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries.",
+      "prompt": "Mon application web « CapSerein » a ce problème, relevé par un contrôle automatique : Aperçu de partage incomplet (manque og:image). Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Aucun lien vers les mentions légales ni la confidentialité",
+      "detail": "",
+      "correction": "Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont).",
+      "prompt": "Mon application web « CapSerein » a ce problème, relevé par un contrôle automatique : Aucun lien vers les mentions légales ni la confidentialité. Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont). Fais le plus petit changement possible et ne modifie rien d'autre."
+    }
+  ],
+  "mesures": {
+    "poids_ko": 123,
+    "js_ko": 95,
+    "requetes": 24,
+    "dom": 512,
+    "ecoindex": 72.2,
+    "chargement_ms": 1771,
+    "tiers": [],
+    "traceurs": [],
+    "contraste_ok_pct": 100,
+    "contraste_aaa_pct": 91,
+    "accessibilite": {
+      "sans_alt": 0,
+      "sans_etiquette": 0,
+      "sans_nom": 0,
+      "focus_visible": 1
+    }
+  },
+  "plume": {
+    "titre": "CapSerein — S’organiser au quotidien, sereinement",
+    "h1": "Avancer sereinement, un jour à la fois",
+    "h2": [
+      "Mes 3 essentiels",
+      "Ce que je choisis de ne PAS faire aujourd’hui",
+      "Ma météo d’énergie",
+      "Effort court, repos vrai",
+      "Compagnon de réflexion libre (facultatif)"
+    ],
+    "boutons": [
+      "alphabette",
+      "▦",
+      "NEW",
+      "Laboratoire",
+      "💬Avis",
+      "⭐ S’abonner",
+      "♥",
+      "Partager cette appli",
+      "BIG",
+      "☀️",
+      "🔊",
+      "⋯",
+      "☀️Ma journée",
+      "🧭Plans B",
+      "🍃Souffle",
+      "🤝Liens",
+      "🌱Vivant",
+      "🌤️ Jour d’élan",
+      "⛅ Jour calme",
+      "🌫️ Jour creux"
+    ],
+    "debut": "alphabette ▦ NEW 💬 S’abonner CapSerein LE QUOTIDIEN EN DOUCEUR ♥ BIG ☀️ 🔊 ⋯ Avancer sereinement, un jour à la fois Vos notes restent sur cet appareil. Aucun compte, aucun pistage. ☀️ Ma journée 🧭 Plans B 🍃 Souffle 🤝 Liens 🌱 Vivant Mes 3 essentiels samedi 12 décembre 🔒 Ma marge de 20 % Place réservée aux imprévus et au repos. On ne la remplit pas. Ce que je choisis de ne PAS faire aujourd’hui Ma météo d’énergie 🌤️ Jour d’élan ⛅ Jour calme 🌫️ Jour creux Mes 14 derniers jours 29 30 1 2 3 4 5 6 7 8 9 10 11 12 Barre haute : élan · moyenne : calme · basse : creux · vide : non noté. Effort court, repos vrai Temps d’effort 20 min 30 min Pause sans écran 5 min 10 min Prêt quand vous voulez. "
+  },
+  "temoin": {
+    "capture": "captures/capserein.jpg",
+    "changement": null,
+    "blanc": false
+  }
+}

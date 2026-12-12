@@ -1,0 +1,131 @@
+{
+  "id": "maisonjuste",
+  "nom": "MaisonJuste",
+  "url": "https://alphabette.eu/apps/maisonjuste/",
+  "communaute": false,
+  "heberge": false,
+  "date": "2026-12-12T16:51:12.465Z",
+  "scores": {
+    "douanier": 100,
+    "pouce": 78,
+    "opticien": 94,
+    "poids_plume": 89,
+    "phare": 83,
+    "parapluie": 96
+  },
+  "controle_technique": 87,
+  "note": 90,
+  "apte": true,
+  "erreurs_js": 0,
+  "compte": {
+    "bloquant": 0,
+    "important": 2,
+    "conseil": 4
+  },
+  "problemes": [
+    {
+      "agent": "pouce",
+      "gravite": "important",
+      "titre": "4 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; input#uses-input.mj-input (294×25 px)",
+      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
+      "prompt": "Mon application web « MaisonJuste » a ce problème, relevé par un contrôle automatique : 4 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; input#uses-input.mj-input (294×25 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "opticien",
+      "gravite": "important",
+      "titre": "6 textes plus petits que 12 px",
+      "detail": "span.ab-new « NEW » (11 px) ; span.text-[11px] « Énergie » (11 px) ; span.text-[11px] « Réparer » (11 px)",
+      "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
+      "prompt": "Mon application web « MaisonJuste » a ce problème, relevé par un contrôle automatique : 6 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span.text-[11px] « Énergie » (11 px) ; span.text-[11px] « Réparer » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "5 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »",
+      "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
+      "prompt": "Mon application web « MaisonJuste » a ce problème, relevé par un contrôle automatique : 5 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "phare",
+      "gravite": "conseil",
+      "titre": "Description trop longue (175 caractères)",
+      "detail": "",
+      "correction": "Vise 50 à 160 caractères.",
+      "prompt": "Mon application web « MaisonJuste » a ce problème, relevé par un contrôle automatique : Description trop longue (175 caractères). Vise 50 à 160 caractères. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "phare",
+      "gravite": "conseil",
+      "titre": "Aperçu de partage incomplet",
+      "detail": "manque og:image",
+      "correction": "Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries.",
+      "prompt": "Mon application web « MaisonJuste » a ce problème, relevé par un contrôle automatique : Aperçu de partage incomplet (manque og:image). Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Aucun lien vers les mentions légales ni la confidentialité",
+      "detail": "",
+      "correction": "Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont).",
+      "prompt": "Mon application web « MaisonJuste » a ce problème, relevé par un contrôle automatique : Aucun lien vers les mentions légales ni la confidentialité. Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont). Fais le plus petit changement possible et ne modifie rien d'autre."
+    }
+  ],
+  "mesures": {
+    "poids_ko": 210,
+    "js_ko": 182,
+    "requetes": 23,
+    "dom": 509,
+    "ecoindex": 72,
+    "chargement_ms": 1642,
+    "tiers": [],
+    "traceurs": [],
+    "contraste_ok_pct": 100,
+    "contraste_aaa_pct": 87,
+    "accessibilite": {
+      "sans_alt": 0,
+      "sans_etiquette": 0,
+      "sans_nom": 0,
+      "focus_visible": 1
+    }
+  },
+  "plume": {
+    "titre": "MaisonJuste — Alléger ses factures, réparer et vivre mieux",
+    "h1": "MaisonJuste",
+    "h2": [
+      "Votre tarif d’électricité de référence",
+      "1. Chasse aux veilles de la maison",
+      "2. Calculateur « Vrai coût d’un appareil »",
+      "3. Simulateur Chauffage et Eau chaude"
+    ],
+    "boutons": [
+      "alphabette",
+      "▦",
+      "NEW",
+      "Laboratoire",
+      "💬Avis",
+      "⭐ S’abonner",
+      "♥",
+      "Partager cette appli",
+      "BIG",
+      "☀️",
+      "🔊",
+      "⋯",
+      "Réduire la quantité de Box internet et boîtier fib",
+      "Augmenter la quantité de Box internet et boîtier f",
+      "Réduire la quantité de Décodeur TV",
+      "Augmenter la quantité de Décodeur TV",
+      "Réduire la quantité de Téléviseur récent en veille",
+      "Augmenter la quantité de Téléviseur récent en veil",
+      "Réduire la quantité de Micro-ondes avec horloge al",
+      "Augmenter la quantité de Micro-ondes avec horloge "
+    ],
+    "debut": "alphabette ▦ NEW 💬 S’abonner MaisonJuste DÉPENSER JUSTE CHEZ SOI ♥ BIG ☀️ 🔊 ⋯ MaisonJuste Comprendre ses factures, faire durer ses appareils et éviter les dépenses inutiles, tout reste sur votre appareil. Votre tarif d’électricité de référence Utilisé dans tous les calculs ci-dessous. Ordre de grandeur courant : 0,25 € par kilowattheure (kWh). Le vôtre figure sur votre facture. Prix du kWh en euros € / kWh 1. Chasse aux veilles de la maison Cochez les appareils qui restent branchés chez vous pour voir ce qu’ils coûtent sur une année entière. Total estimé par an 66 € / an soit 266 kWh / an Économie avec multiprises à interrupteur 43 € / an 172 kWh évités sans effort Les 3 plus gourmands coc"
+  },
+  "temoin": {
+    "capture": "captures/maisonjuste.jpg",
+    "changement": null,
+    "blanc": false
+  }
+}

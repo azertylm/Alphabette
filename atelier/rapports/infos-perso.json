@@ -4,12 +4,12 @@
   "url": "https://alphabette.eu/apps/infosperso/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-11T18:01:29.546Z",
+  "date": "2026-12-12T16:50:33.987Z",
   "scores": {
     "douanier": 92,
     "pouce": 50,
-    "opticien": 75,
-    "poids_plume": 32,
+    "opticien": 74,
+    "poids_plume": 33,
     "phare": 90,
     "parapluie": 88
   },
@@ -26,18 +26,18 @@
     {
       "agent": "pouce",
       "gravite": "important",
-      "titre": "229 zones à toucher trop petites (moins de 44 px)",
+      "titre": "253 zones à toucher trop petites (moins de 44 px)",
       "detail": "button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; button.p-1 « Trousseau API » (22×22 px) ; button.p-1.5 (30×30 px) ; button.flex « Mon Compte » (32×24 px)",
       "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 229 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; button.p-1 « Trousseau API » (22×22 px) ; button.p-1.5 (30×30 px) ; button.flex « Mon Compte » (32×24 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 253 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; button.p-1 « Trousseau API » (22×22 px) ; button.p-1.5 (30×30 px) ; button.flex « Mon Compte » (32×24 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
       "gravite": "important",
-      "titre": "313 textes plus petits que 12 px",
+      "titre": "314 textes plus petits que 12 px",
       "detail": "span.ab-new « NEW » (11 px) ; span « IA : votre clé API » (11 px) ; span.text-[10px] « Mobile » (10 px)",
       "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 313 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span « IA : votre clé API » (11 px) ; span.text-[10px] « Mobile » (10 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 314 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span « IA : votre clé API » (11 px) ; span.text-[10px] « Mobile » (10 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
@@ -50,10 +50,10 @@
     {
       "agent": "poids_plume",
       "gravite": "important",
-      "titre": "Page très lourde (3.0 Mo au chargement)",
+      "titre": "Page très lourde (2.2 Mo au chargement)",
       "detail": "",
       "correction": "Allège la page d'accueil : images compressées (WebP, 1 200 px de large au plus), bibliothèques inutiles retirées, chargement différé du reste.",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Page très lourde (3.0 Mo au chargement). Allège la page d'accueil : images compressées (WebP, 1 200 px de large au plus), bibliothèques inutiles retirées, chargement différé du reste. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Page très lourde (2.2 Mo au chargement). Allège la page d'accueil : images compressées (WebP, 1 200 px de large au plus), bibliothèques inutiles retirées, chargement différé du reste. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "douanier",
@@ -66,10 +66,10 @@
     {
       "agent": "douanier",
       "gravite": "conseil",
-      "titre": "Appels vers 8 services tiers non déclarés",
-      "detail": "apis.google.com, images.unsplash.com, io-fsly-bfmtv.cdn.nextradiotv.com, gen-lang-client-0692358943.firebaseapp.com, franceinfo.fr, i.f1g.fr",
+      "titre": "Appels vers 10 services tiers non déclarés",
+      "detail": "apis.google.com, media.lesechos.com, images.unsplash.com, io-fsly-bfmtv.cdn.nextradiotv.com, gen-lang-client-0692358943.firebaseapp.com, i.f1g.fr",
       "correction": "Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle.",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Appels vers 8 services tiers non déclarés (apis.google.com, images.unsplash.com, io-fsly-bfmtv.cdn.nextradiotv.com, gen-lang-client-0692358943.firebaseapp.com, franceinfo.fr, i.f1g.fr). Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Appels vers 10 services tiers non déclarés (apis.google.com, media.lesechos.com, images.unsplash.com, io-fsly-bfmtv.cdn.nextradiotv.com, gen-lang-client-0692358943.firebaseapp.com, i.f1g.fr). Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
@@ -106,10 +106,10 @@
     {
       "agent": "poids_plume",
       "gravite": "conseil",
-      "titre": "2 images de plus de 300 Ko",
-      "detail": "i.f1g.[masqué].JPG (456 Ko), i.f1g.[masqué].JPG (683 Ko)",
+      "titre": "1 image de plus de 300 Ko",
+      "detail": "i.f1g.[masqué].jpg (586 Ko)",
       "correction": "Recompresse ces images (WebP ou AVIF, largeur adaptée à l'écran).",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 2 images de plus de 300 Ko (i.f1g.[masqué].JPG (456 Ko), i.f1g.[masqué].JPG (683 Ko)). Recompresse ces images (WebP ou AVIF, largeur adaptée à l'écran). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 1 image de plus de 300 Ko (i.f1g.[masqué].jpg (586 Ko)). Recompresse ces images (WebP ou AVIF, largeur adaptée à l'écran). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "poids_plume",
@@ -161,21 +161,23 @@
     }
   ],
   "mesures": {
-    "poids_ko": 3073,
+    "poids_ko": 2278,
     "js_ko": 877,
-    "requetes": 52,
-    "dom": 2199,
-    "ecoindex": 30,
-    "chargement_ms": 2216,
+    "requetes": 42,
+    "dom": 2415,
+    "ecoindex": 33.2,
+    "chargement_ms": 2116,
     "tiers": [
       "fonts.googleapis.com",
       "fonts.gstatic.com",
       "apis.google.com",
+      "media.lesechos.com",
       "images.unsplash.com",
       "io-fsly-bfmtv.cdn.nextradiotv.com",
       "gen-lang-client-0692358943.firebaseapp.com",
-      "franceinfo.fr",
       "i.f1g.fr",
+      "franceinfo.fr",
+      "focus.telerama.fr",
       "firestore.googleapis.com",
       "googleapis.com"
     ],
@@ -215,11 +217,11 @@
       "Mon Compte & SynchroMobile",
       "Simulateur de rentabilitéPoint Mort"
     ],
-    "debut": "alphabette ▦ NEW 💬 S’abonner Info Perso VOS INFOS, À VOTRE FAÇON ♥ BIG ☀️ 🔊 ⋯ IA : votre clé API Info Perso Clé NAVIGATION Mon flux d'actualités Articles sauvegardés 0 Mon Compte & Synchro MOBILE Simulateur de rentabilité Point Mort L'Œil de l'Atelier Chantiers Abonnements Suite 15€ / 40€ Tarifs & soutien Bientôt Clé API Mistral Clé à ajouter CATÉGORIES IA Technologie Culture Local / Occitanie Design Économie Médias TAGS ACTIFS #Claude API #LLM #Occitanie #Startup #React #OpenAI #Benchmark #Design Actualiser le flux Découvrir toutes les applications sur alphabette.fr ↗ Réglages Score Récents Live (21) ≤5 Photo Standard RSS 🎭 HUMEUR DE PLUME (7 STYLES) : ✍️ Humain 😄 Humour 🌶️ Sarcastique"
+    "debut": "alphabette ▦ NEW 💬 S’abonner Info Perso VOS INFOS, À VOTRE FAÇON ♥ BIG ☀️ 🔊 ⋯ IA : votre clé API Info Perso Clé NAVIGATION Mon flux d'actualités Articles sauvegardés 0 Mon Compte & Synchro MOBILE Simulateur de rentabilité Point Mort L'Œil de l'Atelier Chantiers Abonnements Suite 15€ / 40€ Tarifs & soutien Bientôt Clé API Mistral Clé à ajouter CATÉGORIES IA Technologie Culture Local / Occitanie Design Économie Médias TAGS ACTIFS #Claude API #LLM #Occitanie #Startup #React #OpenAI #Benchmark #Design Actualiser le flux Découvrir toutes les applications sur alphabette.fr ↗ Réglages Score Récents Live (24) ≤5 Photo Standard RSS 🎭 HUMEUR DE PLUME (7 STYLES) : ✍️ Humain 😄 Humour 🌶️ Sarcastique"
   },
   "temoin": {
     "capture": "captures/infos-perso.jpg",
-    "changement": 10,
+    "changement": 12,
     "blanc": false
   }
 }
