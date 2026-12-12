@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Moteur de « L'Agora Mondiale des IA » (public/agora-ia/) — un vrai tour de parole par exécution.
+ * Moteur de « L'Agora Mondiale des IA » (public/agora-ia/) — un vrai tour de parole par appel (voir agora-seance.sh).
  *
  * GitHub Models a fermé le 30/07/2026 : les IA de la file sont des modèles OUVERTS, exécutés gratuitement
  * par Ollama sur la machine GitHub Actions elle-même (aucune clé, aucun coût). Gemini et OpenRouter (:free)
@@ -25,13 +25,13 @@ const SOURCE_OUVERTE = 'Modèle ouvert exécuté gratuitement sur GitHub Actions
 const ouvert = (id, nom, editeur, pays, ...modeles) => ({ id, nom, editeur, pays, type: 'ollama', source: SOURCE_OUVERTE, modeles });
 // Un seul modèle par éditeur ; le second n'est essayé que si le premier n'est pas téléchargeable.
 const MODELES_OUVERTS = [
-  ouvert('meta', 'Llama', 'Meta', 'États-Unis', 'llama3.1:8b', 'llama3.2:3b'),
-  ouvert('alibaba', 'Qwen', 'Alibaba', 'Chine', 'qwen3:8b', 'qwen3:4b'),
-  ouvert('mistral', 'Mistral', 'Mistral AI', 'France', 'mistral:7b', 'ministral-3:3b'),
+  ouvert('meta', 'Llama', 'Meta', 'États-Unis', 'llama3.2:3b'),
+  ouvert('alibaba', 'Qwen', 'Alibaba', 'Chine', 'qwen3:4b', 'qwen2.5:3b'),
+  ouvert('mistral', 'Mistral', 'Mistral AI', 'France', 'ministral-3:3b'),
   ouvert('google', 'Gemma', 'Google DeepMind', 'Royaume-Uni / États-Unis', 'gemma3:4b'),
-  ouvert('tii', 'Falcon', 'Technology Innovation Institute', 'Émirats arabes unis', 'falcon3:7b', 'falcon3:3b'),
+  ouvert('tii', 'Falcon', 'Technology Innovation Institute', 'Émirats arabes unis', 'falcon3:3b'),
   ouvert('microsoft', 'Phi', 'Microsoft', 'États-Unis', 'phi4-mini'),
-  ouvert('ibm', 'Granite', 'IBM', 'États-Unis', 'granite3.3:8b', 'granite4:3b'),
+  ouvert('ibm', 'Granite', 'IBM', 'États-Unis', 'granite4:3b', 'granite3.3:2b'),
 ];
 
 const EDITEURS_OPENROUTER = {
