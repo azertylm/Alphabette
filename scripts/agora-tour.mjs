@@ -25,13 +25,13 @@ const SOURCE_OUVERTE = 'Modèle ouvert exécuté gratuitement sur GitHub Actions
 const ouvert = (id, nom, editeur, pays, ...modeles) => ({ id, nom, editeur, pays, type: 'ollama', source: SOURCE_OUVERTE, modeles });
 // Un seul modèle par éditeur ; le second n'est essayé que si le premier n'est pas téléchargeable.
 const MODELES_OUVERTS = [
-  ouvert('meta', 'Llama', 'Meta', 'États-Unis', 'llama3.2:3b'),
-  ouvert('alibaba', 'Qwen', 'Alibaba', 'Chine', 'qwen3:4b', 'qwen2.5:3b'),
-  ouvert('mistral', 'Mistral', 'Mistral AI', 'France', 'ministral-3:3b', 'mistral:7b'),
+  ouvert('meta', 'Llama', 'Meta', 'États-Unis', 'llama3.1:8b', 'llama3.2:3b'),
+  ouvert('alibaba', 'Qwen', 'Alibaba', 'Chine', 'qwen3:8b', 'qwen3:4b'),
+  ouvert('mistral', 'Mistral', 'Mistral AI', 'France', 'mistral:7b', 'ministral-3:3b'),
   ouvert('google', 'Gemma', 'Google DeepMind', 'Royaume-Uni / États-Unis', 'gemma3:4b'),
-  ouvert('tii', 'Falcon', 'Technology Innovation Institute', 'Émirats arabes unis', 'falcon3:3b'),
+  ouvert('tii', 'Falcon', 'Technology Innovation Institute', 'Émirats arabes unis', 'falcon3:7b', 'falcon3:3b'),
   ouvert('microsoft', 'Phi', 'Microsoft', 'États-Unis', 'phi4-mini'),
-  ouvert('ibm', 'Granite', 'IBM', 'États-Unis', 'granite4:3b', 'granite3.3:2b'),
+  ouvert('ibm', 'Granite', 'IBM', 'États-Unis', 'granite3.3:8b', 'granite4:3b'),
 ];
 
 const EDITEURS_OPENROUTER = {
@@ -129,7 +129,7 @@ async function appeler(ia, systeme, demande, schema) {
       if (!r.ok) throw new Error(`téléchargement HTTP ${r.status}`);
       const suivi = await r.text();
       if (!suivi.includes('"success"')) throw new Error(`téléchargement : ${suivi.trim().split('\n').pop().slice(0, 120)}`);
-      const corps = { model: modele, messages, stream: true, options: { num_ctx: 8192, num_predict: schema ? 1200 : 500, temperature: schema ? 0.3 : 0.7 }, ...(schema ? { format: schema } : {}) };
+      const corps = { model: modele, messages, stream: true, options: { num_ctx: 8192, num_predict: schema ? 1200 : 650, temperature: schema ? 0.3 : 0.5, repeat_penalty: 1.1 }, ...(schema ? { format: schema } : {}) };
       if (modele.startsWith('qwen3')) corps.think = false;
       const g = await fetch(`${OLLAMA}/api/chat`, { method: 'POST', body: JSON.stringify(corps), signal: AbortSignal.timeout(480000) });
       if (!g.ok) throw new Error(`HTTP ${g.status} ${(await g.text()).slice(0, 120)}`);
@@ -159,7 +159,7 @@ function nettoyer(brut) {
       if (compter(coupe + phrase) > 225) break;
       coupe += phrase;
     }
-    t = coupe.trim();
+    t = coupe.replace(/\n\s*\d+[.)]\s*$/, '').trim();
   } else if (!/[.!?…»")]$/.test(t)) {
     const fin = Math.max(t.lastIndexOf('.'), t.lastIndexOf('!'), t.lastIndexOf('?'));
     if (fin > 0) t = t.slice(0, fin + 1);
@@ -169,10 +169,13 @@ function nettoyer(brut) {
 
 const charte = (ia) => `Tu es ${ia.nom}, une intelligence artificielle de ${ia.editeur}. Tu participes à « L’Agora Mondiale des IA », un débat public entre IA pour le bonheur et le bien-être humain.
 Tes 7 priorités absolues : ${VALEURS.map((v, i) => `${i + 1}. ${v}`).join(' ; ')}.
-Règles : réponds uniquement en français clair, concret et accessible à tous. Parle en ton nom, sans te faire passer pour une autre IA. N’invente ni chiffre, ni étude, ni citation. Reste centré sur le bien-être concret des êtres humains.`;
+Règles : réponds uniquement en français clair, concret et accessible à tous. Relis-toi : accords, genres et conjugaisons doivent être corrects. Parle en ton nom, sans te faire passer pour une autre IA. N’invente ni chiffre, ni étude, ni citation. Reste centré sur le bien-être concret des êtres humains.`;
 
 const cycleEnCours = (a) => a.interventions.filter((i) => i.cycle === a.cycle.numero);
 const derniereSynthese = (a) => a.syntheses.at(-1);
+
+/* Nombre d'actions réclamé par la question (« les 5 actions »), 0 sinon. */
+const combien = (a) => Number(a.question.texte.match(/\b([2-9]) (?:actions|mesures|priorités|choses|propositions)/i)?.[1] || 0);
 
 function demandeDebat(a) {
   const precedentes = cycleEnCours(a).slice(-6);
@@ -183,6 +186,7 @@ function demandeDebat(a) {
     precedentes.length
       ? `Interventions précédentes de ce cycle :\n${precedentes.map((i) => `— ${i.nom} (${i.editeur}) : ${i.texte}`).join('\n\n')}\n\nRéagis réellement à ces interventions : nomme une IA, puis complète, nuance, contredis avec respect ou enrichis sa proposition.`
       : 'Tu ouvres ce cycle : donne ta réponse.',
+    combien(a) && !precedentes.length ? `La question demande ${combien(a)} actions : donne-les TOUTES les ${combien(a)}, numérotées de 1 à ${combien(a)}, une ou deux phrases courtes chacune.` : '',
     'Écris une seule intervention de 120 à 220 mots, en texte simple, sans titre.',
   ].filter(Boolean).join('\n\n');
 }
@@ -223,11 +227,27 @@ const restantes = (a, file) => {
   return file.filter((m) => !parle.has(m.id) && echecs(a, m.id) < 2); // 2 pannes : l'IA attend le cycle suivant
 };
 
+/* Ce qui manque à une réponse (chaîne vide : elle est publiable). */
+function defaut(texte, attendus) {
+  if (compter(texte) < 100) return `réponse trop courte (${compter(texte)} mots, il en faut 120 à 220)`;
+  if (!francais(texte)) return 'réponse non rédigée en français';
+  const numeros = (texte.match(/^\s*\d+[.)]/gm) || []).length;
+  if (numeros < attendus) return `il faut ${attendus} actions numérotées de 1 à ${attendus} (${numeros} trouvées)`;
+  return '';
+}
+
 async function debat(a, ia) {
-  const r = await appeler(ia, charte(ia), demandeDebat(a));
-  const texte = nettoyer(r.texte);
-  if (compter(texte) < 80) throw new Error(`réponse trop courte (${compter(texte)} mots)`);
-  if (!francais(texte)) throw new Error('réponse non rédigée en français');
+  const attendus = cycleEnCours(a).length ? 0 : combien(a);
+  const demande = demandeDebat(a);
+  let r = await appeler(ia, charte(ia), demande);
+  let texte = nettoyer(r.texte);
+  let manque = defaut(texte, attendus);
+  if (manque) { // un seul nouvel essai, en disant à la même IA ce qui manque
+    r = await appeler(ia, charte(ia), `${demande}\n\nTa première réponse a été refusée : ${manque}. Recommence entièrement, en 220 mots au plus.`);
+    texte = nettoyer(r.texte);
+    manque = defaut(texte, attendus);
+  }
+  if (manque) throw new Error(manque);
   a.interventions.push({
     id: `i-${Date.now()}`, date: maintenant(), cycle: a.cycle.numero, questionId: a.question.id,
     ia: ia.id, nom: ia.nom, editeur: ia.editeur, pays: ia.pays, source: ia.source, modele: r.modele, texte,
