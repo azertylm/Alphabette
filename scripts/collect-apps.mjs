@@ -52,7 +52,10 @@ async function construire(cle, src, ref, nomDossier, controler = false) {
   const depot = path.join(tmp, nomDossier);
   const jeton = process.env.APPS_TOKEN ? `x-access-token:${process.env.APPS_TOKEN}@` : '';
   const url = `https://${jeton}github.com/${src.repo}.git`;
-  if (/^[0-9a-f]{40}$/.test(ref ?? '')) {
+  if (src.dossier) {
+    // Appli dont les sources vivent dans le hub (dépôt d'origine en lecture seule, corrections faites ici).
+    await cp(path.join(racine, src.dossier), depot, { recursive: true, filter: (f) => !['node_modules', 'dist'].includes(path.basename(f)) });
+  } else if (/^[0-9a-f]{40}$/.test(ref ?? '')) {
     // Commit exact (version figée) : récupération ciblée de ce seul commit.
     run('git', ['init', '-q', depot]);
     run('git', ['remote', 'add', 'origin', url], depot);
@@ -63,7 +66,7 @@ async function construire(cle, src, ref, nomDossier, controler = false) {
     if (ref) args.push('--branch', ref);
     run('git', [...args, url, depot]);
   }
-  const sha = lire('git', ['rev-parse', 'HEAD'], depot);
+  const sha = lire('git', ['rev-parse', 'HEAD'], src.dossier ? racine : depot);
 
   // CONTRÔLE BLOQUANT « Abonnement » (CLAUDE.md) : ni offre 40 €, ni « toutes les applis » à prix, ni ancien texte
   // hérité d'AI Studio. Jamais appliqué à la vitrine figée (.fr ne bouge pas) : on corrige sur .eu puis on retransfère.
@@ -172,7 +175,7 @@ for (const [cle, src] of Object.entries(apps)) {
     principal = await construire(cle, src, src.branch, cle, true);
     await publier(principal.dossier, path.join(sortieEu, cle));
     await injecterCapteur(path.join(sortieEu, cle, 'index.html'));
-    console.log(`✔ .eu  ${cle}  ←  ${src.repo} (${principal.sha.slice(0, 7)})`);
+    console.log(`✔ .eu  ${cle}  ←  ${src.dossier ?? src.repo} (${principal.sha.slice(0, 7)})`);
   } catch (err) {
     echecs.push(`${cle} (${err.message.split('\n')[0]})`);
     console.error(`✘ .eu  ${cle} : ${err.message.split('\n')[0]}`);

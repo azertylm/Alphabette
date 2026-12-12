@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-ab-theme="nuit"], [data-ab-theme="nuit"] *));
+
+:root,
+[data-ab-theme="jour"] {
+  --vp-accent: #1E3A8A;
+  --vp-accent-hover: #172E6E;
+  --vp-accent-ink: #1E3A8A;
+  --vp-accent-soft: #EEF2FF;
+  --vp-bg: #F8F7F4;
+  --vp-surface: #FFFFFF;
+  --vp-surface-muted: #F2F0EA;
+  --vp-border: #DCD9CF;
+  --vp-border-strong: #C5C0B2;
+  --vp-text: #18181B;
+  --vp-text-muted: #52525B;
+  --vp-facts-bg: #FFFFFF;
+  --vp-facts-header: #F4F6FA;
+  --vp-leads-bg: #FFFFFF;
+  --vp-leads-header: #FAF7F2;
+  --vp-highlight-match: #DBEAFE;
+  --vp-highlight-text: #1E3A8A;
+}
+
+[data-ab-theme="nuit"] {
+  --vp-accent: #1E3A8A;
+  --vp-accent-hover: #2548A8;
+  --vp-accent-ink: #93C5FD;
+  --vp-accent-soft: #172554;
+  --vp-bg: #0B1120;
+  --vp-surface: #111827;
+  --vp-surface-muted: #182235;
+  --vp-border: #263248;
+  --vp-border-strong: #374764;
+  --vp-text: #F1F5F9;
+  --vp-text-muted: #94A3B8;
+  --vp-facts-bg: #111827;
+  --vp-facts-header: #131F35;
+  --vp-leads-bg: #111827;
+  --vp-leads-header: #1A1F2E;
+  --vp-highlight-match: #1E3A8A;
+  --vp-highlight-text: #EFF6FF;
+}
+
+@layer base {
+  html {
+    background-color: var(--vp-bg);
+    color: var(--vp-text);
+    font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--vp-bg);
+    color: var(--vp-text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: 'Fraunces', Georgia, serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-data {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--vp-accent-ink);
+    outline-offset: 2px;
+  }
+}
+
+.vp-card {
+  background-color: var(--vp-surface);
+  border: 1px solid var(--vp-border);
+}
+
+.vp-surface-muted {
+  background-color: var(--vp-surface-muted);
+  border: 1px solid var(--vp-border);
+}
+
+.vp-btn-primary {
+  background-color: var(--vp-accent);
+  color: #FFFFFF;
+}
+
+.vp-btn-primary:hover:not(:disabled) {
+  background-color: var(--vp-accent-hover);
+}
+
+.vp-btn-secondary {
+  background-color: var(--vp-surface);
+  color: var(--vp-text);
+  border: 1px solid var(--vp-border-strong);
+}
+
+.vp-btn-secondary:hover:not(:disabled) {
+  background-color: var(--vp-surface-muted);
+}
+
+.vp-input {
+  background-color: var(--vp-surface);
+  color: var(--vp-text);
+  border: 1px solid var(--vp-border-strong);
+}
+
+.vp-input::placeholder {
+  color: var(--vp-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .vp-card {
+    border: 1px solid #CBD5E1 !important;
+    break-inside: avoid;
+  }
+}
+
+/* Double barre Alphabette aux couleurs de cette appli. La barre commune impose une palette brune (--abu-*) :
+   on ne la remplace qu'ici, par les mêmes jetons, avec une spécificité supérieure. Jour et nuit. */
+html:root[data-univers][data-ab-theme],
+html:root[data-ab-theme][data-app-bar] {
+  --abu-eco-fond: #1E3A8A;
+  --abu-eco-encre: #ffffff;
+  --abu-eco-doux: #ffffff;
+  --abu-accent: #1E3A8A;
+  --abu-sur-accent: #ffffff;
+  --abu-bar2-accent: #1E3A8A;
+  --abu-bar2-sur-accent: #ffffff;
+  --abu-big: #1E3A8A;
+}
+html:root[data-univers][data-ab-theme='jour'],
+html:root[data-ab-theme='jour'][data-app-bar] {
+  --abu-bar2: #EEF2FF;
+  --abu-bar2-encre: #18181b;
+  --abu-bar2-doux: #1E3A8A;
+  --abu-bar2-trait: #1E3A8A;
+  --abu-bar2-puce: #ffffff;
+  --abu-bar2-puce-h: #EEF2FF;
+  --abu-fond: #ffffff;
+  --abu-encre: #18181b;
+  --abu-doux: #3f3f46;
+  --abu-trait: #1E3A8A;
+  --abu-puce: #EEF2FF;
+  --abu-puce-h: #ffffff;
+}
+html:root[data-univers][data-ab-theme='nuit'],
+html:root[data-ab-theme='nuit'][data-app-bar] {
+  --abu-bar2: #172554;
+  --abu-bar2-encre: #f4f4f5;
+  --abu-bar2-doux: #93C5FD;
+  --abu-bar2-trait: #93C5FD;
+  --abu-bar2-puce: #111318;
+  --abu-bar2-puce-h: #1a1d24;
+  --abu-fond: #172554;
+  --abu-encre: #f4f4f5;
+  --abu-doux: #d4d4d8;
+  --abu-trait: #93C5FD;
+  --abu-puce: #111318;
+  --abu-puce-h: #1a1d24;
+}
+/* Polices locales ou système : aucune requête vers un service tiers. */
+
+/* Zones tactiles de 48 px au moins sur toute l'application. */
+#root :is(button, select, input:not([type='checkbox']):not([type='radio']):not([type='file'])) { min-height: 48px; }
+#root a[href^='http'] { display: inline-flex; align-items: center; min-height: 48px; }

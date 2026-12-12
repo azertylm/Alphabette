@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *, [data-ab-theme="nuit"], [data-ab-theme="nuit"] *));
+
+:root,
+html[data-ab-theme="jour"] {
+  --bg-canvas: #FBF9F5;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F3EFE8;
+  --bg-muted: #EBE6DD;
+  --border-hairline: #DED8CD;
+  --border-strong: #C5BDB0;
+  --text-primary: #1C1917;
+  --text-secondary: #44403C;
+  --text-muted: #57534E;
+  --accent: #991B1B;
+  --accent-hover: #7F1D1D;
+  --accent-soft: #FEF2F2;
+  --accent-border: #F5C2C2;
+  --accent-text: #991B1B;
+  --status-neutral-bg: #F3EFE8;
+  --status-neutral-text: #292524;
+  --status-neutral-border: #D6CFC2;
+  --highlight-bg: #FDE8E8;
+  --highlight-text: #7F1D1D;
+  color-scheme: light;
+}
+
+html[data-ab-theme="nuit"],
+html.dark {
+  --bg-canvas: #111318;
+  --bg-surface: #1A1D24;
+  --bg-subtle: #222630;
+  --bg-muted: #2B303D;
+  --border-hairline: #313746;
+  --border-strong: #4A5266;
+  --text-primary: #F4F1EA;
+  --text-secondary: #D6D2C9;
+  --text-muted: #A8A29E;
+  --accent: #991B1B;
+  --accent-hover: #B91C1C;
+  --accent-soft: #2D1618;
+  --accent-border: #6E2528;
+  --accent-text: #FCA5A5;
+  --status-neutral-bg: #222630;
+  --status-neutral-text: #E7E3DA;
+  --status-neutral-border: #3E4556;
+  --highlight-bg: #451A1D;
+  --highlight-text: #FECACA;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: 'Fraunces', Georgia, serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+}
+
+.app-surface {
+  background-color: var(--bg-surface);
+  border-color: var(--border-hairline);
+}
+
+.app-subtle {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-hairline);
+}
+
+.app-btn-primary {
+  background-color: var(--accent);
+  color: #FFFFFF;
+  min-height: 48px;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms ease;
+}
+
+.app-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.app-btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  min-height: 48px;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.app-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+  border-color: var(--accent-text);
+}
+
+.app-input {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  min-height: 48px;
+}
+
+.app-input::placeholder {
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}
+
+/* Double barre Alphabette aux couleurs de cette appli. La barre commune impose une palette brune (--abu-*) :
+   on ne la remplace qu'ici, par les mêmes jetons, avec une spécificité supérieure. Jour et nuit. */
+html:root[data-univers][data-ab-theme],
+html:root[data-ab-theme][data-app-bar] {
+  --abu-eco-fond: #991B1B;
+  --abu-eco-encre: #ffffff;
+  --abu-eco-doux: #ffffff;
+  --abu-accent: #991B1B;
+  --abu-sur-accent: #ffffff;
+  --abu-bar2-accent: #991B1B;
+  --abu-bar2-sur-accent: #ffffff;
+  --abu-big: #991B1B;
+}
+html:root[data-univers][data-ab-theme='jour'],
+html:root[data-ab-theme='jour'][data-app-bar] {
+  --abu-bar2: #FEF2F2;
+  --abu-bar2-encre: #18181b;
+  --abu-bar2-doux: #991B1B;
+  --abu-bar2-trait: #991B1B;
+  --abu-bar2-puce: #ffffff;
+  --abu-bar2-puce-h: #FEF2F2;
+  --abu-fond: #ffffff;
+  --abu-encre: #18181b;
+  --abu-doux: #3f3f46;
+  --abu-trait: #991B1B;
+  --abu-puce: #FEF2F2;
+  --abu-puce-h: #ffffff;
+}
+html:root[data-univers][data-ab-theme='nuit'],
+html:root[data-ab-theme='nuit'][data-app-bar] {
+  --abu-bar2: #2D1618;
+  --abu-bar2-encre: #f4f4f5;
+  --abu-bar2-doux: #FCA5A5;
+  --abu-bar2-trait: #FCA5A5;
+  --abu-bar2-puce: #111318;
+  --abu-bar2-puce-h: #1a1d24;
+  --abu-fond: #2D1618;
+  --abu-encre: #f4f4f5;
+  --abu-doux: #d4d4d8;
+  --abu-trait: #FCA5A5;
+  --abu-puce: #111318;
+  --abu-puce-h: #1a1d24;
+}
+/* Polices locales ou système : aucune requête vers un service tiers. */
