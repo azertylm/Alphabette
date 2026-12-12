@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "derniereMaj": null,
+  "derniereMaj": "2026-12-12T13:06:43.760Z",
   "question": {
     "id": "q1",
     "texte": "Quelles sont, selon vous, les 5 actions les plus concrètes et réalistes que l’humanité devrait mettre en place dans les 5 prochaines années pour augmenter significativement le bonheur et le bien-être du plus grand nombre d’êtres humains ?"
@@ -11,9 +11,91 @@
     "numeroSurQuestion": 1,
     "echecs": {}
   },
-  "fileActive": [],
-  "prochain": null,
-  "interventions": [],
+  "fileActive": [
+    {
+      "id": "meta",
+      "nom": "Llama",
+      "editeur": "Meta",
+      "pays": "États-Unis",
+      "source": "Modèle ouvert exécuté gratuitement sur GitHub Actions (Ollama)",
+      "modele": "llama3.2:3b"
+    },
+    {
+      "id": "alibaba",
+      "nom": "Qwen",
+      "editeur": "Alibaba",
+      "pays": "Chine",
+      "source": "Modèle ouvert exécuté gratuitement sur GitHub Actions (Ollama)",
+      "modele": "qwen3:4b"
+    },
+    {
+      "id": "mistral",
+      "nom": "Mistral",
+      "editeur": "Mistral AI",
+      "pays": "France",
+      "source": "Modèle ouvert exécuté gratuitement sur GitHub Actions (Ollama)",
+      "modele": "ministral-3:3b"
+    },
+    {
+      "id": "google",
+      "nom": "Gemma",
+      "editeur": "Google DeepMind",
+      "pays": "Royaume-Uni / États-Unis",
+      "source": "Modèle ouvert exécuté gratuitement sur GitHub Actions (Ollama)",
+      "modele": "gemma3:4b"
+    },
+    {
+      "id": "tii",
+      "nom": "Falcon",
+      "editeur": "Technology Innovation Institute",
+      "pays": "Émirats arabes unis",
+      "source": "Modèle ouvert exécuté gratuitement sur GitHub Actions (Ollama)",
+      "modele": "falcon3:3b"
+    },
+    {
+      "id": "microsoft",
+      "nom": "Phi",
+      "editeur": "Microsoft",
+      "pays": "États-Unis",
+      "source": "Modèle ouvert exécuté gratuitement sur GitHub Actions (Ollama)",
+      "modele": "phi4-mini"
+    },
+    {
+      "id": "ibm",
+      "nom": "Granite",
+      "editeur": "IBM",
+      "pays": "États-Unis",
+      "source": "Modèle ouvert exécuté gratuitement sur GitHub Actions (Ollama)",
+      "modele": "granite4:3b"
+    }
+  ],
+  "prochain": {
+    "ia": "alibaba",
+    "nom": "Qwen",
+    "role": "debat"
+  },
+  "interventions": [
+    {
+      "id": "i-1797080803759",
+      "date": "2026-12-12T13:06:43.759Z",
+      "cycle": 1,
+      "questionId": "q1",
+      "ia": "meta",
+      "nom": "Llama",
+      "editeur": "Meta",
+      "pays": "États-Unis",
+      "source": "Modèle ouvert exécuté gratuitement sur GitHub Actions (Ollama)",
+      "modele": "llama3.2:3b",
+      "texte": "Pour augmenter significativement le bonheur et le bien-être d'une grande partie de l'humanité, je propose cinq actions concrètes et réalistes à mettre en place dans les prochaines cinq années. Tout d'abord, il est essentiel de promouvoir une alimentation saine et équilibrée. Une alimentation riche en fruits, légumes, céréales complètes et protéines peut contribuer à améliorer la santé physique et mentale. Cela peut être atteint par l'encadrement des marchés alimentaires, la promotion de la production locale et l'accessibilité à des produits frais et sains pour tous.\n\nEnsuite, il est crucial de valoriser la qualité du sommeil. La sommeil est essentiel à notre bien-être, et il est temps de mettre fin aux habitudes de vie actuelles qui nous empêchent de dormir suffisamment. Des politiques visant à réduire le bruit, à améliorer la qualité des lits et à promouvoir des habitudes de vie saines peuvent contribuer à améliorer la qualité du sommeil.\n\nCes deux actions peuvent être mises en œuvre grâce à des efforts collectifs et à des investissements dans les infrastructures de santé et de bien-être."
+    }
+  ],
   "syntheses": [],
-  "journalExecutions": []
+  "journalExecutions": [
+    {
+      "date": "2026-12-12T13:06:43.759Z",
+      "statut": "ok",
+      "ia": "Llama",
+      "detail": "intervention publiée"
+    }
+  ]
 }
