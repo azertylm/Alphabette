@@ -76,7 +76,7 @@ AddType application/epub+zip .epub
 
   # Applications en test : leur adresse en .fr renvoie vers le Laboratoire (302 : provisoire)
   RewriteCond %{HTTP_HOST} ^(www\.)?alphabette\.fr$ [NC]
-  RewriteRule ^(info\.html|quiz-femmes|quiz-extraordinaires|dico-loufoque|juste-chiffre|memo-meninges|orbit|ou-cest|ou-cest-france|petits-jeux|podcasts|quiz-famille|quiz-musique)(/.*)?$ https://alphabette.eu/$1$2 [R=302,L]
+  RewriteRule ^(info\.html|quiz-femmes|quiz-extraordinaires|agora-ia|dico-loufoque|juste-chiffre|memo-meninges|orbit|ou-cest|ou-cest-france|petits-jeux|podcasts|quiz-famille|quiz-musique)(/.*)?$ https://alphabette.eu/$1$2 [R=302,L]
 
   RewriteCond %{HTTP_HOST} ^(www\.)?alphabette\.fr$ [NC]
   RewriteRule ^apps/(bonplan|goatchevretheking|revolution|promptmagic|ecobatisol|frigoplacard|bonplansenior|atelier|proxilien|radar|lecturemagique|memovoix|matchsoiree|parentsos|revisclash|negocoach|disstrackexpress|tribunaldespotes|balade|tribunaldeschoix|alphabettehub|unedelabsurde|curioz|omnistat|atelierlivre|retroweb|retrowebplus|retrowebnow|a-reflexion-i|indexargentmagique|vigiepublique)(/.*)?$ https://alphabette.eu/apps/$1$2 [R=302,L]
