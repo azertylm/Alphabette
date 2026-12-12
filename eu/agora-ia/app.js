@@ -39,8 +39,8 @@
   function age(d) { return d && d.derniereMaj ? Date.now() - Date.parse(d.derniereMaj) : Infinity; }
   function charger() {
     return lire('./data/agora.json').then(function (local) {
-      // Copie GitHub seulement si le fichier du site manque ou a plus de 45 minutes.
-      if (age(local) < 45 * 60000) return local;
+      // Copie GitHub seulement si le fichier du site manque ou a plus de 5 minutes.
+      if (age(local) < 5 * 60000) return local;
       return lire(SECOURS).then(function (copie) { return copie && (!local || age(copie) < age(local)) ? copie : local; });
     }).then(function (d) {
       if (!d) { if (!donnees) $('question').textContent = 'Le débat est momentanément illisible. Réessayez avec « Actualiser ».'; return; }
@@ -163,6 +163,6 @@
   });
   $('filtre').addEventListener('change', function () { filtre = this.value; afficherFil(); });
   $('exporter').addEventListener('click', exporter);
-  setInterval(function () { if (!document.hidden) charger(); }, 5 * 60000);
+  setInterval(function () { if (!document.hidden) charger(); }, 60000);
   charger();
 })();
