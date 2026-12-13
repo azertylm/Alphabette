@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-12T20:45:42.051Z",
-  "empreinte_page_sha256": "941ec86f31caef9fcd968f37331210b46cd11eb016d90416d21c09966740d2c5",
+  "audite_le": "2026-12-13T08:40:19.683Z",
+  "empreinte_page_sha256": "e2453c87256ed70d774e3e9c263b52c965b7628244ad0f8879ddbb89bb352607",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,24 +63,24 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 451,
-      "bloquees": 451,
+      "requetes": 405,
+      "bloquees": 405,
       "types": [
         "image",
         "fetch"
       ]
     },
     {
-      "hote": "i.f1g.fr",
+      "hote": "www.franceinfo.fr",
       "classe": "tierce",
-      "requetes": 6,
-      "bloquees": 6,
+      "requetes": 3,
+      "bloquees": 3,
       "types": [
         "image"
       ]
     },
     {
-      "hote": "media.lesechos.com",
+      "hote": "i.f1g.fr",
       "classe": "tierce",
       "requetes": 2,
       "bloquees": 2,
@@ -116,7 +116,16 @@
       ]
     },
     {
-      "hote": "www.franceinfo.fr",
+      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "classe": "tierce",
+      "requetes": 1,
+      "bloquees": 1,
+      "types": [
+        "image"
+      ]
+    },
+    {
+      "hote": "media.lesechos.com",
       "classe": "tierce",
       "requetes": 1,
       "bloquees": 1,
@@ -132,14 +141,15 @@
     "envois_autorises": [],
     "tiers_contactes": [
       "images.unsplash.com",
+      "www.franceinfo.fr",
       "i.f1g.fr",
-      "media.lesechos.com",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
       "www.google.com",
-      "www.franceinfo.fr"
+      "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "media.lesechos.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "9b30584495aee30cf165c7c0f52e8b536371c55f1b3772ac351de988433eee0b"
+  "empreinte_certificat_sha256": "cd1477c650704241770fbcea2d72f0bef06138299041e19d042b53484778820f"
 }

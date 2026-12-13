@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Fiche à imprimer — LA PÉPINIÈRE D'IA | Alphabette</title>
+<title>Fiche à imprimer — LLMoi | Alphabette</title>
 <style>
  body{margin:0;background:#fffaf0;color:#1c1917;font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
  .ecran{max-width:46rem;margin:0 auto;padding:1rem}
@@ -26,25 +26,25 @@
 </head>
 <body>
 <div class="ecran" id="racine">
- <p class="aide"><a href="https://alphabette.fr/outils/pepiniere-ia/">← LA PÉPINIÈRE D'IA</a></p>
+ <p class="aide"><a href="https://alphabette.eu/outils/llmoi/">← LLMoi</a></p>
  <div class="regl">
   <label for="variante">Pour qui est cette fiche ?</label><select id="variante"></select>
   <label for="format">Format</label><select id="format"><option value="A4">A4</option><option value="A5">A5</option></select>
   <p><button id="imprimer" type="button">Imprimer la fiche</button></p>
  </div>
  <section id="fiche" aria-label="Fiche à imprimer">
-  <h1>LA PÉPINIÈRE D'IA</h1>
+  <h1>LLMoi</h1>
   <p class="sobre">Outil gratuit, sans pub et respectueux de votre vie privée — Alphabette</p>
   <p id="accroche"></p>
   <ul id="points"></ul>
-  <div style="display:flex;gap:6mm;align-items:center;flex-wrap:wrap"><div id="qr" role="img" aria-label="QR code vers LA PÉPINIÈRE D'IA"></div><div><p><strong>Ou tapez cette adresse :</strong></p><p class="url" id="courte"></p></div></div>
+  <div style="display:flex;gap:6mm;align-items:center;flex-wrap:wrap"><div id="qr" role="img" aria-label="QR code vers LLMoi"></div><div><p><strong>Ou tapez cette adresse :</strong></p><p class="url" id="courte"></p></div></div>
   <h2>Comment faire ? 3 gestes</h2>
   <ol class="etapes"><li>📷 Ouvrez l'appareil photo de votre téléphone.</li><li>🎯 Pointez-le vers le carré noir et blanc.</li><li>👆 Touchez le lien qui apparaît (puis ajoutez-le à l'écran d'accueil).</li></ol>
  </section>
 </div>
 <script src="/assets/qrcode.js"></script>
 <script>
-(function(){var D={"slug":"pepiniere-ia","name":"LA PÉPINIÈRE D'IA","benefits":["Des mini-IA gratuites qui tournent sur votre appareil, et la vôtre à entraîner sur vos textes.","Gratuit, sans publicité","Fonctionne sur téléphone, tablette et ordinateur"],"tagline":"Des mini-IA gratuites qui tournent sur votre appareil, et la vôtre à entraîner sur vos textes.","origine":"https://alphabette.fr","variantes":{"famille":{"titre":"Pour un proche","accroche":"Un petit outil que j'utilise et que je voulais vous faire découvrir."},"mediatheque":{"titre":"Médiathèque & Espace numérique","accroche":"Outil gratuit à présenter lors des ateliers et accueils du public."},"mairie":{"titre":"Mairie & CCAS","accroche":"Outil gratuit à proposer aux habitants lors de l'accueil ou des permanences."},"commerce":{"titre":"Association & Commerce local","accroche":"Un outil gratuit, indépendant et sans publicité, à partager avec vos adhérents et clients."}}};var $=function(i){return document.getElementById(i);};
+(function(){var D={"slug":"llmoi","name":"LLMoi","benefits":["Des mini-IA gratuites à essayer et à régler sur votre appareil, et la vôtre à entraîner sur vos textes.","Gratuit, sans publicité","Fonctionne sur téléphone, tablette et ordinateur"],"tagline":"Des mini-IA gratuites à essayer et à régler sur votre appareil, et la vôtre à entraîner sur vos textes.","origine":"https://alphabette.eu","variantes":{"famille":{"titre":"Pour un proche","accroche":"Un petit outil que j'utilise et que je voulais vous faire découvrir."},"mediatheque":{"titre":"Médiathèque & Espace numérique","accroche":"Outil gratuit à présenter lors des ateliers et accueils du public."},"mairie":{"titre":"Mairie & CCAS","accroche":"Outil gratuit à proposer aux habitants lors de l'accueil ou des permanences."},"commerce":{"titre":"Association & Commerce local","accroche":"Un outil gratuit, indépendant et sans publicité, à partager avec vos adhérents et clients."}}};var $=function(i){return document.getElementById(i);};
 function qr(t){qrcode.stringToBytes=function(s){return Array.prototype.slice.call(new TextEncoder().encode(s));};var q=qrcode(0,'H');q.addData(t,'Byte');q.make();var n=q.getModuleCount(),m=4,d='';
  for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(q.isDark(y,x))d+='M'+(x+m)+' '+(y+m)+'h1v1h-1z';var T=n+2*m;
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+T+' '+T+'" shape-rendering="crispEdges"><rect width="'+T+'" height="'+T+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';}
