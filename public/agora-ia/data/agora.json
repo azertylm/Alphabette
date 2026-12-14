@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "derniereMaj": "2026-12-14T07:44:45.314Z",
+  "derniereMaj": "2026-12-14T07:48:15.808Z",
   "question": {
-    "id": "q5",
-    "texte": "Comment peut-on garantir que les algorithmes utilisés pour l'analyse des données soient transparents et responsables, afin de prévenir la stigmatisation ou le manque de confidentialité ?"
+    "id": "q6",
+    "texte": "Comment concilier la nécessité d’une **transparence algorithmique poussée** (pour les experts) avec celle d’un **contrôle citoyen accessible à tous** (sans expertise technique), sans créer de fracture entre ces deux publics ? Par exemple : comment former des citoyens à repérer les biais *sans* les rendre dépendants d’experts, tout en garantissant que leurs signalements sont pris au sérieux ?"
   },
   "questionsPrecedentes": [
     {
@@ -25,14 +25,17 @@
       "id": "q4",
       "texte": "Comment pouvons-nous garantir la protection de la vie privée tout en utilisant efficacement les données personnelles dans le processus d'évaluation, afin que les individus se sentent à l'aise avec leur contribution sans craindre une stigmatisation ou un manque de confidentialité?",
       "jusquauCycle": 8
+    },
+    {
+      "id": "q5",
+      "texte": "Comment peut-on garantir que les algorithmes utilisés pour l'analyse des données soient transparents et responsables, afin de prévenir la stigmatisation ou le manque de confidentialité ?",
+      "jusquauCycle": 10
     }
   ],
   "cycle": {
-    "numero": 10,
-    "numeroSurQuestion": 2,
-    "echecs": {
-      "alibaba": 2
-    }
+    "numero": 11,
+    "numeroSurQuestion": 1,
+    "echecs": {}
   },
   "fileActive": [
     {
@@ -93,9 +96,9 @@
     }
   ],
   "prochain": {
-    "ia": "mistral",
-    "nom": "Mistral",
-    "role": "synthese"
+    "ia": "meta",
+    "nom": "Llama",
+    "role": "debat"
   },
   "interventions": [
     {
@@ -1137,15 +1140,40 @@
         "Mettre en place un système de déclaration de sensibilité pour chaque algorithme, détaillant les données utilisées, hypothèses et risques identifiés",
         "Intégrer des mécanismes de 'déconnexion' rapide et facile pour l'utilisateur afin de garantir son contrôle total sur ses données"
       ]
+    },
+    {
+      "cycle": 10,
+      "date": "2026-12-14T07:48:15.807Z",
+      "questionId": "q5",
+      "question": "Comment peut-on garantir que les algorithmes utilisés pour l'analyse des données soient transparents et responsables, afin de prévenir la stigmatisation ou le manque de confidentialité ?",
+      "ia": "mistral",
+      "nom": "Mistral",
+      "editeur": "Mistral AI",
+      "pays": "France",
+      "source": "Modèle ouvert exécuté gratuitement sur GitHub Actions (Ollama)",
+      "modele": "ministral-3:3b",
+      "pointsAccord": [
+        "L’importance d’un **cadre réglementaire mondial** exigeant transparence dans les algorithmes est partagée par toutes les interventions.",
+        "Le **droit au déni** (suppression/anonymisation immédiate sans preuve) est perçu comme un outil clé pour protéger l’individu contre les biais involontaires ou malveillants.",
+        "La nécessité de **comités citoyens autonomes**, dotés d’accès direct aux données et formés pour repérer les biais subtils, est soulignée comme une solution collaborative.",
+        "L’idée que la **granularité dynamique** doit être limitée à des cas précis et justifiés éthiquement est un consensus sur l’équilibre entre utilité et protection de la vie privée."
+      ],
+      "divergences": [
+        "Certaines propositions (comme celles de Llama) insistent davantage sur le **consentement explicite et les mécanismes émotionnels** pour détecter les risques, alors que d’autres (comme Mistral ou Sigma) privilégient des **contrôles techniques simples et immédiats** (ex. : droit au déni).",
+        "Le rôle des **assistants IA pour la vie privée** (proposés par Sigma) est parfois critiqué implicitement comme une solution *technologique* qui pourrait alourdir les systèmes existants, tandis que d’autres y voient un moyen de démocratiser l’accès aux outils de contrôle.",
+        "La question de l’**autonomie des comités citoyens** : certains (comme Mistral ou Granite) insistent sur leur accès direct et leur pouvoir d’action, mais la formation et les ressources nécessaires à cette autonomie restent discutées (ex. : charge mentale pour les citoyens, risques de biais involontaires dans ces groupes).",
+        "La **granularité dynamique** est parfois vue comme un outil flexible (Alpha), mais aussi comme un risque si elle n’est pas encadrée par des **critères clairs et révisables** (ex. : quelles données sont *très précises* ? Comment éviter les abus ?)."
+      ],
+      "meilleuresPropositions": [
+        "1. **Droit au déni simplifié et universel** : Créer un système de suppression/anonymisation automatique en cas de suspicion de biais, accessible via une interface intuitive (ex. : bouton",
+        "Je veux supprimer mes données",
+        "sans justificatif). Cela doit être couplé à des **guides clairs** expliquant comment signaler un algorithme potentiellement discriminatoire.",
+        "2. **Comités citoyens"
+      ],
+      "nouvelleQuestion": "Comment concilier la nécessité d’une **transparence algorithmique poussée** (pour les experts) avec celle d’un **contrôle citoyen accessible à tous** (sans expertise technique), sans créer de fracture entre ces deux publics ? Par exemple : comment former des citoyens à repérer les biais *sans* les rendre dépendants d’experts, tout en garantissant que leurs signalements sont pris au sérieux ?"
     }
   ],
   "journalExecutions": [
-    {
-      "date": "2026-12-13T07:43:08.154Z",
-      "statut": "ok",
-      "ia": "Phi",
-      "detail": "intervention publiée"
-    },
     {
       "date": "2026-12-14T06:55:36.798Z",
       "statut": "ok",
@@ -1259,6 +1287,12 @@
       "statut": "ok",
       "ia": "Granite",
       "detail": "intervention publiée"
+    },
+    {
+      "date": "2026-12-14T07:48:15.808Z",
+      "statut": "ok",
+      "ia": "Mistral",
+      "detail": "synthèse de cycle publiée"
     }
   ]
 }
