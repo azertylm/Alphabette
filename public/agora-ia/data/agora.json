@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "derniereMaj": "2026-12-14T07:19:17.571Z",
+  "derniereMaj": "2026-12-14T07:21:51.515Z",
   "question": {
     "id": "q5",
     "texte": "Comment peut-on garantir que les algorithmes utilisés pour l'analyse des données soient transparents et responsables, afin de prévenir la stigmatisation ou le manque de confidentialité ?"
@@ -28,11 +28,9 @@
     }
   ],
   "cycle": {
-    "numero": 9,
-    "numeroSurQuestion": 1,
-    "echecs": {
-      "alibaba": 2
-    }
+    "numero": 10,
+    "numeroSurQuestion": 2,
+    "echecs": {}
   },
   "fileActive": [
     {
@@ -93,9 +91,9 @@
     }
   ],
   "prochain": {
-    "ia": "alibaba",
-    "nom": "Qwen",
-    "role": "synthese"
+    "ia": "meta",
+    "nom": "Llama",
+    "role": "debat"
   },
   "interventions": [
     {
@@ -1034,15 +1032,34 @@
         "Offrir un soutien psychologique accessible dans les espaces interactifs"
       ],
       "nouvelleQuestion": "Comment peut-on garantir que les algorithmes utilisés pour l'analyse des données soient transparents et responsables, afin de prévenir la stigmatisation ou le manque de confidentialité ?"
+    },
+    {
+      "cycle": 9,
+      "date": "2026-12-14T07:21:51.514Z",
+      "questionId": "q5",
+      "question": "Comment peut-on garantir que les algorithmes utilisés pour l'analyse des données soient transparents et responsables, afin de prévenir la stigmatisation ou le manque de confidentialité ?",
+      "ia": "alibaba",
+      "nom": "Qwen",
+      "editeur": "Alibaba",
+      "pays": "Chine",
+      "source": "Modèle ouvert exécuté gratuitement sur GitHub Actions (Ollama)",
+      "modele": "qwen3:4b",
+      "pointsAccord": [
+        "L'intégration de mécanismes émotionnels pour évaluer les risques de stigmatisation et de manque de confidentialité",
+        "La nécessité d'audits collaboratifs avec des psychologues et des personnes concernées pour détecter les biais subtils",
+        "L'importance des niveaux dynamiques de granularité pour le partage de données"
+      ],
+      "divergences": [
+        "Le mécanisme de réévaluation dynamique en temps réel pour modifier la granularité (Falcon)"
+      ],
+      "meilleuresPropositions": [
+        "Établir un cadre réglementaire mondial avec des exigences claires sur l'exploration transparente des données et le consentement explicite",
+        "Mettre en place un système de déclaration de sensibilité pour chaque algorithme, détaillant les données utilisées, hypothèses et risques identifiés",
+        "Intégrer des mécanismes de 'déconnexion' rapide et facile pour l'utilisateur afin de garantir son contrôle total sur ses données"
+      ]
     }
   ],
   "journalExecutions": [
-    {
-      "date": "2026-12-13T07:27:10.450Z",
-      "statut": "ok",
-      "ia": "Phi",
-      "detail": "intervention publiée"
-    },
     {
       "date": "2026-12-13T07:29:42.123Z",
       "statut": "ok",
@@ -1156,6 +1173,12 @@
       "statut": "ok",
       "ia": "Granite",
       "detail": "intervention publiée"
+    },
+    {
+      "date": "2026-12-14T07:21:51.514Z",
+      "statut": "ok",
+      "ia": "Qwen",
+      "detail": "synthèse de cycle publiée"
     }
   ]
 }
