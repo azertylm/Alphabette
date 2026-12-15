@@ -1,6 +1,6 @@
 {
   "_aide": "Calculé par scripts/labo/gouvernance.mjs depuis data/labo/gouvernance.json. Publié sur alphabette.eu/api/labo/statuts.json. Ne pas modifier à la main.",
-  "genere_le": "2026-12-14T08:58:29.794Z",
+  "genere_le": "2026-12-15T07:09:29.634Z",
   "version": 1,
   "regle": {
     "titre": "Qui peut aller sur alphabette.fr ?",
@@ -45,8 +45,8 @@
     }
   },
   "compte": {
-    "incubation": 38,
-    "test_communautaire": 7,
+    "incubation": 34,
+    "test_communautaire": 11,
     "validee": 0
   },
   "apps": {
@@ -1999,7 +1999,7 @@
     "indexargentmagique": {
       "id": "indexargentmagique",
       "nom": "L'Index de l'Argent Magique",
-      "statut": "incubation",
+      "statut": "test_communautaire",
       "proprietaire": true,
       "auteur": "Alphabette",
       "destination": "eu",
@@ -2008,18 +2008,16 @@
       "regression": false,
       "criteres": {
         "stabilite": {
-          "ok": false,
+          "ok": true,
           "mesure": {
-            "controles_aptes_7j": 2,
+            "controles_aptes_7j": 3,
             "bugs_ouverts": 0
           },
           "seuil": {
             "jours": 7,
             "controles": 3
           },
-          "manque": [
-            "2/3 contrôles quotidiens réussis cette semaine"
-          ]
+          "manque": []
         },
         "accessibilite": {
           "ok": true,
@@ -2053,13 +2051,13 @@
         }
       },
       "prochaine_etape": [
-        "2/3 contrôles quotidiens réussis cette semaine"
+        "0/10 avis positifs vérifiés"
       ]
     },
     "vigiepublique": {
       "id": "vigiepublique",
       "nom": "Vigie Publique",
-      "statut": "incubation",
+      "statut": "test_communautaire",
       "proprietaire": true,
       "auteur": "Alphabette",
       "destination": "eu",
@@ -2068,18 +2066,16 @@
       "regression": false,
       "criteres": {
         "stabilite": {
-          "ok": false,
+          "ok": true,
           "mesure": {
-            "controles_aptes_7j": 2,
+            "controles_aptes_7j": 3,
             "bugs_ouverts": 0
           },
           "seuil": {
             "jours": 7,
             "controles": 3
           },
-          "manque": [
-            "2/3 contrôles quotidiens réussis cette semaine"
-          ]
+          "manque": []
         },
         "accessibilite": {
           "ok": true,
@@ -2113,7 +2109,7 @@
         }
       },
       "prochaine_etape": [
-        "2/3 contrôles quotidiens réussis cette semaine"
+        "0/10 avis positifs vérifiés"
       ]
     },
     "plan-par-plan": {
@@ -2344,18 +2340,16 @@
       "regression": false,
       "criteres": {
         "stabilite": {
-          "ok": false,
+          "ok": true,
           "mesure": {
-            "controles_aptes_7j": 2,
+            "controles_aptes_7j": 3,
             "bugs_ouverts": 0
           },
           "seuil": {
             "jours": 7,
             "controles": 3
           },
-          "manque": [
-            "2/3 contrôles quotidiens réussis cette semaine"
-          ]
+          "manque": []
         },
         "accessibilite": {
           "ok": false,
@@ -2391,14 +2385,13 @@
         }
       },
       "prochaine_etape": [
-        "2/3 contrôles quotidiens réussis cette semaine",
         "contraste AAA sur 87 % des textes (objectif 95 %)"
       ]
     },
     "vraipanier": {
       "id": "vraipanier",
       "nom": "VraiPanier",
-      "statut": "incubation",
+      "statut": "test_communautaire",
       "proprietaire": true,
       "auteur": "Alphabette",
       "destination": "eu",
@@ -2407,18 +2400,16 @@
       "regression": false,
       "criteres": {
         "stabilite": {
-          "ok": false,
+          "ok": true,
           "mesure": {
-            "controles_aptes_7j": 2,
+            "controles_aptes_7j": 3,
             "bugs_ouverts": 0
           },
           "seuil": {
             "jours": 7,
             "controles": 3
           },
-          "manque": [
-            "2/3 contrôles quotidiens réussis cette semaine"
-          ]
+          "manque": []
         },
         "accessibilite": {
           "ok": true,
@@ -2452,7 +2443,7 @@
         }
       },
       "prochaine_etape": [
-        "2/3 contrôles quotidiens réussis cette semaine"
+        "0/10 avis positifs vérifiés"
       ]
     },
     "clicsur": {
@@ -2467,18 +2458,16 @@
       "regression": false,
       "criteres": {
         "stabilite": {
-          "ok": false,
+          "ok": true,
           "mesure": {
-            "controles_aptes_7j": 2,
+            "controles_aptes_7j": 3,
             "bugs_ouverts": 0
           },
           "seuil": {
             "jours": 7,
             "controles": 3
           },
-          "manque": [
-            "2/3 contrôles quotidiens réussis cette semaine"
-          ]
+          "manque": []
         },
         "accessibilite": {
           "ok": false,
@@ -2514,7 +2503,6 @@
         }
       },
       "prochaine_etape": [
-        "2/3 contrôles quotidiens réussis cette semaine",
         "contraste AAA sur 93 % des textes (objectif 95 %)"
       ]
     },
@@ -2530,18 +2518,16 @@
       "regression": false,
       "criteres": {
         "stabilite": {
-          "ok": false,
+          "ok": true,
           "mesure": {
-            "controles_aptes_7j": 2,
+            "controles_aptes_7j": 3,
             "bugs_ouverts": 0
           },
           "seuil": {
             "jours": 7,
             "controles": 3
           },
-          "manque": [
-            "2/3 contrôles quotidiens réussis cette semaine"
-          ]
+          "manque": []
         },
         "accessibilite": {
           "ok": false,
@@ -2577,14 +2563,13 @@
         }
       },
       "prochaine_etape": [
-        "2/3 contrôles quotidiens réussis cette semaine",
         "contraste AAA sur 87 % des textes (objectif 95 %)"
       ]
     },
     "sanspiege": {
       "id": "sanspiege",
       "nom": "SansPiège",
-      "statut": "incubation",
+      "statut": "test_communautaire",
       "proprietaire": true,
       "auteur": "Alphabette",
       "destination": "eu",
@@ -2593,18 +2578,16 @@
       "regression": false,
       "criteres": {
         "stabilite": {
-          "ok": false,
+          "ok": true,
           "mesure": {
-            "controles_aptes_7j": 2,
+            "controles_aptes_7j": 3,
             "bugs_ouverts": 0
           },
           "seuil": {
             "jours": 7,
             "controles": 3
           },
-          "manque": [
-            "2/3 contrôles quotidiens réussis cette semaine"
-          ]
+          "manque": []
         },
         "accessibilite": {
           "ok": true,
@@ -2638,7 +2621,7 @@
         }
       },
       "prochaine_etape": [
-        "2/3 contrôles quotidiens réussis cette semaine"
+        "0/10 avis positifs vérifiés"
       ]
     },
     "capserein": {
@@ -2653,18 +2636,16 @@
       "regression": false,
       "criteres": {
         "stabilite": {
-          "ok": false,
+          "ok": true,
           "mesure": {
-            "controles_aptes_7j": 2,
+            "controles_aptes_7j": 3,
             "bugs_ouverts": 0
           },
           "seuil": {
             "jours": 7,
             "controles": 3
           },
-          "manque": [
-            "2/3 contrôles quotidiens réussis cette semaine"
-          ]
+          "manque": []
         },
         "accessibilite": {
           "ok": false,
@@ -2700,7 +2681,6 @@
         }
       },
       "prochaine_etape": [
-        "2/3 contrôles quotidiens réussis cette semaine",
         "contraste AAA sur 91 % des textes (objectif 95 %)"
       ]
     },
