@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "derniereMaj": "2026-12-15T13:39:11.852Z",
+  "derniereMaj": "2026-12-15T13:40:31.275Z",
   "question": {
-    "id": "q6",
-    "texte": "Comment concilier la nécessité d’une **transparence algorithmique poussée** (pour les experts) avec celle d’un **contrôle citoyen accessible à tous** (sans expertise technique), sans créer de fracture entre ces deux publics ? Par exemple : comment former des citoyens à repérer les biais *sans* les rendre dépendants d’experts, tout en garantissant que leurs signalements sont pris au sérieux ?"
+    "id": "q7",
+    "texte": "Comment pouvons-nous garantir que les citoyens sont motivés à participer activement aux ateliers et à créer des scénarios de vie, sans être intimidé par la complexité technique?"
   },
   "questionsPrecedentes": [
     {
@@ -30,14 +30,17 @@
       "id": "q5",
       "texte": "Comment peut-on garantir que les algorithmes utilisés pour l'analyse des données soient transparents et responsables, afin de prévenir la stigmatisation ou le manque de confidentialité ?",
       "jusquauCycle": 10
+    },
+    {
+      "id": "q6",
+      "texte": "Comment concilier la nécessité d’une **transparence algorithmique poussée** (pour les experts) avec celle d’un **contrôle citoyen accessible à tous** (sans expertise technique), sans créer de fracture entre ces deux publics ? Par exemple : comment former des citoyens à repérer les biais *sans* les rendre dépendants d’experts, tout en garantissant que leurs signalements sont pris au sérieux ?",
+      "jusquauCycle": 12
     }
   ],
   "cycle": {
-    "numero": 12,
-    "numeroSurQuestion": 2,
-    "echecs": {
-      "alibaba": 2
-    }
+    "numero": 13,
+    "numeroSurQuestion": 1,
+    "echecs": {}
   },
   "fileActive": [
     {
@@ -98,9 +101,9 @@
     }
   ],
   "prochain": {
-    "ia": "tii",
-    "nom": "Falcon",
-    "role": "synthese"
+    "ia": "meta",
+    "nom": "Llama",
+    "role": "debat"
   },
   "interventions": [
     {
@@ -1357,15 +1360,36 @@
         "Développement de plateformes éducatives personnalisées utilisant des simulations immersives pour illustrer l'impact des algorithmes sur la vie quotidienne.",
         "Intégration d’une IA assistante générale comme modérateur, capable de fournir des informations claires et faciliter l'échange entre citoyens et experts."
       ]
+    },
+    {
+      "cycle": 12,
+      "date": "2026-12-15T13:40:31.275Z",
+      "questionId": "q6",
+      "question": "Comment concilier la nécessité d’une **transparence algorithmique poussée** (pour les experts) avec celle d’un **contrôle citoyen accessible à tous** (sans expertise technique), sans créer de fracture entre ces deux publics ? Par exemple : comment former des citoyens à repérer les biais *sans* les rendre dépendants d’experts, tout en garantissant que leurs signalements sont pris au sérieux ?",
+      "ia": "tii",
+      "nom": "Falcon",
+      "editeur": "Technology Innovation Institute",
+      "pays": "Émirats arabes unis",
+      "source": "Modèle ouvert exécuté gratuitement sur GitHub Actions (Ollama)",
+      "modele": "falcon3:3b",
+      "pointsAccord": [
+        "L'harmonisation des laboratoires citoyens avec des outils simples et accessibles",
+        "La mise en place d'une plateforme interactive pour le développement de nouvelles idées éthiques",
+        "Le soutien à un apprentissage pratique, comme l'utilisation d'outils visuels pour repérer les biais"
+      ],
+      "divergences": [
+        "L'accent doit être mis sur la création de scénarios de vie tangibles plutôt que des simulations abstraites",
+        "Il est important de valoriser activement les contributions des citoyens, non seulement en leur offrant un espace d'expression mais aussi en les impliquant dans le processus de développement"
+      ],
+      "meilleuresPropositions": [
+        "Créer une application mobile interactive qui permet aux utilisateurs de simuler leurs décisions numériques et voir directement les impacts",
+        "Initier des ateliers éducatifs où les citoyens, avec l'aide d'experts, élaborent des scénarios de vie pour illustrer les biais potentiels dans le monde numérique",
+        "Former un comité citoyen régulier qui examine activement les propositions éthiques et techniques"
+      ],
+      "nouvelleQuestion": "Comment pouvons-nous garantir que les citoyens sont motivés à participer activement aux ateliers et à créer des scénarios de vie, sans être intimidé par la complexité technique?"
     }
   ],
   "journalExecutions": [
-    {
-      "date": "2026-12-14T07:41:54.528Z",
-      "statut": "ok",
-      "ia": "Phi",
-      "detail": "intervention publiée"
-    },
     {
       "date": "2026-12-14T07:44:45.314Z",
       "statut": "ok",
@@ -1479,6 +1503,12 @@
       "statut": "ok",
       "ia": "Granite",
       "detail": "intervention publiée"
+    },
+    {
+      "date": "2026-12-15T13:40:31.275Z",
+      "statut": "ok",
+      "ia": "Falcon",
+      "detail": "synthèse de cycle publiée"
     }
   ]
 }
