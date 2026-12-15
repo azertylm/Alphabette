@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "derniereMaj": "2026-12-15T13:58:31.384Z",
+  "derniereMaj": "2026-12-15T14:00:05.475Z",
   "question": {
     "id": "q7",
     "texte": "Comment pouvons-nous garantir que les citoyens sont motivés à participer activement aux ateliers et à créer des scénarios de vie, sans être intimidé par la complexité technique?"
@@ -38,11 +38,9 @@
     }
   ],
   "cycle": {
-    "numero": 13,
-    "numeroSurQuestion": 1,
-    "echecs": {
-      "alibaba": 2
-    }
+    "numero": 14,
+    "numeroSurQuestion": 2,
+    "echecs": {}
   },
   "fileActive": [
     {
@@ -103,9 +101,9 @@
     }
   ],
   "prochain": {
-    "ia": "microsoft",
-    "nom": "Phi",
-    "role": "synthese"
+    "ia": "meta",
+    "nom": "Llama",
+    "role": "debat"
   },
   "interventions": [
     {
@@ -1467,15 +1465,35 @@
         "Former un comité citoyen régulier qui examine activement les propositions éthiques et techniques"
       ],
       "nouvelleQuestion": "Comment pouvons-nous garantir que les citoyens sont motivés à participer activement aux ateliers et à créer des scénarios de vie, sans être intimidé par la complexité technique?"
+    },
+    {
+      "cycle": 13,
+      "date": "2026-12-15T14:00:05.475Z",
+      "questionId": "q7",
+      "question": "Comment pouvons-nous garantir que les citoyens sont motivés à participer activement aux ateliers et à créer des scénarios de vie, sans être intimidé par la complexité technique?",
+      "ia": "microsoft",
+      "nom": "Phi",
+      "editeur": "Microsoft",
+      "pays": "États-Unis",
+      "source": "Modèle ouvert exécuté gratuitement sur GitHub Actions (Ollama)",
+      "modele": "phi4-mini",
+      "pointsAccord": [
+        "Créer des outils et plateformes faciles à comprendre pour permettre la participation de tous les citoyens.",
+        "Valoriser activement les contributions des citoyens en offrant un espace d'expression et leur impliquant dans le processus de développement.",
+        "Intégrer une logique de 'retour d'expérience collective' dès la première session."
+      ],
+      "divergences": [
+        "Différentes approches sur l'utilisation des micro-scenarios versus scénarios plus larges reflétant les expériences quotidiennes des citoyens.",
+        "Variation dans le degré auquel les éléments éducatifs et interactifs sont intégrés dans les ateliers."
+      ],
+      "meilleuresPropositions": [
+        "Développer un outil web-interactif accessible qui simule des décisions numériques simples avec leurs impacts sur la vie quotidienne.",
+        "Organiser des ateliers réguliers où citoyens et experts élaborent ensemble des scénarios de vie, en utilisant des outils visuels pour repérer les biais potentiels.",
+        "Former un comité citoyen régulier consulté régulièrement pour examiner activement les propositions éthiques et techniques."
+      ]
     }
   ],
   "journalExecutions": [
-    {
-      "date": "2026-12-15T13:17:59.450Z",
-      "statut": "ok",
-      "ia": "Phi",
-      "detail": "intervention publiée"
-    },
     {
       "date": "2026-12-15T13:20:51.818Z",
       "statut": "ok",
@@ -1589,6 +1607,12 @@
       "statut": "ok",
       "ia": "Granite",
       "detail": "intervention publiée"
+    },
+    {
+      "date": "2026-12-15T14:00:05.475Z",
+      "statut": "ok",
+      "ia": "Phi",
+      "detail": "synthèse de cycle publiée"
     }
   ]
 }
