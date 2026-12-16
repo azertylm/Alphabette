@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-15T15:41:53.731Z",
+  "date": "2026-12-16T09:37:43.037Z",
   "points": [
     {
       "agent": "concierge",
       "gravite": "important",
       "titre": "Certificat HTTPS illisible : proxilien.eu",
-      "detail": "ECONNRESET",
+      "detail": "ECONNREFUSED",
       "correction": "Vérifier dans l'espace OVH (Hébergement → Multisite) que le domaine est rattaché avec le SSL activé."
     },
     {
       "agent": "concierge",
       "gravite": "important",
-      "titre": "Sauvegarde des avis arrêtée depuis 275 h",
+      "titre": "Sauvegarde des avis arrêtée depuis 293 h",
       "detail": "dernier export : 2026-12-04T04:46:39Z",
       "correction": "Relancer le workflow « labo-avis » et vérifier que feedback.php répond."
     }
@@ -34,7 +34,7 @@
       "emetteur": "Let's Encrypt",
       "erreur": null,
       "domaine_fin": "2029-09-29T08:41:42.851001Z",
-      "domaine_jours": 1018
+      "domaine_jours": 1017
     },
     {
       "hote": "atelier.alphabette.fr",
@@ -68,7 +68,7 @@
       "hote": "proxilien.eu",
       "certificat_fin": null,
       "certificat_jours": null,
-      "erreur": "ECONNRESET",
+      "erreur": "ECONNREFUSED",
       "domaine_fin": null,
       "domaine_jours": null,
       "domaine_info": "registre RDAP inconnu"
@@ -80,18 +80,18 @@
       "emetteur": "Let's Encrypt",
       "erreur": null,
       "domaine_fin": "2029-09-29T08:41:53.921791Z",
-      "domaine_jours": 1018
+      "domaine_jours": 1017
     }
   ],
   "sauvegarde": {
     "derniere": "2026-12-04T04:46:39Z",
-    "heures": 275
+    "heures": 293
   },
   "econome": {
-    "date": "2026-12-15T15:41:53.731Z",
+    "date": "2026-12-16T09:37:43.036Z",
     "sante": {
       "actif": true,
-      "jour": "2026-12-15",
+      "jour": "2026-12-16",
       "visiteurs": 0,
       "debats_gratuits": 0,
       "debats_premium": 0,
@@ -100,7 +100,7 @@
       "credit": {
         "etat": "ok",
         "compte_gratuit": false,
-        "verifie": "2026-12-15T15:41:53+00:00"
+        "verifie": "2026-12-16T09:37:42+00:00"
       }
     }
   }
