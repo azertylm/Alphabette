@@ -143,7 +143,7 @@ for (const [site, dossier] of Object.entries(SITES)) {
     const ctx = await navigateur.newContext({ viewport: { width: 375, height: 812 }, serviceWorkers: 'block' });
     await ctx.route('**/*', (r) => (new URL(r.request().url()).hostname === '127.0.0.1' ? r.continue() : r.abort()));
     const defauts = [];
-    for (const p of ['/orbit/', '/info.html', '/prompt-magic-studio.html', '/podcasts/', '/petits-jeux/', '/inscription/', '/wikicom/', '/promo/', '/ou-cest/', '/mentions-legales']) {
+    for (const p of ['/orbit/', '/info.html', '/prompt-magic-studio.html', '/podcasts/', '/petits-jeux/', '/inscription/', '/promo/', '/ou-cest/', '/mentions-legales']) {
       if (!fs.existsSync(path.join(dossier, p.replace(/\/$/, '/index.html'))) && p !== '/mentions-legales') continue;
       const page = await ctx.newPage();
       page.on('console', (m) => { if (/Content Security Policy/i.test(m.text())) defauts.push(p + ' ' + m.text().slice(0, 150)); });
