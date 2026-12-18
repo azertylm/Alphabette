@@ -45,6 +45,13 @@ jobs:
           node scripts/labo/gouvernance.mjs statuts --atelier atelier || echo "::warning::statuts non recalculés (affichage « En test » conservé)"
           [ -f feedbacks.json ] && node scripts/labo/retours.mjs trier feedbacks.json || true
           node scripts/labo/evolutions.mjs generer ${FB:+--feedbacks feedbacks.json} || echo "::warning::journal Évolutions non régénéré"
+      - name: Versions audio du Cycle du Caillou Bleu (branche audio-caillou-bleu → alphabette.eu/audio/)
+        # Branche absente ou incomplète : la publication continue, le bloc « Écouter ce tome » n'est simplement pas affiché.
+        run: |
+          if git fetch -q --depth=1 origin audio-caillou-bleu; then
+            git checkout FETCH_HEAD -- audio 2>/dev/null || true
+            git reset -q
+          fi
       - run: bun run build:static
         env:
           APPS_TOKEN: ${{ secrets.APPS_TOKEN }}

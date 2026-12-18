@@ -16,6 +16,7 @@
  *
  * Usage : bun run build && node scripts/build-static.mjs
  */
+import { ajouterEcoute } from './labo/ecoute-caillou.mjs';
 import { spawn } from 'node:child_process';
 import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -673,6 +674,9 @@ async function preparerLaboratoire() {
   // ALPHABETTE INFO (info.html) : vraies actualités lues à chaque publication (toutes les 3 h), comme le flux d'Info Perso.
   // Une panne des flux ne bloque jamais la publication (la page affiche alors un message clair).
   try { await publierActualites(eu); } catch (e) { console.warn(`! ALPHABETTE INFO : actualités non publiées (${e.message})`); }
+  // Versions audio du Cycle du Caillou Bleu (.eu seulement) : bloc « Écouter ce tome » dans les fiches, si les MP3 sont là.
+  // Un défaut de l'audio ne bloque jamais la publication du site.
+  try { await ajouterEcoute(eu, racine); } catch (e) { console.warn(`! écoute du Cycle non publiée (${e.message})`); }
   await writeFile(path.join(eu, '.htaccess'), HTACCESS_EU);
   // Notes de version « citoyennes » : aussi pour la vitrine .fr.
   await mkdir(path.join(sortie, 'api', 'labo'), { recursive: true });
