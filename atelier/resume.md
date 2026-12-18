@@ -6,7 +6,7 @@
 | ALPHABETTE INFO | 84/100 | 80/100 | 0 | 2 |
 | Atelier Livre | 85/100 | 79/100 | 0 | 2 |
 | BON PLAN | 82/100 | 75/100 | 0 | 2 |
-| CapSerein | 92/100 | 88/100 | 0 | 2 |
+| CapSerein | 91/100 | 87/100 | 0 | 2 |
 | ClicSûr | 90/100 | 90/100 | 0 | 2 |
 | ÉCOBÂTISOL | 89/100 | 84/100 | 0 | 1 |
 | FEMMES EXTRAORDINAIRES | 91/100 | 92/100 | 0 | 1 |
@@ -14,8 +14,8 @@
 | GENS EXTRAORDINAIRES | 90/100 | 92/100 | 0 | 1 |
 | Goat Chèvre The King | 82/100 | 75/100 | 0 | 2 |
 | IADÉBAT | 83/100 | 76/100 | 0 | 1 |
-| INFOS PERSO | 74/100 | 58/100 | 0 | 3 |
-| L'AGORA DES IA | 88/100 | 86/100 | 0 | 1 |
+| INFOS PERSO | 70/100 | 49/100 | 0 | 5 |
+| L'AGORA DES IA | 87/100 | 85/100 | 0 | 1 |
 | L'Index de l'Argent Magique | 89/100 | 86/100 | 0 | 2 |
 | L'ŒIL DE L'ATELIER | 88/100 | 82/100 | 0 | 2 |
 | LE DICO LOUFOQUE | 92/100 | 92/100 | 0 | 1 |
