@@ -1,0 +1,35 @@
+/* « Écouter ce tome » — Cycle du Caillou Bleu (alphabette.eu). Couleurs : variables de cycle.css (accent unique, jour/nuit). */
+.ecoute{margin:2.2rem 0;padding:.2rem 1rem 1rem;border:2px solid var(--accent-vif);border-radius:16px;background:var(--carte);scroll-margin-top:120px}
+.ecoute [hidden]{display:none!important}
+.ecoute h2{margin:1rem 0 .3rem}
+.ec-total,.ec-note{margin:0 0 1rem;font:1.05rem/1.5 system-ui,sans-serif}
+.ec-reprendre{width:100%;min-height:56px;margin:0 0 1rem;font-size:1.05rem}
+.ec-liste{list-style:none;margin:0;padding:0}
+.ec-chap{display:grid;grid-template-columns:60px minmax(0,1fr);gap:.1rem .9rem;align-items:center;padding:.8rem 0 .3rem;border-top:1px solid var(--trait)}
+.ec-jouer{width:60px;height:60px;padding:0;border:0;border-radius:50%;background:var(--accent);color:var(--sur-accent);cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
+.ec-info{min-width:0;font:1.05rem/1.35 system-ui,sans-serif;grid-column:2}
+.ec-info strong{display:block;font:600 1.15rem/1.3 'Source Serif 4',Georgia,serif}
+.ec-num,.ec-duree{display:block;font-size:.95rem;color:var(--doux)}
+.ec-tel{grid-column:2;display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 .35rem;min-height:48px;font:600 1rem/1.3 system-ui,sans-serif}
+.ec-tel span{font-weight:400;color:var(--doux)}
+.ec-chap.en-cours .ec-num::after{content:" · en cours";color:var(--accent-vif);font-weight:700}
+.ec-ico{width:0;height:0;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent currentColor;margin-left:5px}
+.joue .ec-ico{width:20px;height:24px;border-width:0 7px;border-color:currentColor;margin:0}
+.ec-lecteur{margin:0 0 1rem;padding:.9rem;border:1px solid var(--trait);border-radius:14px;background:var(--fond)}
+.ec-titre{margin:0;font:600 1.15rem/1.3 'Source Serif 4',Georgia,serif}
+.ec-etat{margin:.2rem 0 0;min-height:1.5em;font:1rem/1.5 system-ui,sans-serif;color:var(--doux)}
+.ec-pos{display:block;width:100%;height:48px;margin:0;accent-color:var(--accent-vif);cursor:pointer}
+.ec-temps{display:flex;justify-content:space-between;font:600 1rem system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.ec-cmd{display:grid;grid-template-columns:1fr 72px 1fr;gap:.6rem;align-items:center;margin:.7rem 0}
+.ec-cmd .ec-jouer{width:72px;height:72px}
+.ec-cmd .btn{min-height:56px;padding:.4rem;font-size:1rem}
+.ec-vit{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:0;padding:0;border:0;min-width:0}
+.ec-vit legend{padding:0 0 .3rem;font:600 1rem system-ui,sans-serif}
+.ec-vit button{min-width:0;min-height:48px;padding:0;border:1px solid var(--trait);border-radius:12px;background:var(--carte);color:var(--encre);font:600 1rem system-ui,sans-serif;cursor:pointer}
+.ec-vit button[aria-pressed="true"]{background:var(--accent);color:var(--sur-accent);border-color:transparent}
+.ec-suivant{width:100%;min-height:60px;margin-top:.8rem;font-size:1.1rem}
+.ec-erreur{margin-top:.8rem;padding:.8rem;border:2px solid var(--accent-vif);border-radius:12px;font:1rem/1.5 system-ui,sans-serif}
+.ec-erreur p{margin:0 0 .5rem}
+.ec-mention{margin:1rem 0 0;font:.95rem/1.5 system-ui,sans-serif;color:var(--doux)}
+.liste-tomes .ec-lien{display:flex;align-items:center;min-height:48px;text-decoration:underline}
+@media print{.ecoute{display:none}}
