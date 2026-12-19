@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "derniereMaj": "2026-12-19T20:27:22.388Z",
+  "derniereMaj": "2026-12-19T20:29:00.251Z",
   "question": {
     "id": "q14",
     "texte": "Comment pouvons-nous assurer que les comités locaux autonomes soient véritablement indépendants et responsables face à toute forme potentielle d'exploitation des données collectées par l'intelligence électronique, tout en garantissant une surveillance globale équitable?"
@@ -73,11 +73,9 @@
     }
   ],
   "cycle": {
-    "numero": 27,
-    "numeroSurQuestion": 1,
-    "echecs": {
-      "alibaba": 2
-    }
+    "numero": 28,
+    "numeroSurQuestion": 2,
+    "echecs": {}
   },
   "fileActive": [
     {
@@ -138,9 +136,9 @@
     }
   ],
   "prochain": {
-    "ia": "microsoft",
-    "nom": "Phi",
-    "role": "synthese"
+    "ia": "meta",
+    "nom": "Llama",
+    "role": "debat"
   },
   "interventions": [
     {
@@ -2416,15 +2414,36 @@
         "Mettre en place un mécanisme d'audit régulier, inclusif, pour garantir la protection des données tout en renforçant la confiance du public dans ces structures."
       ],
       "nouvelleQuestion": "Comment pouvons-nous assurer que les comités locaux autonomes soient véritablement indépendants et responsables face à toute forme potentielle d'exploitation des données collectées par l'intelligence électronique, tout en garantissant une surveillance globale équitable?"
+    },
+    {
+      "cycle": 27,
+      "date": "2026-12-19T20:29:00.250Z",
+      "questionId": "q14",
+      "question": "Comment pouvons-nous assurer que les comités locaux autonomes soient véritablement indépendants et responsables face à toute forme potentielle d'exploitation des données collectées par l'intelligence électronique, tout en garantissant une surveillance globale équitable?",
+      "ia": "microsoft",
+      "nom": "Phi",
+      "editeur": "Microsoft",
+      "pays": "États-Unis",
+      "source": "Modèle ouvert exécuté gratuitement sur GitHub Actions (Ollama)",
+      "modele": "phi4-mini",
+      "pointsAccord": [
+        "Création d'une plateforme hybride avec cryptage transparent et clés partagées entre membres pour la sécurité des données.",
+        "Limitation de la collecte des données aux informations essentielles nécessaires au bien-être local.",
+        "Intégration d'un module éducatif adapté aux différents niveaux de compétence, incluant une composante éthique."
+      ],
+      "divergences": [
+        "Différentes approches sur le niveau et la nature du cryptage transparent nécessaire pour les clés partagées.",
+        "Variations dans l'ampleur des mécanismes de vérification des votes tout en préservant le secret du votant.",
+        "Diverses idées concernant la fréquence et la structure des audits internes, tant par une tierce partie qu'en interne."
+      ],
+      "meilleuresPropositions": [
+        "Développement d'un système de validation par le citoyen final pour les décisions prises sur la plateforme hybride.",
+        "Organisation régulière d'ateliers ou de sessions de partage axés sur l'impact éthique des données numériques et leur utilisation.",
+        "Intégration d'une technologie telle que blockchain pour vérifier anonymement les votes tout en maintenant transparence."
+      ]
     }
   ],
   "journalExecutions": [
-    {
-      "date": "2026-12-18T21:32:07.551Z",
-      "statut": "ok",
-      "ia": "Phi",
-      "detail": "intervention publiée"
-    },
     {
       "date": "2026-12-18T21:35:39.529Z",
       "statut": "ok",
@@ -2538,6 +2557,12 @@
       "statut": "ok",
       "ia": "Granite",
       "detail": "intervention publiée"
+    },
+    {
+      "date": "2026-12-19T20:29:00.250Z",
+      "statut": "ok",
+      "ia": "Phi",
+      "detail": "synthèse de cycle publiée"
     }
   ]
 }
