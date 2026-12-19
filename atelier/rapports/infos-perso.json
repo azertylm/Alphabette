@@ -4,23 +4,23 @@
   "url": "https://alphabette.eu/apps/infosperso/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-18T08:05:42.927Z",
+  "date": "2026-12-19T07:48:01.430Z",
   "scores": {
     "douanier": 92,
     "pouce": 50,
     "opticien": 74,
-    "poids_plume": 23,
+    "poids_plume": 49,
     "phare": 90,
     "parapluie": 88
   },
-  "controle_technique": 49,
-  "note": 70,
+  "controle_technique": 58,
+  "note": 74,
   "apte": false,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
-    "important": 5,
-    "conseil": 12
+    "important": 3,
+    "conseil": 13
   },
   "problemes": [
     {
@@ -48,22 +48,6 @@
       "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 1 bouton sans nom lisible (button.p-1.5). Donne un nom à chaque bouton-icône (aria-label=\"…\") : un lecteur d'écran doit pouvoir l'annoncer. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
-      "agent": "poids_plume",
-      "gravite": "important",
-      "titre": "Page très lourde (2.0 Mo au chargement)",
-      "detail": "",
-      "correction": "Allège la page d'accueil : images compressées (WebP, 1 200 px de large au plus), bibliothèques inutiles retirées, chargement différé du reste.",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Page très lourde (2.0 Mo au chargement). Allège la page d'accueil : images compressées (WebP, 1 200 px de large au plus), bibliothèques inutiles retirées, chargement différé du reste. Fais le plus petit changement possible et ne modifie rien d'autre."
-    },
-    {
-      "agent": "poids_plume",
-      "gravite": "important",
-      "titre": "Chargement lent (6.7 s)",
-      "detail": "",
-      "correction": "Affiche l'essentiel tout de suite : moins de scripts au démarrage, images différées (loading=\"lazy\").",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Chargement lent (6.7 s). Affiche l'essentiel tout de suite : moins de scripts au démarrage, images différées (loading=\"lazy\"). Fais le plus petit changement possible et ne modifie rien d'autre."
-    },
-    {
       "agent": "douanier",
       "gravite": "conseil",
       "titre": "Clé publique à restreindre (clé Google)",
@@ -74,10 +58,10 @@
     {
       "agent": "douanier",
       "gravite": "conseil",
-      "titre": "Appels vers 8 services tiers non déclarés",
-      "detail": "apis.google.com, images.unsplash.com, gen-lang-client-0692358943.firebaseapp.com, firestore.googleapis.com, googleapis.com, i.f1g.fr",
+      "titre": "Appels vers 7 services tiers non déclarés",
+      "detail": "apis.google.com, franceinfo.fr, io-fsly-bfmtv.cdn.nextradiotv.com, i.f1g.fr, gen-lang-client-0692358943.firebaseapp.com, googleapis.com",
       "correction": "Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle.",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Appels vers 8 services tiers non déclarés (apis.google.com, images.unsplash.com, gen-lang-client-0692358943.firebaseapp.com, firestore.googleapis.com, googleapis.com, i.f1g.fr). Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Appels vers 7 services tiers non déclarés (apis.google.com, franceinfo.fr, io-fsly-bfmtv.cdn.nextradiotv.com, i.f1g.fr, gen-lang-client-0692358943.firebaseapp.com, googleapis.com). Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
@@ -110,6 +94,14 @@
       "detail": "input.w-full « Rechercher ou coller un lien... »",
       "correction": "Ajoute une étiquette <label> (ou aria-label) à chaque champ ; un texte gris dans le champ ne suffit pas.",
       "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 1 champ de saisie sans étiquette (input.w-full « Rechercher ou coller un lien... »). Ajoute une étiquette <label> (ou aria-label) à chaque champ ; un texte gris dans le champ ne suffit pas. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "poids_plume",
+      "gravite": "conseil",
+      "titre": "Page lourde (1.7 Mo au chargement)",
+      "detail": "",
+      "correction": "Vise moins de 1 Mo pour l'écran d'accueil : compresse les images et charge le reste plus tard.",
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Page lourde (1.7 Mo au chargement). Vise moins de 1 Mo pour l'écran d'accueil : compresse les images et charge le reste plus tard. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "poids_plume",
@@ -161,23 +153,22 @@
     }
   ],
   "mesures": {
-    "poids_ko": 2091,
+    "poids_ko": 1780,
     "js_ko": 877,
-    "requetes": 51,
+    "requetes": 41,
     "dom": 2120,
-    "ecoindex": 32.7,
-    "chargement_ms": 6708,
+    "ecoindex": 36.1,
+    "chargement_ms": 1595,
     "tiers": [
       "fonts.googleapis.com",
       "fonts.gstatic.com",
       "apis.google.com",
-      "images.unsplash.com",
-      "gen-lang-client-0692358943.firebaseapp.com",
-      "firestore.googleapis.com",
-      "googleapis.com",
-      "i.f1g.fr",
       "franceinfo.fr",
-      "io-fsly-bfmtv.cdn.nextradiotv.com"
+      "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "i.f1g.fr",
+      "gen-lang-client-0692358943.firebaseapp.com",
+      "googleapis.com",
+      "firestore.googleapis.com"
     ],
     "traceurs": [],
     "contraste_ok_pct": 75,
