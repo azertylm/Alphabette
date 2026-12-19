@@ -1,6 +1,6 @@
 {
   "_aide": "Calculé par scripts/labo/gouvernance.mjs depuis data/labo/gouvernance.json. Publié sur alphabette.eu/api/labo/statuts.json. Ne pas modifier à la main.",
-  "genere_le": "2026-12-19T20:14:04.991Z",
+  "genere_le": "2026-12-19T21:10:30.777Z",
   "version": 1,
   "regle": {
     "titre": "Qui peut aller sur alphabette.fr ?",
@@ -45,7 +45,7 @@
     }
   },
   "compte": {
-    "incubation": 34,
+    "incubation": 35,
     "test_communautaire": 11,
     "validee": 0
   },
@@ -2682,6 +2682,60 @@
       },
       "prochaine_etape": [
         "contraste AAA sur 92 % des textes (objectif 95 %)"
+      ]
+    },
+    "vcg": {
+      "id": "vcg",
+      "nom": "VCG — Vide à Cohérence Gravitationnelle",
+      "statut": "incubation",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": true,
+      "regression": true,
+      "criteres": {
+        "stabilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": [
+            "pas encore de contrôle de l'Atelier qualité"
+          ]
+        },
+        "accessibilite": {
+          "ok": false,
+          "mesure": null,
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": [
+            "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
+          ]
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "pas encore de contrôle de l'Atelier qualité",
+        "pas encore de mesure d'accessibilité AAA par l'Atelier qualité"
       ]
     },
     "c-tranche-vite": {
