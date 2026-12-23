@@ -14,12 +14,12 @@
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { cuireTout } from '../lidarsol/modeles/cuire.mjs';
 import { FORMES } from '../lidarsol/modeles/formes.mjs';
 import { pageMentions, pageMonde, PRELUDE } from '../lidarsol/monde/page.mjs';
 import { EXCLUES, NOMS, QUARTIERS } from '../lidarsol/monde/quartiers.mjs';
+import { rayonPour } from '../lidarsol/monde/plan.mjs';
 
 const racine = process.cwd(), dist = path.join(racine, 'dist-static'), src = path.join(racine, 'lidarsol'), sortie = path.join(dist, 'lidarsol'), commun = path.join(sortie, 'commun');
 const lireJson = async (f) => JSON.parse(await readFile(f, 'utf8'));
@@ -48,7 +48,7 @@ const remplacer = (avant, apres) => { if (!barre.includes(avant)) throw new Erro
 remplacer("var HUB = local ? location.origin : 'https://alphabette.fr';", 'var HUB = location.origin;');
 remplacer("href: HUB + '/#tarifs'", "href: 'https://alphabette.fr/#tarifs'");
 await writeFile(path.join(commun, 'l', 'alphabette-barre.js'), barre);
-const v = createHash('sha256').update(barre); for (const f of ['monde.js', 'habit.js', 'habit.css', 'monde.css']) v.update(await readFile(path.join(commun, 'l', f))); const version = v.digest('hex').slice(0, 10);
+const v = createHash('sha256').update(barre); for (const f of await readdir(path.join(src, 'cuits'))) v.update(await readFile(path.join(src, 'cuits', f))); for (const f of ['monde.js', 'habit.js', 'habit.css', 'monde.css']) v.update(await readFile(path.join(commun, 'l', f))); const version = v.digest('hex').slice(0, 10);
 
 // 2. Applications : le registre du Laboratoire fait foi (une nouvelle appli apparaît ici toute seule).
 const { apps } = await lireJson(path.join(dist, 'eu', 'api', 'apps.json'));
@@ -57,12 +57,13 @@ const servi = (p) => p && (/^\/apps\/[a-z0-9-]+\/$/.test(p) || PAGES.includes(p.
 const fiches = apps.filter((a) => !EXCLUES.includes(a.slug) && a.status === 'actif' && a.name && a.url).map((a) => { const p = cheminDe(a); return { slug: a.slug, chemin: servi(p) ? p : null, externe: servi(p) ? null : new URL(a.url, 'https://alphabette.eu').href, nom: NOMS[a.slug] ?? a.name, desc: (a.description || 'Une application de l’écosystème Alphabette.').replaceAll("'", '’'), image: FORMES[a.slug] ? a.slug : 'generique', nouveau: a.badge === 'Nouveau' && Date.now() - Date.parse(a.createdAt) < 45 * 864e5, brut: a }; });
 fiches.push({ slug: 'caillou-bleu', chemin: '/le-cycle-du-caillou-bleu/', nom: 'Le Cycle du Caillou Bleu', desc: 'La saga de Valentin Richaud, à lire en ligne tome par tome.', image: 'caillou-bleu' });
 const rangees = new Set(QUARTIERS.flatMap((q) => q.applis)), orphelines = fiches.filter((f) => !rangees.has(f.slug));
-const quartiers = [...QUARTIERS, ...(orphelines.length ? [{ cle: 'nouveautes', nom: 'Les arrivées', phrase: 'Les derniers outils du Laboratoire et des créateurs invités.', applis: orphelines.map((f) => f.slug) }] : [])]
+// La taille d'une île est celle de son modèle cuit : elle ne change pas si une appli manque à l'appel.
+const quartiers = [...QUARTIERS.map((q) => ({ ...q, r: rayonPour(q.applis.length) })), ...(orphelines.length ? [{ cle: 'nouveautes', nom: 'Les arrivées', phrase: 'Les derniers outils du Laboratoire et des créateurs invités.', r: 4.1, applis: orphelines.map((f) => f.slug) }] : [])]
   .map((q) => ({ ...q, applis: q.applis.map((s) => fiches.find((f) => f.slug === s)).filter(Boolean).map((f) => ({ ...f, url: f.externe ?? f.chemin })) })).filter((q) => q.applis.length);
 
-const octets = await cuireTout(path.join(commun, 'm'), []);
-const decorsManquants = quartiers.length - 7;
-for (let i = 0; i < decorsManquants; i++) await cp(path.join(commun, 'm', 'q6.bin'), path.join(commun, 'm', `q${7 + i}.bin`));
+// Objets et îles : déjà cuits (lidarsol/cuits/, voir lidarsol/modeles/cuire.mjs), on ne fait que les copier.
+await cp(path.join(src, 'cuits'), path.join(commun, 'm'), { recursive: true });
+let octets = 0; for (const f of await readdir(path.join(commun, 'm'))) octets += (await stat(path.join(commun, 'm', f))).size;
 
 // 3. L'habit posé sur une page HTML
 const parChemin = new Map(fiches.filter((f) => f.chemin).map((f) => [f.chemin, f]));

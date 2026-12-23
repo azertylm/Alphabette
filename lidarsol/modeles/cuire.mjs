@@ -1,27 +1,36 @@
-/** Fabrique les fichiers <clé>.bin (12 octets par sommet : x,y,z,0 en int16 puis r,v,b,lueur en uint8). */
+/**
+ * Cuit tous les objets et les îles dans lidarsol/cuits/ (gardé dans le dépôt : la publication ne fait que copier).
+ *   node lidarsol/modeles/cuire.mjs            tout
+ *   node lidarsol/modeles/cuire.mjs goat ile0  seulement ceux-là
+ */
 import * as T from 'three';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { ACCENTS, centre, rayonPour } from '../monde/plan.mjs';
+import { QUARTIERS } from '../monde/quartiers.mjs';
+import { FORMES, GENERIQUE } from './formes.mjs';
+import { affiner, enfourner } from './four.mjs';
 import { Atelier } from './outils.mjs';
-import { DECORS, FORMES, GENERIQUE, SOCLE } from './formes.mjs';
+import { ILES, MOBILES, plateau, pont, SOCLE, Ville } from './villes.mjs';
 
 /** Galet irrégulier (toujours le même : bruit calculé, pas tiré au sort). */
 Atelier.Caillou = class extends T.IcosahedronGeometry {
-  constructor() { super(0.85, 3); const p = this.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + 0.09 * Math.sin(3 * x + 1) * Math.cos(2.6 * y) + 0.07 * Math.sin(4 * z + 2 * x); p.setXYZ(i, x * k * 1.12, y * k * 0.8, z * k); } }
+  constructor() { super(0.85, 9); const p = this.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + 0.09 * Math.sin(3 * x + 1) * Math.cos(2.6 * y) + 0.07 * Math.sin(4 * z + 2 * x); p.setXYZ(i, x * k * 1.12, y * k * 0.8, z * k); } }
 };
 export function cuire(cle) {
-  const a = new Atelier(); (FORMES[cle] ?? DECORS[cle] ?? (cle === 'socle' ? SOCLE : GENERIQUE))(a);
-  let r = 0; const c = [0, 0, 0], lo = [9, 9, 9], hi = [-9, -9, -9];
-  for (let i = 0; i < a.pos.length; i++) { lo[i % 3] = Math.min(lo[i % 3], a.pos[i]); hi[i % 3] = Math.max(hi[i % 3], a.pos[i]); }
-  for (const k of [0, 1, 2]) c[k] = (lo[k] + hi[k]) / 2;
-  for (let i = 0; i < a.pos.length; i += 3) r = Math.max(r, Math.hypot(a.pos[i] - c[0], a.pos[i + 1] - c[1], a.pos[i + 2] - c[2]));
-  const n = a.pos.length / 3, buf = Buffer.alloc(n * 12);
-  for (let i = 0; i < n; i++) { for (const k of [0, 1, 2]) buf.writeInt16LE(Math.round(((a.pos[i * 3 + k] - c[k]) / r) * 32000), i * 12 + k * 2); for (let k = 0; k < 4; k++) buf[i * 12 + 8 + k] = a.col[i * 4 + k]; }
-  return buf;
+  const a = new Atelier(); (FORMES[cle] ?? GENERIQUE)(a); return enfourner(a, { rayons: 56, portee: 0.9 });
 }
-export async function cuireTout(dossier, cles) {
-  await mkdir(dossier, { recursive: true }); let total = 0;
-  for (const cle of new Set([...Object.keys(FORMES), ...Object.keys(DECORS), 'socle', 'generique', ...cles])) { const b = cuire(cle); total += b.length; await writeFile(path.join(dossier, `${cle}.bin`), b); }
-  return total;
+const nb = (i) => QUARTIERS[i].applis.length;
+const DECORS = {
+  ...Object.fromEntries(QUARTIERS.map((q, i) => [`ile${i}`, () => { const a = new Ville(rayonPour(nb(i)), ACCENTS[i], 7 + i); ILES[i](a); if (i < QUARTIERS.length - 1) { const [x0, z0] = centre(i), [x1, z1] = centre(i + 1), R = rayonPour(nb(i)), S = rayonPour(nb(i + 1)); pont(a, [0, 0.58, -R - 12.4], [x1 - x0, 0.45, z1 - z0 + S + 2.4]); } return enfourner(affiner(a, 1.7), { rayons: 36, portee: 3.2, centrer: false, sol: -0.05 }); }])),
+  // Île sans architecture propre, pour un quartier ajouté plus tard
+  ile7: () => { const a = new Ville(4.1, ACCENTS[7], 19); ILES[0](a); return enfourner(affiner(a, 1.7), { rayons: 36, portee: 3.2, centrer: false, sol: -0.05 }); },
+  ...Object.fromEntries([3.4, 4.1, 5.0].map((R) => [`plateau${R * 10}`, () => { const a = new Atelier(); plateau(a, R); return enfourner(a, { rayons: 24, portee: 0.4, centrer: false }); }])),
+  socle: () => { const a = new Atelier(); SOCLE(a); return enfourner(a, { rayons: 32, portee: 0.5, centrer: false }); },
+  ...Object.fromEntries(Object.entries(MOBILES).map(([k, f]) => [k, () => { const a = new Ville(1, '#fff', 3); f(a); return enfourner(a, { rayons: 32, portee: 0.8, centrer: false }); }])),
+};
+if (process.argv[1]?.endsWith('cuire.mjs')) {
+  const ici = path.dirname(new URL(import.meta.url).pathname), dossier = path.join(ici, '../cuits'), choix = process.argv.slice(2); await mkdir(dossier, { recursive: true }); let total = 0;
+  for (const cle of choix.length ? choix : [...Object.keys(FORMES), 'generique', ...Object.keys(DECORS)]) { const t = Date.now(), b = DECORS[cle]?.() ?? cuire(cle); total += b.length; await writeFile(path.join(dossier, `${cle}.bin`), b); if (DECORS[cle]) console.log(cle, Math.round(b.length / 1024), 'Ko', b.readUInt32LE(4) / 3, 'triangles', Date.now() - t, 'ms'); }
+  console.log(Math.round(total / 1024), 'Ko au total');
 }
-if (process.argv[1]?.endsWith('cuire.mjs')) console.log(Math.round((await cuireTout(process.argv[2], [])) / 1024), 'Ko');
