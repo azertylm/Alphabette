@@ -39,7 +39,7 @@ AddType application/epub+zip .epub
   RewriteBase /eu/
 
   # Le dossier eu/ n'est servi que sous le nom alphabette.eu
-  RewriteCond %{HTTP_HOST} !^(www\.)?alphabette\.eu$ [NC]
+  RewriteCond %{HTTP_HOST} !^((www\.)?alphabette\.eu|lidarsol\.(fr|eu))$ [NC]
   RewriteRule ^(.*)$ https://alphabette.eu/$1 [R=302,L]
 
   # Anciennes pages légales : renvoi vers les pages à jour

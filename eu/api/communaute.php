@@ -180,7 +180,7 @@ function score_pondere(string $pid, array $votes, array $contrib, array $retours
 
 // ---------- Lecture ----------
 $origine = (string) ($_SERVER['HTTP_ORIGIN'] ?? '');
-if ($origine !== '' && !preg_match('#^(https://(www\.)?alphabette\.(eu|fr)|http://(localhost|127\.0\.0\.1)(:\d+)?)$#', $origine)) erreur(403, 'Origine refusée.');
+if ($origine !== '' && !preg_match('#^(https://((www\.)?alphabette|lidarsol)\.(eu|fr)|http://(localhost|127\.0\.0\.1)(:\d+)?)$#', $origine)) erreur(403, 'Origine refusée.');
 $methode = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $e = $methode === 'POST' ? (json_decode((string) file_get_contents('php://input'), true) ?: array()) : array();
 

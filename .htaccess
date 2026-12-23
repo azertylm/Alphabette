@@ -42,6 +42,74 @@ AddType application/epub+zip .epub
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
+  # >>> LIDARSOL (généré par scripts/lidarsol.mjs) : même dossier OVH, version 3D de l'écosystème
+  RewriteCond %{HTTP_HOST} ^www\.lidarsol\.(fr|eu)$ [NC]
+  RewriteRule ^(.*)$ https://lidarsol.%1/$1 [R=301,L]
+  RewriteCond %{HTTP_HOST} !lidarsol\. [NC]
+  RewriteRule ^lidarsol/ https://lidarsol.fr/ [R=302,L]
+  # Déjà aiguillé : on sert
+  RewriteCond %{HTTP_HOST} ^lidarsol\.(fr|eu)$ [NC]
+  RewriteRule ^(lidarsol|eu)/ - [L]
+  # --- lidarsol.eu
+  RewriteCond %{HTTP_HOST} ^lidarsol\.eu$ [NC]
+  RewriteRule ^$ lidarsol/eu/index.html [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.eu$ [NC]
+  RewriteRule ^(robots\.txt|sitemap\.xml)$ lidarsol/eu/$1 [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.eu$ [NC]
+  RewriteRule ^mentions/?$ lidarsol/eu/mentions/index.html [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.eu$ [NC]
+  RewriteRule ^api/apps(\.json)?/?$ lidarsol/eu/api/apps.json [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.eu$ [NC]
+  RewriteRule ^(l|m|r)/([A-Za-z0-9._-]+)$ lidarsol/commun/$1/$2 [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.eu$ [NC]
+  RewriteRule ^assets/alphabette-barre\.js$ lidarsol/commun/l/alphabette-barre.js [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.eu$ [NC]
+  RewriteRule ^(apps/(a-reflexion-i|accord|alphabettehub|atelier|atelierlivre|balade|bonplan|bonplansenior|capserein|clicsur|curioz|disstrackexpress|ecobatisol|franceservice|frigoplacard|goatchevretheking|iadebat|indexargentmagique|infosperso|lecturemagique|llmoi2|maisonjuste|matchsoiree|memovoix|negocoach|omnistat|parentsos|plan-par-plan|promptmagic|proxilien|radar|retroweb|retrowebnow|retrowebplus|revisclash|revolution|sanspiege|tribunaldeschoix|tribunaldespotes|unedelabsurde|vcg|vcg-enquete|vigiepublique|vraipanier)|agora-ia|crash-testeur|dico-loufoque|juste-chiffre|la-cle-de-lautre|le-cycle-du-caillou-bleu|llmoi|memo-meninges|orbit|ou-cest|ou-cest-france|pepiniere-ia|petits-jeux|podcasts|quiz-extraordinaires|quiz-famille|quiz-femmes|quiz-musique|wikicom)$ /$1/ [R=301,L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.eu$ [NC]
+  RewriteRule ^apps/(a-reflexion-i|accord|alphabettehub|atelier|atelierlivre|balade|bonplan|bonplansenior|capserein|clicsur|curioz|disstrackexpress|ecobatisol|franceservice|frigoplacard|goatchevretheking|iadebat|indexargentmagique|infosperso|lecturemagique|llmoi2|maisonjuste|matchsoiree|memovoix|negocoach|omnistat|parentsos|plan-par-plan|promptmagic|proxilien|radar|retroweb|retrowebnow|retrowebplus|revisclash|revolution|sanspiege|tribunaldeschoix|tribunaldespotes|unedelabsurde|vcg|vcg-enquete|vigiepublique|vraipanier)/((?:[^/]+/)*?)(?:index\.html)?$ lidarsol/eu/apps/$1/$2index.html [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.eu$ [NC]
+  RewriteRule ^(agora-ia|crash-testeur|dico-loufoque|juste-chiffre|la-cle-de-lautre|le-cycle-du-caillou-bleu|llmoi|memo-meninges|orbit|ou-cest|ou-cest-france|pepiniere-ia|petits-jeux|podcasts|quiz-extraordinaires|quiz-famille|quiz-femmes|quiz-musique|wikicom)/((?:[^/]+/)*?)(?:index\.html)?$ lidarsol/eu/$1/$2index.html [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.eu$ [NC]
+  RewriteRule ^((agora-ia|crash-testeur|dico-loufoque|juste-chiffre|la-cle-de-lautre|le-cycle-du-caillou-bleu|llmoi|memo-meninges|orbit|ou-cest|ou-cest-france|pepiniere-ia|petits-jeux|podcasts|quiz-extraordinaires|quiz-famille|quiz-femmes|quiz-musique|wikicom)/.+\.html)$ lidarsol/eu/$1 [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.eu$ [NC]
+  RewriteRule ^(info|50-idees-logiciels-decouverte|prompt-magic-studio|404|hors-ligne)\.html$ lidarsol/eu/$1.html [L]
+  # --- lidarsol.fr
+  RewriteCond %{HTTP_HOST} ^lidarsol\.fr$ [NC]
+  RewriteRule ^$ lidarsol/fr/index.html [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.fr$ [NC]
+  RewriteRule ^(robots\.txt|sitemap\.xml)$ lidarsol/fr/$1 [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.fr$ [NC]
+  RewriteRule ^mentions/?$ lidarsol/fr/mentions/index.html [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.fr$ [NC]
+  RewriteRule ^api/apps(\.json)?/?$ lidarsol/fr/api/apps.json [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.fr$ [NC]
+  RewriteRule ^(l|m|r)/([A-Za-z0-9._-]+)$ lidarsol/commun/$1/$2 [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.fr$ [NC]
+  RewriteRule ^assets/alphabette-barre\.js$ lidarsol/commun/l/alphabette-barre.js [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.fr$ [NC]
+  RewriteRule ^(apps/(iadebat|infosperso|franceservice|vcg)|wikicom)$ /$1/ [R=301,L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.fr$ [NC]
+  RewriteRule ^apps/(iadebat|infosperso|franceservice|vcg)/((?:[^/]+/)*?)(?:index\.html)?$ lidarsol/fr/apps/$1/$2index.html [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.fr$ [NC]
+  RewriteRule ^(wikicom)/((?:[^/]+/)*?)(?:index\.html)?$ lidarsol/fr/$1/$2index.html [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.fr$ [NC]
+  RewriteRule ^((wikicom)/.+\.html)$ lidarsol/fr/$1 [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.fr$ [NC]
+  RewriteRule ^(404|hors-ligne)\.html$ lidarsol/eu/$1.html [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.fr$ [NC]
+  RewriteRule ^(apps/(iadebat|infosperso|franceservice|vcg)/.*|(wikicom)/.*)$ $1 [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.fr$ [NC]
+  RewriteRule ^(apps/.*|(agora-ia|crash-testeur|dico-loufoque|juste-chiffre|la-cle-de-lautre|le-cycle-du-caillou-bleu|llmoi|memo-meninges|orbit|ou-cest|ou-cest-france|pepiniere-ia|petits-jeux|podcasts|quiz-extraordinaires|quiz-famille|quiz-femmes|quiz-musique|wikicom|info|50-idees-logiciels-decouverte|prompt-magic-studio)(\.html|/.*)?)$ https://lidarsol.eu/$1 [R=302,L]
+  # Communauté, paiements, pages légales et administration : une seule adresse
+  RewriteCond %{HTTP_HOST} ^lidarsol\.(fr|eu)$ [NC]
+  RewriteRule ^((admin[^/]*|createurs?|creations|pass|merci|mes-revenus|soumettre|proposer|embarquement|rejoindre|rejoindre-createurs|c|go|essai|invite|decouvrir|atelier|transfert|passeport|sso|inscription|partager|ouvrir|kit-terrain|idees|kits|aidant|evolutions|roadmap|credits|bounties|contribuer|honneur|reseau|prochaine-appli|ameliorations|au-hasard|en-direct|badge|presse|confiance|outils|promo|base|mentions-legales|confidentialite|cookies|conditions-de-vente|cgu|charte-createurs)(/.*)?)$ https://alphabette.eu/$1 [R=302,L]
+  # Images, scripts et API : ceux du Laboratoire
+  RewriteCond %{HTTP_HOST} ^lidarsol\.(fr|eu)$ [NC]
+  RewriteRule ^api/(ai/config|health|admin/session)/?$ eu/api/$1.json [L]
+  RewriteCond %{HTTP_HOST} ^lidarsol\.(fr|eu)$ [NC]
+  RewriteRule ^(.+)$ eu/$1 [L]
+  # <<< LIDARSOL
+
   # Anciennes pages légales : renvoi vers les pages à jour
   RewriteCond %{HTTP_HOST} ^(www\.)?alphabette\.fr$ [NC]
   RewriteRule ^(mentions-legales|confidentialite)\.html$ /$1 [R=301,L]
@@ -157,4 +225,9 @@ AddType application/epub+zip .epub
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^(base|admin|mentions-legales|confidentialite|cookies|conditions-de-vente|cgu|charte-createurs)/?$ index.html [L]
+</IfModule>
+# LIDARSOL : compression et cache des fichiers 3D
+AddType application/octet-stream .bin
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE application/octet-stream text/javascript application/javascript text/css application/json
 </IfModule>

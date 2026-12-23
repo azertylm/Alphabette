@@ -35,7 +35,7 @@
  */
 (function () {
   var VERIF = 'https://alphabette.eu/api/paiement.php';
-  var DOMAINES = ['alphabette.fr', 'alphabette.eu', 'orbitvideo.fr', 'infoperso.fr', 'proxilien.fr', 'lidarsol.fr'];
+  var DOMAINES = ['alphabette.fr', 'alphabette.eu', 'orbitvideo.fr', 'infoperso.fr', 'proxilien.fr', 'lidarsol.fr', 'lidarsol.eu'];
   function autorise(hote) {
     hote = hote.toLowerCase();
     return DOMAINES.some(function (d) { return hote === d || hote.slice(-(d.length + 1)) === '.' + d; });
