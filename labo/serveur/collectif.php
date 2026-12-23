@@ -378,7 +378,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') erreur(405, 'Méthode non pri
 
 // Seules les pages d'Alphabette écrivent ici (un autre site ne peut pas poster à la place d'un visiteur).
 $origine = (string) ($_SERVER['HTTP_ORIGIN'] ?? '');
-if ($origine !== '' && !preg_match('#^(https://(www\.)?alphabette\.(eu|fr)|http://(localhost|127\.0\.0\.1)(:\d+)?)$#', $origine)) erreur(403, 'Origine refusée.');
+if ($origine !== '' && !preg_match('#^(https://((www\.)?alphabette|lidarsol)\.(eu|fr)|http://(localhost|127\.0\.0\.1)(:\d+)?)$#', $origine)) erreur(403, 'Origine refusée.');
 if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 16384) erreur(413, 'Demande trop longue.');
 $e = json_decode((string) file_get_contents('php://input'), true);
 if (!is_array($e)) erreur(400, 'Demande illisible.');

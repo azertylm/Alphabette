@@ -374,7 +374,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && isset($_GET['r'])) {
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') repondre(405, array('erreur' => 'Méthode non prise en charge.'));
 $origine = (string) ($_SERVER['HTTP_ORIGIN'] ?? '');
-if ($origine !== '' && !preg_match('#^(https://(www\.)?alphabette\.(eu|fr)|http://(localhost|127\.0\.0\.1)(:\d+)?)$#', $origine)) repondre(403, array('erreur' => 'Origine refusée.'));
+if ($origine !== '' && !preg_match('#^(https://((www\.)?alphabette|lidarsol)\.(eu|fr)|http://(localhost|127\.0\.0\.1)(:\d+)?)$#', $origine)) repondre(403, array('erreur' => 'Origine refusée.'));
 if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 4096) repondre(413, array('erreur' => 'Demande trop longue.'));
 $e = json_decode((string) file_get_contents('php://input'), true);
 if (!is_array($e)) repondre(400, array('erreur' => 'Demande illisible.'));

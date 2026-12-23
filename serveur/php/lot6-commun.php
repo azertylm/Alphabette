@@ -16,7 +16,7 @@ function l6_entetes(): void {
     header('Referrer-Policy: no-referrer');
     // Les applications (sous-domaines alphabette.fr / .eu) appellent ce relais : CORS limité à l'écosystème.
     $origine = isset($_SERVER['HTTP_ORIGIN']) ? (string)$_SERVER['HTTP_ORIGIN'] : '';
-    if ($origine !== '' && preg_match('#^https://([a-z0-9-]+\.)?alphabette\.(fr|eu)$#', $origine) || preg_match('#^http://(localhost|127\.0\.0\.1)(:\d+)?$#', $origine)) {
+    if ($origine !== '' && preg_match('#^https://(([a-z0-9-]+\.)?alphabette|lidarsol)\.(fr|eu)$#', $origine) || preg_match('#^http://(localhost|127\.0\.0\.1)(:\d+)?$#', $origine)) {
         header('Access-Control-Allow-Origin: ' . $origine);
         header('Vary: Origin');
         header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
