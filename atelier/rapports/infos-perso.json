@@ -4,7 +4,7 @@
   "url": "https://alphabette.eu/apps/infosperso/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-22T08:46:40.974Z",
+  "date": "2026-12-23T08:43:07.118Z",
   "scores": {
     "douanier": 92,
     "pouce": 50,
@@ -59,9 +59,9 @@
       "agent": "douanier",
       "gravite": "conseil",
       "titre": "Appels vers 7 services tiers non déclarés",
-      "detail": "apis.google.com, i.f1g.fr, franceinfo.fr, io-fsly-bfmtv.cdn.nextradiotv.com, gen-lang-client-0692358943.firebaseapp.com, googleapis.com",
+      "detail": "apis.google.com, franceinfo.fr, gen-lang-client-0692358943.firebaseapp.com, io-fsly-bfmtv.cdn.nextradiotv.com, googleapis.com, firestore.googleapis.com",
       "correction": "Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle.",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Appels vers 7 services tiers non déclarés (apis.google.com, i.f1g.fr, franceinfo.fr, io-fsly-bfmtv.cdn.nextradiotv.com, gen-lang-client-0692358943.firebaseapp.com, googleapis.com). Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Appels vers 7 services tiers non déclarés (apis.google.com, franceinfo.fr, gen-lang-client-0692358943.firebaseapp.com, io-fsly-bfmtv.cdn.nextradiotv.com, googleapis.com, firestore.googleapis.com). Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
@@ -158,17 +158,17 @@
     "requetes": 41,
     "dom": 2120,
     "ecoindex": 36.1,
-    "chargement_ms": 2012,
+    "chargement_ms": 2288,
     "tiers": [
       "fonts.googleapis.com",
       "fonts.gstatic.com",
       "apis.google.com",
-      "i.f1g.fr",
       "franceinfo.fr",
-      "io-fsly-bfmtv.cdn.nextradiotv.com",
       "gen-lang-client-0692358943.firebaseapp.com",
+      "io-fsly-bfmtv.cdn.nextradiotv.com",
       "googleapis.com",
-      "firestore.googleapis.com"
+      "firestore.googleapis.com",
+      "i.f1g.fr"
     ],
     "traceurs": [],
     "contraste_ok_pct": 75,
