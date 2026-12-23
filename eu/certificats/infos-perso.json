@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-23T12:20:18.999Z",
-  "empreinte_page_sha256": "36489379df53f5e8261e90570f6f5820dd0d79c69b5acfc2fe07753b77b65135",
+  "audite_le": "2026-12-23T12:56:23.871Z",
+  "empreinte_page_sha256": "69a1dec0bff06ebf4e8c984af35191caae6670ee8ade7241a3f7a696d52e2938",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,8 +63,8 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 1235,
-      "bloquees": 1235,
+      "requetes": 374,
+      "bloquees": 374,
       "types": [
         "image",
         "fetch"
@@ -73,23 +73,23 @@
     {
       "hote": "i.f1g.fr",
       "classe": "tierce",
-      "requetes": 5,
-      "bloquees": 5,
-      "types": [
-        "image"
-      ]
-    },
-    {
-      "hote": "www.franceinfo.fr",
-      "classe": "tierce",
-      "requetes": 2,
-      "bloquees": 2,
+      "requetes": 4,
+      "bloquees": 4,
       "types": [
         "image"
       ]
     },
     {
       "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "classe": "tierce",
+      "requetes": 3,
+      "bloquees": 3,
+      "types": [
+        "image"
+      ]
+    },
+    {
+      "hote": "www.franceinfo.fr",
       "classe": "tierce",
       "requetes": 2,
       "bloquees": 2,
@@ -133,13 +133,13 @@
     "tiers_contactes": [
       "images.unsplash.com",
       "i.f1g.fr",
-      "www.franceinfo.fr",
       "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "www.franceinfo.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
       "www.google.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "14d4d9128ffcdffde30ca4ab12965f734f3e73725d2bf5718e66b5161374aae4"
+  "empreinte_certificat_sha256": "021be1fd950964eb63d961bd218cc2117171e103741aa525be2f580cd10fd4ee"
 }
