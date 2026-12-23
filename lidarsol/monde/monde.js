@@ -82,7 +82,7 @@ function demarrer() {
   const TO = mobile ? 1024 : 2048, tOmbre = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tOmbre); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, TO, TO); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
   const fOmbre = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fOmbre); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tOmbre, 0); gl.drawBuffers([gl.NONE]);
   const surface = (w, h, prof) => { const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, w, h); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0); let rb; if (prof) { rb = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, rb); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rb); } return { tex, f, w, h, jeter() { gl.deleteTexture(tex); gl.deleteFramebuffer(f); if (rb) gl.deleteRenderbuffer(rb); } }; };
-  let surf = {}, W = 0, H = 0, ratio = 1, qualite = mobile ? 1.5 : 1.5, ech = 4, reveil = true;
+  let surf = {}, W = 0, H = 0, ratio = 1, qualite = Math.min(devicePixelRatio || 1, 1.5), ech = 4, reveil = true;
   const taille = () => {
     W = innerWidth; H = innerHeight; ratio = Math.min(devicePixelRatio || 1, qualite); const z = parseFloat(getComputedStyle(racine).zoom) || 1; toile.style.zoom = 1 / z; const w = Math.max(2, Math.round(W * ratio)), h = Math.max(2, Math.round(H * ratio)); toile.width = w; toile.height = h; reveil = true; neuf = 4;
     for (const s of Object.values(surf)) s.jeter?.(); const ms = gl.createFramebuffer(), rc = gl.createRenderbuffer(), rp = gl.createRenderbuffer(), e = Math.min(ech, gl.getParameter(gl.MAX_SAMPLES)); gl.bindFramebuffer(gl.FRAMEBUFFER, ms); gl.bindRenderbuffer(gl.RENDERBUFFER, rc); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, e, gl.RGBA8, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, rc); gl.bindRenderbuffer(gl.RENDERBUFFER, rp); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, e, gl.DEPTH_COMPONENT24, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rp);
@@ -114,22 +114,22 @@ function demarrer() {
     const vue = regarder(oeil, vise), vp = mul(P, vue.m); vpA = vp; const L = norme(A.L);
 
     // Ce qu'il y a à dessiner
-    const decor = [], objets = [], proches = [];
+    const decor = [], objets = [], proches = []; let leve = false;
     Q.forEach((qr, i) => {
-      const loin = Math.abs(avance - i); if (loin > (avance < 0.2 ? 3.4 : 2.3) || (i < avance - 1.2)) return; const c = centres[i], R = rayon(i), ile = M['ile' + Math.min(i, 7)]; if (ile?.vao) { const x = [ile, modele(c[0], 0, c[1], ile.r, 0, 0)]; decor.push(x); if (loin < 1.25) proches.push(x); }
-      const pl = M['plateau' + Math.round(R * 10)]; if (pl?.vao) { const x = [pl, modele(c[0], 0, c[1], pl.r, 0, etat[i].angle)]; decor.push(x); if (loin < 1.25) proches.push(x); }
-      if (i === 4 && M.roue?.vao) { const m = modele(c[0] - 2.2, 0.62 + 4.6, c[1] - R - 6.4, M.roue.r, 0, 0), a = figee ? 0.2 : t * 0.12, C = Math.cos(a), Z = Math.sin(a), x = m.slice(0, 4), y = m.slice(4, 8); for (let k = 0; k < 4; k++) { m[k] = x[k] * C + y[k] * Z; m[4 + k] = y[k] * C - x[k] * Z; } decor.push([M.roue, m]); proches.push([M.roue, m]); }
-      if (i === 6 && M.sphere?.vao) { const x = [M.sphere, modele(c[0] - 3.3, 0.62 + 3.9, c[1] - R - 5.9, M.sphere.r, 0.35, figee ? 0.4 : t * 0.18)]; decor.push(x); proches.push(x); }
+      const loin = Math.abs(avance - i); if (loin > (avance < 0.2 ? 3.4 : 2.3) || (i < avance - 1.2)) return; if (!etat[i].ne) return; const c = centres[i], R = rayon(i), ile = M['ile' + Math.min(i, 7)], mo = figee ? 0 : -16 * Math.pow(1 - Math.min(1, Math.max(0, (t - etat[i].ne / 1000) / 2.2)), 3); if (mo) leve = true; if (ile?.vao) { const x = [ile, modele(c[0], mo, c[1], ile.r, 0, 0)]; decor.push(x); if (loin < 1.25) proches.push(x); }
+      const pl = M['plateau' + Math.round(R * 10)]; if (pl?.vao) { const x = [pl, modele(c[0], mo, c[1], pl.r, 0, etat[i].angle)]; decor.push(x); if (loin < 1.25) proches.push(x); }
+      if (i === 4 && M.roue?.vao) { const m = modele(c[0] - 2.2, mo + 0.62 + 4.6, c[1] - R - 6.4, M.roue.r, 0, 0), a = figee ? 0.2 : t * 0.12, C = Math.cos(a), Z = Math.sin(a), x = m.slice(0, 4), y = m.slice(4, 8); for (let k = 0; k < 4; k++) { m[k] = x[k] * C + y[k] * Z; m[4 + k] = y[k] * C - x[k] * Z; } decor.push([M.roue, m]); proches.push([M.roue, m]); }
+      if (i === 6 && M.sphere?.vao) { const x = [M.sphere, modele(c[0] - 3.3, mo + 0.62 + 3.9, c[1] - R - 5.9, M.sphere.r, 0.35, figee ? 0.4 : t * 0.18)]; decor.push(x); proches.push(x); }
       if (loin > 1.4) return; const nb = qr.applis.length;
       qr.applis.forEach((a, k) => {
-        const an = etat[i].angle + (k / nb) * 6.28318, x = c[0] + R * Math.sin(an), z = c[1] + R * Math.cos(an), fr = Math.pow((Math.cos(an) + 1) / 2, 12), e = 0.70 + 0.40 * fr, o = M[a.cle], y = 0.72 + 0.44 * e - 0.98 * e * Math.max(-1, (o?.bas ?? -1) - 0.03) + 0.07 + (figee ? 0 : 0.03 * Math.sin(t * 1.25 + k * 1.7)); a.pos = [x, y, z];
-        const s = M.socle; if (s?.vao) { const x0 = [s, modele(x, 0.72, z, e * s.r, 0, an)]; decor.push(x0); proches.push(x0); }
+        const an = etat[i].angle + (k / nb) * 6.28318, x = c[0] + R * Math.sin(an), z = c[1] + R * Math.cos(an), fr = Math.pow((Math.cos(an) + 1) / 2, 12), e = 0.70 + 0.40 * fr, o = M[a.cle], y = mo + 0.72 + 0.44 * e - 0.98 * e * Math.max(-1, (o?.bas ?? -1) - 0.03) + 0.07 + (figee ? 0 : 0.03 * Math.sin(t * 1.25 + k * 1.7)); a.pos = [x, y, z];
+        const s = M.socle; if (s?.vao) { const x0 = [s, modele(x, mo + 0.72, z, e * s.r, 0, an)]; decor.push(x0); proches.push(x0); }
         if (o?.vao) { const nais = figee ? 1 : doux((t - o.ne / 1000 - k * 0.05) / 0.7); objets.push([o, modele(x, y - (1 - nais) * 0.5, z, 0.98 * e * (0.4 + 0.6 * nais), 0.10, -0.42 + (figee ? 0 : fr * Math.sin(t * 0.5) * 0.45) + an * (1 - fr))]); }
       });
     });
 
     // Au repos, ombres et reflets n'ont pas besoin d'être refaits à chaque image.
-    const bouge = Math.abs(cible - avance) > 0.0004 || etat.some((e) => Math.abs(e.but - e.angle) > 0.002) || ouverture || neuf-- > 0; tour++;
+    const bouge = Math.abs(cible - avance) > 0.0004 || etat.some((e) => Math.abs(e.but - e.angle) > 0.002) || ouverture || leve || neuf-- > 0; tour++;
 
     // 1. Ombres portées, autour du quartier visité
     const f = Math.max(0, Math.min(n - 1, avance)), i0 = Math.floor(f), i1 = Math.min(n - 1, i0 + 1), kk = doux(f - i0), cx = centres[i0][0] + (centres[i1][0] - centres[i0][0]) * kk, cz = centres[i0][1] + (centres[i1][1] - centres[i0][1]) * kk - 5, D = 17, vL = regarder([L[0] * 40, L[1] * 40, L[2] * 40], [0, 0, 0]).m;
@@ -163,7 +163,7 @@ function demarrer() {
     if (calme() && !reveil && Math.abs(lireAvance() - avance) < 0.001) return void requestAnimationFrame(boucle);
     reveil = false; dessiner(ms);
     // Qualité adaptée : si l'appareil peine, on dessine moins fin plutôt que de saccader.
-    if (der) { cadres.push(ms - der); if (cadres.length > 40) { const moy = cadres.sort((a, b) => a - b)[20]; cadres = []; if (moy > 23 && qualite > 0.7) { if (ech > 2) ech = 2; else qualite = Math.max(0.7, qualite - 0.25); taille(); } } } der = ms;
+    if (der) { cadres.push(ms - der); if (cadres.length > 30) { const moy = cadres.sort((a, b) => a - b)[15]; cadres = []; if (moy > 23 && qualite > 0.7) { if (ech > 2) ech = 2; else qualite = Math.max(0.7, qualite - 0.25); taille(); } } } der = ms;
     requestAnimationFrame(boucle);
   }
   const lancer = () => { if (!encours && !document.hidden) { encours = true; der = 0; cadres = []; requestAnimationFrame(boucle); } };
@@ -196,7 +196,7 @@ function demarrer() {
   toile.addEventListener('webglcontextlost', () => { encours = false; racine.classList.add('sans-3d'); });
   taille(); avance = lireAvance(); lancer();
   // On ne télécharge que les îles proches ; les suivantes arrivent en route.
-  const ile = (i) => Promise.all([charger('ile' + Math.min(i, 7), 'ile7'), charger('plateau' + Math.round(rayon(i) * 10)), charger('socle'), i === 4 && charger('roue'), i === 6 && charger('sphere')]), applis = (i) => Promise.all(Q[i].applis.map((a) => charger(a.cle, 'generique')));
+  const ile = (i) => Promise.all([charger('ile' + Math.min(i, 7), 'ile7'), charger('plateau' + Math.round(rayon(i) * 10)), charger('socle'), i === 4 && charger('roue'), i === 6 && charger('sphere')]).then(() => { etat[i].ne ??= performance.now(); reveil = true; }), applis = (i) => Promise.all(Q[i].applis.map((a) => charger(a.cle, 'generique')));
   let occupe = false; const besoin = async () => { if (occupe) return; occupe = true; for (let fini = false; !fini;) { fini = true; const v = lireAvance(), ordre = [...Q.keys()].filter((i) => Math.abs(i - v) <= 1.7).sort((x, y) => Math.abs(x - v) - Math.abs(y - v)); for (const i of ordre) if (!Q[i].pret) { Q[i].pret = true; await ile(i); racine.classList.add('avec-3d'); await applis(i); fini = false; break; } } occupe = false; };
   addEventListener('scroll', besoin, { passive: true }); besoin().then(() => { const v = lireAvance(); if (v < 0.5 && n > 2 && !navigator.connection?.saveData) ile(2).then(() => ile(1)); });
   window.__monde = { tout: () => Promise.all([...Q.keys()].map((i) => { Q[i].pret = true; return ile(i).then(() => applis(i)); })), dessiner, stop: () => { encours = false; }, aller: (v) => { avance = v; }, taille, regler: (q, e) => { qualite = q; ech = e; taille(); } };
