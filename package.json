@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "tsx server.ts",
     "build": "node scripts/sync-covers.mjs --strict && bun run build:audio && bun run build:ui && bun run build:octet && bun run build:pop && bun run build:votes && bun run build:avis && bun run build:lot6 && bun run build:passeport && bun run build:socle && vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
-    "build:static": "bun run build && node scripts/sync-covers.mjs && node scripts/build-static.mjs && node scripts/collect-apps.mjs && node scripts/nutri-meta.mjs",
+    "build:static": "bun run build && node scripts/sync-covers.mjs && node scripts/build-static.mjs && node scripts/collect-apps.mjs && node scripts/nutri-meta.mjs && (node scripts/lidarsol.mjs || echo '::warning::LIDARSOL 3D non construit : alphabette.fr et .eu sont publiés normalement')",
+    "build:lidarsol": "node scripts/lidarsol.mjs",
     "start": "node dist/server.cjs",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
@@ -71,6 +72,8 @@
     "vite": "^8.3.0"
   },
   "devDependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.1",
     "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
     "@types/qrcode": "^1.5.6",
@@ -79,6 +82,7 @@
     "autoprefixer": "^10.4.21",
     "esbuild": "^0.25.0",
     "tailwindcss": "^4.3.3",
+    "three": "^0.188.0",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2"
   }

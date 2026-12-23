@@ -433,7 +433,7 @@ function premium_payant_possible(array $cfg): bool {
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 $origine = (string) ($_SERVER['HTTP_ORIGIN'] ?? '');
-if (preg_match('#^https://([a-z0-9-]+\.)?alphabette\.(fr|eu)$#', $origine)) {
+if (preg_match('#^https://(([a-z0-9-]+\.)?alphabette|lidarsol)\.(fr|eu)$#', $origine)) {
     header('Access-Control-Allow-Origin: ' . $origine);
     header('Vary: Origin');
     header('Access-Control-Allow-Headers: Content-Type, X-Alphabette-Pass, X-Alphabette-Credits');
