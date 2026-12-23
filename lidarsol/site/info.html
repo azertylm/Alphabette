@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script>(function(){var r=document.documentElement;r.classList.add('ls');try{var p=JSON.parse(localStorage.getItem('alphabette.prefs')||'{}');if(p.theme!=='jour'&&p.theme!=='nuit'){p.theme='nuit';localStorage.setItem('alphabette.prefs',JSON.stringify(p))}r.setAttribute('data-ab-theme',p.theme)}catch(e){r.setAttribute('data-ab-theme','nuit')}})()</script><link rel="stylesheet" href="/l/habit.css?v=ca00d5bf55"><script defer src="/l/habit.js?v=ca00d5bf55" data-ls-cle="info" data-ls-nom="Alphabette Info"></script>
+    <script src="/labo/capteur.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alphabette Info — vos actualités, à creuser</title>
+<link rel="canonical" href="https://alphabette.fr/info.html">
+<meta name="description" content="Les actualités du jour des grands médias français, mises à jour toutes les 3 heures, dans une page calme, avec dix outils pour creuser chaque article. Vos sources et votre clé restent sur votre appareil.">
+<link rel="stylesheet" href="/assets/fonts/info.css" />
+<style>
+:root{
+  --ink:#15191F; --ink-surface:#1D232C; --ink-surface-2:#242B35;
+  --paper:#EEE8DB; --paper-surface:#E4DCC9; --paper-surface-2:#DACFB6;
+  --signal:#A82F2A; --signal-soft:#C75C43;
+  --steel:#57677E; --ochre:#9C7A25;
+  --text-dark:#EDE8DD; --text-dark-dim:#A9ADB5;
+  --text-light:#211C14; --text-light-dim:#6B6153;
+  --line-dark: rgba(237,232,221,.13); --line-light: rgba(33,28,20,.15);
+  --radius:3px;
+  --serif:'Source Serif 4', Georgia, serif;
+  --sans:'IBM Plex Sans', system-ui, sans-serif;
+  --mono:'IBM Plex Mono', monospace;
+}
+[data-theme="dark"]{
+  --bg:var(--ink); --surface:var(--ink-surface); --surface-2:var(--ink-surface-2);
+  --text:var(--text-dark); --text-dim:var(--text-dark-dim); --line:var(--line-dark);
+}
+[data-theme="light"]{
+  --bg:var(--paper); --surface:var(--paper-surface); --surface-2:var(--paper-surface-2);
+  --text:var(--text-light); --text-dim:var(--text-light-dim); --line:var(--line-light);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{height:100%;}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--sans);
+  transition:background .25s ease, color .25s ease;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+input,select,textarea{font-family:inherit; color:inherit;}
+::selection{background:var(--signal); color:#fff;}
+
+/* ---------- Masthead ---------- */
+.masthead{
+  border-bottom:1px solid var(--line);
+  padding:14px 18px 12px;
+  position:sticky; top:0; z-index:40; background:var(--bg);
+}
+.masthead-row{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+.brand{display:flex; align-items:baseline; gap:4px 10px; flex-wrap:wrap; min-width:0;}
+.brand-mark{
+  font-family:var(--serif); font-weight:700; font-size:1.55rem; letter-spacing:-.01em;
+}
+.brand-mark span{color:var(--signal);}
+.edition-date{font-size:.72rem; color:var(--text-dim); font-family:var(--mono); text-transform:lowercase;}
+.masthead-tools{display:flex; align-items:center; gap:6px;}
+.icon-btn{
+  width:34px; height:34px; display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--line); border-radius:var(--radius); color:var(--text-dim);
+  transition:border-color .15s, color .15s;
+}
+.icon-btn:hover{border-color:var(--text-dim); color:var(--text);}
+.icon-btn.active{border-color:var(--signal); color:var(--signal);}
+.search-wrap{
+  margin-top:12px; display:flex; align-items:center; gap:8px;
+  border-bottom:1px solid var(--line); padding-bottom:10px;
+}
+.search-wrap input{
+  flex:1; min-width:0; width:100%; background:none; border:none; outline:none; font-size:.92rem; color:var(--text);
+  font-family:var(--sans);
+}
+.search-wrap input::placeholder{color:var(--text-dim);}
+
+/* ---------- Category strip ---------- */
+.cat-strip{
+  display:flex; gap:2px; overflow-x:auto; padding:0 18px; border-bottom:1px solid var(--line);
+  scrollbar-width:none;
+}
+.cat-strip::-webkit-scrollbar{display:none;}
+.cat-btn{
+  padding:10px 12px; font-size:.8rem; white-space:nowrap; color:var(--text-dim);
+  border-bottom:2px solid transparent; font-weight:500; letter-spacing:.01em;
+}
+.cat-btn.active{color:var(--text); border-bottom-color:var(--signal);}
+
+/* ---------- Feed ---------- */
+.feed-wrap{padding:16px 18px 90px; max-width:920px; margin:0 auto;}
+.feed{display:flex; flex-direction:column;}
+.article-card{
+  padding:16px 0; border-bottom:1px solid var(--line); display:flex; gap:14px; align-items:flex-start;
+  cursor:pointer;
+}
+.article-card:first-child{padding-top:4px;}
+.article-card .num{
+  font-family:var(--mono); font-size:.68rem; color:var(--text-dim); padding-top:4px; width:22px; flex:none;
+}
+.article-body{flex:1; min-width:0;}
+.article-meta{display:flex; flex-wrap:wrap; gap:2px 8px; align-items:center; margin-bottom:6px; font-size:.68rem;}
+.tag{
+  color:var(--steel); font-weight:600; letter-spacing:.03em;
+}
+.source-name{color:var(--text-dim);}
+.dot{color:var(--text-dim);}
+.article-title{
+  font-family:var(--serif); font-size:1.18rem; line-height:1.3; font-weight:600; margin-bottom:5px;
+}
+.feed.grand .article-title{font-size:1.4rem;}
+.article-snippet{font-size:.87rem; color:var(--text-dim); line-height:1.5;}
+.feed.grand .article-snippet{font-size:.95rem; line-height:1.6;}
+.article-card.lead{padding-top:16px; padding-bottom:20px;}
+.article-card.lead .article-title{font-size:1.65rem; line-height:1.25;}
+.article-card.lead .num{display:none;}
+.empty-state{padding:60px 10px; text-align:center; color:var(--text-dim); font-size:.9rem;}
+
+/* ---------- Reader overlay ---------- */
+.reader-overlay{
+  position:fixed; inset:0; background:var(--bg); z-index:100; display:none; flex-direction:column;
+  overflow:hidden;
+}
+.reader-overlay.open{display:flex;}
+.reader-topbar{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:12px 16px; border-bottom:1px solid var(--line); flex:none;
+}
+.reader-topbar .left{display:flex; align-items:center; gap:10px;}
+.back-btn{display:flex; align-items:center; gap:6px; font-size:.82rem; color:var(--text-dim); font-weight:500;}
+.reader-topbar .right{display:flex; align-items:center; gap:4px;}
+.reader-scroll{flex:1; overflow-y:auto; padding:24px 18px 140px;}
+.reader-inner{max-width:640px; margin:0 auto;}
+.reader-inner.flex-mode{max-width:100%; display:grid; grid-template-columns:1fr 340px; gap:28px; align-items:start;}
+.reader-eyebrow{display:flex; gap:8px; align-items:center; font-size:.7rem; margin-bottom:10px;}
+.reader-title{
+  font-family:var(--serif); font-weight:700; line-height:1.18; font-size:1.7rem; margin-bottom:10px;
+}
+.reader-inner.grand .reader-title{font-size:2.1rem;}
+.reader-sub{color:var(--text-dim); font-size:.82rem; margin-bottom:22px; font-family:var(--mono);}
+.reader-text{font-family:var(--serif); font-size:1.02rem; line-height:1.75;}
+.reader-text.sans-mode{font-family:var(--sans); line-height:1.65;}
+.reader-text.sans-mode p:first-of-type::first-letter{font-family:var(--sans);}
+.reader-inner.grand .reader-text{font-size:1.14rem; line-height:1.85;}
+.reader-text p{margin-bottom:16px;}
+.reader-text p:first-of-type::first-letter{
+  font-size:2.6em; float:left; line-height:.85; padding-right:7px; padding-top:4px;
+  font-weight:700; color:var(--signal);
+}
+
+/* dossier / studio panel */
+.dossier{margin-top:30px; border-top:1px solid var(--line); padding-top:20px;}
+.reader-inner.flex-mode .dossier{
+  margin-top:0; border-top:none; border-left:1px solid var(--line); padding-top:0; padding-left:24px;
+  position:sticky; top:0;
+}
+.dossier-head{font-family:var(--mono); font-size:.68rem; letter-spacing:.06em; color:var(--text-dim); margin-bottom:12px;}
+.tool-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:6px;}
+.reader-inner.flex-mode .tool-grid{grid-template-columns:1fr 1fr;}
+.reader-inner.grand .tool-grid{grid-template-columns:repeat(auto-fit,minmax(112px,1fr)); gap:5px;}
+.reader-inner.grand .tool-btn{padding:7px 8px;}
+.reader-inner.grand .tool-btn .tname{display:flex; align-items:center; gap:4px; font-size:.68rem;}
+.reader-inner.grand .tool-btn .ticon{margin-right:0;}
+.tool-btn{
+  border:1px solid var(--line); border-radius:var(--radius); padding:10px 10px; text-align:left;
+  font-size:.76rem; line-height:1.3; font-weight:500;
+}
+.tool-btn:hover{border-color:var(--steel);}
+.tool-btn .tname{display:block; margin-bottom:2px;}
+.tool-btn .ticon{font-family:var(--mono); color:var(--signal); font-size:.7rem; margin-right:5px;}
+.tool-result{
+  margin-top:14px; border:1px solid var(--line); border-radius:var(--radius); padding:16px;
+  background:var(--surface); display:none;
+}
+.tool-result.show{display:block;}
+.tool-result h4{font-family:var(--sans); font-size:.72rem; letter-spacing:.05em; color:var(--signal); margin-bottom:10px; text-transform:uppercase; display:flex; justify-content:space-between; align-items:center;}
+.tool-result h4 button{font-size:.9rem; color:var(--text-dim);}
+.tool-result-body{font-size:.88rem; line-height:1.6;}
+.tool-result-body p{margin-bottom:10px;}
+.tool-loading{display:flex; align-items:center; gap:8px; font-size:.82rem; color:var(--text-dim);}
+.spinner{width:12px; height:12px; border-radius:50%; border:2px solid var(--line); border-top-color:var(--signal); animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.persp-block{border-left:2px solid var(--steel); padding-left:10px; margin-bottom:12px;}
+.persp-block .plabel{font-weight:600; font-size:.78rem; color:var(--steel); margin-bottom:3px;}
+.quote-block{border-left:2px solid var(--ochre); padding-left:10px; margin-bottom:10px; font-style:italic;}
+.quote-block .qauthor{display:block; font-style:normal; font-size:.72rem; color:var(--text-dim); margin-top:3px;}
+.tl-item{display:flex; gap:10px; margin-bottom:10px;}
+.tl-date{font-family:var(--mono); font-size:.72rem; color:var(--steel); flex:none; width:90px;}
+.qz-item{margin-bottom:14px;}
+.qz-q{font-weight:600; margin-bottom:6px; font-size:.85rem;}
+.qz-opt{
+  display:block; width:100%; text-align:left; border:1px solid var(--line); border-radius:var(--radius);
+  padding:7px 10px; margin-bottom:5px; font-size:.8rem;
+}
+.qz-opt.correct{border-color:#4C7A4C; background:rgba(76,122,76,.12);}
+.qz-opt.wrong{border-color:var(--signal); background:rgba(168,47,42,.1);}
+.vid-link{display:block; padding:8px 0; border-bottom:1px solid var(--line); font-size:.85rem;}
+.vid-link .vq{color:var(--text-dim); font-size:.72rem;}
+.gloss-term{font-weight:600; color:var(--steel);}
+
+/* ---------- Bottom dock ---------- */
+.dock{
+  position:fixed; bottom:0; left:0; right:0; z-index:110;
+  background:var(--bg); border-top:1px solid var(--line);
+  padding:9px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+.dock-group{display:flex; align-items:center; gap:4px;}
+.dock-btn{
+  display:flex; flex-direction:column; align-items:center; gap:3px; font-size:.62rem;
+  color:var(--text-dim); padding:5px 9px; border-radius:var(--radius);
+}
+.dock-btn .di{font-size:1.05rem;}
+.dock-btn.active,.dock-btn:hover{color:var(--text);}
+.mode-select{
+  display:flex; gap:2px; border:1px solid var(--line); border-radius:var(--radius); padding:2px;
+}
+.mode-select button{font-size:.68rem; padding:5px 8px; border-radius:2px; color:var(--text-dim);}
+.mode-select button.active{background:var(--signal); color:#fff;}
+
+/* ---------- Modals (sources / export / toast) ---------- */
+.modal-backdrop{
+  position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:200; display:none;
+  align-items:flex-end; justify-content:center;
+}
+.modal-backdrop.open{display:flex;}
+.modal{
+  background:var(--bg); border-top:1px solid var(--line); border-radius:10px 10px 0 0;
+  width:100%; max-width:520px; max-height:82vh; overflow-y:auto; padding:20px 18px 26px;
+}
+@media(min-width:640px){
+  .modal-backdrop{align-items:center;}
+  .modal{border-radius:6px; border:1px solid var(--line);}
+}
+.modal-title{font-family:var(--serif); font-size:1.15rem; font-weight:700; margin-bottom:4px;}
+.modal-sub{font-size:.78rem; color:var(--text-dim); margin-bottom:16px;}
+.modal-close{position:absolute; top:14px; right:16px;}
+.field-row{display:flex; gap:8px; margin-bottom:12px;}
+.field-row input[type=text],.field-row input[type=url],.field-row input[type=password]{
+  flex:1; border:1px solid var(--line); border-radius:var(--radius); padding:9px 10px; background:var(--surface); font-size:.85rem;
+}
+.btn{
+  border:1px solid var(--line); border-radius:var(--radius); padding:9px 14px; font-size:.82rem; font-weight:600;
+}
+.btn.primary{background:var(--signal); border-color:var(--signal); color:#fff;}
+.btn.block{width:100%; text-align:center; margin-bottom:8px;}
+.source-item{display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid var(--line); font-size:.83rem; gap:8px;}
+.source-item .surl{color:var(--text-dim); font-size:.7rem; font-family:var(--mono); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.source-status{font-size:.65rem; font-family:var(--mono); flex:none;}
+.source-status.ok{color:#5C9A5C;}
+.source-status.err{color:var(--signal);}
+.opml-actions{display:flex; gap:8px; margin:14px 0;}
+.opml-actions .btn{flex:1;}
+.export-opt{display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--line);}
+.export-opt .oname{font-weight:600; font-size:.88rem; margin-bottom:2px;}
+.export-opt .odesc{font-size:.72rem; color:var(--text-dim);}
+.toast{
+  position:fixed; bottom:90px; left:50%; transform:translateX(-50%); background:var(--text); color:var(--bg);
+  padding:9px 16px; border-radius:4px; font-size:.78rem; z-index:300; opacity:0; pointer-events:none; transition:opacity .2s;
+}
+.toast.show{opacity:1;}
+
+.hidden{display:none !important;}
+/* AAA tactile */
+.masthead .icon-btn, #sourcesBtn, #themeBtn{min-width:48px;min-height:48px;}
+.cat-btn{min-height:48px;}
+.demo-notice .btn, .btn{min-height:48px;}
+.reader-topbar .icon-btn{min-width:44px;min-height:44px;}
+.reader-topbar .right{flex-wrap:wrap;justify-content:flex-end;}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px;}
+.demo-notice{border:1px solid var(--signal); border-radius:6px; padding:12px 14px; margin:0 0 18px; font-size:.86rem; line-height:1.5; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;}
+.live-status{margin:0 0 14px; font-size:.78rem; line-height:1.5; color:var(--text-dim);}
+.notice-actions{display:flex; flex-wrap:wrap; gap:8px;}
+.site-foot{margin:28px 0 8px; font-size:.75rem; color:var(--text-dim); text-align:center;}
+.site-foot a{color:inherit;}
+.suggest-row{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 4px;}
+.key-box{border-top:1px solid var(--line); margin-top:16px; padding-top:14px;}
+.key-box .khelp{font-size:.74rem; color:var(--text-dim); line-height:1.5; margin:6px 0 0;}
+.key-box a{color:inherit;}
+.key-box .field-row{margin-top:8px;}
+.key-box select{width:100%; min-height:40px; margin-top:4px; padding:0 10px; font:inherit; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:8px;}
+.key-box .ia-avance{margin-top:12px;}
+.key-box .ia-avance summary{cursor:pointer; font-size:.82rem; min-height:36px; display:flex; align-items:center;}
+.reader-text a{color:var(--signal); word-break:break-all;}
+@media(min-width:760px){
+  .feed{display:grid; grid-template-columns:1fr 1fr; gap:0 28px;}
+  .article-card.lead{grid-column:1/-1; border-bottom:1px solid var(--line);}
+  .article-card{border-bottom:1px solid var(--line);}
+}
+</style>
+</head>
+<body data-theme="dark">
+<script src="/assets/alphabette-barre.js?v=20261202-chaud" data-masquer="defilement" data-cle="info" data-nom="Alphabette Info" data-sous-titre="Vos actualités, à creuser" data-accent="#c0392b"></script>
+
+<header class="masthead">
+  <div class="masthead-row">
+    <div class="brand">
+      <div class="brand-mark">Alphabette<span>Info</span></div>
+      <div class="edition-date" id="editionDate">—</div>
+    </div>
+    <div class="masthead-tools">
+      <button class="icon-btn" id="sourcesBtn" title="Sources RSS / OPML">⛭</button>
+      <button class="icon-btn" id="themeBtn" title="Thème">◐</button>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <span style="color:var(--text-dim);font-size:.85rem;">⌕</span>
+    <input type="text" id="searchInput" placeholder="Rechercher un mot-clé, une source, un sujet…">
+  </div>
+</header>
+
+<nav class="cat-strip" id="catStrip"></nav>
+
+<main class="feed-wrap">
+  <p class="live-status" id="liveStatus" aria-live="polite">Chargement des actualités du jour…</p>
+  <div class="demo-notice hidden" id="liveError" role="status">
+    <span>Les actualités du jour n'ont pas pu être chargées. Vérifiez votre connexion, puis réessayez.</span>
+    <span class="notice-actions"><button class="btn" id="retryBtn" type="button">Réessayer</button><button class="btn primary" id="demoAddBtn" type="button">Ajouter mes sources</button></span>
+  </div>
+  <div class="feed" id="feed"></div>
+  <p class="site-foot">Une application de l'écosystème <a href="https://alphabette.fr">Alphabette</a>. Vos sources, vos favoris et votre clé restent sur cet appareil.</p>
+</main>
+
+<!-- ===== Reader overlay ===== -->
+<div class="reader-overlay" id="reader">
+  <div class="reader-topbar">
+    <div class="left">
+      <button class="back-btn" id="closeReader">← Retour au fil</button>
+    </div>
+    <div class="right">
+      <button class="icon-btn" id="fontFamilyBtn" title="Police">Aa</button>
+      <button class="icon-btn" id="fontMinusBtn" title="Réduire le texte">A-</button>
+      <button class="icon-btn" id="fontPlusBtn" title="Agrandir le texte">A+</button>
+      <button class="icon-btn" id="bookmarkBtn" title="Enregistrer">☆</button>
+      <button class="icon-btn" id="rateBtn" title="Vitesse de lecture">1×</button>
+      <button class="icon-btn" id="ttsBtn" title="Lecture audio">▶</button>
+      <button class="icon-btn" id="shareBtn" title="Partager">⤴</button>
+      <button class="icon-btn" id="exportBtn" title="Exporter">⭳</button>
+    </div>
+  </div>
+  <div class="reader-scroll">
+    <div class="reader-inner" id="readerInner">
+      <div class="reader-eyebrow">
+        <span class="tag" id="rTag"></span><span class="dot">·</span><span class="source-name" id="rSource"></span>
+      </div>
+      <h1 class="reader-title" id="rTitle"></h1>
+      <div class="reader-sub" id="rSub"></div>
+      <div class="reader-text" id="rText"></div>
+
+      <div class="dossier">
+        <div class="dossier-head">STUDIO D'APPROFONDISSEMENT — 10 OUTILS</div>
+        <p style="font-size:.74rem; color:var(--text-dim); margin:0 0 10px;">Analyses rédigées par une IA à partir du texte ci-dessus : elles peuvent contenir des erreurs. L'article d'origine fait foi.</p>
+        <div class="tool-grid" id="toolGrid"></div>
+        <div id="toolResults"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dock" id="dock">
+    <div class="dock-group mode-select" id="modeSelect">
+      <button data-mode="standard" class="active">Standard</button>
+      <button data-mode="grand">Grand</button>
+      <button data-mode="flex">Flex</button>
+    </div>
+    <div class="dock-group">
+      <button class="dock-btn" id="dockShare"><span class="di">⤴</span>Partager</button>
+      <button class="dock-btn" id="dockExport"><span class="di">⭳</span>Exporter</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Sources modal ===== -->
+<div class="modal-backdrop" id="sourcesModal">
+  <div class="modal" style="position:relative;">
+    <button class="modal-close icon-btn" id="closeSources">✕</button>
+    <div class="modal-title">Mes sources d'actualités</div>
+    <div class="modal-sub">Les actualités du jour sont déjà là. Pour suivre aussi vos propres sites, ajoutez l'adresse d'un flux RSS, choisissez une suggestion, ou importez un fichier OPML. Quand un site bloque la lecture directe, le flux passe par le service public allorigins.win.</div>
+    <div class="suggest-row" id="suggestRow"></div>
+    <div class="field-row">
+      <input type="url" id="newFeedUrl" placeholder="https://exemple.com/rss.xml">
+      <button class="btn primary" id="addFeedBtn">Ajouter</button>
+    </div>
+    <div class="opml-actions">
+      <button class="btn" id="importOpmlBtn">Importer OPML</button>
+      <button class="btn" id="exportOpmlBtn">Exporter OPML</button>
+    </div>
+    <input type="file" id="opmlFile" accept=".opml,.xml" style="display:none;">
+    <div id="sourcesList"></div>
+    <div class="key-box">
+      <div class="modal-title" style="font-size:.95rem;">IA pour les dix outils d'analyse</div>
+      <p class="khelp" id="iaStatut" aria-live="polite"></p>
+      <div class="field-row">
+        <button class="btn primary" id="orConnectBtn" type="button">Activer l'IA gratuite (3 clics)</button>
+        <button class="btn" id="orDisconnectBtn" type="button" style="display:none;">Désactiver</button>
+      </div>
+      <p class="khelp">Gratuit, sans carte bancaire : vous créez un compte gratuit chez OpenRouter, vous autorisez, et c'est prêt. L'IA est choisie automatiquement. Les modèles gratuits sont parfois plus lents ou limités par jour.</p>
+      <details class="ia-avance">
+        <summary>Autres IA (avancé) : Gemini ou Claude avec votre clé</summary>
+        <div class="field-row" style="margin-top:8px;">
+          <input type="password" id="geminiKeyInput" placeholder="Clé Gemini (AIza…)" autocomplete="off" aria-label="Clé API Gemini">
+          <button class="btn primary" id="saveGeminiBtn" type="button">Enregistrer</button>
+        </div>
+        <p class="khelp">Clé gratuite sur <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a>.</p>
+        <div class="field-row">
+          <input type="password" id="apiKeyInput" placeholder="Clé Claude (sk-ant-…)" autocomplete="off" aria-label="Clé API Claude">
+          <button class="btn primary" id="saveKeyBtn" type="button">Enregistrer</button>
+        </div>
+        <p class="khelp">Clé payante à l'usage, avec crédit à ajouter sur <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a>.</p>
+        <label class="khelp" for="iaChoix" style="display:block;margin-top:6px;">IA utilisée</label>
+        <select id="iaChoix" aria-label="IA utilisée">
+          <option value="auto">Automatique</option>
+          <option value="gratuit">Gratuite (OpenRouter)</option>
+          <option value="gemini">Gemini</option>
+          <option value="claude">Claude</option>
+        </select>
+      </details>
+      <p class="khelp">Les clés restent dans ce navigateur et ne partent que chez le fournisseur choisi. Sur un appareil partagé, effacez-les après usage (champ vide puis Enregistrer, ou « Désactiver »).</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Export modal ===== -->
+<div class="modal-backdrop" id="exportModal">
+  <div class="modal" style="position:relative;">
+    <button class="modal-close icon-btn" id="closeExport">✕</button>
+    <div class="modal-title">Exporter l'article</div>
+    <div class="modal-sub">L'export inclut le texte et les analyses du studio déjà générées.</div>
+    <div class="export-opt">
+      <div><div class="oname">Fichier HTML — Dark</div><div class="odesc">Relecture hors ligne, écran sombre</div></div>
+      <button class="btn" data-export="html-dark">Télécharger</button>
+    </div>
+    <div class="export-opt">
+      <div><div class="oname">Fichier HTML — Light</div><div class="odesc">Prêt pour l'impression / lecture papier</div></div>
+      <button class="btn" data-export="html-light">Télécharger</button>
+    </div>
+    <div class="export-opt" style="border-bottom:none;">
+      <div><div class="oname">Texte brut (.txt)</div><div class="odesc">Archivage, prise de notes</div></div>
+      <button class="btn" data-export="txt">Télécharger</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+
+/* ========================= DATA ========================= */
+// Rubriques des actualités du jour, dans cet ordre (scripts/info-actualites.mjs donne la rubrique de chaque flux).
+const RUBRIQUES = ["Actualité","International","Économie","Science","Technologie","Culture","Sport"];
+const ACTUALITES_URL = "api/info/actualites.json";
+
+const TOOLS = [
+ {id:"deepen", icon:"01", name:"Creuser le sujet",
+  prompt:a=>`Tu es un journaliste spécialisé. Rédige une synthèse contextuelle approfondie (220-280 mots, en français, ton neutre et factuel) qui éclaire les enjeux de fond de l'article ci-dessous. Réponds en 2-3 paragraphes de prose, sans titre.\n\nArticle : "${a.title}"\n${a.body.join(" ")}`,
+  render:"prose"},
+ {id:"nuances", icon:"02", name:"Nuances & perspectives",
+  prompt:a=>`Présente 3 à 4 perspectives distinctes et divergentes sur le sujet de cet article (par exemple : perspective économique, perspective sociale, point de vue critique, angle international — adapte selon le sujet réel). Pour chaque perspective, réponds strictement au format JSON, un tableau d'objets {"label":"...", "text":"..."} (texte de 2-3 phrases par perspective, en français). Ne réponds QUE le JSON, sans texte autour.\n\nArticle : "${a.title}"\n${a.body.join(" ")}`,
+  render:"perspectives"},
+ {id:"timeline", icon:"03", name:"Frise chronologique",
+  prompt:a=>`Reconstitue une frise chronologique des événements clés évoqués ou sous-entendus par cet article (4 à 7 étapes). Réponds strictement en JSON, tableau d'objets {"date":"...", "event":"..."} (dates approximatives si besoin, en français). Ne réponds QUE le JSON.\n\nArticle : "${a.title}"\n${a.body.join(" ")}`,
+  render:"timeline"},
+ {id:"devil", icon:"04", name:"Avocat du diable",
+  prompt:a=>`Adopte un ton socratique. Formule les meilleurs contre-arguments, biais potentiels et angles morts de cet article, sous forme de 3 questions incisives suivies chacune d'une courte réponse critique (en français). Réponds en prose structurée, sans JSON.\n\nArticle : "${a.title}"\n${a.body.join(" ")}`,
+  render:"prose"},
+ {id:"brief", icon:"05", name:"Fiche exécutive",
+  prompt:a=>`Rédige une fiche exécutive décisionnelle en français, structurée en puces courtes sous ces intitulés exacts : "Contexte", "Enjeux clés", "Chiffres et faits", "Risques", "À surveiller". Reste concis (une phrase par puce).\n\nArticle : "${a.title}"\n${a.body.join(" ")}`,
+  render:"prose"},
+ {id:"citations", icon:"06", name:"Citations clés",
+  prompt:a=>`Extrait ou reformule les 3 à 5 déclarations les plus significatives attribuables aux acteurs mentionnés dans cet article. Réponds strictement en JSON, tableau d'objets {"quote":"...", "author":"..."} en français. Ne réponds QUE le JSON.\n\nArticle : "${a.title}"\n${a.body.join(" ")}`,
+  render:"quotes"},
+ {id:"quiz", icon:"07", name:"Quiz de mémorisation",
+  prompt:a=>`Génère un quiz de 5 questions à choix multiples (4 options chacune, une seule correcte) pour valider la compréhension de cet article. Réponds strictement en JSON, tableau d'objets {"q":"...", "options":["...","...","...","..."], "correct":0} (correct = index 0-3), en français. Ne réponds QUE le JSON.\n\nArticle : "${a.title}"\n${a.body.join(" ")}`,
+  render:"quiz"},
+ {id:"video", icon:"08", name:"Passerelle vidéo",
+  prompt:a=>`Propose 4 requêtes de recherche YouTube ciblées et pertinentes (reportages, interviews, décryptages) en lien avec le sujet de cet article, en français. Réponds strictement en JSON, tableau d'objets {"label":"...", "query":"..."}. Ne réponds QUE le JSON.\n\nArticle : "${a.title}"\n${a.body.join(" ")}`,
+  render:"video"},
+ {id:"factcheck", icon:"09", name:"Vérification express",
+  prompt:a=>`Identifie 3 affirmations factuelles vérifiables dans cet article et propose, pour chacune, une piste concrète de vérification (type de source à consulter), sans prétendre vérifier toi-même. Réponds strictement en JSON, tableau d'objets {"claim":"...", "how":"..."}, en français. Ne réponds QUE le JSON.\n\nArticle : "${a.title}"\n${a.body.join(" ")}`,
+  render:"factcheck"},
+ {id:"glossary", icon:"10", name:"Glossaire & décryptage",
+  prompt:a=>`Identifie 4 à 6 termes techniques ou complexes dans cet article et donne pour chacun une définition claire et accessible en une phrase. Réponds strictement en JSON, tableau d'objets {"term":"...", "def":"..."}, en français. Ne réponds QUE le JSON.\n\nArticle : "${a.title}"\n${a.body.join(" ")}`,
+  render:"glossary"},
+];
+
+/* ========================= STATE ========================= */
+let state = {
+  theme:"dark", category:"Toutes", query:"", readingMode:"standard",
+  currentArticle:null, sources:[], toolCache:{}, speaking:false,
+  fontScale:1, fontFamily:"serif", ttsRate:1,
+  bookmarks:[], imported:[],
+  live:[], liveInfo:null, liveError:false, liveLoading:true, saved:[]
+};
+const FONT_SCALES = [0.9,1,1.1,1.25,1.4];
+const TTS_RATES = [0.75,1,1.25,1.5];
+
+/* ========================= STORAGE ========================= */
+// Tout reste dans le navigateur de l'appareil (localStorage) : rien n'est envoyé à Alphabette.
+const store = {
+  async get(k){ try{ const v = localStorage.getItem(k); return v===null ? null : {value:v}; }catch(e){ return null; } },
+  async set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+};
+function getApiKey(){ try{ return (localStorage.getItem("alphabette-info:cle-claude")||"").trim(); }catch(e){ return ""; } }
+function getLS(k){ try{ return (localStorage.getItem(k)||"").trim(); }catch(e){ return ""; } }
+function setLS(k,v){ try{ v ? localStorage.setItem(k,v) : localStorage.removeItem(k); }catch(e){} }
+function setApiKey(v){ try{ v ? localStorage.setItem("alphabette-info:cle-claude", v) : localStorage.removeItem("alphabette-info:cle-claude"); }catch(e){} }
+
+async function loadPrefs(){
+  try{
+    const r = await store.get("alphabette-info:prefs");
+    if(r && r.value){
+      const p = JSON.parse(r.value);
+      if(p.theme) state.theme = p.theme;
+      if(p.fontScale) state.fontScale = p.fontScale;
+      if(p.fontFamily) state.fontFamily = p.fontFamily;
+      if(p.ttsRate) state.ttsRate = p.ttsRate;
+    }
+  }catch(e){}
+  try{
+    const r = await store.get("alphabette-info:sources");
+    if(r && r.value) state.sources = JSON.parse(r.value);
+  }catch(e){}
+  try{
+    const r = await store.get("alphabette-info:bookmarks");
+    if(r && r.value) state.bookmarks = JSON.parse(r.value);
+  }catch(e){}
+  try{
+    const r = await store.get("alphabette-info:imported");
+    if(r && r.value) state.imported = JSON.parse(r.value);
+  }catch(e){}
+  try{
+    const r = await store.get("alphabette-info:enregistres");
+    if(r && r.value) state.saved = JSON.parse(r.value);
+  }catch(e){}
+}
+async function savePrefs(){
+  try{ await store.set("alphabette-info:prefs", JSON.stringify({theme:state.theme, fontScale:state.fontScale, fontFamily:state.fontFamily, ttsRate:state.ttsRate})); }catch(e){}
+}
+async function saveSources(){
+  try{ await store.set("alphabette-info:sources", JSON.stringify(state.sources)); }catch(e){}
+}
+async function saveBookmarks(){
+  try{ await store.set("alphabette-info:bookmarks", JSON.stringify(state.bookmarks)); }catch(e){}
+}
+async function saveImported(){
+  try{ await store.set("alphabette-info:imported", JSON.stringify(state.imported)); }catch(e){}
+}
+async function saveSaved(){
+  try{ await store.set("alphabette-info:enregistres", JSON.stringify(state.saved)); }catch(e){}
+}
+// Actualités du jour (titres et résumés publiés par les médias, lus à chaque publication du site, toutes les 3 h)
+// + vos propres flux + vos articles enregistrés (gardés même quand ils sortent des actualités du jour).
+function allArticles(){
+  const vus = new Set(), out = [];
+  [state.live, state.imported, state.saved].forEach(liste=> liste.forEach(a=>{ if(a && !vus.has(a.id)){ vus.add(a.id); out.push(a); } }));
+  return out;
+}
+
+/* ========================= ACTUALITÉS DU JOUR ========================= */
+function versArticle(x, i){
+  const resume = String(x.resume||"").trim();
+  const lien = /^https:\/\//i.test(x.lien||"") ? x.lien : "";
+  return {
+    id:String(x.id), category:String(x.categorie||"Actualité"), source:String(x.source||""), date:String(x.date||""),
+    title:String(x.titre||""), snippet:resume, link:lien, rang:i, une:true,
+    body:[resume || "Ce média ne publie pas de résumé pour cet article : ouvrez-le sur son site pour le lire en entier."]
+  };
+}
+const DEMO_REVUE = { genere_le: "", sources: [], articles: [
+  { id:"demo-1", categorie:"Actualité", source:"Exemple Alphabette", date:new Date().toISOString(), titre:"Comment fonctionne votre revue du jour", resume:"Chaque matin, Alphabette Info rassemble les titres et résumés publiés par plusieurs médias. Vous pouvez les écouter à la suite, sans compte et sans publicité.", lien:"" },
+  { id:"demo-2", categorie:"Science", source:"Exemple Alphabette", date:new Date().toISOString(), titre:"Choisir la vitesse qui vous convient", resume:"La vitesse de lecture se règle en un geste : confort, normale ou plus rapide. Votre choix est gardé sur cet appareil pour la prochaine fois.", lien:"" },
+  { id:"demo-3", categorie:"Technologie", source:"Exemple Alphabette", date:new Date().toISOString(), titre:"Vos données restent chez vous", resume:"Vos thèmes, vos sources et votre dernière revue sont conservés uniquement dans le navigateur de cet appareil. Rien n'est envoyé à Alphabette.", lien:"" },
+  { id:"demo-4", categorie:"Culture", source:"Exemple Alphabette", date:new Date().toISOString(), titre:"Ajouter vos propres sources", resume:"Si vous suivez un site ou un blog, vous pouvez ajouter son flux RSS. Il rejoindra votre revue à côté des actualités du jour.", lien:"" }
+] };
+function appliquerLive(data){
+  const liste = Array.isArray(data && data.articles) ? data.articles : [];
+  state.live = liste.filter(x=>x && x.id && x.titre && x.date).map(versArticle);
+  state.liveInfo = { genere: (data && data.genere_le) || "", medias: new Set(((data && data.sources)||[]).filter(x=>x.ok).map(x=>x.nom)).size };
+}
+async function loadLive(){
+  state.liveLoading = true; state.liveError = false; state.liveNote = ""; renderFeed();
+  let ok = false;
+  try{
+    const res = await fetch(ACTUALITES_URL, {cache:"no-cache"});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    const data = await res.json();
+    appliquerLive(data);
+    if(!state.live.length) throw new Error("vide");
+    ok = true;
+    try{ localStorage.setItem("alphabette_info_cache_v1", JSON.stringify({t:Date.now(), data:data})); }catch(_){}
+  }catch(e){
+    try{
+      const c = JSON.parse(localStorage.getItem("alphabette_info_cache_v1")||"null");
+      if(c && c.data){
+        appliquerLive(c.data);
+        if(state.live.length){
+          ok = true;
+          state.liveNote = "Connexion impossible pour le moment : voici la dernière revue enregistrée sur cet appareil (" + new Date(c.t).toLocaleDateString("fr-FR",{day:"numeric",month:"long"}) + ").";
+        }
+      }
+    }catch(_){}
+    if(!ok){
+      appliquerLive(DEMO_REVUE);
+      state.liveInfo = { genere:"", medias:0 };
+      state.liveNote = "Revue d'exemple : les actualités du jour n'ont pas pu être chargées. Elles reviendront dès que la connexion le permettra.";
+    }
+  }
+  state.liveLoading = false;
+  renderCategories(); renderFeed();
+  try{ window.dispatchEvent(new Event("alphabette:info-live")); }catch(_){}
+}
+function renderLiveStatus(){
+  const el = document.getElementById("liveStatus");
+  const err = document.getElementById("liveError");
+  if(!el || !err) return;
+  if(state.liveNote && !state.liveLoading){ err.classList.add("hidden"); el.textContent = state.liveNote; return; }
+  err.classList.toggle("hidden", !(state.liveError && !state.liveLoading));
+  if(state.liveLoading){ el.textContent = "Chargement des actualités du jour…"; return; }
+  if(state.liveError){ el.textContent = ""; return; }
+  const info = state.liveInfo || {};
+  const t = Date.parse(info.genere);
+  let quand = "";
+  if(!isNaN(t)){
+    const d = new Date(t);
+    const heure = d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}).replace(":"," h ");
+    quand = (new Date().toDateString()===d.toDateString()) ? "mises à jour à "+heure : "mises à jour le "+d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à "+heure;
+  }
+  el.textContent = "Actualités du jour" + (quand ? " · "+quand : "") + (info.medias ? " · "+info.medias+" médias" : "") + " · titres et résumés publiés par les médias, article complet sur leur site.";
+}
+
+/* ========================= RENDER: masthead / feed ========================= */
+function renderEditionDate(){
+  const d = new Date();
+  document.getElementById("editionDate").textContent =
+    d.toLocaleDateString("fr-FR",{weekday:"long", day:"numeric", month:"long", year:"numeric"});
+}
+
+function currentCategories(){
+  const presentes = new Set(state.live.map(a=>a.category));
+  const cats = ["Toutes"].concat(RUBRIQUES.filter(c=>presentes.has(c)));
+  if(state.imported.length) cats.push("Mes flux");
+  if(state.bookmarks.length) cats.push("Enregistrés");
+  if(cats.indexOf(state.category)===-1) state.category = "Toutes";
+  return cats;
+}
+
+function renderCategories(){
+  const strip = document.getElementById("catStrip");
+  strip.innerHTML = "";
+  currentCategories().forEach(c=>{
+    const b = document.createElement("button");
+    b.className = "cat-btn" + (c===state.category ? " active":"");
+    b.textContent = c;
+    b.onclick = ()=>{ state.category = c; renderCategories(); renderFeed(); };
+    strip.appendChild(b);
+  });
+}
+
+function filteredArticles(){
+  const pool = allArticles();
+  return pool.filter(a=>{
+    let okCat;
+    if(state.category==="Toutes") okCat = true;
+    else if(state.category==="Enregistrés") okCat = state.bookmarks.includes(a.id);
+    else okCat = a.category===state.category;
+    const q = state.query.trim().toLowerCase();
+    const okQ = !q || a.title.toLowerCase().includes(q) || a.snippet.toLowerCase().includes(q) || a.source.toLowerCase().includes(q) || a.category.toLowerCase().includes(q);
+    return okCat && okQ;
+  }).sort((x,y)=>{
+    // Actualités du jour : ordre « À la une » (le plus récent d'abord, médias variés en tête) ; vos flux ensuite, par date.
+    const rx = typeof x.rang==="number", ry = typeof y.rang==="number";
+    if(rx && ry) return x.rang - y.rang;
+    if(rx !== ry) return rx ? -1 : 1;
+    return String(y.date).localeCompare(String(x.date));
+  });
+}
+
+function renderFeed(){
+  const feed = document.getElementById("feed");
+  feed.className = "feed " + (state.readingMode==="grand" ? "grand":"");
+  const list = filteredArticles();
+  feed.innerHTML = "";
+  renderLiveStatus();
+  if(list.length===0){
+    if(state.liveLoading) return;
+    if(state.query || state.category!=="Toutes") feed.innerHTML = `<div class="empty-state">Aucun article ne correspond à votre recherche.</div>`;
+    return;
+  }
+  list.forEach((a,i)=>{
+    const card = document.createElement("div");
+    card.className = "article-card" + (i===0 && state.category==="Toutes" && !state.query ? " lead":"");
+    card.innerHTML = `
+      <div class="num">${String(i+1).padStart(2,"0")}</div>
+      <div class="article-body">
+        <div class="article-meta"><span class="tag">${escapeHtml(a.category)}</span><span class="dot">·</span><span class="source-name">${escapeHtml(a.source)}</span>${dateAff(a) ? `<span class="dot">·</span><span class="source-name">${dateAff(a)}</span>` : ""}</div>
+        <div class="article-title">${escapeHtml(a.title)}</div>
+        ${a.snippet ? `<div class="article-snippet">${escapeHtml(a.snippet)}</div>` : ""}
+      </div>`;
+    card.onclick = ()=> openArticle(a);
+    feed.appendChild(card);
+  });
+}
+
+// Heure de publication : « il y a 25 min », « il y a 3 h », « hier », puis la date.
+function tempsDe(a){
+  const iso = String(a.date||"");
+  const t = Date.parse(iso.length<=10 ? iso+"T12:00:00" : iso);
+  return isNaN(t) ? null : {t, jourSeul: iso.length<=10};
+}
+function dateAff(a){
+  const x = tempsDe(a); if(!x) return "";
+  const d = new Date(x.t);
+  if(!x.jourSeul){
+    const min = Math.round((Date.now()-x.t)/60000);
+    if(min < 2) return "à l'instant";
+    if(min < 60) return "il y a "+min+" min";
+    if(min < 24*60) return "il y a "+Math.floor(min/60)+" h";
+    const hier = new Date(); hier.setDate(hier.getDate()-1);
+    if(d.toDateString()===hier.toDateString()) return "hier";
+  }
+  return d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
+}
+// Date complète pour les exports (un fichier gardé ne doit pas dire « il y a 2 h »).
+function dateAbs(a){
+  const x = tempsDe(a); if(!x) return "";
+  const d = new Date(x.t);
+  return x.jourSeul ? d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})
+    : d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})+" à "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}).replace(":"," h ");
+}
+
+/* ========================= READER ========================= */
+function openArticle(a){
+  state.currentArticle = a;
+  document.getElementById("rTag").textContent = a.category;
+  document.getElementById("rSource").textContent = a.source;
+  document.getElementById("rTitle").textContent = a.title;
+  document.getElementById("rSub").textContent = (dateAff(a) ? dateAff(a) + " · " : "") + (a.une ? "résumé publié par " + a.source : "lecture ≈ " + Math.max(1,Math.round(a.body.join(" ").split(" ").length/200)) + " min");
+  const lien = (a.link && /^https?:\/\//i.test(a.link)) ? a.link : "";
+  document.getElementById("rText").innerHTML = a.body.filter(p=>!(lien && p.indexOf("Lire l'article original : ")===0)).map(p=>`<p>${escapeHtml(p)}</p>`).join("")
+    + (lien ? `<p><a href="${escapeHtml(lien)}" target="_blank" rel="noopener">Lire l'article complet sur le site d'origine ↗</a></p>` : "");
+  document.getElementById("toolResults").innerHTML = "";
+  renderToolGrid();
+  applyReadingMode();
+  applyTypography();
+  updateBookmarkBtn();
+  document.getElementById("rateBtn").textContent = state.ttsRate+"×";
+  document.getElementById("reader").classList.add("open");
+  document.getElementById("reader").querySelector(".reader-scroll").scrollTop = 0;
+}
+function closeArticle(){
+  stopTTS();
+  document.getElementById("reader").classList.remove("open");
+}
+document.getElementById("closeReader").onclick = closeArticle;
+
+function renderToolGrid(){
+  const grid = document.getElementById("toolGrid");
+  grid.innerHTML = "";
+  TOOLS.forEach(t=>{
+    const b = document.createElement("button");
+    b.className = "tool-btn";
+    b.innerHTML = `<span class="tname"><span class="ticon">${t.icon}</span>${t.name}</span>`;
+    b.onclick = ()=> runTool(t);
+    grid.appendChild(b);
+  });
+}
+
+function applyReadingMode(){
+  const inner = document.getElementById("readerInner");
+  inner.className = "reader-inner " + (state.readingMode==="grand"?"grand":"") + (state.readingMode==="flex"?"flex-mode":"");
+  document.querySelectorAll("#modeSelect button").forEach(b=>{
+    b.classList.toggle("active", b.dataset.mode===state.readingMode);
+  });
+}
+document.getElementById("modeSelect").addEventListener("click",(e)=>{
+  const btn = e.target.closest("button"); if(!btn) return;
+  state.readingMode = btn.dataset.mode;
+  applyReadingMode();
+  renderFeed();
+});
+
+/* ---- Typography controls ---- */
+function applyTypography(){
+  const rText = document.getElementById("rText");
+  rText.style.fontSize = "calc(1.02rem * " + state.fontScale + ")";
+  rText.classList.toggle("sans-mode", state.fontFamily==="sans");
+}
+document.getElementById("fontPlusBtn").onclick = ()=>{
+  const i = FONT_SCALES.indexOf(state.fontScale);
+  state.fontScale = FONT_SCALES[Math.min(i+1, FONT_SCALES.length-1)];
+  applyTypography(); savePrefs();
+};
+document.getElementById("fontMinusBtn").onclick = ()=>{
+  const i = FONT_SCALES.indexOf(state.fontScale);
+  state.fontScale = FONT_SCALES[Math.max(i-1, 0)];
+  applyTypography(); savePrefs();
+};
+document.getElementById("fontFamilyBtn").onclick = ()=>{
+  state.fontFamily = state.fontFamily==="serif" ? "sans" : "serif";
+  applyTypography(); savePrefs();
+};
+
+/* ---- Bookmarks ---- */
+function updateBookmarkBtn(){
+  const a = state.currentArticle; if(!a) return;
+  const on = state.bookmarks.includes(a.id);
+  const btn = document.getElementById("bookmarkBtn");
+  btn.textContent = on ? "★" : "☆";
+  btn.classList.toggle("active", on);
+}
+document.getElementById("bookmarkBtn").onclick = ()=>{
+  const a = state.currentArticle; if(!a) return;
+  const idx = state.bookmarks.indexOf(a.id);
+  // Une actualité du jour enregistrée est gardée en entier : elle reste lisible quand elle sort du fil.
+  if(idx===-1){ state.bookmarks.push(a.id); if(a.une && !state.saved.some(x=>x.id===a.id)) state.saved.push(Object.assign({}, a, {rang:undefined})); showToast("Article enregistré."); }
+  else { state.bookmarks.splice(idx,1); state.saved = state.saved.filter(x=>x.id!==a.id); showToast("Retiré des articles enregistrés."); }
+  updateBookmarkBtn(); saveBookmarks(); saveSaved(); renderCategories();
+};
+
+/* ---- TTS rate ---- */
+document.getElementById("rateBtn").onclick = ()=>{
+  const i = TTS_RATES.indexOf(state.ttsRate);
+  state.ttsRate = TTS_RATES[(i+1) % TTS_RATES.length];
+  document.getElementById("rateBtn").textContent = state.ttsRate+"×";
+  if(utter) utter.rate = state.ttsRate;
+  if(state.speaking){ window.speechSynthesis.cancel(); toggleTTS(); }
+  savePrefs();
+};
+
+/* ========================= CLAUDE API ========================= */
+async function callClaudeAPI(prompt, key){
+  const res = await fetch("https://api.anthropic.com/v1/messages",{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "x-api-key": key,
+      "anthropic-version":"2026-10-21",
+      "anthropic-beta":"server-side-fallback-2026-07-01",
+      "anthropic-dangerous-direct-browser-access":"true"
+    },
+    body: JSON.stringify({
+      model:"claude-sonnet-5-5",
+      max_tokens:8000,
+      output_config:{effort:"low"},
+      fallbacks:"default",
+      messages:[{role:"user", content:prompt}]
+    })
+  });
+  const data = await res.json().catch(()=>({}));
+  if(!res.ok){
+    if(res.status===401) throw new Error("clé refusée : vérifiez-la dans ⛭");
+    if(res.status===429) throw new Error("crédit Claude épuisé ou trop de demandes : ajoutez du crédit chez Anthropic, ou choisissez l'IA gratuite dans ⛭");
+    throw new Error((data.error && data.error.message) || ("erreur "+res.status));
+  }
+  if(data.stop_reason==="refusal") throw new Error("l'IA a refusé de traiter cet article");
+  const textBlocks = (data.content||[]).filter(b=>b.type==="text").map(b=>b.text);
+  if(!textBlocks.length) throw new Error("réponse vide");
+  return textBlocks.join("\n");
+}
+
+/* ---- IA gratuite : OpenRouter (connexion en 3 clics, OAuth PKCE, 100 % dans le navigateur) ---- */
+const OR_KEY="alphabette-info:cle-openrouter", GEM_KEY="alphabette-info:cle-gemini", IA_CHOIX="alphabette-info:ia", OR_VERIF="alphabette-info:or-verif";
+const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+async function connectOpenRouter(){
+  const verif = b64url(crypto.getRandomValues(new Uint8Array(32)));
+  try{ sessionStorage.setItem(OR_VERIF, verif); }catch(e){}
+  const defi = b64url(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verif)));
+  const p = new URLSearchParams({callback_url: location.origin+location.pathname, code_challenge:defi, code_challenge_method:"S256", key_label:"Alphabette Info"});
+  location.href = "https://openrouter.ai/auth?"+p.toString();
+}
+async function finishOpenRouter(){
+  const params = new URLSearchParams(location.search);
+  const code = params.get("code"); let verif = "";
+  try{ verif = sessionStorage.getItem(OR_VERIF)||""; }catch(e){}
+  if(!code || !verif) return;
+  params.delete("code"); const reste = params.toString();
+  history.replaceState(null,"",location.pathname+(reste?"?"+reste:"")+location.hash);
+  try{ sessionStorage.removeItem(OR_VERIF); }catch(e){}
+  try{
+    const r = await fetch("https://openrouter.ai/api/v1/auth/keys",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code, code_verifier:verif, code_challenge_method:"S256"})});
+    const d = await r.json().catch(()=>({}));
+    if(!r.ok || !d.key) throw new Error((d.error && d.error.message) || ("erreur "+r.status));
+    setLS(OR_KEY, d.key); setLS(IA_CHOIX, "gratuit");
+    showToast("IA gratuite activée. Vous pouvez creuser vos articles.");
+  }catch(e){ showToast("Connexion à OpenRouter impossible : "+(e.message||e)); }
+  refreshIA();
+}
+let orModelesLibres = null;
+async function modelesGratuits(){
+  if(orModelesLibres) return orModelesLibres;
+  try{
+    const r = await fetch("https://openrouter.ai/api/v1/models");
+    const d = await r.json();
+    orModelesLibres = (d.data||[]).filter(m=>/:free$/.test(m.id) && (m.architecture&&m.architecture.output_modalities||["text"]).join()==="text" && !/image|audio|vision|embed|guard|moderat/i.test(m.id)).map(m=>m.id).slice(0,6);
+  }catch(e){ orModelesLibres = []; }
+  return orModelesLibres;
+}
+async function callOpenRouter(prompt, key){
+  const essayer = async model=>{
+    const res = await fetch("https://openrouter.ai/api/v1/chat/completions",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+key,"X-Title":"Alphabette Info"},
+      body: JSON.stringify({model, max_tokens:4000, messages:[{role:"user",content:prompt}]})
+    });
+    const data = await res.json().catch(()=>({}));
+    if(!res.ok){ const e = new Error((data.error && data.error.message) || ("erreur "+res.status)); e.status = res.status; throw e; }
+    const txt = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    if(!txt) throw new Error("réponse vide");
+    return txt;
+  };
+  let derniere;
+  for(const m of ["openrouter/free"].concat(await modelesGratuits())){
+    try{ return await essayer(m); }
+    catch(e){ derniere = e; if(e.status===401) throw new Error("connexion OpenRouter expirée : réactivez l'IA gratuite dans ⛭"); }
+  }
+  throw new Error("les IA gratuites sont saturées ou limitées aujourd'hui, réessayez dans un moment ("+(derniere&&derniere.message||"erreur")+")");
+}
+async function callGemini(prompt, key){
+  let derniere;
+  for(const m of ["gemini-flash-latest","gemini-flash-lite-latest"]){
+    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","x-goog-api-key":key},
+      body: JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}], generationConfig:{maxOutputTokens:8000}})
+    });
+    const data = await res.json().catch(()=>({}));
+    if(res.ok){
+      const txt = ((data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts)||[]).map(p=>p.text||"").join("");
+      if(txt) return txt; derniere = new Error("réponse vide"); continue;
+    }
+    derniere = new Error((data.error && data.error.message) || ("erreur "+res.status));
+    if(res.status===400 || res.status===403) throw new Error("clé Gemini refusée : vérifiez-la dans ⛭");
+  }
+  throw derniere || new Error("erreur Gemini");
+}
+function iaActive(){
+  const choix = getLS(IA_CHOIX) || "auto";
+  const dispo = {gratuit:getLS(OR_KEY), gemini:getLS(GEM_KEY), claude:getApiKey()};
+  if(choix!=="auto" && dispo[choix]) return choix;
+  return ["gratuit","gemini","claude"].find(k=>dispo[k]) || "";
+}
+async function callIA(prompt){
+  const ia = iaActive();
+  if(!ia){ const e = new Error("aucune IA"); e.noKey = true; throw e; }
+  if(ia==="gratuit") return callOpenRouter(prompt, getLS(OR_KEY));
+  if(ia==="gemini") return callGemini(prompt, getLS(GEM_KEY));
+  return callClaudeAPI(prompt, getApiKey());
+}
+function refreshIA(){
+  const ia = iaActive();
+  const noms = {gratuit:"IA gratuite (OpenRouter)", gemini:"Gemini", claude:"Claude"};
+  document.getElementById("iaStatut").textContent = ia ? "✅ IA active : "+noms[ia]+"." : "Aucune IA activée pour l'instant : les dix outils sont en attente.";
+  document.getElementById("orConnectBtn").style.display = getLS(OR_KEY) ? "none" : "";
+  document.getElementById("orDisconnectBtn").style.display = getLS(OR_KEY) ? "" : "none";
+  document.getElementById("iaChoix").value = getLS(IA_CHOIX) || "auto";
+}
+function extractJSON(txt){
+  const cleaned = txt.replace(/```json|```/g,"").trim();
+  const start = cleaned.indexOf("[")===-1 ? cleaned.indexOf("{") : cleaned.indexOf("[");
+  const end = cleaned.lastIndexOf("]")===-1 ? cleaned.lastIndexOf("}") : cleaned.lastIndexOf("]");
+  const slice = (start!==-1 && end!==-1) ? cleaned.slice(start,end+1) : cleaned;
+  return JSON.parse(slice);
+}
+
+async function runTool(tool){
+  const a = state.currentArticle;
+  const cacheKey = a.id+"_"+tool.id;
+  const resultsWrap = document.getElementById("toolResults");
+
+  let panel = document.getElementById("tr_"+tool.id);
+  if(panel){ panel.classList.toggle("show"); return; }
+
+  panel = document.createElement("div");
+  panel.className = "tool-result show";
+  panel.id = "tr_"+tool.id;
+  panel.innerHTML = `<h4>${tool.icon} · ${tool.name} <button onclick="this.closest('.tool-result').classList.remove('show')">✕</button></h4><div class="tool-result-body"><div class="tool-loading"><span class="spinner"></span>Génération en cours…</div></div>`;
+  resultsWrap.prepend(panel);
+
+  try{
+    let output;
+    if(state.toolCache[cacheKey]){
+      output = state.toolCache[cacheKey];
+    } else {
+      const raw = await callIA(tool.prompt(a));
+      output = raw;
+      state.toolCache[cacheKey] = raw;
+    }
+    renderToolOutput(panel.querySelector(".tool-result-body"), tool, output);
+  }catch(err){
+    panel.querySelector(".tool-result-body").innerHTML = err.noKey
+      ? `<p>Les dix outils ont besoin d'une IA. Vous pouvez activer <strong>l'IA gratuite en 3 clics</strong> (sans carte bancaire), ou utiliser votre clé Gemini ou Claude.</p><p><button class="btn primary" onclick="document.getElementById('sourcesBtn').click()">Choisir mon IA</button></p>`
+      : `<p style="color:var(--signal);">Impossible de générer ce contenu (${escapeHtml(String(err.message||err))}).</p>`;
+    panel.id = "";
+  }
+}
+
+function renderToolOutput(el, tool, raw){
+  try{
+    if(tool.render==="prose"){
+      el.innerHTML = raw.trim().split(/\n{1,2}/).filter(Boolean).map(p=>`<p>${escapeHtml(p)}</p>`).join("");
+      return;
+    }
+    const data = extractJSON(raw);
+    if(tool.render==="perspectives"){
+      el.innerHTML = data.map(d=>`<div class="persp-block"><div class="plabel">${escapeHtml(d.label)}</div>${escapeHtml(d.text)}</div>`).join("");
+    } else if(tool.render==="timeline"){
+      el.innerHTML = data.map(d=>`<div class="tl-item"><div class="tl-date">${escapeHtml(d.date)}</div><div>${escapeHtml(d.event)}</div></div>`).join("");
+    } else if(tool.render==="quotes"){
+      el.innerHTML = data.map(d=>`<div class="quote-block">« ${escapeHtml(d.quote)} »<span class="qauthor">— ${escapeHtml(d.author)}</span></div>`).join("");
+    } else if(tool.render==="quiz"){
+      el.innerHTML = data.map((q,i)=>`
+        <div class="qz-item" data-correct="${q.correct}">
+          <div class="qz-q">${i+1}. ${escapeHtml(q.q)}</div>
+          ${q.options.map((o,oi)=>`<button class="qz-opt" data-idx="${oi}">${escapeHtml(o)}</button>`).join("")}
+        </div>`).join("");
+      el.querySelectorAll(".qz-item").forEach(item=>{
+        const correct = parseInt(item.dataset.correct,10);
+        item.querySelectorAll(".qz-opt").forEach(btn=>{
+          btn.onclick = ()=>{
+            const idx = parseInt(btn.dataset.idx,10);
+            item.querySelectorAll(".qz-opt").forEach(b=>b.disabled=true);
+            btn.classList.add(idx===correct ? "correct":"wrong");
+            if(idx!==correct) item.querySelectorAll(".qz-opt")[correct].classList.add("correct");
+          };
+        });
+      });
+    } else if(tool.render==="video"){
+      el.innerHTML = data.map(d=>`<a class="vid-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(d.query)}">${escapeHtml(d.label)}<span class="vq">${escapeHtml(d.query)} — voir sur YouTube ↗</span></a>`).join("");
+    } else if(tool.render==="factcheck"){
+      el.innerHTML = data.map(d=>`<div class="persp-block"><div class="plabel">${escapeHtml(d.claim)}</div>${escapeHtml(d.how)}</div>`).join("");
+    } else if(tool.render==="glossary"){
+      el.innerHTML = data.map(d=>`<p><span class="gloss-term">${escapeHtml(d.term)}</span> — ${escapeHtml(d.def)}</p>`).join("");
+    }
+  }catch(e){
+    el.innerHTML = `<p>${escapeHtml(raw)}</p>`;
+  }
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+
+/* ========================= TTS ========================= */
+let utter = null;
+function toggleTTS(){
+  if(state.speaking){ stopTTS(); return; }
+  const a = state.currentArticle; if(!a) return;
+  const text = a.title + ". " + a.body.join(" ");
+  utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "fr-FR"; utter.rate = state.ttsRate;
+  utter.onend = ()=>{ state.speaking=false; updateTTSBtn(); };
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utter);
+  state.speaking = true; updateTTSBtn();
+}
+function stopTTS(){
+  window.speechSynthesis.cancel();
+  state.speaking = false; updateTTSBtn();
+}
+function updateTTSBtn(){
+  document.getElementById("ttsBtn").textContent = state.speaking ? "■" : "▶";
+  document.getElementById("ttsBtn").classList.toggle("active", state.speaking);
+}
+document.getElementById("ttsBtn").onclick = toggleTTS;
+
+/* ========================= THEME ========================= */
+function applyTheme(){
+  document.body.dataset.theme = state.theme;
+  document.getElementById("themeBtn").textContent = state.theme==="dark" ? "◐" : "◑";
+}
+// Le bouton ☀️/🌙 de la double barre pilote aussi le thème d'Info.
+window.addEventListener("alphabette:theme",(e)=>{
+  const voulu = e.detail==="nuit" ? "dark" : "light";
+  if(state.theme!==voulu){ state.theme = voulu; applyTheme(); savePrefs(); }
+});
+document.getElementById("themeBtn").onclick = ()=>{
+  state.theme = state.theme==="dark" ? "light" : "dark";
+  applyTheme(); savePrefs();
+};
+
+/* ========================= SEARCH ========================= */
+document.getElementById("searchInput").addEventListener("input",(e)=>{
+  state.query = e.target.value; renderFeed();
+});
+
+/* ========================= SOURCES / OPML ========================= */
+const sourcesModal = document.getElementById("sourcesModal");
+document.getElementById("sourcesBtn").onclick = ()=>{ renderSourcesList(); sourcesModal.classList.add("open"); };
+document.getElementById("closeSources").onclick = ()=> sourcesModal.classList.remove("open");
+sourcesModal.addEventListener("click",(e)=>{ if(e.target===sourcesModal) sourcesModal.classList.remove("open"); });
+
+function renderSourcesList(){
+  const wrap = document.getElementById("sourcesList");
+  if(state.sources.length===0){
+    wrap.innerHTML = `<div class="empty-state" style="padding:24px 4px;">Aucune source ajoutée. Importez un OPML ou ajoutez une URL de flux ci-dessus.</div>`;
+    return;
+  }
+  wrap.innerHTML = state.sources.map((s,i)=>`
+    <div class="source-item">
+      <div style="min-width:0;">
+        <div>${escapeHtml(s.title||s.url)}</div>
+        <div class="surl">${escapeHtml(s.url)}</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span class="source-status ${s.status==='ok'?'ok':(s.status==='err'?'err':'')}">${s.status==='ok'?'flux lu':(s.status==='err'?'lecture impossible':'en attente')}</span>
+        <button class="icon-btn" data-refetch="${i}" title="Actualiser">↻</button>
+        <button class="icon-btn" data-remove="${i}">✕</button>
+      </div>
+    </div>`).join("");
+  wrap.querySelectorAll("[data-remove]").forEach(btn=>{
+    btn.onclick = ()=>{
+      state.sources.splice(parseInt(btn.dataset.remove,10),1);
+      saveSources(); renderSourcesList();
+    };
+  });
+}
+
+const CORS_PROXY = "https://api.allorigins.win/raw?url=";
+
+function stripHtml(html){
+  const div = document.createElement("div");
+  div.innerHTML = html || "";
+  return (div.textContent || div.innerText || "").trim();
+}
+function textOf(node, selector){
+  const el = node.querySelector(selector);
+  return el ? el.textContent.trim() : "";
+}
+function parseFeedXml(xml, sourceTitle, sourceUrl){
+  const items = [];
+  const isAtom = xml.querySelector("feed") !== null;
+  const nodes = isAtom ? xml.querySelectorAll("entry") : xml.querySelectorAll("item");
+  nodes.forEach((n,i)=>{
+    const title = textOf(n,"title") || "(sans titre)";
+    const rawDesc = isAtom ? (textOf(n,"summary")||textOf(n,"content")) : (textOf(n,"description")||textOf(n,"encoded"));
+    const desc = stripHtml(rawDesc).slice(0,900);
+    let link = "";
+    if(isAtom){ const l = n.querySelector("link"); link = l ? (l.getAttribute("href")||"") : ""; }
+    else { link = textOf(n,"link"); }
+    const pub = textOf(n,"pubDate") || textOf(n,"published") || textOf(n,"updated");
+    let dateIso = new Date().toISOString().slice(0,10);
+    const d = pub ? new Date(pub) : null;
+    if(d && !isNaN(d)) dateIso = d.toISOString();
+    items.push({
+      id: "imp_"+slug(sourceUrl)+"_"+i+"_"+slug(title).slice(0,24),
+      category:"Mes flux", source: sourceTitle || sourceUrl, date: dateIso,
+      title, snippet: desc.slice(0,180)+(desc.length>180?"…":""),
+      body:[desc || "Aucun extrait fourni par le flux.", link ? ("Lire l'article original : "+link) : ""].filter(Boolean),
+      link
+    });
+  });
+  return items;
+}
+
+async function fetchFeed(url){
+  let lastErr;
+  for(const attemptUrl of [url, CORS_PROXY+encodeURIComponent(url)]){
+    try{
+      const res = await fetch(attemptUrl);
+      if(!res.ok) throw new Error("HTTP "+res.status);
+      const text = await res.text();
+      const xml = new DOMParser().parseFromString(text, "application/xml");
+      if(xml.querySelector("parsererror")) throw new Error("XML invalide");
+      return xml;
+    }catch(e){ lastErr = e; }
+  }
+  throw lastErr || new Error("échec");
+}
+
+document.getElementById("addFeedBtn").onclick = async ()=>{
+  const input = document.getElementById("newFeedUrl");
+  const url = input.value.trim();
+  if(!url) return;
+  const src = {url, title:url, status:"pending"};
+  state.sources.push(src);
+  input.value = "";
+  renderSourcesList(); saveSources();
+  try{
+    const xml = await fetchFeed(url);
+    const titleNode = xml.querySelector("channel > title, feed > title");
+    src.title = titleNode ? titleNode.textContent.trim() : url;
+    src.status = "ok";
+    const items = parseFeedXml(xml, src.title, url);
+    const existingIds = new Set(state.imported.map(a=>a.id));
+    let added = 0;
+    items.forEach(it=>{ if(!existingIds.has(it.id)){ state.imported.unshift(it); existingIds.add(it.id); added++; } });
+    saveImported(); renderCategories(); renderFeed();
+    showToast(added+" article(s) importé(s) depuis « "+src.title+" ».");
+  }catch(e){
+    src.status = "err";
+    showToast("Impossible de lire ce flux pour l'instant. La source reste enregistrée : réessayez avec ↻.");
+  }
+  renderSourcesList(); saveSources();
+};
+
+document.getElementById("sourcesModal").addEventListener("click", async (e)=>{
+  const btn = e.target.closest("[data-refetch]");
+  if(!btn) return;
+  const i = parseInt(btn.dataset.refetch,10);
+  const src = state.sources[i]; if(!src) return;
+  showToast("Actualisation de « "+(src.title||src.url)+" »…");
+  try{
+    const xml = await fetchFeed(src.url);
+    const titleNode = xml.querySelector("channel > title, feed > title");
+    src.title = titleNode ? titleNode.textContent.trim() : src.url;
+    src.status = "ok";
+    const items = parseFeedXml(xml, src.title, src.url);
+    const existingIds = new Set(state.imported.map(a=>a.id));
+    let added = 0;
+    items.forEach(it=>{ if(!existingIds.has(it.id)){ state.imported.unshift(it); existingIds.add(it.id); added++; } });
+    saveImported(); renderCategories(); renderFeed(); renderSourcesList(); saveSources();
+    showToast(added+" nouvel(nouveaux) article(s).");
+  }catch(err){
+    src.status = "err"; renderSourcesList(); saveSources();
+    showToast("Ce flux reste illisible pour l'instant.");
+  }
+});
+
+document.getElementById("importOpmlBtn").onclick = ()=> document.getElementById("opmlFile").click();
+document.getElementById("opmlFile").addEventListener("change",(e)=>{
+  const file = e.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    try{
+      const xml = new DOMParser().parseFromString(reader.result, "application/xml");
+      const outlines = xml.querySelectorAll("outline[xmlUrl], outline[xmlurl]");
+      let added = 0;
+      outlines.forEach(o=>{
+        const url = o.getAttribute("xmlUrl") || o.getAttribute("xmlurl");
+        const title = o.getAttribute("title") || o.getAttribute("text") || url;
+        if(url && !state.sources.some(s=>s.url===url)){
+          state.sources.push({url, title, status:"pending"});
+          added++;
+        }
+      });
+      renderSourcesList(); saveSources();
+      showToast(added+" flux importé(s) depuis l'OPML.");
+    }catch(err){
+      showToast("Fichier OPML illisible.");
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+});
+
+document.getElementById("exportOpmlBtn").onclick = ()=>{
+  const body = state.sources.map(s=>`    <outline text="${escapeHtml(s.title||s.url)}" title="${escapeHtml(s.title||s.url)}" type="rss" xmlUrl="${escapeHtml(s.url)}"/>`).join("\n");
+  const opml = `<?xml version="1.0" encoding="UTF-8"?>\n<opml version="2.0">\n  <head><title>Alphabette Info — Bibliothèque de flux</title></head>\n  <body>\n${body}\n  </body>\n</opml>`;
+  downloadFile("alphabette-info-flux.opml", opml, "text/x-opml");
+  showToast("Export OPML téléchargé.");
+};
+
+/* ========================= EXPORT / SHARE (article) ========================= */
+const exportModal = document.getElementById("exportModal");
+function openExportModal(){ exportModal.classList.add("open"); }
+document.getElementById("exportBtn").onclick = openExportModal;
+document.getElementById("dockExport").onclick = openExportModal;
+document.getElementById("closeExport").onclick = ()=> exportModal.classList.remove("open");
+exportModal.addEventListener("click",(e)=>{ if(e.target===exportModal) exportModal.classList.remove("open"); });
+
+exportModal.querySelectorAll("[data-export]").forEach(btn=>{
+  btn.onclick = ()=>{
+    const kind = btn.dataset.export;
+    const a = state.currentArticle; if(!a) return;
+    if(kind==="txt"){
+      downloadFile(slug(a.title)+".txt", buildPlainText(a), "text/plain");
+    } else {
+      const dark = kind==="html-dark";
+      downloadFile(slug(a.title)+(dark?"-dark":"-light")+".html", buildHtmlExport(a, dark), "text/html");
+    }
+    exportModal.classList.remove("open");
+    showToast("Export généré.");
+  };
+});
+
+function buildPlainText(a){
+  let out = a.title.toUpperCase()+"\n"+a.source+" · "+(dateAbs(a) ? dateAbs(a)+" · " : "")+a.category+"\n\n"+a.body.join("\n\n")+(a.une && a.link ? "\n\nArticle complet : "+a.link : "");
+  TOOLS.forEach(t=>{
+    const cached = state.toolCache[a.id+"_"+t.id];
+    if(cached){ out += "\n\n--- "+t.name.toUpperCase()+" ---\n"+cached; }
+  });
+  return out;
+}
+function buildHtmlExport(a, dark){
+  const bg = dark ? "#15191F" : "#EEE8DB";
+  const fg = dark ? "#EDE8DD" : "#211C14";
+  let extras = "";
+  TOOLS.forEach(t=>{
+    const cached = state.toolCache[a.id+"_"+t.id];
+    if(cached){ extras += `<h3>${escapeHtml(t.name)}</h3><pre style="white-space:pre-wrap;font-family:inherit;">${escapeHtml(cached)}</pre>`; }
+  });
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>${escapeHtml(a.title)}</title>
+<style>body{background:${bg};color:${fg};font-family:Georgia,serif;max-width:640px;margin:40px auto;padding:0 20px;line-height:1.7;} h1{font-size:1.8rem;} .meta{color:${dark?'#A9ADB5':'#6B6153'};font-size:.85rem;margin-bottom:24px;font-family:sans-serif;} h3{margin-top:30px;font-family:sans-serif;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;color:#A82F2A;}</style>
+</head><body>
+<div class="meta">${escapeHtml(a.category)} · ${escapeHtml(a.source)}${dateAbs(a) ? " · " + escapeHtml(dateAbs(a)) : ""}</div>
+<h1>${escapeHtml(a.title)}</h1>
+${a.body.map(p=>`<p>${escapeHtml(p)}</p>`).join("\n")}
+${a.une && a.link ? `<p><a href="${escapeHtml(a.link)}">Article complet sur le site de ${escapeHtml(a.source)}</a></p>` : ""}
+${extras}
+<hr style="margin-top:40px;opacity:.3;"><p style="font-size:.75rem;color:${dark?'#A9ADB5':'#6B6153'};">Exporté depuis Alphabette Info.</p>
+</body></html>`;
+}
+function slug(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"").slice(0,60); }
+function downloadFile(filename, content, mime){
+  const blob = new Blob([content], {type:mime+";charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url; link.download = filename;
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
+
+/* ========================= SHARE ========================= */
+async function shareArticle(){
+  const a = state.currentArticle; if(!a) return;
+  const text = a.title+(a.snippet ? "\n\n"+a.snippet : "")+(a.link ? "\n\n"+a.link : "");
+  if(navigator.share){
+    try{ await navigator.share({title:a.title, text}); return; }catch(e){}
+  }
+  try{
+    await navigator.clipboard.writeText(text);
+    showToast("Résumé copié dans le presse-papiers.");
+  }catch(e){
+    showToast("Impossible de copier automatiquement.");
+  }
+}
+document.getElementById("shareBtn").onclick = shareArticle;
+document.getElementById("dockShare").onclick = shareArticle;
+
+/* ========================= TOAST ========================= */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove("show"), 3200);
+}
+
+/* ========================= SUGGESTIONS & CLÉ ========================= */
+const SUGGESTED_FEEDS = [
+  ["Le Monde", "https://www.lemonde.fr/rss/une.xml"],
+  ["franceinfo", "https://www.francetvinfo.fr/titres.rss"],
+  ["France 24", "https://www.france24.com/fr/rss"]
+];
+document.getElementById("suggestRow").innerHTML = SUGGESTED_FEEDS.map((f,i)=>`<button class="btn" type="button" data-suggest="${i}">+ ${f[0]}</button>`).join("");
+document.getElementById("suggestRow").addEventListener("click",(e)=>{
+  const b = e.target.closest("[data-suggest]"); if(!b) return;
+  const url = SUGGESTED_FEEDS[parseInt(b.dataset.suggest,10)][1];
+  if(state.sources.some(s=>s.url===url)){ showToast("Cette source est déjà dans votre liste."); return; }
+  document.getElementById("newFeedUrl").value = url;
+  document.getElementById("addFeedBtn").click();
+});
+document.getElementById("demoAddBtn").onclick = ()=> document.getElementById("sourcesBtn").click();
+document.getElementById("apiKeyInput").value = getApiKey();
+document.getElementById("geminiKeyInput").value = getLS(GEM_KEY);
+document.getElementById("saveKeyBtn").onclick = ()=>{
+  const v = document.getElementById("apiKeyInput").value.trim();
+  setApiKey(v); refreshIA();
+  showToast(v ? "Clé Claude enregistrée sur cet appareil." : "Clé Claude effacée.");
+};
+document.getElementById("saveGeminiBtn").onclick = ()=>{
+  const v = document.getElementById("geminiKeyInput").value.trim();
+  setLS(GEM_KEY, v); refreshIA();
+  showToast(v ? "Clé Gemini enregistrée sur cet appareil." : "Clé Gemini effacée.");
+};
+document.getElementById("orConnectBtn").onclick = ()=>{ connectOpenRouter(); };
+document.getElementById("orDisconnectBtn").onclick = ()=>{ setLS(OR_KEY,""); refreshIA(); showToast("IA gratuite désactivée sur cet appareil."); };
+document.getElementById("iaChoix").onchange = e=>{ setLS(IA_CHOIX, e.target.value==="auto" ? "" : e.target.value); refreshIA(); };
+refreshIA();
+finishOpenRouter();
+
+/* ========================= INIT ========================= */
+async function init(){
+  await loadPrefs();
+  applyTheme();
+  renderEditionDate();
+  renderCategories();
+  renderFeed();
+  loadLive();
+}
+document.getElementById("retryBtn").onclick = ()=> loadLive();
+window.__infoPont = { get state(){ return state; }, allArticles: allArticles, loadLive: loadLive };
+init();
+
+})();
+</script>
+<script src="/shared/info-revue.js" defer></script>
+</body>
+</html>
