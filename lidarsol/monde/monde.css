@@ -1,9 +1,9 @@
 *{box-sizing:border-box}
 html{--e:calc(1svh/var(--ab-zoom,1));--marge:clamp(18px,4.6vw,76px)}
 body{margin:0;font:400 18px/1.55 "Atkinson Hyperlegible Next",system-ui,sans-serif;color:var(--ls-encre);overflow-x:clip}
-#monde{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:-1;background:linear-gradient(#232a5e,#7c4a6d 48%,#0f1a3c 52%,#0b0f2c);opacity:0;transition:opacity .9s ease}
+#monde{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:-1;background:linear-gradient(#232a5e,#7c4a6d 48%,#0f1a3c 52%,#0b0f2c)}
 :root[data-ab-theme="jour"] #monde{background:linear-gradient(#5b9be0,#dceefa 48%,#1f93ab 52%,#0f6f8a)}
-html:is(.avec-3d,.sans-3d) #monde{opacity:1}html.sans-3d :is(.quartier,.rail){display:none}
+html.sans-3d :is(.quartier,.rail){display:none}
 html.plongee :is(main,footer,.rail,#ab-barres){opacity:0;transition:opacity .45s ease}
 h1,h2,h3{font-family:"Unbounded",system-ui,sans-serif;font-weight:600;letter-spacing:-.03em;line-height:1.06;margin:0;text-wrap:balance}
 p{margin:0}a{color:inherit}svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
