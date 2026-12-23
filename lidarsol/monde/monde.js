@@ -64,7 +64,7 @@ function demarrer() {
   let graine = 11; const al = () => ((graine = (graine * 16807) % 2147483647) / 2147483647);
 
   // Sol : les deux tiers des points sur les îles, le reste en mer.
-  const N = mobile ? 120000 : 280000, sol = new Float32Array(N * 3);
+  const N = mobile ? 110000 : 210000, sol = new Float32Array(N * 3);
   for (let i = 0; i < N; i++) { const ile = i % 20 < 15; if (ile) { const c = centres[i % n], a = al() * 6.2832, u = al(), r = i % 20 < 8 ? 0.9 + 0.34 * Math.floor(Math.pow(u, 0.62) * 46) : 19 * Math.sqrt(u); sol.set([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a), al()], i * 3); } else { const z = 34 - al() * (36 * n + 90), x = (al() - 0.5) * 120; sol.set([x, z, al()], i * 3); } }
   const vaoSol = tampon(sol, [[0, 3, gl.FLOAT, 0]], 12), ctr = new Float32Array(centres.flat());
 
@@ -133,7 +133,7 @@ function demarrer() {
     if (calme() && !reveil && Math.abs(lireAvance() - avance) < 0.001) return void requestAnimationFrame(boucle);
     reveil = false; dessiner(ms);
     // Qualité adaptée : si l'appareil peine, on dessine moins fin plutôt que de saccader.
-    if (der) { cadres.push(ms - der); if (cadres.length > 45) { const moy = cadres.sort((a, b) => a - b)[22]; cadres = []; if (moy > 30 && qualite > 0.8) { qualite = Math.max(0.8, qualite - 0.3); taille(); } } } der = ms;
+    if (der) { cadres.push(ms - der); if (cadres.length > 45) { const moy = cadres.sort((a, b) => a - b)[22]; cadres = []; if (moy > 23 && qualite > 0.8) { qualite = Math.max(0.8, qualite - 0.3); taille(); } } } der = ms;
     requestAnimationFrame(boucle);
   }
   const lancer = () => { if (!encours && !document.hidden) { encours = true; der = 0; requestAnimationFrame(boucle); } };
@@ -141,7 +141,7 @@ function demarrer() {
   // ------------------------------------------------------------------ Panneaux des quartiers
   Q.forEach((q, i) => {
     const sec = document.getElementById('q-' + q.cle), titre = sec.querySelector('[data-nom]'), desc = sec.querySelector('[data-desc]'), ouvrir = sec.querySelector('[data-ouvrir]'), quai = [...sec.querySelectorAll('[data-choix]')], zone = sec.querySelector('.quai');
-    const choisir = (k, tourne = true) => { const nb = q.applis.length; k = ((k % nb) + nb) % nb; const a = q.applis[k]; etat[i].choix = k; if (tourne) { let d = -(k / nb) * 6.28318 - etat[i].but; d -= 6.28318 * Math.round(d / 6.28318); etat[i].but += d; } titre.textContent = a.nom; desc.textContent = a.desc; ouvrir.href = a.url; ouvrir.dataset.k = k; ouvrir.querySelector('span').textContent = a.labo ? 'Ouvrir au Laboratoire' : 'Ouvrir'; quai.forEach((b, x) => b.setAttribute('aria-pressed', String(x === k))); const b = quai[k]; if (zone && b) zone.scrollTo({ left: b.offsetLeft - zone.clientWidth / 2 + b.offsetWidth / 2, behavior: calme() ? 'auto' : 'smooth' }); reveil = true; };
+    const choisir = (k, tourne = true) => { const nb = q.applis.length; k = ((k % nb) + nb) % nb; const a = q.applis[k]; etat[i].choix = k; if (tourne) { let d = -(k / nb) * 6.28318 - etat[i].but; d -= 6.28318 * Math.round(d / 6.28318); etat[i].but += d; } titre.textContent = a.nom; desc.textContent = a.desc; ouvrir.href = a.url; ouvrir.dataset.k = k; quai.forEach((b, x) => b.setAttribute('aria-pressed', String(x === k))); const b = quai[k]; if (zone && b) zone.scrollTo({ left: b.offsetLeft - zone.clientWidth / 2 + b.offsetWidth / 2, behavior: calme() ? 'auto' : 'smooth' }); reveil = true; };
     q.choisir = choisir; quai.forEach((b, k) => b.addEventListener('click', () => choisir(k)));
     sec.querySelector('[data-prec]').addEventListener('click', () => choisir(etat[i].choix - 1)); sec.querySelector('[data-suiv]').addEventListener('click', () => choisir(etat[i].choix + 1));
     ouvrir.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || calme()) return; const a = q.applis[etat[i].choix]; if (!a.pos) return; e.preventDefault(); ouverture = { t: performance.now() / 1000, pos: a.pos }; racine.classList.add('plongee'); setTimeout(() => { location.href = ouvrir.href; }, 720); });

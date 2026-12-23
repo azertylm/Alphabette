@@ -6,9 +6,9 @@
  *  - lidarsol/habit/   : le décor, les volumes et les couleurs posés sur chaque page d'appli ;
  *  - lidarsol/modeles/ : un objet 3D par application ; lidarsol/rendus/ : leurs portraits.
  *
- * Sortie : dist-static/lidarsol/{commun,eu,fr}/ + règles d'aiguillage dans les .htaccess existants.
- * Seul le HTML est dupliqué (avec l'habit) ; images, scripts et API viennent de eu/ (et de apps/ pour la vitrine).
- * lidarsol.eu = toutes les applis ; lidarsol.fr = versions figées de la vitrine, le reste s'ouvre sur lidarsol.eu.
+ * Sortie : dist-static/lidarsol/{commun,site}/ + règles d'aiguillage dans les .htaccess existants.
+ * Seul le HTML est dupliqué (avec l'habit) ; images, scripts et API viennent de eu/.
+ * lidarsol.fr et lidarsol.eu montrent exactement la même chose : toutes les applis, dans leur version à jour.
  * Pages communautaires, paiements, administration : une seule adresse, alphabette.eu (redirection).
  */
 import { build } from 'esbuild';
@@ -19,7 +19,7 @@ import path from 'node:path';
 import { cuireTout } from '../lidarsol/modeles/cuire.mjs';
 import { FORMES } from '../lidarsol/modeles/formes.mjs';
 import { pageMentions, pageMonde, PRELUDE } from '../lidarsol/monde/page.mjs';
-import { NOMS, QUARTIERS } from '../lidarsol/monde/quartiers.mjs';
+import { EXCLUES, NOMS, QUARTIERS } from '../lidarsol/monde/quartiers.mjs';
 
 const racine = process.cwd(), dist = path.join(racine, 'dist-static'), src = path.join(racine, 'lidarsol'), sortie = path.join(dist, 'lidarsol'), commun = path.join(sortie, 'commun');
 const lireJson = async (f) => JSON.parse(await readFile(f, 'utf8'));
@@ -52,18 +52,16 @@ const v = createHash('sha256').update(barre); for (const f of ['monde.js', 'habi
 
 // 2. Applications : le registre du Laboratoire fait foi (une nouvelle appli apparaît ici toute seule).
 const { apps } = await lireJson(path.join(dist, 'eu', 'api', 'apps.json'));
-const { apps: vitrine } = await lireJson(path.join(dist, 'api', 'apps.json'));
-const enVitrine = new Set(vitrine.map((a) => a.slug));
 const cheminDe = (a) => { const u = new URL(a.url, 'https://alphabette.eu'); return /^(www\.)?alphabette\.(eu|fr)$/.test(u.hostname) ? u.pathname + u.search : null; };
 const servi = (p) => p && (/^\/apps\/[a-z0-9-]+\/$/.test(p) || PAGES.includes(p.split('/')[1]) || FICHIERS.includes(p.slice(1).replace(/\.html$/, '')));
-const fiches = apps.filter((a) => a.status === 'actif' && a.name && a.url).map((a) => { const p = cheminDe(a); return { slug: a.slug, chemin: servi(p) ? p : null, externe: servi(p) ? null : new URL(a.url, 'https://alphabette.eu').href, nom: NOMS[a.slug] ?? a.name, desc: (a.description || 'Une application de l’écosystème Alphabette.').replaceAll("'", '’'), image: FORMES[a.slug] ? a.slug : 'generique', nouveau: a.badge === 'Nouveau' && Date.now() - Date.parse(a.createdAt) < 45 * 864e5, brut: a }; });
+const fiches = apps.filter((a) => !EXCLUES.includes(a.slug) && a.status === 'actif' && a.name && a.url).map((a) => { const p = cheminDe(a); return { slug: a.slug, chemin: servi(p) ? p : null, externe: servi(p) ? null : new URL(a.url, 'https://alphabette.eu').href, nom: NOMS[a.slug] ?? a.name, desc: (a.description || 'Une application de l’écosystème Alphabette.').replaceAll("'", '’'), image: FORMES[a.slug] ? a.slug : 'generique', nouveau: a.badge === 'Nouveau' && Date.now() - Date.parse(a.createdAt) < 45 * 864e5, brut: a }; });
 fiches.push({ slug: 'caillou-bleu', chemin: '/le-cycle-du-caillou-bleu/', nom: 'Le Cycle du Caillou Bleu', desc: 'La saga de Valentin Richaud, à lire en ligne tome par tome.', image: 'caillou-bleu' });
 const rangees = new Set(QUARTIERS.flatMap((q) => q.applis)), orphelines = fiches.filter((f) => !rangees.has(f.slug));
-const quartiersDe = (hote) => [...QUARTIERS, ...(orphelines.length ? [{ cle: 'nouveautes', nom: 'Les arrivées', phrase: 'Les derniers outils du Laboratoire et des créateurs invités.', applis: orphelines.map((f) => f.slug) }] : [])]
-  .map((q) => ({ ...q, applis: q.applis.map((s) => fiches.find((f) => f.slug === s)).filter(Boolean).map((f) => { const labo = hote.endsWith('.fr') && f.chemin && !enVitrine.has(f.slug); return { ...f, labo, url: f.externe ?? (labo ? `https://lidarsol.eu${f.chemin}` : f.chemin) }; }) })).filter((q) => q.applis.length);
+const quartiers = [...QUARTIERS, ...(orphelines.length ? [{ cle: 'nouveautes', nom: 'Les arrivées', phrase: 'Les derniers outils du Laboratoire et des créateurs invités.', applis: orphelines.map((f) => f.slug) }] : [])]
+  .map((q) => ({ ...q, applis: q.applis.map((s) => fiches.find((f) => f.slug === s)).filter(Boolean).map((f) => ({ ...f, url: f.externe ?? f.chemin })) })).filter((q) => q.applis.length);
 
 const octets = await cuireTout(path.join(commun, 'm'), []);
-const decorsManquants = quartiersDe('lidarsol.eu').length - 7;
+const decorsManquants = quartiers.length - 7;
 for (let i = 0; i < decorsManquants; i++) await cp(path.join(commun, 'm', 'q6.bin'), path.join(commun, 'm', `q${7 + i}.bin`));
 
 // 3. L'habit posé sur une page HTML
@@ -78,37 +76,33 @@ function habiller(html, chemin, fiche) {
 async function htmls(dossier, base = '') { const l = []; for (const e of await readdir(dossier, { withFileTypes: true }).catch(() => [])) { if (e.isDirectory()) { if (!/^(assets|node_modules|beta)$/.test(e.name)) l.push(...await htmls(path.join(dossier, e.name), `${base}${e.name}/`)); } else if (e.name.endsWith('.html')) l.push(base + e.name); } return l; }
 async function habillerDossier(de, vers, chemin) { for (const f of await htmls(de)) { const c = `${chemin}${f.replace(/index\.html$/, '')}`, fiche = parChemin.get(c) ?? parChemin.get(chemin) ?? [...parChemin].find(([p]) => c.startsWith(p))?.[1]; await mkdir(path.dirname(path.join(vers, f)), { recursive: true }); await writeFile(path.join(vers, f), habiller(await readFile(path.join(de, f), 'utf8'), c, fiche)); } }
 
-const eu = path.join(sortie, 'eu'), fr = path.join(sortie, 'fr');
+const eu = path.join(sortie, 'site');
 const clesApps = (await readdir(path.join(dist, 'eu', 'apps'), { withFileTypes: true })).filter((d) => d.isDirectory() && existsSync(path.join(dist, 'eu', 'apps', d.name, 'index.html'))).map((d) => d.name);
 for (const c of clesApps) await habillerDossier(path.join(dist, 'eu', 'apps', c), path.join(eu, 'apps', c), `/apps/${c}/`);
 for (const p of PAGES) await habillerDossier(path.join(dist, 'eu', p), path.join(eu, p), `/${p}/`);
 for (const f of FICHIERS) if (existsSync(path.join(dist, 'eu', `${f}.html`))) await writeFile(path.join(eu, `${f}.html`), habiller(await readFile(path.join(dist, 'eu', `${f}.html`), 'utf8'), `/${f}.html`, parChemin.get(`/${f}.html`)));
-// Vitrine figée (.fr)
-const vitApps = fiches.filter((f) => enVitrine.has(f.slug) && f.chemin?.startsWith('/apps/')).map((f) => f.chemin.split('/')[2]), vitPages = fiches.filter((f) => enVitrine.has(f.slug) && f.chemin && !f.chemin.startsWith('/apps/')).map((f) => f.chemin.split('/')[1]);
-for (const c of vitApps) await habillerDossier(path.join(dist, 'apps', c), path.join(fr, 'apps', c), `/apps/${c}/`);
-for (const p of vitPages) await habillerDossier(path.join(dist, p), path.join(fr, p), `/${p}/`);
 
 // 4. Accueil, mentions, liste des applis, référencement
-for (const [dossier, hote] of [[eu, 'lidarsol.eu'], [fr, 'lidarsol.fr']]) {
-  const quartiers = quartiersDe(hote);
-  await mkdir(path.join(dossier, 'mentions'), { recursive: true }); await mkdir(path.join(dossier, 'api'), { recursive: true });
-  await writeFile(path.join(dossier, 'index.html'), pageMonde({ quartiers, hote, v: version }).replace(/<link rel="canonical"[^>]*>/, '<link rel="canonical" href="https://lidarsol.fr/">'));
-  await writeFile(path.join(dossier, 'mentions', 'index.html'), pageMentions({ hote, v: version }));
-  await writeFile(path.join(dossier, 'api', 'apps.json'), JSON.stringify({ apps: quartiers.flatMap((q) => q.applis).filter((a) => a.brut).map((a) => ({ ...a.brut, name: a.nom, url: new URL(a.url, `https://${hote}`).href, groupe: undefined })) }) + '\n');
-  await writeFile(path.join(dossier, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://${hote}/sitemap.xml\n`);
-  await writeFile(path.join(dossier, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://${hote}/</loc></url>\n</urlset>\n`);
+await mkdir(path.join(eu, 'mentions'), { recursive: true }); await mkdir(path.join(eu, 'api'), { recursive: true });
+await writeFile(path.join(eu, 'index.html'), pageMonde({ quartiers, hote: 'lidarsol.fr', v: version }));
+await writeFile(path.join(eu, 'mentions', 'index.html'), pageMentions({ hote: 'lidarsol.fr', v: version }));
+for (const t of ['fr', 'eu']) {
+  await writeFile(path.join(eu, 'api', `apps-${t}.json`), JSON.stringify({ apps: quartiers.flatMap((q) => q.applis).filter((a) => a.brut).map((a) => ({ ...a.brut, name: a.nom, url: new URL(a.url, `https://lidarsol.${t}`).href, groupe: undefined })) }) + '\n');
+  await writeFile(path.join(eu, `robots-${t}.txt`), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://lidarsol.fr/sitemap.xml\n`);
 }
+await writeFile(path.join(eu, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://lidarsol.fr/</loc></url>\n</urlset>\n`);
 
 // 5. Aiguillage (Apache)
 const hote = (t) => `  RewriteCond %{HTTP_HOST} ^lidarsol\\.${t}$ [NC]\n`;
 const alt = (l) => l.map((x) => x.replace(/[.]/g, '\\.')).join('|');
 const site = (t, cles, pages) => {
-  const c = hote(t), d = `lidarsol/${t}`;
+  const c = hote(t), d = 'lidarsol/site';
   return `  # --- lidarsol.${t}
 ${c}  RewriteRule ^$ ${d}/index.html [L]
-${c}  RewriteRule ^(robots\\.txt|sitemap\\.xml)$ ${d}/$1 [L]
+${c}  RewriteRule ^robots\\.txt$ ${d}/robots-${t}.txt [L]
+${c}  RewriteRule ^sitemap\\.xml$ ${d}/sitemap.xml [L]
 ${c}  RewriteRule ^mentions/?$ ${d}/mentions/index.html [L]
-${c}  RewriteRule ^api/apps(\\.json)?/?$ ${d}/api/apps.json [L]
+${c}  RewriteRule ^api/apps(\\.json)?/?$ ${d}/api/apps-${t}.json [L]
 ${c}  RewriteRule ^(l|m|r)/([A-Za-z0-9._-]+)$ lidarsol/commun/$1/$2 [L]
 ${c}  RewriteRule ^assets/alphabette-barre\\.js$ lidarsol/commun/l/alphabette-barre.js [L]
 ${c}  RewriteRule ^(apps/(${alt(cles)})|${alt(pages)})$ /$1/ [R=301,L]
@@ -126,11 +120,7 @@ const bloc = `  # >>> LIDARSOL (généré par scripts/lidarsol.mjs) : même doss
   # Déjà aiguillé : on sert
   RewriteCond %{HTTP_HOST} ^lidarsol\\.(fr|eu)$ [NC]
   RewriteRule ^(lidarsol|eu)/ - [L]
-${site('eu', clesApps, PAGES)}${hote('eu')}  RewriteRule ^(${alt(FICHIERS)})\\.html$ lidarsol/eu/$1.html [L]
-${site('fr', vitApps, vitPages)}${hote('fr')}  RewriteRule ^(404|hors-ligne)\\.html$ lidarsol/eu/$1.html [L]
-${hote('fr')}  RewriteRule ^(apps/(${alt(vitApps)})/.*|(${alt(vitPages)})/.*)$ $1 [L]
-${hote('fr')}  RewriteRule ^(apps/.*|(${alt([...PAGES, ...FICHIERS.slice(0, 3)])})(\\.html|/.*)?)$ https://lidarsol.eu/$1 [R=302,L]
-  # Communauté, paiements, pages légales et administration : une seule adresse
+${['fr', 'eu'].map((t) => `${site(t, clesApps, PAGES)}${hote(t)}  RewriteRule ^(${alt(FICHIERS)})\\.html$ lidarsol/site/$1.html [L]\n`).join('')}  # Communauté, paiements, pages légales et administration : une seule adresse
   RewriteCond %{HTTP_HOST} ^lidarsol\\.(fr|eu)$ [NC]
   RewriteRule ^((${COMMUNAUTE})(/.*)?)$ https://alphabette.eu/$1 [R=302,L]
   # Images, scripts et API : ceux du Laboratoire

@@ -20,7 +20,7 @@ ${PRELUDE}
 const pied = `<footer><a href="/">LIDARSOL</a><a href="https://alphabette.fr">alphabette.fr</a><a href="https://alphabette.eu">alphabette.eu</a><a href="/mentions/">Mentions légales</a><a href="https://alphabette.fr/confidentialite">Confidentialité</a><a href="mailto:contact@alphabette.fr">Nous écrire</a></footer>`;
 
 export function pageMonde({ quartiers, hote, v }) {
-  const nb = quartiers.reduce((s, q) => s + q.applis.length, 0), desc = `${nb} applications gratuites à explorer dans un monde en 3D : quotidien, droits, intelligence artificielle, infos, jeux, création.`;
+  const nb = quartiers.reduce((s, q) => s + q.applis.filter((a) => a.brut).length, 0), desc = `${nb} applications gratuites à explorer dans un monde en 3D : quotidien, droits, intelligence artificielle, infos, jeux, création.`;
   return `${tete({ titre: 'LIDARSOL — le monde 3D des outils utiles', desc, hote, v })}
 <body>
 ${barre('Le monde 3D des outils')}
@@ -45,7 +45,7 @@ ${quartiers.map((q) => `<div class="bloc"><h3>${e(q.nom)}</h3><p>${e(q.phrase)}<
 <section class="apropos"><div><h2>Un relevé laser, un soleil, vos outils</h2><p>Le LiDAR mesure le monde point par point avec de la lumière. LIDARSOL s’en inspire : chaque île est un nuage de points, chaque application un objet que l’on fait tourner. Les outils sont ceux d’Alphabette : gratuits jusqu’au 7 mai 2027, sans publicité.</p><p>Le relief vous gêne ? Le menu « ⋯ » propose un mode simple, sans mouvement.</p></div><img src="/r/lidarsol.webp" alt="Un satellite relève des panneaux solaires sous le soleil" width="240" height="240" loading="lazy"></section>
 </main>
 ${pied}
-<script>window.LIDARSOL=${JSON.stringify({ quartiers: quartiers.map((q) => ({ cle: q.cle, applis: q.applis.map((a) => ({ cle: a.image, nom: a.nom, desc: a.desc, url: a.url, ...(a.labo ? { labo: 1 } : {}) })) })) }).replace(/</g, '\\u003c')};
+<script>window.LIDARSOL=${JSON.stringify({ quartiers: quartiers.map((q) => ({ cle: q.cle, applis: q.applis.map((a) => ({ cle: a.image, nom: a.nom, desc: a.desc, url: a.url })) })) }).replace(/</g, '\\u003c')};
 (function(){var c=document.getElementById('chercher'),l=[].slice.call(document.querySelectorAll('.grille li')),b=[].slice.call(document.querySelectorAll('.bloc')),r=document.getElementById('rien');c.addEventListener('input',function(){var m=c.value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().split(/\\s+/).filter(function(x){return x.length>1}),n=0;l.forEach(function(i){var ok=m.every(function(x){return i.dataset.mots.indexOf(x)>=0});i.hidden=!ok;if(ok)n++});b.forEach(function(x){x.hidden=!x.querySelector('li:not([hidden])')});r.hidden=n>0});document.addEventListener('pointermove',function(e){var k=e.target.closest&&e.target.closest('.carte');if(!k)return;var q=k.getBoundingClientRect();k.style.setProperty('--x',(e.clientX-q.left)/q.width-.5);k.style.setProperty('--y',(e.clientY-q.top)/q.height-.5)},{passive:true})})();</script>
 <script type="module" src="/l/monde.js?v=${v}"></script>
 </body></html>
