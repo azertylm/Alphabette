@@ -44,8 +44,8 @@ const contraste = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, 
 const SAUT = '#ab-barres,#ls-fond,#ls-titre,.ab-tip,.ab-modale-fond,svg,canvas,img,video,iframe,picture,script,style,noscript,link,template,.leaflet-container,[data-octet],[id^="octet"],[class^="octet"],#oct-couche' + (garde ? ',' + garde : '');
 const FOND = () => (jour() ? [0.9, 0.91, 0.957] : [0.055, 0.045, 0.14]);
 
-function dalle(c) { // couleur d'une surface neutre, traduite dans la matière de LIDARSOL
-  const L = lum(c), s = sat(c);
+function dalle(c, clic) { // couleur d'une surface neutre, traduite dans la matière de LIDARSOL
+  const L = lum(c), s = sat(c); if (clic && L > 0.2 && s > 0.2) return null; // un bouton coloré reste coloré
   if (jour()) return L > 0.45 ? [mix(c, [1, 1, 1], 0.5), 0.92] : null;
   if (L > 0.35 && s < 0.45) return [s < 0.08 ? [0.125, 0.105, 0.30] : mix([0.11, 0.09, 0.26], c, 0.13), 0.9];
   if (L < 0.10 && s < 0.34) return [mix(mix(c, [0.10, 0.082, 0.26], 0.62), [1, 1, 1], Math.min(0.06, L * 0.6)), 0.86];
@@ -60,18 +60,18 @@ function traiter(racine) {
   r.classList.add('ls-lecture');
   for (const e of liste) if (e.dataset.lsF !== undefined || e.dataset.lsC !== undefined || e.dataset.lsG !== undefined || e.dataset.lsB !== undefined || e.dataset.lsV !== undefined) { delete e.dataset.lsF; delete e.dataset.lsC; delete e.dataset.lsG; delete e.dataset.lsB; delete e.dataset.lsV; }
   const VW = innerWidth, VH = innerHeight, z = parseFloat(getComputedStyle(r).zoom) || 1, actes = [];
-  for (const e of liste) { // lecture seule
+  for (const e of liste) { const clic = /^(BUTTON|A)$/.test(e.tagName); // lecture seule
     const s = getComputedStyle(e); if (s.display === 'none' || s.display === 'contents') continue;
     const c = lire(s.backgroundColor), w = e.offsetWidth * z, h = e.offsetHeight * z, fixe = s.position === 'fixed', a = { e }, img = s.backgroundImage; let f = null;
     const grand = !fixe && w >= VW * 0.88 && h >= VH * 0.62 && parseFloat(s.borderTopLeftRadius) < 4, deg = img !== 'none' && !img.includes('url(') && !/text/.test(s.webkitBackgroundClip || s.backgroundClip || ''), texteDegrade = img !== 'none' && /text/.test(s.webkitBackgroundClip || s.backgroundClip || '');
     if (img.includes('url(')) f = 'image';
-    if (deg) { const st = (img.match(/(?:rgba?|oklch|oklab|hsla?|color|lab|lch)\([^()]*\)/g) || []).map(lire).filter((x) => x[3] > 0.25); if (st.length) { const moy = st.reduce((x, y) => x.map((v, i) => v + y[i] / st.length), [0, 0, 0]); if (grand) { a.g = 1; } else { const d = dalle(moy); if (d && Math.max(...st.map(sat)) < 0.42) { a.g = 1; a.f = css(d[0], d[1]); f = d[0]; } else f = moy; } } else if (grand) a.g = 1; }
-    if (c[3] > 0.04 && !a.f) { if (grand && (jour() ? lum(c) > 0.45 : sat(c) < 0.45)) a.f = 'transparent'; else if (c[3] > 0.3 || h < 90) { const d = (f && f !== 'image') || (jour() && c[3] < 0.6) ? null : dalle(c); const voile = fixe && w >= VW * 0.95 && h >= VH * 0.9; if (d && !voile) { a.f = css(d[0], fixe || s.position === 'sticky' ? 0.97 : Math.min(d[1], Math.max(c[3], 0.72))); f = d[0]; } else if (c[3] > 0.5 && !f) f = c; } }
+    if (deg) { const st = (img.match(/(?:rgba?|oklch|oklab|hsla?|color|lab|lch)\([^()]*\)/g) || []).map(lire).filter((x) => x[3] > 0.25); if (st.length) { const moy = st.reduce((x, y) => x.map((v, i) => v + y[i] / st.length), [0, 0, 0]); if (grand) { a.g = 1; } else { const d = dalle(moy, clic); if (d && Math.max(...st.map(sat)) < 0.42) { a.g = 1; a.f = css(d[0], d[1]); f = d[0]; } else f = moy; } } else if (grand) a.g = 1; }
+    if (c[3] > 0.04 && !a.f) { if (grand && (jour() ? lum(c) > 0.45 : sat(c) < 0.45)) a.f = 'transparent'; else if (c[3] > 0.3 || h < 90) { const d = (f && f !== 'image') || (jour() && c[3] < 0.6) ? null : dalle(c, clic); const voile = fixe && w >= VW * 0.95 && h >= VH * 0.9; if (d && !voile) { a.f = css(d[0], fixe || s.position === 'sticky' ? 0.97 : Math.min(d[1], Math.max(c[3], 0.72))); f = d[0]; } else if (c[3] > 0.5 && !f) f = c; } }
     if (f && f !== 'image') fonds.set(e, f); else if (f === 'image') fonds.set(e, null); else fonds.delete(e);
     const bord = parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none', rayonB = parseFloat(s.borderTopLeftRadius) || 0, plein = c[3] > 0.25 || a.f && a.f !== 'transparent' || deg || bord;
     if (bord && (a.f || sat(lire(s.borderTopColor)) < 0.2)) a.b = 1;
     const cliquable = /^(BUTTON|SUMMARY)$/.test(e.tagName) || e.getAttribute('role') === 'button' || (e.tagName === 'A' && /flex|block|grid/.test(s.display));
-    if (plein && !grand && !texteDegrade) { if (cliquable && h >= 28 && h <= 96 && (c[3] > 0.25 || deg)) { const teinte = f && f !== 'image' ? f : c; if (sat(teinte) > 0.34) { a.v = 'touche'; a.t = css(teinte); } else a.v = 'petite'; } else if (rayonB >= 6 && w > 150 && h > 70 && w < VW * 1.02 && !fixe && s.overflowY !== 'auto' && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)) a.v = 'carte'; }
+    if (plein && !grand && !texteDegrade) { if (cliquable && h >= 28 && h <= 96 && (c[3] > 0.25 || deg)) { const teinte = f && f !== 'image' ? f : c; if (sat(teinte) > 0.34 || (clic && !a.f && lum(teinte) > 0.2 && sat(teinte) > 0.2)) { a.v = 'touche'; a.t = css(teinte); } else a.v = 'petite'; } else if (rayonB >= 6 && w > 150 && h > 70 && w < VW * 1.02 && !fixe && s.overflowY !== 'auto' && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)) a.v = 'carte'; }
     let txt = false; for (const n of e.childNodes) if (n.nodeType === 3 && n.nodeValue.trim()) { txt = true; break; }
     if ((txt || /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)) && !texteDegrade) { a.c = lire(s.color); a.p = s.fontSize; a.gras = +s.fontWeight >= 600; }
     if (a.f || a.g || a.b || a.v || a.c) actes.push(a);
