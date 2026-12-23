@@ -10,7 +10,7 @@ r.classList.add('ls');
 (function decor() {
   if (dansCadre) return;
   const c = document.createElement('canvas'); c.id = 'ls-fond'; c.setAttribute('aria-hidden', 'true');
-  const m = moteur(c, { points: Math.min(innerWidth, innerHeight) < 600 ? 7000 : 15000 }); if (!m) return;
+  const m = moteur(c); if (!m) return;
   let W = 0, H = 0, ratio = 1, q = Math.min(innerWidth, innerHeight) < 600 ? 1.25 : 1.4, sale = true;
   const taille = () => { W = innerWidth; H = innerHeight; ratio = Math.min(devicePixelRatio || 1, q); c.width = Math.round(W * ratio); c.height = Math.round(H * ratio); const z = parseFloat(getComputedStyle(r).zoom) || 1; c.style.width = W / z + 'px'; c.style.height = H / z + 'px'; sale = true; };
   let vu = false; try { vu = sessionStorage.getItem('ls_intro_' + cle) === '1'; sessionStorage.setItem('ls_intro_' + cle, '1'); } catch {}
@@ -23,8 +23,9 @@ r.classList.add('ls');
   document.addEventListener('scroll', (e) => { const s = e.target === document ? document.scrollingElement : e.target; if (s && s.clientHeight > innerHeight * 0.4) { defil = s.scrollTop; sale = true; } }, { passive: true, capture: true });
   const dessiner = (ms) => {
     const t = ms / 1000, d = t0 ? (ms - t0) / 1000 : 0, haut = W < H, k = c.classList.contains('ls-devant'), fige = calme(), j = jour() ? 1 : 0; defilL += (defil - defilL) * (fige ? 1 : 0.12);
-    if (k) { m.dessiner({ oeil: [0, 0, 6], fov: 0.8, taille: haut ? 1.25 : 1.7, y: 0.25, rx: 0.28, ry: -0.9 + d * 0.55, scan: Math.min(2, -1.1 + d * 1.75), a: t0 ? 1 : 0, solA: 0.8, t: d, ratio, jour: j }); if (t0 && d > 1.55) finIntro(); return; }
-    m.dessiner({ oeil: [0, 0, 6], fov: 0.8, taille: haut ? 1.05 : 1.75, x: haut ? 0.75 : 2.9 * Math.min(1.5, W / H / 1.6), y: haut ? 1.05 : 0.2, rx: 0.26, ry: -0.55 + (fige ? 0 : 0.35 * Math.sin(t * 0.35)) + defilL * 0.0022, force: haut ? (j ? 0.26 : 0.32) : (j ? 0.4 : 0.46), brume: j ? [0.90, 0.91, 0.96] : [0.07, 0.055, 0.17], a: t0 ? 1 : 0, solA: j ? 0.75 : 0.6, t: fige ? 0 : t, defil: defilL * 0.004 + (fige ? 0 : t * 0.12), ratio, jour: j });
+    const camera = { gain: 1.2, oeil: [0, 0.3, 6], cible: [0, 0.448, 5], fov: 0.8, hz: -0.35, t: fige ? 0 : t, jour: j };
+    if (k) { m.dessiner({ ...camera, taille: haut ? 1.2 : 1.6, y: haut ? 0.55 : 0.72, rx: 0.16, ry: -0.95 + d * 0.5, scan: Math.min(2, -1.1 + d * 1.75), a: t0 ? 1 : 0, sol: haut ? -0.72 : -0.95, soleil: haut ? [0.12, 0.12] : [0.42, 0.1] }); if (t0 && d > 1.55) finIntro(); return; }
+    const mont = Math.min(0.5, defilL * 0.00035); m.dessiner({ ...camera, taille: haut ? 1.0 : 1.7, x: haut ? 0.78 : 2.9 * Math.min(1.5, W / H / 1.6), y: (haut ? 1.45 : 0.55) + mont, rx: 0.2, ry: -0.5 + (fige ? 0 : 0.35 * Math.sin(t * 0.35)) + defilL * 0.0018, force: haut ? (j ? 0.26 : 0.30) : (j ? 0.46 : 0.52), brume: j ? [0.90, 0.912, 0.957] : [0.06, 0.066, 0.18], a: t0 ? 1 : 0, voile: j ? 0.55 : 0.62, sol: haut ? undefined : -1.12, soleil: haut ? [4, 0] : [0.95, 0.05 + mont * 0.6] });
   };
   let on = false, der = 0, lents = 0;
   const boucle = (ms) => { if (document.hidden) { on = false; return; } const pas = c.classList.contains('ls-devant') ? 0 : 30; if (ms - der >= pas && (!calme() || sale)) { const a = performance.now(); dessiner(ms); if (performance.now() - a > 24 && ++lents === 12 && q > 0.7) { q = 0.7; taille(); } sale = false; der = ms; } requestAnimationFrame(boucle); };
@@ -42,13 +43,13 @@ function lire(s) { if (!s || s === 'transparent') return [0, 0, 0, 0]; let v = m
 const li = (v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4), lum = (c) => 0.2126 * li(c[0]) + 0.7152 * li(c[1]) + 0.0722 * li(c[2]), sat = (c) => Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2]);
 const contraste = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }, mix = (a, b, k) => [0, 1, 2].map((i) => a[i] + (b[i] - a[i]) * k), css = (c, a = 1) => `rgba(${c.slice(0, 3).map((v) => Math.round(v * 255)).join(',')},${a})`;
 const SAUT = '#ab-barres,#ls-fond,#ls-titre,.ab-tip,.ab-modale-fond,svg,canvas,img,video,iframe,picture,script,style,noscript,link,template,.leaflet-container,[data-octet],[id^="octet"],[class^="octet"],#oct-couche' + (garde ? ',' + garde : '');
-const FOND = () => (jour() ? [0.9, 0.91, 0.957] : [0.055, 0.045, 0.14]);
+const FOND = () => (jour() ? [0.9, 0.91, 0.957] : [0.09, 0.075, 0.18]);
 
 function dalle(c, clic) { // couleur d'une surface neutre, traduite dans la matière de LIDARSOL
   const L = lum(c), s = sat(c); if (clic && L > 0.2 && s > 0.2) return null; // un bouton coloré reste coloré
   if (jour()) return L > 0.45 ? [mix(c, [1, 1, 1], 0.5), 0.92] : null;
-  if (L > 0.35 && s < 0.45) return [s < 0.08 ? [0.125, 0.105, 0.30] : mix([0.11, 0.09, 0.26], c, 0.13), 0.9];
-  if (L < 0.10 && s < 0.34) return [mix(mix(c, [0.10, 0.082, 0.26], 0.62), [1, 1, 1], Math.min(0.06, L * 0.6)), 0.86];
+  if (L > 0.35 && s < 0.45) return [s < 0.08 ? [0.115, 0.13, 0.32] : mix([0.10, 0.11, 0.28], c, 0.13), 0.9];
+  if (L < 0.10 && s < 0.34) return [mix(mix(c, [0.09, 0.105, 0.28], 0.62), [1, 1, 1], Math.min(0.06, L * 0.6)), 0.86];
   return null;
 }
 const fonds = new WeakMap();

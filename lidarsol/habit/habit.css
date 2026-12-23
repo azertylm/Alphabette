@@ -1,13 +1,13 @@
 /* Habillage 3D commun à toutes les pages de LIDARSOL (applications et outils). Posé par scripts/lidarsol.mjs, jamais dans le code des applis. */
 @font-face{font-family:"Unbounded";src:url(/l/unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url(/l/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
-:root{--ls-fond:#0b0920;--ls-dalle:rgba(29,25,72,.86);--ls-tranche:#0a081f;--ls-trait:rgba(150,140,255,.30);--ls-lueur:rgba(190,180,255,.34);--ls-encre:#f4f2ff;--ls-doux:#c9c4ee;--ls-soleil:#ffb11a;--ls-soleil-ombre:#a85f00;--ls-sur-soleil:#1f1200;color-scheme:dark}
+:root{--ls-fond:#0b0f2c;--ls-dalle:rgba(26,31,80,.86);--ls-tranche:#070a20;--ls-trait:rgba(142,152,255,.28);--ls-lueur:rgba(196,204,255,.30);--ls-encre:#f5f4ff;--ls-doux:#c6c9ee;--ls-soleil:#ffb11a;--ls-soleil-ombre:#a85f00;--ls-sur-soleil:#1f1200;color-scheme:dark}
 :root[data-ab-theme="jour"]{--ls-fond:#e6e8f4;--ls-dalle:rgba(255,255,255,.90);--ls-tranche:#b9bddb;--ls-trait:rgba(60,50,150,.20);--ls-lueur:#fff;--ls-encre:#17133a;--ls-doux:#4a4576;--ls-soleil-ombre:#b86e00;color-scheme:light}
 html.ls{background:var(--ls-fond)!important}
 html.ls body{background:transparent!important}
 #ls-fond{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:-1;pointer-events:none;transition:opacity .35s ease}
-#ls-fond.ls-devant{z-index:2147482000;background:radial-gradient(120% 90% at 50% 60%,#1c1650,#0b0920 70%);pointer-events:auto}
-:root[data-ab-theme="jour"] #ls-fond.ls-devant{background:radial-gradient(120% 90% at 50% 60%,#fff,#dfe2f2 75%)}
+#ls-fond.ls-devant{z-index:2147482000;background:#131741;pointer-events:auto}
+:root[data-ab-theme="jour"] #ls-fond.ls-devant{background:#e4ecf8}
 #ls-titre{position:fixed;left:0;right:0;bottom:16vh;z-index:2147482001;text-align:center;padding:0 24px;font:700 clamp(22px,5vw,44px)/1.15 "Unbounded",system-ui,sans-serif;color:var(--ls-encre);pointer-events:none;transition:opacity .3s ease}
 /* ---- Couleurs recalculées page par page (habit.js) */
 [data-ls-f]{background-color:var(--ls-f)!important}
@@ -16,7 +16,7 @@ html.ls body{background:transparent!important}
 [data-ls-b]{border-color:var(--ls-trait)!important}
 html.ls-lecture *{transition:none!important}
 /* ---- Volumes */
-[data-ls-v="carte"]{box-shadow:inset 0 1px 0 var(--ls-lueur),0 1px 0 var(--ls-tranche),0 3px 0 var(--ls-tranche),0 6px 0 var(--ls-tranche),0 22px 34px -12px rgba(4,2,24,.55)!important;transition:transform .25s cubic-bezier(.2,.8,.3,1);will-change:auto}
+[data-ls-v="carte"]{box-shadow:inset 0 1px 0 var(--ls-lueur),0 3px 0 var(--ls-tranche),0 24px 38px -14px rgba(4,6,28,.62)!important;transition:transform .25s cubic-bezier(.2,.8,.3,1);will-change:auto}
 [data-ls-v="petite"]{box-shadow:inset 0 1px 0 var(--ls-lueur),0 3px 0 var(--ls-tranche)!important}
 [data-ls-v="touche"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.18),0 4px 0 color-mix(in srgb,var(--ls-t,#333) 55%,#000)!important}
 [data-ls-v="touche"]:active,[data-ls-v="petite"]:active:is(button,a,[role="button"]){translate:0 3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 color-mix(in srgb,var(--ls-t,#333) 55%,#000)!important}
