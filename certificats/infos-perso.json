@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-24T00:21:07.036Z",
-  "empreinte_page_sha256": "065ab68b189fbd4aae18fbe857bc8dbf03c8ed5d9b6c5f8dea02915f5b429018",
+  "audite_le": "2026-12-24T12:28:21.057Z",
+  "empreinte_page_sha256": "3f1dcfd2d39b71fbedfd23f6e3df3e601bc4ef8cee99587b12bbf5496c71fb8e",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,8 +63,8 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 1176,
-      "bloquees": 1176,
+      "requetes": 900,
+      "bloquees": 900,
       "types": [
         "image",
         "fetch"
@@ -73,17 +73,8 @@
     {
       "hote": "i.f1g.fr",
       "classe": "tierce",
-      "requetes": 4,
-      "bloquees": 4,
-      "types": [
-        "image"
-      ]
-    },
-    {
-      "hote": "www.franceinfo.fr",
-      "classe": "tierce",
-      "requetes": 3,
-      "bloquees": 3,
+      "requetes": 8,
+      "bloquees": 8,
       "types": [
         "image"
       ]
@@ -114,6 +105,15 @@
       "types": [
         "image"
       ]
+    },
+    {
+      "hote": "www.franceinfo.fr",
+      "classe": "tierce",
+      "requetes": 1,
+      "bloquees": 1,
+      "types": [
+        "image"
+      ]
     }
   ],
   "resultat": {
@@ -124,12 +124,12 @@
     "tiers_contactes": [
       "images.unsplash.com",
       "i.f1g.fr",
-      "www.franceinfo.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
-      "www.google.com"
+      "www.google.com",
+      "www.franceinfo.fr"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "510322f4de582bdfeda09228fbff29647a556761fab54e16d89081adda0f7d2c"
+  "empreinte_certificat_sha256": "96e71b515d7d1cb3d8cd3a2e726893cba092b69fe15ce46fe3257922abf5a064"
 }
