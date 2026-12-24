@@ -1,0 +1,137 @@
+{
+  "id": "pepiniere-ia",
+  "nom": "LA PÉPINIÈRE D'IA",
+  "url": "https://alphabette.eu/pepiniere-ia/",
+  "communaute": false,
+  "heberge": false,
+  "date": "2026-12-24T08:44:47.088Z",
+  "scores": {
+    "douanier": 100,
+    "pouce": 43,
+    "opticien": 99,
+    "poids_plume": 93,
+    "phare": 80,
+    "parapluie": 92
+  },
+  "controle_technique": 78,
+  "note": 85,
+  "apte": false,
+  "erreurs_js": 0,
+  "compte": {
+    "bloquant": 0,
+    "important": 2,
+    "conseil": 5
+  },
+  "problemes": [
+    {
+      "agent": "pouce",
+      "gravite": "important",
+      "titre": "La page dépasse de l'écran sur téléphone (3 px de trop)",
+      "detail": "button « 🔍 Comprendre » (363 px)",
+      "correction": "Empêche ces éléments de dépasser : max-width: 100 %, images en width: 100 %, grilles en minmax(0, 1fr), et retours à la ligne pour les textes longs (overflow-wrap: anywhere).",
+      "prompt": "Mon application web « LA PÉPINIÈRE D'IA » a ce problème, relevé par un contrôle automatique : La page dépasse de l'écran sur téléphone (3 px de trop) (button « 🔍 Comprendre » (363 px)). Empêche ces éléments de dépasser : max-width: 100 %, images en width: 100 %, grilles en minmax(0, 1fr), et retours à la ligne pour les textes longs (overflow-wrap: anywhere). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "important",
+      "titre": "3 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__icone « Toutes les applis » (40×48 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×48 px)",
+      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
+      "prompt": "Mon application web « LA PÉPINIÈRE D'IA » a ce problème, relevé par un contrôle automatique : 3 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×48 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×48 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "4 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »",
+      "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
+      "prompt": "Mon application web « LA PÉPINIÈRE D'IA » a ce problème, relevé par un contrôle automatique : 4 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "opticien",
+      "gravite": "conseil",
+      "titre": "1 texte plus petit que 12 px",
+      "detail": "span.ab-new « NEW » (11 px)",
+      "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
+      "prompt": "Mon application web « LA PÉPINIÈRE D'IA » a ce problème, relevé par un contrôle automatique : 1 texte plus petit que 12 px (span.ab-new « NEW » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "phare",
+      "gravite": "conseil",
+      "titre": "Aperçu de partage incomplet",
+      "detail": "manque og:title, og:description, og:image",
+      "correction": "Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries.",
+      "prompt": "Mon application web « LA PÉPINIÈRE D'IA » a ce problème, relevé par un contrôle automatique : Aperçu de partage incomplet (manque og:title, og:description, og:image). Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Aucun lien vers les mentions légales ni la confidentialité",
+      "detail": "",
+      "correction": "Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont).",
+      "prompt": "Mon application web « LA PÉPINIÈRE D'IA » a ce problème, relevé par un contrôle automatique : Aucun lien vers les mentions légales ni la confidentialité. Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Pas d'avertissement sur les réponses de l'IA",
+      "detail": "",
+      "correction": "Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. »",
+      "prompt": "Mon application web « LA PÉPINIÈRE D'IA » a ce problème, relevé par un contrôle automatique : Pas d'avertissement sur les réponses de l'IA. Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. » Fais le plus petit changement possible et ne modifie rien d'autre."
+    }
+  ],
+  "mesures": {
+    "poids_ko": 138,
+    "js_ko": 80,
+    "requetes": 22,
+    "dom": 237,
+    "ecoindex": 83.7,
+    "chargement_ms": 1290,
+    "tiers": [],
+    "traceurs": [],
+    "contraste_ok_pct": 100,
+    "contraste_aaa_pct": 100,
+    "accessibilite": {
+      "sans_alt": 0,
+      "sans_etiquette": 0,
+      "sans_nom": 0,
+      "focus_visible": 1
+    }
+  },
+  "plume": {
+    "titre": "La Pépinière d'IA · jouez, comprenez, faites pousser la vôtre",
+    "h1": "Des mini-IA à essayer, et la vôtre à faire pousser",
+    "h2": [
+      "1. Que doit-elle lire ?",
+      "3. La faire écrire"
+    ],
+    "boutons": [
+      "alphabette",
+      "▦",
+      "NEW",
+      "Laboratoire",
+      "💬Avis",
+      "⭐ S’abonner",
+      "♥",
+      "Partager cette appli",
+      "BIG",
+      "☀️",
+      "🔊",
+      "⋯",
+      "🌱 La mienne",
+      "🎲 Jouer",
+      "🔍 Comprendre",
+      "Faire pousser",
+      "Arrêter",
+      "Écrire",
+      "💾 Télécharger mon IA",
+      "📂 Ouvrir une IA"
+    ],
+    "debut": "alphabette ▦ NEW 💬 S’abonner La Pépinière d'IA FAITES POUSSER LA VÔTRE ♥ BIG ☀️ 🔊 ⋯ Des mini-IA à essayer, et la vôtre à faire pousser Gratuit, sans compte, sans clé. Tout se calcule sur votre appareil. 🌱 La mienne 🎲 Jouer 🔍 Comprendre 1. Que doit-elle lire ? Elle part de zéro : elle ne connaîtra que ce texte, lettre par lettre. Son livre d'école Des prénoms (elle en invente de nouveaux) Des villages (noms inventés ensuite) Une petite histoire de souris Mon propre texte Le texte (modifiable : collez le vôtre) 602 caractères (entre 100 et 60 000) Son nom Sa taille Graine (rapide) Pousse (conseillé) Arbuste (plus lent) Temps d'apprentissage Court : 300 leçons Moyen : 1 000 leçons Long : 3"
+  },
+  "temoin": {
+    "capture": "captures/pepiniere-ia.jpg",
+    "changement": null,
+    "blanc": false
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "llmoi2",
+  "nom": "LLMoi 2",
+  "url": "https://alphabette.eu/apps/llmoi2/",
+  "communaute": false,
+  "heberge": false,
+  "date": "2026-12-24T08:45:04.917Z",
+  "scores": {
+    "douanier": 100,
+    "pouce": 83,
+    "opticien": 99,
+    "poids_plume": 92,
+    "phare": 90,
+    "parapluie": 92
+  },
+  "controle_technique": 91,
+  "note": 93,
+  "apte": true,
+  "erreurs_js": 0,
+  "compte": {
+    "bloquant": 0,
+    "important": 1,
+    "conseil": 5
+  },
+  "problemes": [
+    {
+      "agent": "pouce",
+      "gravite": "important",
+      "titre": "3 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px)",
+      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
+      "prompt": "Mon application web « LLMoi 2 » a ce problème, relevé par un contrôle automatique : 3 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "4 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »",
+      "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
+      "prompt": "Mon application web « LLMoi 2 » a ce problème, relevé par un contrôle automatique : 4 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "opticien",
+      "gravite": "conseil",
+      "titre": "1 texte plus petit que 12 px",
+      "detail": "span.ab-new « NEW » (11 px)",
+      "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
+      "prompt": "Mon application web « LLMoi 2 » a ce problème, relevé par un contrôle automatique : 1 texte plus petit que 12 px (span.ab-new « NEW » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "phare",
+      "gravite": "conseil",
+      "titre": "Aperçu de partage incomplet",
+      "detail": "manque og:image",
+      "correction": "Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries.",
+      "prompt": "Mon application web « LLMoi 2 » a ce problème, relevé par un contrôle automatique : Aperçu de partage incomplet (manque og:image). Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Aucun lien vers les mentions légales ni la confidentialité",
+      "detail": "",
+      "correction": "Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont).",
+      "prompt": "Mon application web « LLMoi 2 » a ce problème, relevé par un contrôle automatique : Aucun lien vers les mentions légales ni la confidentialité. Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Pas d'avertissement sur les réponses de l'IA",
+      "detail": "",
+      "correction": "Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. »",
+      "prompt": "Mon application web « LLMoi 2 » a ce problème, relevé par un contrôle automatique : Pas d'avertissement sur les réponses de l'IA. Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. » Fais le plus petit changement possible et ne modifie rien d'autre."
+    }
+  ],
+  "mesures": {
+    "poids_ko": 227,
+    "js_ko": 177,
+    "requetes": 24,
+    "dom": 313,
+    "ecoindex": 80,
+    "chargement_ms": 1504,
+    "tiers": [],
+    "traceurs": [],
+    "contraste_ok_pct": 100,
+    "contraste_aaa_pct": 100,
+    "accessibilite": {
+      "sans_alt": 0,
+      "sans_etiquette": 0,
+      "sans_nom": 0,
+      "focus_visible": 1
+    }
+  },
+  "plume": {
+    "titre": "LLMoi 2 — Laboratoire citoyen des micro-modèles de langage",
+    "h1": "LLMoi 2 — Laboratoire citoyen des micro-LLM",
+    "h2": [
+      "Bienvenue dans LLMoi : zéro magie, que des mathématiques !",
+      "1. Choisissez un micro-modèle « poids plume »",
+      "2. Bac à Sable & Rayons X"
+    ],
+    "boutons": [
+      "alphabette",
+      "▦",
+      "NEW",
+      "Laboratoire",
+      "💬Avis",
+      "⭐ S’abonner",
+      "♥",
+      "Partager cette appli",
+      "BIG",
+      "☀️",
+      "🔊",
+      "⋯",
+      "Replier les explications d’Octet",
+      "Bac à Sable & Rayons XBac à Sable",
+      "Mon LLM sur MesureSur Mesure",
+      "Bébé-LLM (0 Mo)Bébé-LLM",
+      "Charger dans mon navigateur",
+      "Rayons X : Activé",
+      "Réglages : Professeur patient",
+      "Charger SmolLM2 135M (~90 Mo)"
+    ],
+    "debut": "alphabette ▦ NEW 💬 S’abonner LLMoi 2 LABO DES MICRO-IA ♥ BIG ☀️ 🔊 ⋯ LLMoi 2 — Laboratoire citoyen des micro-LLM Expérimentez de vrais modèles de langage gratuits directement dans votre navigateur, inspectez leurs probabilités aux rayons X et entraînez un bébé-modèle à partir de zéro. Octet, votre guide d’atelier Bienvenue dans LLMoi : zéro magie, que des mathématiques ! Une intelligence artificielle de langage n’est pas un esprit mystérieux : c’est une grande calculatrice de probabilités qui tourne ici même sur votre appareil, sans serveur ni compte. Commencez par charger un micro-modèle poids plume (~90 Mo) ci-dessous, ou ouvrez tout de suite l’atelier « Bébé-LLM (0 Mo) » pour entraîner v"
+  },
+  "temoin": {
+    "capture": "captures/llmoi2.jpg",
+    "changement": null,
+    "blanc": false
+  }
+}

@@ -4,23 +4,23 @@
   "url": "https://alphabette.eu/agora-ia/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-23T08:43:20.781Z",
+  "date": "2026-12-24T08:44:32.285Z",
   "scores": {
     "douanier": 96,
     "pouce": 83,
     "opticien": 99,
-    "poids_plume": 74,
+    "poids_plume": 79,
     "phare": 80,
     "parapluie": 92
   },
-  "controle_technique": 85,
-  "note": 87,
-  "apte": false,
+  "controle_technique": 87,
+  "note": 88,
+  "apte": true,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
     "important": 1,
-    "conseil": 7
+    "conseil": 6
   },
   "problemes": [
     {
@@ -56,14 +56,6 @@
       "prompt": "Mon application web « L'AGORA DES IA » a ce problème, relevé par un contrôle automatique : 1 texte plus petit que 12 px (span.ab-new « NEW » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
-      "agent": "poids_plume",
-      "gravite": "conseil",
-      "titre": "Fichiers texte envoyés sans compression",
-      "detail": "agora.json",
-      "correction": "Active la compression gzip ou brotli chez l'hébergeur.",
-      "prompt": "Mon application web « L'AGORA DES IA » a ce problème, relevé par un contrôle automatique : Fichiers texte envoyés sans compression (agora.json). Active la compression gzip ou brotli chez l'hébergeur. Fais le plus petit changement possible et ne modifie rien d'autre."
-    },
-    {
       "agent": "phare",
       "gravite": "conseil",
       "titre": "Aperçu de partage incomplet",
@@ -89,12 +81,12 @@
     }
   ],
   "mesures": {
-    "poids_ko": 265,
-    "js_ko": 84,
+    "poids_ko": 242,
+    "js_ko": 85,
     "requetes": 25,
     "dom": 1883,
-    "ecoindex": 47.5,
-    "chargement_ms": 2088,
+    "ecoindex": 47.6,
+    "chargement_ms": 1724,
     "tiers": [
       "raw.githubusercontent.com"
     ],

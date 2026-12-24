@@ -1,0 +1,156 @@
+{
+  "id": "vcg",
+  "nom": "VCG — Vide à Cohérence Gravitationnelle",
+  "url": "https://alphabette.eu/apps/vcg/",
+  "communaute": false,
+  "heberge": false,
+  "date": "2026-12-24T08:46:52.988Z",
+  "scores": {
+    "douanier": 100,
+    "pouce": 60,
+    "opticien": 90,
+    "poids_plume": 54,
+    "phare": 83,
+    "parapluie": 92
+  },
+  "controle_technique": 68,
+  "note": 80,
+  "apte": false,
+  "erreurs_js": 0,
+  "compte": {
+    "bloquant": 0,
+    "important": 3,
+    "conseil": 6
+  },
+  "problemes": [
+    {
+      "agent": "pouce",
+      "gravite": "important",
+      "titre": "69 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; a.hover:text-cyan-700 « L’idée » (36×16 px) ; a.hover:text-cyan-700 « Deux selles » (69×16 px) ; a.hover:text-cyan-700 « Simulateur μ₂D » (91×16 px)",
+      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
+      "prompt": "Mon application web « VCG — Vide à Cohérence Gravitationnelle » a ce problème, relevé par un contrôle automatique : 69 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; a.hover:text-cyan-700 « L’idée » (36×16 px) ; a.hover:text-cyan-700 « Deux selles » (69×16 px) ; a.hover:text-cyan-700 « Simulateur μ₂D » (91×16 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "opticien",
+      "gravite": "important",
+      "titre": "52 textes plus petits que 12 px",
+      "detail": "span.ab-new « NEW » (11 px) ; span « a₀ = 0,7675 × 10⁻¹⁰ m/s² » (11 px) ; span « μ₂D(x) = 1 − (1 + √2x)e⁻√2x » (11 px)",
+      "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
+      "prompt": "Mon application web « VCG — Vide à Cohérence Gravitationnelle » a ce problème, relevé par un contrôle automatique : 52 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span « a₀ = 0,7675 × 10⁻¹⁰ m/s² » (11 px) ; span « μ₂D(x) = 1 − (1 + √2x)e⁻√2x » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "poids_plume",
+      "gravite": "important",
+      "titre": "Page très lourde (2.7 Mo au chargement)",
+      "detail": "",
+      "correction": "Allège la page d'accueil : images compressées (WebP, 1 200 px de large au plus), bibliothèques inutiles retirées, chargement différé du reste.",
+      "prompt": "Mon application web « VCG — Vide à Cohérence Gravitationnelle » a ce problème, relevé par un contrôle automatique : Page très lourde (2.7 Mo au chargement). Allège la page d'accueil : images compressées (WebP, 1 200 px de large au plus), bibliothèques inutiles retirées, chargement différé du reste. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "21 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »",
+      "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
+      "prompt": "Mon application web « VCG — Vide à Cohérence Gravitationnelle » a ce problème, relevé par un contrôle automatique : 21 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "poids_plume",
+      "gravite": "conseil",
+      "titre": "3 images de plus de 300 Ko",
+      "detail": "alphabette.[masqué].jpg (950 Ko), alphabette.[masqué].jpg (717 Ko), alphabette.[masqué].jpg (931 Ko)",
+      "correction": "Recompresse ces images (WebP ou AVIF, largeur adaptée à l'écran).",
+      "prompt": "Mon application web « VCG — Vide à Cohérence Gravitationnelle » a ce problème, relevé par un contrôle automatique : 3 images de plus de 300 Ko (alphabette.[masqué].jpg (950 Ko), alphabette.[masqué].jpg (717 Ko), alphabette.[masqué].jpg (931 Ko)). Recompresse ces images (WebP ou AVIF, largeur adaptée à l'écran). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "phare",
+      "gravite": "conseil",
+      "titre": "Description trop longue (238 caractères)",
+      "detail": "",
+      "correction": "Vise 50 à 160 caractères.",
+      "prompt": "Mon application web « VCG — Vide à Cohérence Gravitationnelle » a ce problème, relevé par un contrôle automatique : Description trop longue (238 caractères). Vise 50 à 160 caractères. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "phare",
+      "gravite": "conseil",
+      "titre": "Aperçu de partage incomplet",
+      "detail": "manque og:image",
+      "correction": "Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries.",
+      "prompt": "Mon application web « VCG — Vide à Cohérence Gravitationnelle » a ce problème, relevé par un contrôle automatique : Aperçu de partage incomplet (manque og:image). Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Aucun lien vers les mentions légales ni la confidentialité",
+      "detail": "",
+      "correction": "Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont).",
+      "prompt": "Mon application web « VCG — Vide à Cohérence Gravitationnelle » a ce problème, relevé par un contrôle automatique : Aucun lien vers les mentions légales ni la confidentialité. Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Pas d'avertissement sur les réponses de l'IA",
+      "detail": "",
+      "correction": "Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. »",
+      "prompt": "Mon application web « VCG — Vide à Cohérence Gravitationnelle » a ce problème, relevé par un contrôle automatique : Pas d'avertissement sur les réponses de l'IA. Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. » Fais le plus petit changement possible et ne modifie rien d'autre."
+    }
+  ],
+  "mesures": {
+    "poids_ko": 2810,
+    "js_ko": 182,
+    "requetes": 26,
+    "dom": 919,
+    "ecoindex": 48.1,
+    "chargement_ms": 1673,
+    "tiers": [],
+    "traceurs": [],
+    "contraste_ok_pct": 100,
+    "contraste_aaa_pct": 100,
+    "accessibilite": {
+      "sans_alt": 0,
+      "sans_etiquette": 0,
+      "sans_nom": 0,
+      "focus_visible": 1
+    }
+  },
+  "plume": {
+    "titre": "VCG — Vide à Cohérence Gravitationnelle",
+    "h1": "Repenser la gravité à partir du temps.",
+    "h2": [
+      "Une seule structure, deux régimes gravitationnels.",
+      "Deux selles, deux comportements.",
+      "Explorer la loi μ₂D et les bornes sur ξ.",
+      "Les chiffres reproduits, avec leur contexte.",
+      "Ce qui reste à résoudre et ce qui a été retiré."
+    ],
+    "boutons": [
+      "alphabette",
+      "▦",
+      "NEW",
+      "Laboratoire",
+      "💬Avis",
+      "⭐ S’abonner",
+      "♥",
+      "Partager cette appli",
+      "BIG",
+      "☀️",
+      "🔊",
+      "⋯",
+      "L’idée",
+      "Deux selles",
+      "Simulateur μ₂D",
+      "Résultats V40–V44",
+      "Limites & Erreurs",
+      "Bibliothèque (119 PDF)",
+      "Bibliothèque intégrale (119 PDF)",
+      "Simulateur μ₂D & ξ"
+    ],
+    "debut": "alphabette ▦ NEW 💬 S’abonner VCG GRAVITÉ DU VIDE ♥ BIG ☀️ 🔊 ⋯ L’idée Deux selles Simulateur μ₂D Résultats V40–V44 Limites & Erreurs Bibliothèque (119 PDF) Programme de recherche exploratoire · Valentin Richaud · Cycles V1 → V44 · Décembre 2026 Repenser la gravité à partir du temps. Le programme VCG (Vide à Cohérence Gravitationnelle) étudie l’hypothèse d’un champ temporel — le khronon — capable de se comporter comme une poussière cosmologique dans une phase (φ = 0) et de modifier la dynamique galactique dans une phase polarisée (φ = 1). Bibliothèque intégrale (119 PDF) Simulateur μ₂D & ξ Dépôt GitHub Statut méthodologique : travail théorique et numérique exploratoire, assisté par des outil"
+  },
+  "temoin": {
+    "capture": "captures/vcg.jpg",
+    "changement": null,
+    "blanc": false
+  }
+}

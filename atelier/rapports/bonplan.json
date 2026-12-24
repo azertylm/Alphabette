@@ -4,23 +4,23 @@
   "url": "https://alphabette.eu/apps/bonplan/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-23T08:42:16.509Z",
+  "date": "2026-12-24T08:43:33.616Z",
   "scores": {
     "douanier": 100,
     "pouce": 60,
     "opticien": 83,
-    "poids_plume": 82,
+    "poids_plume": 77,
     "phare": 80,
     "parapluie": 88
   },
-  "controle_technique": 75,
-  "note": 82,
+  "controle_technique": 73,
+  "note": 81,
   "apte": false,
   "erreurs_js": 0,
   "compte": {
     "bloquant": 0,
     "important": 2,
-    "conseil": 7
+    "conseil": 8
   },
   "problemes": [
     {
@@ -64,6 +64,14 @@
       "prompt": "Mon application web « BON PLAN » a ce problème, relevé par un contrôle automatique : Polices chargées depuis un service externe (fonts.googleapis.com, fonts.gstatic.com). Héberge les polices avec l'application (fichiers .woff2) : plus rapide, et aucune adresse IP envoyée à un tiers. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
+      "agent": "poids_plume",
+      "gravite": "conseil",
+      "titre": "Fichiers texte envoyés sans compression",
+      "detail": "",
+      "correction": "Active la compression gzip ou brotli chez l'hébergeur.",
+      "prompt": "Mon application web « BON PLAN » a ce problème, relevé par un contrôle automatique : Fichiers texte envoyés sans compression. Active la compression gzip ou brotli chez l'hébergeur. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
       "agent": "phare",
       "gravite": "conseil",
       "titre": "Aperçu de partage incomplet",
@@ -97,12 +105,12 @@
     }
   ],
   "mesures": {
-    "poids_ko": 243,
-    "js_ko": 79,
+    "poids_ko": 361,
+    "js_ko": 80,
     "requetes": 24,
     "dom": 617,
-    "ecoindex": 67.5,
-    "chargement_ms": 1927,
+    "ecoindex": 67,
+    "chargement_ms": 1658,
     "tiers": [
       "fonts.googleapis.com",
       "fonts.gstatic.com"

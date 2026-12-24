@@ -1,0 +1,124 @@
+{
+  "id": "llmoi",
+  "nom": "LLMoi",
+  "url": "https://alphabette.eu/llmoi/",
+  "communaute": false,
+  "heberge": false,
+  "date": "2026-12-24T08:45:00.302Z",
+  "scores": {
+    "douanier": 100,
+    "pouce": 88,
+    "opticien": 99,
+    "poids_plume": 93,
+    "phare": 80,
+    "parapluie": 92
+  },
+  "controle_technique": 93,
+  "note": 92,
+  "apte": true,
+  "erreurs_js": 0,
+  "compte": {
+    "bloquant": 0,
+    "important": 0,
+    "conseil": 6
+  },
+  "problemes": [
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "2 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__icone « Toutes les applis » (40×48 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px)",
+      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
+      "prompt": "Mon application web « LLMoi » a ce problème, relevé par un contrôle automatique : 2 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×48 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "3 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »",
+      "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
+      "prompt": "Mon application web « LLMoi » a ce problème, relevé par un contrôle automatique : 3 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "opticien",
+      "gravite": "conseil",
+      "titre": "1 texte plus petit que 12 px",
+      "detail": "span.ab-new « NEW » (11 px)",
+      "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
+      "prompt": "Mon application web « LLMoi » a ce problème, relevé par un contrôle automatique : 1 texte plus petit que 12 px (span.ab-new « NEW » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "phare",
+      "gravite": "conseil",
+      "titre": "Aperçu de partage incomplet",
+      "detail": "manque og:title, og:description, og:image",
+      "correction": "Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries.",
+      "prompt": "Mon application web « LLMoi » a ce problème, relevé par un contrôle automatique : Aperçu de partage incomplet (manque og:title, og:description, og:image). Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Aucun lien vers les mentions légales ni la confidentialité",
+      "detail": "",
+      "correction": "Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont).",
+      "prompt": "Mon application web « LLMoi » a ce problème, relevé par un contrôle automatique : Aucun lien vers les mentions légales ni la confidentialité. Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Pas d'avertissement sur les réponses de l'IA",
+      "detail": "",
+      "correction": "Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. »",
+      "prompt": "Mon application web « LLMoi » a ce problème, relevé par un contrôle automatique : Pas d'avertissement sur les réponses de l'IA. Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. » Fais le plus petit changement possible et ne modifie rien d'autre."
+    }
+  ],
+  "mesures": {
+    "poids_ko": 206,
+    "js_ko": 80,
+    "requetes": 24,
+    "dom": 282,
+    "ecoindex": 81.3,
+    "chargement_ms": 1546,
+    "tiers": [],
+    "traceurs": [],
+    "contraste_ok_pct": 100,
+    "contraste_aaa_pct": 100,
+    "accessibilite": {
+      "sans_alt": 0,
+      "sans_etiquette": 0,
+      "sans_nom": 0,
+      "focus_visible": 1
+    }
+  },
+  "plume": {
+    "titre": "LLMoi · essayez, réglez et faites pousser votre mini-IA",
+    "h1": "LLMoi : des mini-IA à essayer, à régler, à faire pousser",
+    "h2": [
+      "Bac à sable et rayons X"
+    ],
+    "boutons": [
+      "alphabette",
+      "▦",
+      "NEW",
+      "Laboratoire",
+      "💬Avis",
+      "⭐ S’abonner",
+      "♥",
+      "Partager cette appli",
+      "BIG",
+      "☀️",
+      "🔊",
+      "⋯",
+      "🔍 Bac à sable",
+      "🎚️ Sur mesure",
+      "🌱 Bébé-LLM",
+      "Choisir"
+    ],
+    "debut": "alphabette ▦ NEW 💬 S’abonner LLMoi MON IA À MOI ♥ BIG ☀️ 🔊 ⋯ LLMoi : des mini-IA à essayer, à régler, à faire pousser Gratuit, sans compte, sans clé. Tout se calcule sur votre appareil. 🔍 Bac à sable 🎚️ Sur mesure 🌱 Bébé-LLM Bac à sable et rayons X « Choisissez une IA, écrivez-lui, puis passez votre message aux rayons X. » Ces mini-IA ont été entraînées par d'autres. Au premier essai, votre navigateur télécharge l'outil depuis cdn.jsdelivr.net et l'IA depuis huggingface.co, qui voient alors votre adresse internet. Vos messages restent sur l'appareil. Préférez le Wi-Fi. SmolLM2 135M La plus légère pour discuter. Surtout en anglais. Téléchargement : environ 90 à 170 Mo. Choisir Gemma 3 27"
+  },
+  "temoin": {
+    "capture": "captures/llmoi.jpg",
+    "changement": null,
+    "blanc": false
+  }
+}
