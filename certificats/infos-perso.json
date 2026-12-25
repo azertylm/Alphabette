@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-24T20:04:19.098Z",
-  "empreinte_page_sha256": "0949fbdac1dabb0aed85cd23739ee26781a82fa4f9d53a29e1b5dc079e0731cf",
+  "audite_le": "2026-12-25T00:15:05.693Z",
+  "empreinte_page_sha256": "59e01dcf675fd73ca4ec038fc45a9668d061dc6a0bf15b9b8704fd99293f8554",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,8 +63,8 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 823,
-      "bloquees": 823,
+      "requetes": 1264,
+      "bloquees": 1264,
       "types": [
         "image",
         "fetch"
@@ -75,15 +75,6 @@
       "classe": "tierce",
       "requetes": 4,
       "bloquees": 4,
-      "types": [
-        "image"
-      ]
-    },
-    {
-      "hote": "www.franceinfo.fr",
-      "classe": "tierce",
-      "requetes": 2,
-      "bloquees": 2,
       "types": [
         "image"
       ]
@@ -116,6 +107,15 @@
       ]
     },
     {
+      "hote": "www.franceinfo.fr",
+      "classe": "tierce",
+      "requetes": 1,
+      "bloquees": 1,
+      "types": [
+        "image"
+      ]
+    },
+    {
       "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
       "classe": "tierce",
       "requetes": 1,
@@ -126,29 +126,20 @@
     }
   ],
   "resultat": {
-    "conforme": false,
-    "verdict": "NON CONFORME — données envoyées à un tiers non autorisé",
-    "fuites_tierces": [
-      {
-        "vers": "io-fsly-bfmtv.cdn.nextradiotv.com",
-        "classe": "tierce",
-        "type": "image",
-        "methode": "GET",
-        "donnee": "localStorage « infoperso_offline_articles_cache » (écrit par l'appli)",
-        "interceptee": true
-      }
-    ],
+    "conforme": true,
+    "verdict": "CONFORME — aucune donnée locale ni saisie envoyée à un tiers non autorisé",
+    "fuites_tierces": [],
     "envois_autorises": [],
     "tiers_contactes": [
       "images.unsplash.com",
       "i.f1g.fr",
-      "www.franceinfo.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
       "www.google.com",
+      "www.franceinfo.fr",
       "io-fsly-bfmtv.cdn.nextradiotv.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "3aef0eea5b9272629afad022714a0b7822169a426640947314e4608c23998fc0"
+  "empreinte_certificat_sha256": "b93c3bff9a86a94e50afb0a3cb099965c055ea52e2978e9e517ac786681fce42"
 }
