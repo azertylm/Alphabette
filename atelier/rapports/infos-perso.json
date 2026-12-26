@@ -4,7 +4,7 @@
   "url": "https://alphabette.eu/apps/infosperso/",
   "communaute": false,
   "heberge": false,
-  "date": "2026-12-25T08:55:39.766Z",
+  "date": "2026-12-26T08:32:38.676Z",
   "scores": {
     "douanier": 92,
     "pouce": 50,
@@ -26,18 +26,18 @@
     {
       "agent": "pouce",
       "gravite": "important",
-      "titre": "214 zones à toucher trop petites (moins de 44 px)",
+      "titre": "216 zones à toucher trop petites (moins de 44 px)",
       "detail": "button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; button.p-1 « Trousseau API » (22×22 px) ; button.p-1.5 (30×30 px) ; button.flex « Mon Compte » (32×24 px)",
       "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 214 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; button.p-1 « Trousseau API » (22×22 px) ; button.p-1.5 (30×30 px) ; button.flex « Mon Compte » (32×24 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 216 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; button.p-1 « Trousseau API » (22×22 px) ; button.p-1.5 (30×30 px) ; button.flex « Mon Compte » (32×24 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
       "gravite": "important",
-      "titre": "310 textes plus petits que 12 px",
+      "titre": "311 textes plus petits que 12 px",
       "detail": "span.ab-new « NEW » (11 px) ; span « IA : votre clé API » (11 px) ; span.text-[10px] « Mobile » (10 px)",
       "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 310 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span « IA : votre clé API » (11 px) ; span.text-[10px] « Mobile » (10 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : 311 textes plus petits que 12 px (span.ab-new « NEW » (11 px) ; span « IA : votre clé API » (11 px) ; span.text-[10px] « Mobile » (10 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "opticien",
@@ -59,9 +59,9 @@
       "agent": "douanier",
       "gravite": "conseil",
       "titre": "Appels vers 8 services tiers non déclarés",
-      "detail": "apis.google.com, images.unsplash.com, i.f1g.fr, franceinfo.fr, io-fsly-bfmtv.cdn.nextradiotv.com, gen-lang-client-0692358943.firebaseapp.com",
+      "detail": "apis.google.com, images.unsplash.com, franceinfo.fr, io-fsly-bfmtv.cdn.nextradiotv.com, gen-lang-client-0692358943.firebaseapp.com, i.f1g.fr",
       "correction": "Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle.",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Appels vers 8 services tiers non déclarés (apis.google.com, images.unsplash.com, i.f1g.fr, franceinfo.fr, io-fsly-bfmtv.cdn.nextradiotv.com, gen-lang-client-0692358943.firebaseapp.com). Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Appels vers 8 services tiers non déclarés (apis.google.com, images.unsplash.com, franceinfo.fr, io-fsly-bfmtv.cdn.nextradiotv.com, gen-lang-client-0692358943.firebaseapp.com, i.f1g.fr). Déclare ces services (à quoi ils servent) ou retire-les : un visiteur doit savoir à qui son navigateur parle. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "pouce",
@@ -98,10 +98,10 @@
     {
       "agent": "poids_plume",
       "gravite": "conseil",
-      "titre": "Page lourde (1.8 Mo au chargement)",
+      "titre": "Page lourde (1.6 Mo au chargement)",
       "detail": "",
       "correction": "Vise moins de 1 Mo pour l'écran d'accueil : compresse les images et charge le reste plus tard.",
-      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Page lourde (1.8 Mo au chargement). Vise moins de 1 Mo pour l'écran d'accueil : compresse les images et charge le reste plus tard. Fais le plus petit changement possible et ne modifie rien d'autre."
+      "prompt": "Mon application web « INFOS PERSO » a ce problème, relevé par un contrôle automatique : Page lourde (1.6 Mo au chargement). Vise moins de 1 Mo pour l'écran d'accueil : compresse les images et charge le reste plus tard. Fais le plus petit changement possible et ne modifie rien d'autre."
     },
     {
       "agent": "poids_plume",
@@ -145,21 +145,21 @@
     }
   ],
   "mesures": {
-    "poids_ko": 1807,
+    "poids_ko": 1618,
     "js_ko": 878,
     "requetes": 49,
-    "dom": 2110,
-    "ecoindex": 34.1,
-    "chargement_ms": 2325,
+    "dom": 2114,
+    "ecoindex": 34.8,
+    "chargement_ms": 2277,
     "tiers": [
       "fonts.googleapis.com",
       "fonts.gstatic.com",
       "apis.google.com",
       "images.unsplash.com",
-      "i.f1g.fr",
       "franceinfo.fr",
       "io-fsly-bfmtv.cdn.nextradiotv.com",
       "gen-lang-client-0692358943.firebaseapp.com",
+      "i.f1g.fr",
       "googleapis.com",
       "firestore.googleapis.com"
     ],
@@ -199,11 +199,11 @@
       "Mon Compte & SynchroMobile",
       "Simulateur de rentabilitéPoint Mort"
     ],
-    "debut": "alphabette ▦ NEW 💬 S’abonner Info Perso VOS INFOS, À VOTRE FAÇON ♥ BIG ☀️ 🔊 ⋯ IA : votre clé API Info Perso Clé NAVIGATION Mon flux d'actualités Articles sauvegardés 0 Mon Compte & Synchro MOBILE Simulateur de rentabilité Point Mort L'Œil de l'Atelier Chantiers Abonnements Suite 15€ / 40€ Tarifs & soutien Bientôt Clé API Mistral Clé à ajouter CATÉGORIES IA Technologie Culture Local / Occitanie Design Économie Médias TAGS ACTIFS #Claude API #LLM #Occitanie #Startup #React #OpenAI #Benchmark #Design Actualiser le flux Découvrir toutes les applications sur alphabette.fr ↗ Réglages Score Récents Live (13) ≤5 Photo Standard RSS 🎭 HUMEUR DE PLUME (7 STYLES) : ✍️ Humain 😄 Humour 🌶️ Sarcastique"
+    "debut": "alphabette ▦ NEW 💬 S’abonner Info Perso VOS INFOS, À VOTRE FAÇON ♥ BIG ☀️ 🔊 ⋯ IA : votre clé API Info Perso Clé NAVIGATION Mon flux d'actualités Articles sauvegardés 0 Mon Compte & Synchro MOBILE Simulateur de rentabilité Point Mort L'Œil de l'Atelier Chantiers Abonnements Suite 15€ / 40€ Tarifs & soutien Bientôt Clé API Mistral Clé à ajouter CATÉGORIES IA Technologie Culture Local / Occitanie Design Économie Médias TAGS ACTIFS #Claude API #LLM #Occitanie #Startup #React #OpenAI #Benchmark #Design Actualiser le flux Découvrir toutes les applications sur alphabette.fr ↗ Réglages Score Récents Live (15) ≤5 Photo Standard RSS 🎭 HUMEUR DE PLUME (7 STYLES) : ✍️ Humain 😄 Humour 🌶️ Sarcastique"
   },
   "temoin": {
     "capture": "captures/infos-perso.jpg",
-    "changement": 12,
+    "changement": 10,
     "blanc": false
   }
 }
