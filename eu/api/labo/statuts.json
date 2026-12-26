@@ -1,6 +1,6 @@
 {
   "_aide": "Calculé par scripts/labo/gouvernance.mjs depuis data/labo/gouvernance.json. Publié sur alphabette.eu/api/labo/statuts.json. Ne pas modifier à la main.",
-  "genere_le": "2026-12-25T23:56:23.471Z",
+  "genere_le": "2026-12-26T11:38:10.306Z",
   "version": 1,
   "regle": {
     "titre": "Qui peut aller sur alphabette.fr ?",
@@ -45,8 +45,8 @@
     }
   },
   "compte": {
-    "incubation": 35,
-    "test_communautaire": 11,
+    "incubation": 33,
+    "test_communautaire": 13,
     "validee": 0
   },
   "apps": {
@@ -456,7 +456,7 @@
         "accessibilite": {
           "ok": false,
           "mesure": {
-            "contraste_aaa_pct": 86,
+            "contraste_aaa_pct": 88,
             "sans_alt": 0,
             "sans_etiquette": 0,
             "sans_nom": 0,
@@ -466,7 +466,7 @@
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "contraste AAA sur 86 % des textes (objectif 95 %)"
+            "contraste AAA sur 88 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -488,7 +488,7 @@
       },
       "prochaine_etape": [
         "0/3 contrôles quotidiens réussis cette semaine",
-        "contraste AAA sur 86 % des textes (objectif 95 %)"
+        "contraste AAA sur 88 % des textes (objectif 95 %)"
       ]
     },
     "bonplansenior": {
@@ -1887,7 +1887,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 5,
+            "controles_aptes_7j": 4,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -2124,18 +2124,16 @@
       "regression": false,
       "criteres": {
         "stabilite": {
-          "ok": false,
+          "ok": true,
           "mesure": {
-            "controles_aptes_7j": 2,
+            "controles_aptes_7j": 3,
             "bugs_ouverts": 0
           },
           "seuil": {
             "jours": 7,
             "controles": 3
           },
-          "manque": [
-            "2/3 contrôles quotidiens réussis cette semaine"
-          ]
+          "manque": []
         },
         "accessibilite": {
           "ok": false,
@@ -2171,14 +2169,13 @@
         }
       },
       "prochaine_etape": [
-        "2/3 contrôles quotidiens réussis cette semaine",
         "contraste AAA sur 65 % des textes (objectif 95 %)"
       ]
     },
     "llmoi2": {
       "id": "llmoi2",
       "nom": "LLMoi 2",
-      "statut": "incubation",
+      "statut": "test_communautaire",
       "proprietaire": true,
       "auteur": "Alphabette",
       "destination": "eu",
@@ -2187,18 +2184,16 @@
       "regression": false,
       "criteres": {
         "stabilite": {
-          "ok": false,
+          "ok": true,
           "mesure": {
-            "controles_aptes_7j": 2,
+            "controles_aptes_7j": 3,
             "bugs_ouverts": 0
           },
           "seuil": {
             "jours": 7,
             "controles": 3
           },
-          "manque": [
-            "2/3 contrôles quotidiens réussis cette semaine"
-          ]
+          "manque": []
         },
         "accessibilite": {
           "ok": true,
@@ -2232,13 +2227,13 @@
         }
       },
       "prochaine_etape": [
-        "2/3 contrôles quotidiens réussis cette semaine"
+        "0/10 avis positifs vérifiés"
       ]
     },
     "llmoi": {
       "id": "llmoi",
       "nom": "LLMoi",
-      "statut": "incubation",
+      "statut": "test_communautaire",
       "proprietaire": true,
       "auteur": "Alphabette",
       "destination": "eu",
@@ -2247,18 +2242,16 @@
       "regression": false,
       "criteres": {
         "stabilite": {
-          "ok": false,
+          "ok": true,
           "mesure": {
-            "controles_aptes_7j": 2,
+            "controles_aptes_7j": 3,
             "bugs_ouverts": 0
           },
           "seuil": {
             "jours": 7,
             "controles": 3
           },
-          "manque": [
-            "2/3 contrôles quotidiens réussis cette semaine"
-          ]
+          "manque": []
         },
         "accessibilite": {
           "ok": true,
@@ -2292,7 +2285,7 @@
         }
       },
       "prochaine_etape": [
-        "2/3 contrôles quotidiens réussis cette semaine"
+        "0/10 avis positifs vérifiés"
       ]
     },
     "pepiniere-ia": {
@@ -2367,18 +2360,16 @@
       "regression": false,
       "criteres": {
         "stabilite": {
-          "ok": false,
+          "ok": true,
           "mesure": {
-            "controles_aptes_7j": 2,
+            "controles_aptes_7j": 3,
             "bugs_ouverts": 0
           },
           "seuil": {
             "jours": 7,
             "controles": 3
           },
-          "manque": [
-            "2/3 contrôles quotidiens réussis cette semaine"
-          ]
+          "manque": []
         },
         "accessibilite": {
           "ok": false,
@@ -2414,7 +2405,6 @@
         }
       },
       "prochaine_etape": [
-        "2/3 contrôles quotidiens réussis cette semaine",
         "contraste AAA sur 89 % des textes (objectif 95 %)"
       ]
     },
