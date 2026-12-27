@@ -14,7 +14,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <script>
       // Voix unique Alphabette (Gemini « Kore ») : relais PHP du site, la clé reste côté serveur.
-      if (/(^|\.)alphabette\.(eu|fr)$/.test(location.hostname)) window.ALPHABETTE_TTS_URL = '/api/tts.php';
+      if (/(^|\.)(alphabette|lidarsol)\.(eu|fr)$/.test(location.hostname)) window.ALPHABETTE_TTS_URL = '/api/tts.php';
     </script>
     <script
       src="https://alphabette.fr/assets/alphabette-barre.js"

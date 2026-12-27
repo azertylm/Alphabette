@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr" data-accent="#7a2e22">
-  <head><script>(function(){var r=document.documentElement;r.classList.add('ls');try{var p=JSON.parse(localStorage.getItem('alphabette.prefs')||'{}');if(p.theme!=='jour'&&p.theme!=='nuit'){p.theme='nuit';localStorage.setItem('alphabette.prefs',JSON.stringify(p))}r.setAttribute('data-ab-theme',p.theme)}catch(e){r.setAttribute('data-ab-theme','nuit')}})()</script><link rel="stylesheet" href="/l/habit.css?v=a5427e5778"><script defer src="/l/habit.js?v=a5427e5778" data-ls-cle="generique" data-ls-nom="Bibliothèque de prompts"></script><link rel="canonical" href="https://alphabette.eu/apps/bibliotheque-prompts/">
+  <head><script>(function(){var r=document.documentElement;r.classList.add('ls');try{var p=JSON.parse(localStorage.getItem('alphabette.prefs')||'{}');if(p.theme!=='jour'&&p.theme!=='nuit'){p.theme='nuit';localStorage.setItem('alphabette.prefs',JSON.stringify(p))}r.setAttribute('data-ab-theme',p.theme)}catch(e){r.setAttribute('data-ab-theme','nuit')}})()</script><link rel="stylesheet" href="/l/habit.css?v=9a28c8cf16"><script defer src="/l/habit.js?v=9a28c8cf16" data-ls-cle="bibliotheque-prompts" data-ls-nom="Bibliothèque de prompts"></script><link rel="canonical" href="https://alphabette.eu/apps/bibliotheque-prompts/">
     <script src="/labo/capteur.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,7 +14,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <script>
       // Voix unique Alphabette (Gemini « Kore ») : relais PHP du site, la clé reste côté serveur.
-      if (/(^|\.)alphabette\.(eu|fr)$/.test(location.hostname)) window.ALPHABETTE_TTS_URL = '/api/tts.php';
+      if (/(^|\.)(alphabette|lidarsol)\.(eu|fr)$/.test(location.hostname)) window.ALPHABETTE_TTS_URL = '/api/tts.php';
     </script>
     <script
       src="/assets/alphabette-barre.js"
