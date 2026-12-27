@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-27T11:50:12.939Z",
-  "empreinte_page_sha256": "e70aad4c379e7b38455838c313467d9da04b943cf64fc9a835f71c0a93c9f190",
+  "audite_le": "2026-12-27T12:08:42.213Z",
+  "empreinte_page_sha256": "bc4120a6fa90bb1e0a56cf4d3ea118d9ab5ce852487cd2564d26f216821e4b9f",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,8 +63,8 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 823,
-      "bloquees": 823,
+      "requetes": 816,
+      "bloquees": 816,
       "types": [
         "image",
         "fetch"
@@ -75,15 +75,6 @@
       "classe": "tierce",
       "requetes": 4,
       "bloquees": 4,
-      "types": [
-        "image"
-      ]
-    },
-    {
-      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
-      "classe": "tierce",
-      "requetes": 2,
-      "bloquees": 2,
       "types": [
         "image"
       ]
@@ -125,7 +116,25 @@
       ]
     },
     {
+      "hote": "img.lemde.fr",
+      "classe": "tierce",
+      "requetes": 1,
+      "bloquees": 1,
+      "types": [
+        "image"
+      ]
+    },
+    {
       "hote": "focus.telerama.fr",
+      "classe": "tierce",
+      "requetes": 1,
+      "bloquees": 1,
+      "types": [
+        "image"
+      ]
+    },
+    {
+      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
       "classe": "tierce",
       "requetes": 1,
       "bloquees": 1,
@@ -142,14 +151,15 @@
     "tiers_contactes": [
       "images.unsplash.com",
       "www.franceinfo.fr",
-      "io-fsly-bfmtv.cdn.nextradiotv.com",
       "i.f1g.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
       "www.google.com",
-      "focus.telerama.fr"
+      "img.lemde.fr",
+      "focus.telerama.fr",
+      "io-fsly-bfmtv.cdn.nextradiotv.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "b05ccd2e0cc9e5439e8fc1b20f87c4baba9c3043262c122935d213ec4c28e0c4"
+  "empreinte_certificat_sha256": "4519a11cb5172bda94c99100d388c79d9f9fbe46208d8f06ba89747a5c64517d"
 }
