@@ -80,10 +80,15 @@ export function duJour(b: Bibliotheque): Fiche {
 }
 
 export const LIGNE_FR = 'Réponds-moi en français.';
-export function composer(c: Contenu, valeurs: string[], francais: boolean): string {
+/** Une image, une vidéo ou du code se fabrique avec les réglages d'exemple ; ailleurs, l'IA doit demander. */
+export const gardeExemples = (c: Cat) => 'IVC'.includes(c);
+/** Exemple court (« 200 », « friendly ») : un réglage. Exemple long : la situation de quelqu'un d'autre, jamais envoyée à la place du visiteur. */
+export const reglage = (ch: Champ, c: Cat) => (/^(Votre l|L)angue$/.test(ch.l) && /^english$/i.test(ch.d) ? 'français' : gardeExemples(c) || ch.d.length <= 25 ? ch.d : '');
+export function composer(c: Contenu, valeurs: string[], francais: boolean, cat: Cat): string {
   let t = c.texte;
   c.champs.forEach((ch, n) => {
-    const v = (valeurs[n] ?? '').trim() || ch.d;
+    const nom = ch.r[0].replace(/^\$\{|^\{\{|^\[|\}+$|\]$/g, '').split(':')[0].replace(/_/g, ' ').trim();
+    const v = (valeurs[n] ?? '').trim() || reglage(ch, cat) || (gardeExemples(cat) ? '' : `[${nom}: ask me]`);
     if (v) for (const brut of ch.r) t = t.split(brut).join(v);
   });
   return francais ? `${t}\n\n${LIGNE_FR}` : t;
