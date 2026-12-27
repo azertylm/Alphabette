@@ -37,11 +37,9 @@ try {
   await p.waitForSelector('#ab-lire', { timeout: 8000 });
   await tient('accueil'); await photo('1-accueil');
 
-  // Barre officielle : l'offre affichée est la bonne (contrôle « Abonnement »).
-  await p.getByRole('button', { name: /abonne/i }).first().click(); await p.waitForTimeout(500);
-  const offre = await p.evaluate(() => document.body.innerText);
-  assert.match(offre, /15\s?€/); assert.doesNotMatch(offre, /40\s?€/);
-  await p.reload(); await p.waitForSelector('#ab-lire');
+  // Barre officielle (contrôle « Abonnement ») : le bouton mène aux tarifs du site, aucune offre écrite dans l'appli.
+  const offre = await p.locator('.ab-abonner').first().getAttribute('href');
+  assert.match(offre ?? '', /alphabette\.(fr|eu)/);
 
   // Un site qui refuse les robots : arrêt net, expliqué.
   await p.fill('#adresse', 'http://127.0.0.1:8211/');
