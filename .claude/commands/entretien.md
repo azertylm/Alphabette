@@ -10,7 +10,7 @@ But : le hub est plus simple, plus léger ou plus fiable qu'avant, sans rien cha
 
 | Chantier | Résultat attendu | Mesure |
 |---|---|---|
-| `poids` | Accueil sous 1 024 Ko (`.fr` et `.eu`) | `poidsKo` de `scripts/qa-alphabette.mjs`, puis abaisser `POIDS_CONNU` dans `scripts/verifier.mjs` |
+| `poids` | Accueil sous 1 024 Ko (`.fr` et `.eu`), même après l'arrivée de nouvelles applis | `poidsKo` de `scripts/qa-alphabette.mjs` ; variantes d'images : `scripts/images-avif.mjs` |
 | `code-mort` | Fichiers et fonctions que plus rien n'utilise retirés | lignes retirées ; chaque nom cherché dans tout le dépôt, workflows, PHP et `.claude/` compris |
 | `tests` | Tests instables fiabilisés à la cause | 5 passages verts de suite |
 | `docs` | Documents d'accord avec le code | liste des écarts corrigés |

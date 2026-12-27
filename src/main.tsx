@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 import './codex.css';
-import { LegalPage, pageLegale } from './legal/LegalPage';
+import { estAdresseLegale } from './legal/adresses';
 
 /**
  * Vitrine alphabette.fr — hub central de l'écosystème.
@@ -23,12 +23,16 @@ const BasePreview = lazy(() =>
 
 const isBasePreview = window.location.pathname.replace(/\/+$/, '') === '/base';
 
-const isLegal = Boolean(pageLegale(window.location.pathname));
+/** Pages légales : leur texte n'est téléchargé que sur ces adresses. */
+const LegalPage = lazy(() => import('./legal/LegalPage').then((module) => ({ default: module.LegalPage })));
+const isLegal = estAdresseLegale(window.location.pathname);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     {isLegal ? (
-      <LegalPage chemin={window.location.pathname} />
+      <Suspense fallback={null}>
+        <LegalPage chemin={window.location.pathname} />
+      </Suspense>
     ) : isBasePreview ? (
       <Suspense fallback={null}>
         <BasePreview />

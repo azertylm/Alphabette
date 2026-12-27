@@ -20,6 +20,7 @@ import { ajouterEcoute } from './labo/ecoute-caillou.mjs';
 import { spawn } from 'node:child_process';
 import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { transform } from 'esbuild';
 import { existsSync } from 'node:fs';
 import { preRendre } from './labo/seo.mjs';
 import { ficheValide, publierHebergees } from './labo/bac-a-sable.mjs';
@@ -80,6 +81,7 @@ ErrorDocument 404 /404.html
 ${ENTETES_SECURITE}# PWA : le manifeste a son type MIME, et le service worker / le manifeste ne restent jamais longtemps en cache.
 AddType application/manifest+json .webmanifest
 AddType application/epub+zip .epub
+AddType image/avif .avif
 <IfModule mod_headers.c>
   <FilesMatch "^(sw\\.js|manifest\\.webmanifest|alphabette-(barre|pop|ui|effets)\\.(js|css))$">
     Header set Cache-Control "no-cache"
@@ -202,6 +204,7 @@ ErrorDocument 404 /404.html
 ${ENTETES_SECURITE}# PWA : le manifeste a son type MIME, et le service worker / le manifeste ne restent jamais longtemps en cache.
 AddType application/manifest+json .webmanifest
 AddType application/epub+zip .epub
+AddType image/avif .avif
 <IfModule mod_headers.c>
   <FilesMatch "^(sw\\.js|manifest\\.webmanifest|alphabette-(barre|pop|ui|effets)\\.(js|css))$">
     Header set Cache-Control "no-cache"
@@ -303,6 +306,12 @@ await cp(dist, sortie, {
   recursive: true,
   filter: (src) => !path.basename(src).startsWith('server.cjs'),
 });
+// Scripts partagés (Octet…) : version compacte en ligne, sources lisibles dans public/shared/.
+for (const nom of (await readdir(path.join(sortie, 'shared'))).filter((n) => n.endsWith('.js'))) {
+  const fichier = path.join(sortie, 'shared', nom);
+  const { code } = await transform(await readFile(fichier, 'utf8'), { minify: true, target: 'es2019', charset: 'utf8' });
+  await writeFile(fichier, code);
+}
 
 const serveur = spawn(process.execPath, [path.join(dist, 'server.cjs')], {
   cwd: racine,

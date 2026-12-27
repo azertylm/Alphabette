@@ -8,7 +8,7 @@
   ],
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "node scripts/sync-covers.mjs --strict && bun run build:audio && bun run build:ui && bun run build:octet && bun run build:pop && bun run build:votes && bun run build:avis && bun run build:lot6 && bun run build:passeport && bun run build:socle && vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
+    "build": "node scripts/sync-covers.mjs --strict && node scripts/images-avif.mjs --liste && bun run build:audio && bun run build:ui && bun run build:octet && bun run build:pop && bun run build:votes && bun run build:avis && bun run build:lot6 && bun run build:passeport && bun run build:socle && vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
     "build:static": "bun run build && node scripts/sync-covers.mjs && node scripts/build-static.mjs && node scripts/collect-apps.mjs && node scripts/nutri-meta.mjs && (node scripts/lidarsol.mjs || echo '::warning::LIDARSOL 3D non construit : alphabette.fr et .eu sont publiés normalement')",
     "build:lidarsol": "node scripts/lidarsol.mjs",
     "start": "node dist/server.cjs",
@@ -52,7 +52,7 @@
     "test:lot6": "node tests/lot6/test_lot6.mjs",
     "covers:sync": "node scripts/sync-covers.mjs",
     "covers:ensure": "node scripts/ensure-app-cover.mjs",
-    "test:covers": "node tests/covers/test_covers.mjs",
+    "test:covers": "node tests/covers/test_covers.mjs && node tests/covers/test_images_avif.mjs",
     "nutri": "node scripts/nutri-meta.mjs",
     "test:recreer": "php tests/recreer-un-site/test_recon.php && node tests/recreer-un-site/test_appli.mjs",
     "test:filtre": "node tests/pipeline/test_filtre_avis.mjs",

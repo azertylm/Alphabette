@@ -21,7 +21,7 @@ Une appli importée ou publiée passe aussi le contrôle « Abonnement » bloqua
 
 ## 4. Corriger, puis relancer
 Un échec se corrige à la cause. Jamais de test retiré, de seuil relevé ou de fonction supprimée pour obtenir du vert.
-`POIDS_CONNU` (`scripts/verifier.mjs`) ne peut que baisser.
+`POIDS_CONNU` (`scripts/verifier.mjs`) reste vide : un accueil trop lourd s'allège (`scripts/images-avif.mjs`).
 
 ## 5. Rendre compte
 Trois lignes : ce qui a été contrôlé, les réserves, **ce qui n'a pas été contrôlé** (liste donnée par la commande).

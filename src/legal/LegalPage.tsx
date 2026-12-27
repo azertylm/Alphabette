@@ -2,6 +2,7 @@ import React from 'react';
 import { AppShell, type AlphaAppConfig } from '@alphabette/shell';
 import '@alphabette/shell/style.css';
 import { MentionsLegales, Confidentialite, Cookies, ConditionsVente, CharteCreateurs, CGU } from './contenu';
+import { adresseNormalisee, type AdresseLegale } from './adresses';
 
 /**
  * Pages légales de la vitrine alphabette.fr (mentions légales, conditions générales de vente, confidentialité,
@@ -19,19 +20,18 @@ const HUB_APP: AlphaAppConfig = {
   accent: '#0f766e',
 };
 
-export const PAGES_LEGALES = [
+export const PAGES_LEGALES: readonly { chemin: AdresseLegale; titre: string; Contenu: React.ComponentType }[] = [
   { chemin: '/mentions-legales', titre: 'Mentions légales', Contenu: MentionsLegales },
   { chemin: '/confidentialite', titre: 'Confidentialité', Contenu: Confidentialite },
   { chemin: '/cookies', titre: 'Cookies et stockage local', Contenu: Cookies },
   { chemin: '/conditions-de-vente', titre: 'Conditions générales de vente', Contenu: ConditionsVente },
   { chemin: '/cgu', titre: "Conditions générales d'utilisation", Contenu: CGU },
   { chemin: '/charte-createurs', titre: 'Charte des créateurs du Collectif', Contenu: CharteCreateurs },
-] as const;
+];
 
 /** Page légale correspondant à l'adresse, ou undefined. */
 export function pageLegale(pathname: string) {
-  let propre = pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
-  if (propre === '/cgv') propre = '/conditions-de-vente';
+  const propre = adresseNormalisee(pathname);
   return PAGES_LEGALES.find((p) => p.chemin === propre);
 }
 
