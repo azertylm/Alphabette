@@ -5,6 +5,7 @@
 | A réflexion I | 87/100 | 83/100 | 0 | 2 |
 | ALPHABETTE INFO | 84/100 | 80/100 | 0 | 2 |
 | Atelier Livre | 85/100 | 79/100 | 0 | 2 |
+| Bibliothèque de prompts | 91/100 | 90/100 | 0 | 1 |
 | BON PLAN | 81/100 | 73/100 | 0 | 2 |
 | CapSerein | 91/100 | 87/100 | 0 | 2 |
 | ClicSûr | 90/100 | 90/100 | 0 | 2 |
@@ -14,7 +15,7 @@
 | GENS EXTRAORDINAIRES | 90/100 | 92/100 | 0 | 1 |
 | Goat Chèvre The King | 82/100 | 75/100 | 0 | 2 |
 | IADÉBAT | 83/100 | 76/100 | 0 | 1 |
-| INFOS PERSO | 75/100 | 60/100 | 0 | 3 |
+| INFOS PERSO | 74/100 | 58/100 | 0 | 3 |
 | L'AGORA DES IA | 88/100 | 87/100 | 0 | 1 |
 | L'Index de l'Argent Magique | 89/100 | 86/100 | 0 | 2 |
 | L'ŒIL DE L'ATELIER | 88/100 | 82/100 | 0 | 2 |

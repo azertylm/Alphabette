@@ -1,0 +1,137 @@
+{
+  "id": "bibliotheque-prompts",
+  "nom": "Bibliothèque de prompts",
+  "url": "https://alphabette.eu/apps/bibliotheque-prompts/",
+  "communaute": false,
+  "heberge": false,
+  "date": "2026-12-27T08:42:06.290Z",
+  "scores": {
+    "douanier": 100,
+    "pouce": 78,
+    "opticien": 99,
+    "poids_plume": 92,
+    "phare": 83,
+    "parapluie": 92
+  },
+  "controle_technique": 90,
+  "note": 91,
+  "apte": true,
+  "erreurs_js": 0,
+  "compte": {
+    "bloquant": 0,
+    "important": 1,
+    "conseil": 6
+  },
+  "problemes": [
+    {
+      "agent": "pouce",
+      "gravite": "important",
+      "titre": "4 zones à toucher trop petites (moins de 44 px)",
+      "detail": "button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; input#q « recette, lettre… » (328×28 px)",
+      "correction": "Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure).",
+      "prompt": "Mon application web « Bibliothèque de prompts » a ce problème, relevé par un contrôle automatique : 4 zones à toucher trop petites (moins de 44 px) (button.ab-eco__icone « Toutes les applis » (40×44 px) ; a.ab-eco__icone « Laboratoire d’Octet : tester et proposer » (40×44 px) ; button.ab-eco__avis « Donner mon avis en 10 secondes » (34×34 px) ; input#q « recette, lettre… » (328×28 px)). Agrandis ces boutons et liens à au moins 44 × 44 px (min-height et min-width: 44px, ou plus de marge intérieure). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "pouce",
+      "gravite": "conseil",
+      "titre": "5 boutons trop serrés (moins de 8 px d'écart)",
+      "detail": "a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »",
+      "correction": "Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais.",
+      "prompt": "Mon application web « Bibliothèque de prompts » a ce problème, relevé par un contrôle automatique : 5 boutons trop serrés (moins de 8 px d'écart) (a.ab-eco__logo « Aller sur alphabette.fr » ↔ button.ab-eco__icone « Toutes les applis » ; button.ab-eco__icone « Toutes les applis » ↔ button.ab-eco__icone « Nouveautés » ; button.ab-eco__icone « Nouveautés » ↔ a.ab-eco__icone « Laboratoire d’Octet : tester et proposer »). Ajoute au moins 8 px d'espace entre ces boutons pour éviter de toucher le mauvais. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "opticien",
+      "gravite": "conseil",
+      "titre": "1 texte plus petit que 12 px",
+      "detail": "span.ab-new « NEW » (11 px)",
+      "correction": "Passe ces textes à 14 px au moins (16 px pour le texte courant).",
+      "prompt": "Mon application web « Bibliothèque de prompts » a ce problème, relevé par un contrôle automatique : 1 texte plus petit que 12 px (span.ab-new « NEW » (11 px)). Passe ces textes à 14 px au moins (16 px pour le texte courant). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "phare",
+      "gravite": "conseil",
+      "titre": "Titre de page trop long (68 caractères)",
+      "detail": "Bibliothèque de prompts : des demandes prêtes à copier dans votre IA",
+      "correction": "Vise un titre de 10 à 65 caractères.",
+      "prompt": "Mon application web « Bibliothèque de prompts » a ce problème, relevé par un contrôle automatique : Titre de page trop long (68 caractères) (Bibliothèque de prompts : des demandes prêtes à copier dans votre IA). Vise un titre de 10 à 65 caractères. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "phare",
+      "gravite": "conseil",
+      "titre": "Aperçu de partage incomplet",
+      "detail": "manque og:image",
+      "correction": "Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries.",
+      "prompt": "Mon application web « Bibliothèque de prompts » a ce problème, relevé par un contrôle automatique : Aperçu de partage incomplet (manque og:image). Ajoute les balises Open Graph (og:title, og:description, og:image de 1200×630) pour un bel aperçu sur les réseaux et messageries. Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Aucun lien vers les mentions légales ni la confidentialité",
+      "detail": "",
+      "correction": "Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont).",
+      "prompt": "Mon application web « Bibliothèque de prompts » a ce problème, relevé par un contrôle automatique : Aucun lien vers les mentions légales ni la confidentialité. Ajoute en bas de page un lien « Mentions légales » (qui édite l'application, comment te contacter) et « Confidentialité » (quelles données, où elles vont). Fais le plus petit changement possible et ne modifie rien d'autre."
+    },
+    {
+      "agent": "parapluie",
+      "gravite": "conseil",
+      "titre": "Pas d'avertissement sur les réponses de l'IA",
+      "detail": "",
+      "correction": "Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. »",
+      "prompt": "Mon application web « Bibliothèque de prompts » a ce problème, relevé par un contrôle automatique : Pas d'avertissement sur les réponses de l'IA. Ajoute près des réponses : « Réponses générées par une IA : elles peuvent contenir des erreurs, vérifiez les informations importantes. » Fais le plus petit changement possible et ne modifie rien d'autre."
+    }
+  ],
+  "mesures": {
+    "poids_ko": 327,
+    "js_ko": 156,
+    "requetes": 25,
+    "dom": 281,
+    "ecoindex": 80.6,
+    "chargement_ms": 1936,
+    "tiers": [],
+    "traceurs": [],
+    "contraste_ok_pct": 100,
+    "contraste_aaa_pct": 100,
+    "accessibilite": {
+      "sans_alt": 0,
+      "sans_etiquette": 0,
+      "sans_nom": 0,
+      "focus_visible": 1
+    }
+  },
+  "plume": {
+    "titre": "Bibliothèque de prompts : des demandes prêtes à copier dans votre IA",
+    "h1": "Que voulez‑vous demander à votre IA ?",
+    "h2": [
+      "Les plus utiles pour débuter",
+      "Choisir par besoin"
+    ],
+    "boutons": [
+      "alphabette",
+      "▦",
+      "NEW",
+      "Laboratoire",
+      "💬Avis",
+      "⭐ S’abonner",
+      "♥",
+      "Partager cette appli",
+      "BIG",
+      "☀️",
+      "🔊",
+      "⋯",
+      "Accueil",
+      "Chercher",
+      "Favoris",
+      "Aide",
+      "Prompt du jourAller au travail à véloDébuter en sé",
+      "Rendre un texte plus clairRéécrire un texte pour q",
+      "Ajouter aux favoris : Rendre un texte plus clair",
+      "Expliquer comme à un enfantComprendre un sujet ave"
+    ],
+    "debut": "alphabette ▦ NEW 💬 S’abonner Bibliothèque de prompts CHOISIR, COPIER, COLLER ♥ BIG ☀️ 🔊 ⋯ Accueil Chercher Favoris Aide Que voulez‑vous demander à votre IA ? Un prompt, c’est la demande que l’on écrit à une IA. Ici, elles sont déjà écrites : il suffit de les copier. Chercher un prompt Chercher Prompt du jour Aller au travail à vélo Débuter en sécurité. Les plus utiles pour débuter Rendre un texte plus clair Réécrire un texte pour qu'il soit simple et facile à lire. Écrire Expliquer comme à un enfant Comprendre un sujet avec des mots très simples. Apprendre Écrire un e-mail Choisir destinataire, sujet et ton. Écrire Pourquoi ma facture d'énergie est élevée Trouver où faire des économies. Vi"
+  },
+  "temoin": {
+    "capture": "captures/bibliotheque-prompts.jpg",
+    "changement": null,
+    "blanc": false
+  }
+}
