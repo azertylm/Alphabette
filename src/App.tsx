@@ -1,20 +1,22 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useMemo } from 'react';
 import { AppShell, type AlphaAppConfig } from '@alphabette/shell';
 import '@alphabette/shell/style.css';
 import { Accueil } from './components/Accueil';
 import { BasAccueil } from './components/BasAccueil';
-import { AppGrid } from './components/AppGrid';
-import { PricingSection } from './components/PricingSection';
-import { SovereignAiStudio } from './components/SovereignAiStudio';
-import { CommitmentsSection } from './components/CommitmentsSection';
-import { Footer } from './components/Footer';
-import { UrlManagerModal } from './components/UrlManagerModal';
-import { DatabaseArchitectureModal } from './components/DatabaseArchitectureModal';
-import { AppLaunchModal } from './components/AppLaunchModal';
-import { VipCodeModal } from './components/VipCodeModal';
-import { VipActivationSection } from './components/VipActivationSection';
 import { INITIAL_APPS, RETIRED_APP_IDS } from './data/initialApps';
 import { fetchPublicApps } from './services/registryService';
+
+/** Outils de gestion : téléchargés seulement avec ?admin, jamais chez un visiteur. */
+const AppGrid = lazy(() => import('./components/AppGrid').then((m) => ({ default: m.AppGrid })));
+const PricingSection = lazy(() => import('./components/PricingSection').then((m) => ({ default: m.PricingSection })));
+const SovereignAiStudio = lazy(() => import('./components/SovereignAiStudio').then((m) => ({ default: m.SovereignAiStudio })));
+const CommitmentsSection = lazy(() => import('./components/CommitmentsSection').then((m) => ({ default: m.CommitmentsSection })));
+const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
+const UrlManagerModal = lazy(() => import('./components/UrlManagerModal').then((m) => ({ default: m.UrlManagerModal })));
+const DatabaseArchitectureModal = lazy(() => import('./components/DatabaseArchitectureModal').then((m) => ({ default: m.DatabaseArchitectureModal })));
+const AppLaunchModal = lazy(() => import('./components/AppLaunchModal').then((m) => ({ default: m.AppLaunchModal })));
+const VipCodeModal = lazy(() => import('./components/VipCodeModal').then((m) => ({ default: m.VipCodeModal })));
+const VipActivationSection = lazy(() => import('./components/VipActivationSection').then((m) => ({ default: m.VipActivationSection })));
 
 /**
  * Vitrine publique : seul le registre central (applications réellement en ligne)
@@ -251,6 +253,7 @@ export default function App() {
         {/* Anciennes sections de démonstration (atelier IA, tarifs simulés, codes VIP) :
             réservées à l'administration (?admin), absentes de la vitrine publique. */}
         {MODE_ADMIN && (
+        <Suspense fallback={null}>
         <div className="sections-claires">
         {/* 3 bis. Ancien catalogue de démonstration : réservé à l'administration (?admin) */}
         {MODE_ADMIN && <AppGrid
@@ -289,11 +292,12 @@ export default function App() {
         <CommitmentsSection />
 
         </div>
+        </Suspense>
         )}
       </main>
 
       {MODE_ADMIN && (
-      <>
+      <Suspense fallback={null}>
       {/* 8. Footer avec lien obligatoire vers https://alphabette.fr */}
       <div className="sections-claires">
       <Footer
@@ -303,11 +307,13 @@ export default function App() {
         appsCount={nbApps}
       />
       </div>
-      </>
+      </Suspense>
       )}
       </AppShell>
 
-      {/* Modals */}
+      {/* Fenêtres de gestion : ouvertes seulement depuis les sections ?admin */}
+      {MODE_ADMIN && (
+      <Suspense fallback={null}>
       {/* URL / Links Manager Modal */}
       <UrlManagerModal
         isOpen={isUrlManagerOpen}
@@ -341,6 +347,8 @@ export default function App() {
         initialTab={vipModalTab}
         onCodeSuccessfullyActivated={handleCodeSuccessfullyActivated}
       />
+      </Suspense>
+      )}
 
     </div>
   );

@@ -3,6 +3,7 @@ import { Search } from 'lucide-react';
 import { RegistryApp } from '../types';
 import { fetchPublicApps } from '../services/registryService';
 import { RegistryIcon } from './RegistryIcon';
+import { ImageLegere } from './ImageLegere';
 import { MODE_LABO, cheminApp, chargerAtelier, chargerChangelogLabo, chargerDonneesLabo, chargerNotesCitoyennes, chargerCertificats, chargerEcoScores, chargerGouvernance, chargerResumes, type CertificatReseau, type DonneesGouvernance, type DonneesAtelier, type EcoScore, type DonneesLabo, type NoteVersion, type PassageApp, type Resumes } from '../labo/labo';
 import { AvantApres } from '../labo/AvantApres';
 import { TableauHonneur } from '../labo/TableauHonneur';
@@ -196,7 +197,7 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
         {MODE_LABO ? (
           <>
             <h1 className="accueil__banniere">
-              <img src="/assets/alphabette-banniere.webp" width={1200} height={670} fetchPriority="high" decoding="async"
+              <ImageLegere src="/assets/alphabette-banniere.webp" sizes="(max-width: 56rem) 100vw, 56rem" width={1200} height={670} fetchPriority="high" decoding="async"
                 alt="Alphabette — L'atelier collectif des applications utiles et indépendantes." />
             </h1>
             <p className="accueil__promesse-labo">
@@ -224,7 +225,7 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
           </>
         ) : (
         <div className="accueil__hero">
-          <img className="accueil__logo" src="/assets/alphabette-banniere.webp" width={1200} height={670} fetchPriority="high" decoding="async" alt="Alphabette" />
+          <ImageLegere className="accueil__logo" src="/assets/alphabette-banniere.webp" sizes="(max-width: 525px) 80vw, 420px" width={1200} height={670} fetchPriority="high" decoding="async" alt="Alphabette" />
           <h1 className="accueil__titre" data-octet-perch="hero">Des applications françaises utiles, sans pub et sans pistage</h1>
           <p className="accueil__promesse">Alphabette rassemble des applications simples, utilisables tout de suite par tous les âges. Vos données restent sur votre appareil.</p>
           <div className="accueil__cta">
@@ -312,7 +313,7 @@ export const Accueil: React.FC<AccueilProps> = ({ appsCount }) => {
                 {...(app.communaute && !app.heberge ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                 <span className={app.cover ? 'pop-carte__vignette pop-carte__vignette--cover' : 'pop-carte__vignette'} data-ab-vt-cible="" {...(app.cover ? {} : { 'aria-hidden': true })}>
                   {app.cover ? (
-                    <img className="pop-carte__cover" src={app.cover} width={1200} height={630} loading="lazy" decoding="async"
+                    <ImageLegere className="pop-carte__cover" src={app.cover} sizes="(max-width: 40rem) 50vw, 20rem" width={1200} height={630} loading="lazy" decoding="async"
                       alt={`Illustration de l'application ${nomLisible(app.name)}`} />
                   ) : (
                     <span className="accueil__icone">

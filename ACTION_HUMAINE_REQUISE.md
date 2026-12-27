@@ -16,7 +16,7 @@ La CI (avec PHP et Python) s'exécutera. Fusionner publie sur OVH : ne le faire 
 ## BLOCKED
 - Poids < 1 Mo : script principal d'environ 255 Ko compressé, bannière 89 Ko, couvertures et poses d'Octet. Il faut découper le script et différer des images.
 - Octet : la bulle de bienvenue recouvre encore parfois une tuile à 375 px (1 passe sur 2). Piste : ne pas l'ouvrir seule (règle « pas de pop-up au démarrage »). Octet touche aussi parfois un bouton en passant (.fr 360 px).
-- `confiance.json` : en attente d'un PASS complet.
+- `confiance.json` : généré après le premier PASS complet (27/12/2026).
 
 ## Après mise en ligne
 ```

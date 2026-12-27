@@ -82,7 +82,9 @@
       const im = new Image();
       im.decoding = 'async';
       im.onload = () => { if (!this.destroyed) this._draw(); };
-      im.src = src;
+      /* Planche AVIF (plus légère) ; navigateur ancien ou variante absente : la planche .webp. */
+      im.onerror = () => { im.onerror = null; if (!this.destroyed) im.src = src; };
+      im.src = src.replace(/\.webp$/, '.avif');
       return im;
     }
 

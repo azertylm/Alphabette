@@ -25,10 +25,10 @@ const rapide = args.includes('--rapide') && !complet;
 const base = option('--base') || 'origin/main';
 
 /**
- * Poids connu de l'accueil (Ko, défilement compris), au-dessus de l'objectif de 1 024 Ko.
- * Ce plafond ne peut que BAISSER : on l'abaisse après chaque allègement, on ne le relève jamais pour faire passer un contrôle.
+ * Poids toléré de l'accueil (Ko) au-dessus de l'objectif de 1 024 Ko : plus aucun depuis l'entretien du 27/12/2026.
+ * Ne jamais en remettre pour faire passer un contrôle : alléger la page.
  */
-const POIDS_CONNU = { fr: 1225, eu: 2175 };
+const POIDS_CONNU = {};
 const TOLERANCE = 1.02;
 
 const git = (...a) => execFileSync('git', a, { cwd: racine, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });

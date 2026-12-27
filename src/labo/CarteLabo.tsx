@@ -1,6 +1,7 @@
 import React from 'react';
 import type { RegistryApp } from '../types';
 import { RegistryIcon } from '../components/RegistryIcon';
+import { ImageLegere } from '../components/ImageLegere';
 import { BadgeMetal, NutriBadge, NutriFiche, noterTest } from '@alphabette/shell';
 import type { ResultatNutri } from '@alphabette/shell';
 import { GouvernanceFiche, PastilleStatut } from './GouvernanceFiche';
@@ -89,7 +90,7 @@ export const CarteLabo: React.FC<CarteLaboProps> = ({
       <header className="carte-labo__tete">
         <span className={app.cover ? 'carte-labo__vignette carte-labo__vignette--cover' : 'carte-labo__vignette'} aria-hidden="true">
           {app.cover ? (
-            <img src={app.cover} width={84} height={84} loading="lazy" decoding="async" alt="" />
+            <ImageLegere src={app.cover} sizes="84px" width={84} height={84} loading="lazy" decoding="async" alt="" />
           ) : (
             <RegistryIcon name={app.icon} />
           )}
