@@ -53,6 +53,7 @@
     "covers:ensure": "node scripts/ensure-app-cover.mjs",
     "test:covers": "node tests/covers/test_covers.mjs",
     "nutri": "node scripts/nutri-meta.mjs",
+    "test:recreer": "php tests/recreer-un-site/test_recon.php && node tests/recreer-un-site/test_appli.mjs",
     "test:filtre": "node tests/pipeline/test_filtre_avis.mjs",
     "visibilite": "node scripts/generer-visibilite.mjs"
   },
