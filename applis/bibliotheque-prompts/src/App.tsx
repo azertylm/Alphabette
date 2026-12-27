@@ -1,6 +1,6 @@
 import { ArrowLeft, Banknote, BookOpen, Briefcase, Check, ChevronRight, Clapperboard, Code, Copy, GraduationCap, HeartPulse, House, Image, PenLine, Search, Star, X } from 'lucide-react';
 import { type ComponentType, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { type Bibliotheque, type Cat, CATEGORIES, charger, chercher, composer, type Contenu, contenu, copier, duJour, ecrireFavoris, type Fiche, LIGNE_FR, lireFavoris, nomCat, POUR_DEBUTER } from './donnees';
+import { type Bibliotheque, type Cat, CATEGORIES, charger, chercher, composer, type Contenu, contenu, copier, duJour, ecrireFavoris, type Fiche, gardeExemples, LIGNE_FR, lireFavoris, nomCat, POUR_DEBUTER, reglage } from './donnees';
 import Ecouter, { lecteur } from './Ecouter';
 
 const ICONES: Record<Cat, ComponentType<{ 'aria-hidden'?: boolean }>> = { E: PenLine, T: Briefcase, C: Code, I: Image, V: Clapperboard, A: GraduationCap, R: BookOpen, Q: House, S: HeartPulse, F: Banknote };
@@ -183,8 +183,8 @@ function Detail({ b, f, favori, basculer, retour }: { b: Bibliotheque; f: Fiche;
   const lire = useCallback(() => { setRate(false); contenu(b, f.i).then(setC).catch(() => setRate(true)); }, [b, f.i]);
   useEffect(lire, [lire]);
   useEffect(() => { if (copie !== 'oui') return; const t = setTimeout(() => setCopie(''), 5000); return () => clearTimeout(t); }, [copie]);
-  const final = c ? composer(c, valeurs, francais) : '';
-  const manquants = c ? c.champs.filter((ch, n) => !ch.d && !(valeurs[n] ?? '').trim()).length : 0;
+  const final = c ? composer(c, valeurs, francais, f.c) : '';
+  const manquants = c ? c.champs.filter((ch, n) => !reglage(ch, f.c) && !(valeurs[n] ?? '').trim()).length : 0;
   const agir = async () => {
     const ok = await copier(final);
     setCopie(ok ? 'oui' : 'non');
@@ -213,19 +213,19 @@ function Detail({ b, f, favori, basculer, retour }: { b: Bibliotheque; f: Fiche;
           {c.champs.length > 0 && (
             <section className="champs" aria-labelledby="t-champs">
               <h2 id="t-champs">Complétez avec vos mots</h2>
-              <p>Écrivez en français. Vous pouvez laisser un champ vide.</p>
+              <p>Écrivez en français.{gardeExemples(f.c) ? ' Une case vide garde le réglage d’origine.' : ' Si vous laissez une case vide, votre IA vous posera la question.'}</p>
               {(tousChamps ? c.champs : c.champs.slice(0, 6)).map((ch, n) => (
                 <label key={n}>{ch.l}
-                  <textarea rows={1} value={valeurs[n] ?? ''} placeholder={ch.d ? `Exemple : ${ch.d.slice(0, 60)}` : ''}
+                  <textarea rows={1} value={valeurs[n] ?? ''} placeholder={ch.d && ch.d.length <= 25 ? `Exemple : ${reglage(ch, f.c)}` : ''}
                     onChange={(e) => { const v = [...valeurs]; v[n] = e.target.value; setValeurs(v); setCopie(''); e.target.style.height = 'auto'; e.target.style.height = `${e.target.scrollHeight + 4}px`; }} />
                 </label>
               ))}
-              {!tousChamps && c.champs.length > 6 && <button type="button" className="bouton" onClick={() => setTousChamps(true)}>Voir les {c.champs.length - 6} autres champs</button>}
+              {!tousChamps && c.champs.length > 6 && <button type="button" className="bouton" onClick={() => setTousChamps(true)}>Voir les {c.champs.length - 6} autres cases</button>}
             </section>
           )}
           <label className="case"><input type="checkbox" checked={francais} onChange={(e) => { setFrancais(e.target.checked); setCopie(''); }} /><span>Ajouter « {LIGNE_FR} » à la fin</span></label>
           {bouton}
-          <p className="suite" role="status">{copie === 'oui' ? 'Ouvrez maintenant votre IA et collez.' : copie === 'non' ? 'La copie est bloquée ici. Le texte est sélectionné plus bas : appuyez dessus, puis choisissez « Copier ».' : manquants ? `${manquants} champ${manquants > 1 ? 's' : ''} à compléter, ou à remplir plus tard dans votre IA.` : ''}</p>
+          <p className="suite" role="status">{copie === 'oui' ? 'Ouvrez maintenant votre IA et collez.' : copie === 'non' ? 'La copie est bloquée ici. Le texte est sélectionné plus bas : appuyez dessus, puis choisissez « Copier ».' : manquants ? `${manquants} case${manquants > 1 ? 's' : ''} encore vide${manquants > 1 ? 's' : ''}.` : ''}</p>
           <h2>Le texte du prompt</h2>
           <p>Il est le plus souvent en anglais. C’est normal : votre IA le comprend{francais ? ' et vous répondra en français' : ''}.</p>
           <div className="actions"><Ecouter id={`texte-${f.i}`} nom="Écouter le prompt" texte={final} langue="en" /></div>
