@@ -7,7 +7,7 @@
   - **Double Barre & Shell** : `@alphabette/shell` (`packages/shell/`). Préserver impérativement `data-masquer="defilement"`, le mode zoom **BIG** (`var(--ab-zoom, 1)`), la compatibilité mobile 280px/360px et l'absence totale de pop-up/visite guidée au démarrage (`RULES_AND_MEMORY.md` Règle d'or 1), sauf la visite guidée d'Octet du Hub, une seule fois par appareil (`public/shared/octet-onboarding.js`, ordre du 05/12/2026).
   - **Voix unique** : `alphabetteAudio` (`packages/shell/src/audio/` — Piper « Siwis » / Gemini « Kore »). **Interdiction** d'utiliser `speechSynthesis` en direct.
 - **Sanctuaires protégés (NE PAS TOUCHER)** :
-  - Applis en pause : `Lidarsol`, `Osolar`, `ProxiLien`, `Info Perso`. (Orbit n'est plus en pause depuis le 27/11/2026 : ses défauts sur alphabette.eu se corrigent comme ceux des autres applis, décision de Valentin.)
+  - Applis en pause : `Lidarsol` (l'ancien SaaS solaire ; LIDARSOL 3D, sur lidarsol.fr et .eu, est actif : `docs/LIDARSOL-3D.md`), `Osolar`, `ProxiLien`, `Info Perso`. (Orbit n'est plus en pause depuis le 27/11/2026 : ses défauts sur alphabette.eu se corrigent comme ceux des autres applis, décision de Valentin.)
   - Vitrine `.fr` figée (`vitrine.ref` dans `data/apps-sources.json` et `vitrine/`) : ne jamais modifier sans ordre explicite de Valentin.
 - **Verrouillage `.fr` et versions V2/V3… (ordre de Valentin du 04/12/2026)** : une appli arrivée sur `alphabette.fr` ne bouge plus. Pour la faire évoluer, on la corrige sur `alphabette.eu`, puis on la retransfère sur `.fr` sous un nouveau nom « <appli> V2 » (puis V3, V4…), avec son propre slug (`<slug>-v2`). Chaque version reste **compatible** avec la précédente (données, réglages) et est proposée aux utilisateurs comme mise à jour. **Gratuité** : qui a un accès payant à une version précédente a la suivante gratuitement ; déclarer la filiation dans `data/versions-appli.json` (`"<slug>-v2": ["<slug>"]`, la V3 liste V1 et V2). Appliqué par `c_acces` (`serveur/php/croissance-commun.php`).
 
@@ -25,6 +25,8 @@ Toute appli importée, nettoyée ou publiée (générée par Google AI Studio ou
 3. Contrôle bloquant « Abonnement » et contrôle mobile 360/390 px avant `deploy-ovh.yml`.
 
 ## Carte et contrôles (sans re-scanner)
+- **Avant de dire « terminé »** : skill `verify` (`bun run verify`), et toujours dire ce qui n'a pas été contrôlé.
+- **Principes pour décider seul** : `docs/PRODUCT.md` (produit), `docs/DESIGN.md` (design), `docs/SECURITY.md` (sécurité). Entretien régulier : `/entretien`.
 - .fr = `dist-static/`, .eu = `dist-static/eu/` (générés) ; sources `src/`, `public/` (assets, polices `public/assets/fonts/`) ; `.htaccess` OVH généré par `scripts/build-static.mjs` (ne jamais l'éditer à la main).
 - Construire puis tester : `bun run build && node scripts/build-static.mjs`, `node scripts/qa-alphabette.mjs` ; en ligne : `node scripts/check-prod.mjs`.
 - Invariants : 0 cookie, 0 requête tierce, BIG, mode nuit, lecture à voix haute, Octet sans collision, vrais 404, en-têtes de sécurité.

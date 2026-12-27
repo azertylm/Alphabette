@@ -1,13 +1,13 @@
 # L'équipe d'agents d'Alphabette
 
-15 agents spécialisés, rangés dans `.claude/agents/`. Ils servent à **créer** :
+Agents spécialisés, rangés dans `.claude/agents/` (les 15 agents de création sont ci-dessous, les autres plus bas ou dans `docs/labo/`). Ils servent à **créer** :
 ils travaillent seulement quand on les appelle pendant une session sur ce dépôt
 (aucun coût quand ils ne servent pas). Les agents planifiés (prospection,
 relances, réseaux sociaux, Orbit, tri des mails) restent à part.
 
 **Comment s'en servir** : il suffit de demander, par exemple « fais tester
 bonplan au testeur-mobile » ou « on crée une appli de covoiturage ». Le
-Le skill `orchestrateur-alphabette` (`.claude/skills/`) répartit le travail entre les autres.
+skill `orchestrateur-alphabette` (`.claude/skills/`) répartit le travail entre les autres.
 
 | # | Agent | Rôle |
 |---|---|---|
