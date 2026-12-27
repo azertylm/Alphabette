@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-27T08:33:47.960Z",
-  "empreinte_page_sha256": "b57e6479e2118ed493090f8d7760529036517acc76503356d0e848dea3ed0a44",
+  "audite_le": "2026-12-27T08:40:53.093Z",
+  "empreinte_page_sha256": "c86fdbc2df2856dd321fd23c235409a96a617f534f81f0a7ed796e368b0f0614",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,8 +63,8 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 1004,
-      "bloquees": 1004,
+      "requetes": 421,
+      "bloquees": 421,
       "types": [
         "image",
         "fetch"
@@ -98,6 +98,15 @@
       ]
     },
     {
+      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "classe": "tierce",
+      "requetes": 1,
+      "bloquees": 1,
+      "types": [
+        "image"
+      ]
+    },
+    {
       "hote": "firestore.googleapis.com",
       "classe": "tierce",
       "requetes": 1,
@@ -108,15 +117,6 @@
     },
     {
       "hote": "www.google.com",
-      "classe": "tierce",
-      "requetes": 1,
-      "bloquees": 1,
-      "types": [
-        "image"
-      ]
-    },
-    {
-      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
       "classe": "tierce",
       "requetes": 1,
       "bloquees": 1,
@@ -135,11 +135,11 @@
       "www.franceinfo.fr",
       "i.f1g.fr",
       "fonts.googleapis.com",
+      "io-fsly-bfmtv.cdn.nextradiotv.com",
       "firestore.googleapis.com",
-      "www.google.com",
-      "io-fsly-bfmtv.cdn.nextradiotv.com"
+      "www.google.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "edfd14eb658c021c9550f32559d1803807bec1d5bc9901a60f5df118c2b1d80a"
+  "empreinte_certificat_sha256": "55fb099ccea0daad612df7c7ee96b44b4e25b6579c71390cc5b046384cf6abe4"
 }
