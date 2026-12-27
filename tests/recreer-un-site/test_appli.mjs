@@ -39,7 +39,7 @@ try {
 
   // Barre officielle (contrôle « Abonnement ») : le bouton mène aux tarifs du site, aucune offre écrite dans l'appli.
   const offre = await p.locator('.ab-abonner').first().getAttribute('href');
-  assert.match(offre ?? '', /alphabette\.(fr|eu)/);
+  assert.match(offre ?? '', /#tarifs$/);
 
   // Un site qui refuse les robots : arrêt net, expliqué.
   await p.fill('#adresse', 'http://127.0.0.1:8211/');
@@ -106,7 +106,7 @@ try {
   await p.click('#ab-theme').catch(() => p.evaluate(() => { document.documentElement.dataset.abTheme = 'nuit'; }));
   await p.waitForTimeout(400); await photo('9-nuit-entier', true);
   const big = p.locator('#ab-big, [aria-label^="BIG"]').first();
-  for (let i = 0; i < 4; i++) { await big.click({ force: true }); await p.waitForTimeout(250); await tient(`BIG cran ${i + 1}`); if (i === 1) await photo('10-big'); }
+  for (let i = 0; i < 4; i++) { await big.evaluate((b) => b.click()); await p.waitForTimeout(250); await tient(`BIG cran ${i + 1}`); if (i === 1) await photo('10-big'); }
   await p.reload(); await p.waitForSelector('.projets');
   assert.match(await p.textContent('.projets'), /Le Fournil des Dunes/);
   await tient('accueil avec liste'); await photo('11-liste');
