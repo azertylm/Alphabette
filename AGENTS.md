@@ -93,8 +93,8 @@ figure dans ce fichier, les coordonnées sont des exemples et la base l'affiche.
 ## Vérifier avant de rendre
 
 ```powershell
-bun run lint    # types
-bun run build   # build vitrine + serveur
+bun run verify            # secrets, types, tests, build, navigateur ; dit ce qui n'a pas été contrôlé
+bun run verify --rapide   # la même chose sans navigateur
 ```
 
 ## Règle nº 7 — Toujours joindre un aperçu
@@ -154,7 +154,7 @@ Ce que fait une application :
 
 ## Équipe d'agents
 
-27 agents spécialisés vivent dans `.claude/agents/` (dont ceux du Laboratoire : développeur,
+Les agents spécialisés vivent dans `.claude/agents/` (dont ceux du Laboratoire : développeur,
 testeur mobile, vérificateur d'honnêteté, publieur…).
 Liste et mode d'emploi : `docs/EQUIPE-AGENTS.md`. Pour une demande large,
 commencer par le skill `orchestrateur-alphabette`.
