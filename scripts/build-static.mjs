@@ -641,6 +641,8 @@ async function preparerLaboratoire() {
   await cp(path.join(racine, 'serveur', 'php', 'crash-test.php'), path.join(eu, 'api', 'crash-test.php'));
   // Audit express (sans IA) : n'importe quel site, note sur 100 ; bulletins publics gardés 90 jours hors du site.
   await cp(path.join(racine, 'serveur', 'php', 'crash-audit.php'), path.join(eu, 'api', 'crash-audit.php'));
+  // « Recréer un site » (applis/recreer-un-site, .eu seulement) : carte d'un site public, sans texte ni image d'origine, rien n'est gardé.
+  await cp(path.join(racine, 'serveur', 'php', 'recreer-recon.php'), path.join(eu, 'api', 'recreer-recon.php'));
   await mkdir(path.join(eu, 'crash-testeur'), { recursive: true });
   await cp(path.join(racine, 'labo', 'crash-testeur', 'index.html'), path.join(eu, 'crash-testeur', 'index.html'));
   // ORBIT v4 (public/orbit/) est servi tel quel sur .eu et .fr. La version « anti-algorithme » (native)
