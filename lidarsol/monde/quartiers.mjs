@@ -5,7 +5,7 @@ export const QUARTIERS = [
   { cle: 'ia', nom: 'Les intelligences', phrase: 'Faire débattre, essayer et élever des IA.', applis: ['iadebat', 'agora-ia', 'a-reflexion-i', 'promptmagic', 'llmoi', 'llmoi2', 'pepiniere-ia', 'crash-testeur'] },
   { cle: 'medias', nom: 'Infos et médias', phrase: 'S’informer, écouter et regarder à votre rythme.', applis: ['info', 'infos-perso', 'orbit', 'podcasts', 'wikicom'] },
   { cle: 'jeux', nom: 'Les jeux', phrase: 'Jouer seul, en famille, et apprendre au passage.', applis: ['petits-jeux', 'ou-cest', 'ou-cest-france', 'dico-loufoque', 'juste-chiffre', 'memo-meninges', 'quiz-famille', 'quiz-musique', 'quiz-extraordinaires', 'quiz-femmes', 'goat', 'omnistat'] },
-  { cle: 'creation', nom: 'La création', phrase: 'Écrire un livre, dessiner un film, exposer.', applis: ['atelierlivre', 'plan-par-plan', 'oeil-atelier', 'caillou-bleu'] },
+  { cle: 'creation', nom: 'La création', phrase: 'Écrire un livre, dessiner un film, exposer.', applis: ['atelierlivre', 'plan-par-plan', 'recreer-un-site', 'oeil-atelier', 'caillou-bleu'] },
   { cle: 'temps', nom: 'Le temps et l’espace', phrase: 'Le web d’hier et la gravité, en relief.', applis: ['retroweb', 'retrowebplus', 'retrowebnow', 'vcg'] },
 ];
 /** Fiches d'essai du Laboratoire : pas montrées ici. */

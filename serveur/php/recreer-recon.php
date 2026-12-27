@@ -424,7 +424,7 @@ function robots_page(string $url): bool {
 if (defined('RECREER_TEST')) return; // tests unitaires : fonctions seulement
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') refuser('methode', 'Méthode non prise en charge.', 405);
 $origine = (string) ($_SERVER['HTTP_ORIGIN'] ?? '');
-if ($origine !== '' && !preg_match('#^(https://(www\.)?alphabette\.(eu|fr)|http://(localhost|127\.0\.0\.1)(:\d+)?)$#', $origine)) refuser('origine', 'Origine refusée.', 403);
+if ($origine !== '' && !preg_match('#^(https://((www\.)?alphabette|lidarsol)\.(eu|fr)|http://(localhost|127\.0\.0\.1)(:\d+)?)$#', $origine)) refuser('origine', 'Origine refusée.', 403);
 if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 4096) refuser('taille', 'Demande trop longue.', 413);
 $e = json_decode((string) file_get_contents('php://input'), true);
 if (!is_array($e)) refuser('demande', 'Demande illisible.', 400);
