@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr" data-accent="#7a2e22">
+  <head>
+    <script src="/labo/capteur.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bibliothèque de prompts : des demandes prêtes à copier dans votre IA</title>
+    <meta name="description" content="Des milliers de prompts classés et présentés en français. Choisissez, remplissez, copiez, collez dans votre IA. Gratuit, sans compte." />
+    <meta property="og:title" content="Bibliothèque de prompts" />
+    <meta property="og:description" content="Choisissez, copiez, collez dans votre IA. Titres et descriptions en français, sans compte." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#2c1a0e" />
+    <link rel="icon" href="./octet/octet-icone.webp" type="image/webp" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script>
+      // Voix unique Alphabette (Gemini « Kore ») : relais PHP du site, la clé reste côté serveur.
+      if (/(^|\.)alphabette\.(eu|fr)$/.test(location.hostname)) window.ALPHABETTE_TTS_URL = '/api/tts.php';
+    </script>
+    <script
+      src="https://alphabette.fr/assets/alphabette-barre.js"
+      data-cle="bibliotheque-prompts"
+      data-nom="Bibliothèque de prompts"
+      data-sous-titre="Choisir, copier, coller"
+      data-accent="#7a2e22"
+      defer
+    ></script>
+    <script type="module" crossorigin src="./assets/index-BTvcG_ul.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BqsvpjFn.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
