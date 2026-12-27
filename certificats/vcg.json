@@ -4,15 +4,15 @@
   "app_id": "vcg",
   "nom": "VCG — Vide à Cohérence Gravitationnelle",
   "url": "https://alphabette.fr/apps/vcg/",
-  "audite_le": "2026-12-27T08:42:05.367Z",
-  "empreinte_page_sha256": "a4fc7b8495ada4b1fee7ccb169d73d228d96ded832085ba074461417e9b2fc58",
+  "audite_le": "2026-12-27T09:00:23.215Z",
+  "empreinte_page_sha256": "a7fe83ec64bb23eb28090598db3d166ed98e52e39d1afbbfd74c579553f93e4e",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
       "localStorage": 3,
       "champs_remplis": 2,
       "boutons_actives": 1,
-      "valeurs_de_l_appli": 3
+      "valeurs_de_l_appli": 0
     },
     "ecoute": [
       "fetch",
@@ -36,7 +36,7 @@
     {
       "hote": "alphabette.fr",
       "classe": "premiere_partie",
-      "requetes": 33,
+      "requetes": 19,
       "bloquees": 0,
       "types": [
         "document",
@@ -44,6 +44,18 @@
         "stylesheet",
         "fetch",
         "image"
+      ]
+    },
+    {
+      "hote": "alphabette.eu",
+      "classe": "premiere_partie",
+      "requetes": 11,
+      "bloquees": 0,
+      "types": [
+        "script",
+        "stylesheet",
+        "image",
+        "fetch"
       ]
     }
   ],
@@ -55,5 +67,5 @@
     "tiers_contactes": []
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "7971a4db6cff571e5d682c286303d641820aa62245ef6b74ad853ebb467f4bd7"
+  "empreinte_certificat_sha256": "1cd7651d19902c1a5665af0f80bdf4b177c280a047ceef91570c3d5c0e6442b0"
 }
