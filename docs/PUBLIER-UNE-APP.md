@@ -8,7 +8,7 @@ L'hébergement n'autorise qu'un site relié à GitHub : c'est le hub qui publie 
 À chaque push sur `main`, GitHub construit le hub **et** les applications, puis
 OVH récupère la branche `ovh-deploy`.
 
-## Ajouter une application en 3 étapes
+## Ajouter une application en 4 étapes
 
 1. **Déclarer la source** dans `data/apps-sources.json` :
    `"monapp": { "repo": "azertylm/monapp-alphabette.fr" }`
@@ -19,6 +19,8 @@ OVH récupère la branche `ovh-deploy`.
 3. **Passer l'application en `actif`** dans `data/apps-registry.json`
    (avec son `url` et une `description` d'une phrase : elle s'affiche sur la
    page d'accueil), seulement quand l'adresse répond.
+
+4. **La mettre aussi sur lidarsol.fr** (règle de Valentin du 27/12/2026, à chaque installation) : quartier, objet 3D et portrait, voir « Nouvelle application » dans `docs/LIDARSOL-3D.md`.
 
 Notes : une appli Vite/React est construite automatiquement (`vite build --base=./`) ;
 une appli HTML simple est copiée telle quelle. Dépôt privé : ajouter le secret

@@ -37,7 +37,7 @@ self.addEventListener('fetch', (e) => {
   }
   if (ici) { e.respondWith(caches.open(CACHE).then((c) => c.match(r, { ignoreSearch: true }).then((m) => m || fetch(r).then((p) => { if (p.ok) c.put(r, p.clone()); return p; })))); return; }
   // Barre commune d'Alphabette (scripts et styles seulement) : copie immédiate, mise à jour en arrière-plan.
-  if (/(^|\\.)alphabette\\.(fr|eu)$/.test(u.hostname) && /^\\/(assets|shared|labo)\\/.*\\.(js|css|webp|json|woff2)$/.test(u.pathname)) {
+  if (/(^|\\.)(alphabette|lidarsol)\\.(fr|eu)$/.test(u.hostname) && /^\\/(assets|shared|labo|l|m|r)\\/.*\\.(js|css|webp|json|woff2|bin)$/.test(u.pathname)) {
     e.respondWith(caches.open(COMMUN).then((c) => c.match(r, { ignoreSearch: true }).then((m) => {
       const neuf = fetch(r).then((p) => { if (p.ok || p.type === 'opaque') c.put(r, p.clone()); return p; });
       if (m) { neuf.catch(() => {}); return m; }
