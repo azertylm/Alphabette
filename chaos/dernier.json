@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-27T07:43:45.583Z",
+  "genere_le": "2026-12-28T08:48:22.544Z",
   "base": "https://alphabette.eu",
   "agent": "Agent Chaos",
   "apps": [
@@ -29,6 +29,23 @@
           ],
           "ecran": "320x568",
           "ticket": "[Agent Chaos] Atelier Livre — debordement (chargement, 320x568) : Défilement horizontal de 6px à 320px de large"
+        }
+      ]
+    },
+    {
+      "app_id": "bibliotheque-prompts",
+      "nom": "Bibliothèque de prompts",
+      "url": "https://alphabette.eu/apps/bibliotheque-prompts/",
+      "anomalies": [
+        {
+          "type": "debordement",
+          "etape": "chargement",
+          "detail": "Défilement horizontal de 3px à 320px de large",
+          "elements": [
+            "a (323px)"
+          ],
+          "ecran": "320x568",
+          "ticket": "[Agent Chaos] Bibliothèque de prompts — debordement (chargement, 320x568) : Défilement horizontal de 3px à 320px de large"
         }
       ]
     },
@@ -230,6 +247,12 @@
       "anomalies": []
     },
     {
+      "app_id": "recreer-un-site",
+      "nom": "Recréer un site",
+      "url": "https://alphabette.eu/apps/recreer-un-site/",
+      "anomalies": []
+    },
+    {
       "app_id": "retroweb",
       "nom": "RétroWeb",
       "url": "https://alphabette.eu/apps/retroweb/",
@@ -321,5 +344,5 @@
       "anomalies": []
     }
   ],
-  "total": 3
+  "total": 4
 }
