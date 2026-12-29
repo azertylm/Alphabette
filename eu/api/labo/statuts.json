@@ -1,6 +1,6 @@
 {
   "_aide": "Calculé par scripts/labo/gouvernance.mjs depuis data/labo/gouvernance.json. Publié sur alphabette.eu/api/labo/statuts.json. Ne pas modifier à la main.",
-  "genere_le": "2026-12-28T23:47:56.109Z",
+  "genere_le": "2026-12-29T13:28:40.677Z",
   "version": 1,
   "regle": {
     "titre": "Qui peut aller sur alphabette.fr ?",
@@ -45,8 +45,8 @@
     }
   },
   "compte": {
-    "incubation": 35,
-    "test_communautaire": 13,
+    "incubation": 34,
+    "test_communautaire": 14,
     "validee": 0
   },
   "apps": {
@@ -456,7 +456,7 @@
         "accessibilite": {
           "ok": false,
           "mesure": {
-            "contraste_aaa_pct": 86,
+            "contraste_aaa_pct": 87,
             "sans_alt": 0,
             "sans_etiquette": 0,
             "sans_nom": 0,
@@ -466,7 +466,7 @@
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "contraste AAA sur 86 % des textes (objectif 95 %)"
+            "contraste AAA sur 87 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -488,7 +488,7 @@
       },
       "prochaine_etape": [
         "0/3 contrôles quotidiens réussis cette semaine",
-        "contraste AAA sur 86 % des textes (objectif 95 %)"
+        "contraste AAA sur 87 % des textes (objectif 95 %)"
       ]
     },
     "bonplansenior": {
@@ -1887,7 +1887,7 @@
         "stabilite": {
           "ok": false,
           "mesure": {
-            "controles_aptes_7j": 2,
+            "controles_aptes_7j": 1,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -1895,7 +1895,7 @@
             "controles": 3
           },
           "manque": [
-            "2/3 contrôles quotidiens réussis cette semaine"
+            "1/3 contrôles quotidiens réussis cette semaine"
           ]
         },
         "accessibilite": {
@@ -1932,7 +1932,7 @@
         }
       },
       "prochaine_etape": [
-        "2/3 contrôles quotidiens réussis cette semaine",
+        "1/3 contrôles quotidiens réussis cette semaine",
         "contraste AAA sur 93 % des textes (objectif 95 %)"
       ]
     },
@@ -2129,7 +2129,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 5,
+            "controles_aptes_7j": 6,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -2189,7 +2189,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 5,
+            "controles_aptes_7j": 6,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -2247,7 +2247,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 5,
+            "controles_aptes_7j": 6,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -2365,7 +2365,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 5,
+            "controles_aptes_7j": 6,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -2770,6 +2770,64 @@
     "bibliotheque-prompts": {
       "id": "bibliotheque-prompts",
       "nom": "Bibliothèque de prompts",
+      "statut": "test_communautaire",
+      "proprietaire": true,
+      "auteur": "Alphabette",
+      "destination": "eu",
+      "badge": null,
+      "sur_fr": false,
+      "regression": false,
+      "criteres": {
+        "stabilite": {
+          "ok": true,
+          "mesure": {
+            "controles_aptes_7j": 3,
+            "bugs_ouverts": 0
+          },
+          "seuil": {
+            "jours": 7,
+            "controles": 3
+          },
+          "manque": []
+        },
+        "accessibilite": {
+          "ok": true,
+          "mesure": {
+            "contraste_aaa_pct": 100,
+            "sans_alt": 0,
+            "sans_etiquette": 0,
+            "sans_nom": 0,
+            "focus_visible": 1
+          },
+          "seuil": {
+            "contraste_aaa_pct": 95
+          },
+          "manque": []
+        },
+        "communaute": {
+          "ok": false,
+          "mesure": {
+            "avis": 0,
+            "positifs": 0,
+            "ratio": 0,
+            "moyenne": null
+          },
+          "seuil": {
+            "positifs": 10,
+            "ratio": 0.75
+          },
+          "manque": [
+            "0/10 avis positifs vérifiés"
+          ]
+        }
+      },
+      "prochaine_etape": [
+        "0/10 avis positifs vérifiés"
+      ]
+    },
+    "recreer-un-site": {
+      "id": "recreer-un-site",
+      "nom": "Recréer un site",
       "statut": "incubation",
       "proprietaire": true,
       "auteur": "Alphabette",
@@ -2825,66 +2883,6 @@
       },
       "prochaine_etape": [
         "2/3 contrôles quotidiens réussis cette semaine"
-      ]
-    },
-    "recreer-un-site": {
-      "id": "recreer-un-site",
-      "nom": "Recréer un site",
-      "statut": "incubation",
-      "proprietaire": true,
-      "auteur": "Alphabette",
-      "destination": "eu",
-      "badge": null,
-      "sur_fr": false,
-      "regression": false,
-      "criteres": {
-        "stabilite": {
-          "ok": false,
-          "mesure": {
-            "controles_aptes_7j": 1,
-            "bugs_ouverts": 0
-          },
-          "seuil": {
-            "jours": 7,
-            "controles": 3
-          },
-          "manque": [
-            "1/3 contrôles quotidiens réussis cette semaine"
-          ]
-        },
-        "accessibilite": {
-          "ok": true,
-          "mesure": {
-            "contraste_aaa_pct": 100,
-            "sans_alt": 0,
-            "sans_etiquette": 0,
-            "sans_nom": 0,
-            "focus_visible": 1
-          },
-          "seuil": {
-            "contraste_aaa_pct": 95
-          },
-          "manque": []
-        },
-        "communaute": {
-          "ok": false,
-          "mesure": {
-            "avis": 0,
-            "positifs": 0,
-            "ratio": 0,
-            "moyenne": null
-          },
-          "seuil": {
-            "positifs": 10,
-            "ratio": 0.75
-          },
-          "manque": [
-            "0/10 avis positifs vérifiés"
-          ]
-        }
-      },
-      "prochaine_etape": [
-        "1/3 contrôles quotidiens réussis cette semaine"
       ]
     },
     "c-tranche-vite": {
