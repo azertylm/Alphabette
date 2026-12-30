@@ -52,7 +52,7 @@ const v = createHash('sha256').update(barre); for (const f of await readdir(path
 
 // 2. Applications : le registre du Laboratoire fait foi (une nouvelle appli apparaît ici toute seule).
 const { apps } = await lireJson(path.join(dist, 'eu', 'api', 'apps.json'));
-const cheminDe = (a) => { const u = new URL(a.url, 'https://alphabette.eu'); return /^(www\.)?alphabette\.(eu|fr)$/.test(u.hostname) ? u.pathname + u.search : null; };
+const cheminDe = (a) => { const u = new URL(a.url, 'https://alphabette.eu'); return /^(www\.)?alphabette\.(eu|fr)$/.test(u.hostname) ? u.pathname.replace(/^\/atelier-jeu-ia\//, '/apps/atelier-jeu-ia/') + u.search : null; };
 const servi = (p) => p && (/^\/apps\/[a-z0-9-]+\/$/.test(p) || PAGES.includes(p.split('/')[1]) || FICHIERS.includes(p.slice(1).replace(/\.html$/, '')));
 const fiches = apps.filter((a) => !EXCLUES.includes(a.slug) && a.status === 'actif' && a.name && a.url).map((a) => { const p = cheminDe(a); return { slug: a.slug, chemin: servi(p) ? p : null, externe: servi(p) ? null : new URL(a.url, 'https://alphabette.eu').href, nom: NOMS[a.slug] ?? a.name, desc: (a.description || 'Une application de l’écosystème Alphabette.').replaceAll("'", '’'), image: FORMES[a.slug] ? a.slug : 'generique', nouveau: a.badge === 'Nouveau' && Date.now() - Date.parse(a.createdAt) < 45 * 864e5, brut: a }; });
 fiches.push({ slug: 'caillou-bleu', chemin: '/le-cycle-du-caillou-bleu/', nom: 'Le Cycle du Caillou Bleu', desc: 'La saga de Valentin Richaud, à lire en ligne tome par tome.', image: 'caillou-bleu' });
