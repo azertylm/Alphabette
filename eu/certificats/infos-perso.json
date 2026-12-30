@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-29T13:34:38.336Z",
-  "empreinte_page_sha256": "4dda5eefda10b007e0686feab031b8e6a17f3d723f1e67cac682570ce08dae21",
+  "audite_le": "2026-12-29T21:15:33.923Z",
+  "empreinte_page_sha256": "c585d84423b9249387c9e4d078e83cf257d7f788d811e0898efe6d485a4d1af7",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,24 +63,24 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 460,
-      "bloquees": 460,
+      "requetes": 1101,
+      "bloquees": 1101,
       "types": [
         "image",
         "fetch"
       ]
     },
     {
-      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "hote": "i.f1g.fr",
       "classe": "tierce",
-      "requetes": 5,
-      "bloquees": 5,
+      "requetes": 6,
+      "bloquees": 6,
       "types": [
         "image"
       ]
     },
     {
-      "hote": "i.f1g.fr",
+      "hote": "www.franceinfo.fr",
       "classe": "tierce",
       "requetes": 3,
       "bloquees": 3,
@@ -114,15 +114,6 @@
       "types": [
         "image"
       ]
-    },
-    {
-      "hote": "www.franceinfo.fr",
-      "classe": "tierce",
-      "requetes": 1,
-      "bloquees": 1,
-      "types": [
-        "image"
-      ]
     }
   ],
   "resultat": {
@@ -132,14 +123,13 @@
     "envois_autorises": [],
     "tiers_contactes": [
       "images.unsplash.com",
-      "io-fsly-bfmtv.cdn.nextradiotv.com",
       "i.f1g.fr",
+      "www.franceinfo.fr",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
-      "www.google.com",
-      "www.franceinfo.fr"
+      "www.google.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "815cd0982318410a95dfc157dbe712f416785f30a5c798b1158606339c330204"
+  "empreinte_certificat_sha256": "c5dca4d8c0900b6f3377c512c33c124c79c07a61d58ca242c9fb76639b0110cb"
 }

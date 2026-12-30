@@ -84,6 +84,10 @@ AddType image/avif .avif
   RewriteRule ^le-cycle-du-caillou-bleu/tome-4/les-vivants-s-affrontent-ou-pas-tome4-A5.pdf$ /le-cycle-du-caillou-bleu/tome-4/Se_parler_dans_le_noir_A5.pdf [R=301,L]
   RewriteRule ^le-cycle-du-caillou-bleu/tome-4/les-vivants-s-affrontent-ou-pas-tome4-A4.pdf$ /le-cycle-du-caillou-bleu/tome-4/Se_parler_dans_le_noir_A4.pdf [R=301,L]
   RewriteRule ^le-cycle-du-caillou-bleu/tome-4/les-vivants-s-affrontent-ou-pas-tome4.epub$ /le-cycle-du-caillou-bleu/tome-4/Se_parler_dans_le_noir_Tome4.epub [R=301,L]
+  # Atelier Jeu IA : adresse courte (demande de Valentin du 30/12/2026), mêmes fichiers que apps/atelier-jeu-ia/
+  RewriteRule ^atelier-jeu-ia$ /atelier-jeu-ia/ [R=301,L]
+  RewriteRule ^atelier-jeu-ia/$ apps/atelier-jeu-ia/index.html [L]
+  RewriteRule ^atelier-jeu-ia/(.+)$ apps/atelier-jeu-ia/$1 [L]
   RewriteRule ^(apps|labo|createurs|atelier)/ - [L]
 
   # Créateurs (alphabette.eu) : page d'un créateur, cadre isolé d'une appli, lien de transfert, console d'administration
