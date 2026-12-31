@@ -4,6 +4,7 @@
 |---|---|---|---|---|
 | A réflexion I | 87/100 | 83/100 | 0 | 2 |
 | ALPHABETTE INFO | 84/100 | 80/100 | 0 | 2 |
+| Atelier Jeu IA | 92/100 | 91/100 | 0 | 1 |
 | Atelier Livre | 85/100 | 79/100 | 0 | 2 |
 | Bibliothèque de prompts | 91/100 | 90/100 | 0 | 1 |
 | BON PLAN | 81/100 | 73/100 | 0 | 2 |
