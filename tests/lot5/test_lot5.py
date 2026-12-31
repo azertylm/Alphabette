@@ -432,6 +432,12 @@ try:
     verif('envoi réel avec désinscription en un clic', d.get('envoyes') == 1 and 'desinscrire=' in open(os.path.join(MAILF, 'lecteur@exemple.fr.txt'), encoding='utf-8').read(), d)
     s, d = Client().req('POST', '/api/newsletter.php', {'action': 'envoyer', 'sujet': 'Encore', 'texte': 'Un second envoi le même jour doit être refusé.'}, entetes={'X-Admin-Password': ADMIN_F})
     verif('un envoi par 24 h', s == 429)
+    Client().post('/api/newsletter.php', {'action': 'inscrire', 'email': 'oubli@exemple.fr'})
+    lien = re.search(r'(/api/newsletter\.php\?confirmer=[^\s]+)', open(os.path.join(MAILF, 'oubli@exemple.fr.txt'), encoding='utf-8').read()).group(1)
+    db = fdb(); db.execute("UPDATE newsletter SET cree_le = cree_le - 31 * 86400 WHERE email = 'oubli@exemple.fr'"); db.commit(); db.close()
+    s, h, page = Client().req('GET', lien, brut=True)
+    verif('inscription jamais confirmée : effacée après 30 jours', 'trop ancien' in page.decode() and fdb().execute("SELECT COUNT(*) FROM newsletter WHERE email = 'oubli@exemple.fr'").fetchone()[0] == 0)
+    verif('les inscrits confirmés restent', fdb().execute('SELECT COUNT(*) FROM newsletter WHERE confirme = 1').fetchone()[0] == 1)
 
     print('12. Invariants comptables (tout en centimes entiers)')
     db = fdb()
