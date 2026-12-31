@@ -4,8 +4,8 @@
   "app_id": "infos-perso",
   "nom": "INFOS PERSO",
   "url": "https://infosperso.alphabette.fr/",
-  "audite_le": "2026-12-31T16:42:38.013Z",
-  "empreinte_page_sha256": "6e8d45335a29090c6f7244f6638c730473d3858a253b87e9e22dd91ab1e2fa3c",
+  "audite_le": "2026-12-31T20:59:52.647Z",
+  "empreinte_page_sha256": "d0d50097c4b92559cdbac72cb1797ec06aade0cc88e313d2e1f18827238454ca",
   "methode": {
     "environnement": "Chromium neuf, sans cookie ni extension, 390×844, service workers actifs",
     "canaris": {
@@ -63,15 +63,15 @@
     {
       "hote": "images.unsplash.com",
       "classe": "tierce",
-      "requetes": 1155,
-      "bloquees": 1155,
+      "requetes": 1225,
+      "bloquees": 1225,
       "types": [
         "image",
         "fetch"
       ]
     },
     {
-      "hote": "www.franceinfo.fr",
+      "hote": "i.f1g.fr",
       "classe": "tierce",
       "requetes": 5,
       "bloquees": 5,
@@ -80,10 +80,10 @@
       ]
     },
     {
-      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
+      "hote": "www.franceinfo.fr",
       "classe": "tierce",
-      "requetes": 3,
-      "bloquees": 3,
+      "requetes": 2,
+      "bloquees": 2,
       "types": [
         "image"
       ]
@@ -116,7 +116,7 @@
       ]
     },
     {
-      "hote": "i.f1g.fr",
+      "hote": "io-fsly-bfmtv.cdn.nextradiotv.com",
       "classe": "tierce",
       "requetes": 1,
       "bloquees": 1,
@@ -132,14 +132,14 @@
     "envois_autorises": [],
     "tiers_contactes": [
       "images.unsplash.com",
+      "i.f1g.fr",
       "www.franceinfo.fr",
-      "io-fsly-bfmtv.cdn.nextradiotv.com",
       "fonts.googleapis.com",
       "firestore.googleapis.com",
       "www.google.com",
-      "i.f1g.fr"
+      "io-fsly-bfmtv.cdn.nextradiotv.com"
     ]
   },
   "verification": "Signé par GitHub (attestation Sigstore du dépôt azertylm/Alphabette) : gh attestation verify <fichier>.json --repo azertylm/Alphabette",
-  "empreinte_certificat_sha256": "eb3671bddff4010db17421edeeb7ed5181a3ee5ff9ba1e09adde29a7e0a49ef3"
+  "empreinte_certificat_sha256": "72841bee2062045a7ca0578252970f5c8ef2afdd11e99e8c5d623d90b3abf426"
 }
