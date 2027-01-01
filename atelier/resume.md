@@ -16,13 +16,14 @@
 | GENS EXTRAORDINAIRES | 90/100 | 92/100 | 0 | 1 |
 | Goat Chèvre The King | 82/100 | 75/100 | 0 | 2 |
 | IADÉBAT | 83/100 | 76/100 | 0 | 1 |
-| INFOS PERSO | 72/100 | 54/100 | 0 | 4 |
+| INFOS PERSO | 72/100 | 54/100 | 0 | 5 |
 | L'AGORA DES IA | 88/100 | 87/100 | 0 | 1 |
 | L'Index de l'Argent Magique | 89/100 | 86/100 | 0 | 2 |
 | L'ŒIL DE L'ATELIER | 88/100 | 82/100 | 0 | 2 |
 | LA PÉPINIÈRE D'IA | 85/100 | 78/100 | 0 | 2 |
 | LE DICO LOUFOQUE | 92/100 | 92/100 | 0 | 1 |
 | LE JUSTE CHIFFRE | 92/100 | 92/100 | 0 | 1 |
+| Le marketing expliqué simplement | 93/100 | 90/100 | 0 | 1 |
 | LLMoi | 92/100 | 93/100 | 0 | 0 |
 | LLMoi 2 | 93/100 | 91/100 | 0 | 1 |
 | MaisonJuste | 90/100 | 87/100 | 0 | 2 |
