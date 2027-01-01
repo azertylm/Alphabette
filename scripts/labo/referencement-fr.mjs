@@ -56,7 +56,7 @@ export async function referencerVitrine({ sortie, vitrine, pagesFr, jour = new D
   const pagesTexte = [
     ['manifeste', 'Le manifeste : zéro pub, zéro compte'],
     ['kit-seniors', 'Kit Mairie & Résidence Senior'],
-    ['site-vitrine', 'Site vitrine clé en main'],
+    ['site-vitrine', 'Site vitrine clé en main à 390 €'],
     ['ia-debat', 'IA Débat : six IA débattent en direct'],
     ['service-france', 'Service France : vos papiers expliqués'],
     ['info-perso', "Info Perso : l'actualité que vous choisissez"],
@@ -126,7 +126,7 @@ export async function referencerVitrine({ sortie, vitrine, pagesFr, jour = new D
   const liensPages = [
     ['manifeste', 'Le manifeste : zéro pub, zéro compte'],
     ['kit-seniors', 'Kit Mairie & Résidence Senior'],
-    ['site-vitrine', 'Site vitrine clé en main'],
+    ['site-vitrine', 'Site vitrine clé en main à 390 €'],
     ['ia-debat', 'IA Débat : six IA débattent en direct'],
     ['service-france', 'Service France : vos papiers expliqués'],
     ['info-perso', "Info Perso : l'actualité que vous choisissez"],
@@ -136,12 +136,19 @@ export async function referencerVitrine({ sortie, vitrine, pagesFr, jour = new D
     ['frigo-placard', 'Frigo-Placard : zéro gaspi'],
     ['prompt-magic', "Prompt Magic : de l'idée au cahier des charges"],
   ].filter(([p]) => pagesFr.includes(p));
+  // Une application déjà listée n'apparaît pas une deuxième fois : sa page de présentation devient un lien « en savoir plus ».
+  const PAGE_DE_L_APPLI = { iadebat: 'ia-debat', franceservice: 'service-france', infosperso: 'info-perso' };
+  const pageDe = (a) => {
+    const page = PAGE_DE_L_APPLI[new URL(a.url, ORIGINE).hostname.split('.')[0]];
+    return pagesFr.includes(page) ? page : null;
+  };
+  const pagesDejaLiees = new Set(apps.map(pageDe).filter(Boolean));
   const noscript = `<noscript>
       <h1>Alphabette — applications utiles, sans publicité</h1>
       <p>Alphabette réunit des applications du quotidien en français : débat entre intelligences artificielles, démarches administratives, actualités, annuaire d'outils du web. Pas de publicité, pas de revente de données.</p>
       <ul>
-${apps.map((a) => `        <li><a href="${echapper(a.url)}">${echapper(a.nom)}</a>${a.desc ? ` — ${echapper(a.desc)}` : ''}</li>`).join('\n')}
-${liensPages.map(([p, t]) => `        <li><a href="/${p}/">${echapper(t)}</a></li>`).join('\n')}
+${apps.map((a) => `        <li><a href="${echapper(a.url)}">${echapper(a.nom)}</a>${a.desc ? ` — ${echapper(a.desc)}` : ''}${pageDe(a) ? ` (<a href="/${pageDe(a)}/">en savoir plus sur ${echapper(a.nom)}</a>)` : ''}</li>`).join('\n')}
+${liensPages.filter(([p]) => !pagesDejaLiees.has(p)).map(([p, t]) => `        <li><a href="/${p}/">${echapper(t)}</a></li>`).join('\n')}
         <li><a href="/le-cycle-du-caillou-bleu/tome-1/">Le Cycle du Caillou Bleu — Tome 1 : lire et télécharger</a></li>
         <li><a href="/le-cycle-du-caillou-bleu/tome-2/">Le Cycle du Caillou Bleu — Tome 2 : lire et télécharger</a></li>
         <li><a href="/le-cycle-du-caillou-bleu/tome-3/">Le Cycle du Caillou Bleu — Tome 3 : lire et télécharger</a></li>
@@ -149,6 +156,7 @@ ${liensPages.map(([p, t]) => `        <li><a href="/${p}/">${echapper(t)}</a></l
         <li><a href="/le-cycle-du-caillou-bleu/tome-5/">Le Cycle du Caillou Bleu — Tome 5 : lire et télécharger</a></li>
       </ul>
       <p>Les nouveautés à tester en avant-première sont sur <a href="https://alphabette.eu/">alphabette.eu</a>.</p>
+      <p>Contact : <a href="mailto:contact@alphabette.fr">contact@alphabette.fr</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/conditions-de-vente">Conditions de vente</a></p>
     </noscript>`;
   html = html.replace(/<noscript>[\s\S]*?<\/noscript>\s*/gi, '');
   html = html.replace(/<div id="root"><\/div>/i, (m) => `${m}\n    ${noscript}`);

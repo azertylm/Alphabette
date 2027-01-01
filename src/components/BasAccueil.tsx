@@ -42,6 +42,18 @@ export const BasAccueil: React.FC<BasAccueilProps> = ({ gratuites }) => {
 
   return (
     <div className="accueil accueil--bas">
+      {/* Vitrine seulement : la prestation de site web, même prix et mêmes conditions que /site-vitrine/. */}
+      {!MODE_LABO && (
+        <section id="site-pro" className="accueil__passerelle accueil__site-pro" aria-labelledby="titre-site-pro">
+          <h2 id="titre-site-pro">Commerçant, artisan, association : votre site à 390 €</h2>
+          <p>
+            Un site clair, rapide et lisible sur téléphone, sans publicité ni traceur, à La Grande-Motte, Montpellier et
+            alentours. Le contenu est fixé ensemble avant de commencer. Nom de domaine et hébergement non compris.
+          </p>
+          <a className="accueil__cta-principal" href="/site-vitrine/">Voir l'offre et le devis</a>
+        </section>
+      )}
+
       <section id="tarifs" className="accueil__bloc" aria-labelledby="titre-tarifs">
         <h2 id="titre-tarifs" className="accueil__sous-titre">Combien ça coûte ?</h2>
         <div className="accueil__prix">
@@ -121,6 +133,17 @@ export const BasAccueil: React.FC<BasAccueilProps> = ({ gratuites }) => {
           ♥ Faire un don
         </button>
       </section>
+
+      {!MODE_LABO && (
+        <section id="contact" className="accueil__bloc accueil__soutien" aria-labelledby="titre-contact">
+          <h2 id="titre-contact" className="accueil__sous-titre">Nous contacter</h2>
+          <p className="accueil__phrase">Une question, un problème, une idée ? Écrivez-nous.</p>
+          <a className="accueil__cta-principal" href="mailto:contact@alphabette.fr">✉ contact@alphabette.fr</a>
+          <p className="accueil__note">
+            Qui édite ce site ? <a className="accueil__lien" href="/mentions-legales">Mentions légales</a>
+          </p>
+        </section>
+      )}
 
       {MODE_LABO && <LivresUne />}
 
