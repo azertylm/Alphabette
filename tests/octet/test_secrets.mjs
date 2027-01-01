@@ -1,7 +1,7 @@
 // Tests des combinaisons secrètes d'Octet : validation serveur (PHP), une fois par appareil, compteur, admin, chasse au trésor.
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, cpSync, readdirSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync, cpSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -37,6 +37,9 @@ else {
   const prive = mkdtempSync(path.join(tmpdir(), 'secrets-'));
   const api = mkdtempSync(path.join(tmpdir(), 'secrets-api-'));
   for (const n of ['lot6-commun.php', 'secrets.php']) cpSync(path.join(racine, 'serveur/php', n), path.join(api, n));
+  // La table de départ finit le 31/12/2026 : on repousse cette date dans la copie testée, sinon les tests cassent au changement d'année.
+  const copie = path.join(api, 'secrets.php');
+  writeFileSync(copie, readFileSync(copie, 'utf8').replaceAll("'fin' => '2026-12-31'", "'fin' => '2099-12-31'"));
   const port = 19300 + Math.floor(Math.random() * 500);
   const mdp = 'valeur-test-mdp-admin-0001';
   const srv = spawn('php', ['-S', `127.0.0.1:${port}`, '-t', api], { env: { ...process.env, ALPHABETTE_PRIVATE_DIR: prive, ADMIN_PASSWORD: mdp }, stdio: 'ignore' });
