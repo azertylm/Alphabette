@@ -6,14 +6,10 @@ import {
   ShieldCheck, 
   Copy, 
   Check, 
-  Cpu, 
   Layers, 
-  Lock, 
   Users, 
   Server, 
   FileCode2, 
-  Sparkles,
-  ArrowRight
 } from 'lucide-react';
 import { DB_TABLES, SQL_SCHEMA_SCRIPT } from '../data/dbArchitectureData';
 

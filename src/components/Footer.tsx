@@ -1,14 +1,11 @@
 import React from 'react';
 import { 
   ShieldCheck, 
-  Cpu, 
-  Leaf, 
   Lock, 
   Database, 
   Link as LinkIcon, 
   Layers, 
   CreditCard,
-  MapPin,
   ExternalLink,
   Sparkles,
   Lightbulb

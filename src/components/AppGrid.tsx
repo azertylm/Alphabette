@@ -3,14 +3,11 @@ import {
   Search, 
   Filter, 
   PlusCircle, 
-  CheckCircle2, 
-  Sparkles, 
   Layers, 
-  SlidersHorizontal,
   Unlock,
   Lock
 } from 'lucide-react';
-import { AppItem, UserProfile, AppCategory } from '../types';
+import { AppItem, UserProfile } from '../types';
 import { isAppPlan, isEcosystemPlan } from '../plans';
 import { CATEGORIES } from '../data/initialApps';
 import { AppCard } from './AppCard';
