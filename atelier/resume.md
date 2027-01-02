@@ -16,7 +16,7 @@
 | GENS EXTRAORDINAIRES | 90/100 | 92/100 | 0 | 1 |
 | Goat Chèvre The King | 82/100 | 75/100 | 0 | 2 |
 | IADÉBAT | 83/100 | 76/100 | 0 | 1 |
-| INFOS PERSO | 72/100 | 54/100 | 0 | 5 |
+| INFOS PERSO | 75/100 | 59/100 | 0 | 3 |
 | L'AGORA DES IA | 88/100 | 87/100 | 0 | 1 |
 | L'Index de l'Argent Magique | 89/100 | 86/100 | 0 | 2 |
 | L'ŒIL DE L'ATELIER | 88/100 | 82/100 | 0 | 2 |
