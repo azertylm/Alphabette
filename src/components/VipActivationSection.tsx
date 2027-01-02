@@ -9,7 +9,6 @@ import {
   Sparkles,
   Sliders,
   Lock,
-  Check
 } from 'lucide-react';
 import { verifyVipCode } from '../services/aiService';
 import { UserProfile, PlanType } from '../types';

@@ -59,7 +59,7 @@ const PROFIL_DIRECTION = (): UserProfile => ({
     });
 import { AppItem, UserProfile, PlanType } from './types';
 import { isAppPlan, isEcosystemPlan, isTrialPlan, migrerPlan, planToast } from './plans';
-import { Sparkles, CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 
 /** Le hub porte lui aussi la double barre de l'écosystème (avec le bouton BIG). */
 const HUB_APP: AlphaAppConfig = {
@@ -204,8 +204,6 @@ export default function App() {
     }));
     showToast(`🎉 Code VIP validé ! Écosystème complet offert pour ${durationMonths} mois (${note || 'Invité Privilège'}).`);
   };
-
-  const configuredCount = apps.filter(a => a.isConfigured).length;
 
   // Nombre d'applications réellement en ligne (registre central).
   const [nbEnLigne, setNbEnLigne] = useState<number | null>(null);

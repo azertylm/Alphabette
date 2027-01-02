@@ -2,12 +2,7 @@ import React from 'react';
 import { 
   ShieldCheck, 
   Cpu, 
-  Leaf, 
-  EyeOff, 
-  Globe2, 
   CheckCircle2,
-  FileCheck,
-  Server,
   Lock,
   Sparkles
 } from 'lucide-react';

@@ -10,8 +10,6 @@ import {
   AlertCircle, 
   RotateCcw,
   Sparkles,
-  HelpCircle,
-  Layers
 } from 'lucide-react';
 import { AppItem, AppCategory } from '../types';
 import { CATEGORIES } from '../data/initialApps';

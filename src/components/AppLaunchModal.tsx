@@ -4,15 +4,11 @@ import {
   ExternalLink, 
   KeyRound, 
   ShieldCheck, 
-  Sparkles, 
-  CheckCircle2, 
   Lock, 
-  ArrowRight,
   Copy,
   Check,
   AlertCircle,
   Building2,
-  HeartHandshake
 } from 'lucide-react';
 import { AppItem, UserProfile } from '../types';
 import { PRICES, isAppPlan, isEcosystemPlan } from '../plans';

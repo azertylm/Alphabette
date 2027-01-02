@@ -51,7 +51,7 @@ lidarsol.fr                      → une application (domaine dédié)
 
 ## 3. La vitrine `alphabette.fr` (dépôt `Alphabette`)
 
-- `src/App.tsx` + `src/components/` : la vitrine (Hero, catalogue des applications,
+- `src/App.tsx` + `src/components/` : la vitrine (accueil `Accueil.tsx`, catalogue des applications,
   section « Nos Applications » pilotée par le registre, tarifs, footer).
 - `src/admin/` : console `/admin`, protégée par mot de passe.
 - `server.ts` + `server/` : API du hub (registre public, console admin,

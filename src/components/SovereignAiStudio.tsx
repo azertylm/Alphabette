@@ -3,7 +3,6 @@ import {
   Cpu, 
   ShieldCheck, 
   Leaf, 
-  Server, 
   Zap, 
   RefreshCw, 
   Send, 
@@ -14,10 +13,7 @@ import {
   Code2, 
   Sliders, 
   Clock, 
-  HelpCircle,
   Sun,
-  Flame,
-  Users,
   Newspaper,
   Layers,
   Copy,
@@ -45,10 +41,8 @@ import {
 import { 
   askAI, 
   getAIConfig, 
-  setAIProvider, 
   AIProviderId, 
   AIResponsePayload, 
-  AITelemetry, 
   AIConfigResponse 
 } from '../services/aiService';
 import { 
