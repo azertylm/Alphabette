@@ -1,6 +1,6 @@
 {
   "_aide": "Calculé par scripts/labo/gouvernance.mjs depuis data/labo/gouvernance.json. Publié sur alphabette.eu/api/labo/statuts.json. Ne pas modifier à la main.",
-  "genere_le": "2027-01-01T21:18:37.627Z",
+  "genere_le": "2027-01-02T11:32:49.585Z",
   "version": 1,
   "regle": {
     "titre": "Qui peut aller sur alphabette.fr ?",
@@ -45,8 +45,8 @@
     }
   },
   "compte": {
-    "incubation": 35,
-    "test_communautaire": 15,
+    "incubation": 34,
+    "test_communautaire": 16,
     "validee": 0
   },
   "apps": {
@@ -264,7 +264,7 @@
         "accessibilite": {
           "ok": false,
           "mesure": {
-            "contraste_aaa_pct": 75,
+            "contraste_aaa_pct": 76,
             "sans_alt": 0,
             "sans_etiquette": 1,
             "sans_nom": 1,
@@ -274,7 +274,7 @@
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "contraste AAA sur 75 % des textes (objectif 95 %)",
+            "contraste AAA sur 76 % des textes (objectif 95 %)",
             "1 champ sans étiquette",
             "1 bouton ou lien sans nom"
           ]
@@ -298,7 +298,7 @@
       },
       "prochaine_etape": [
         "0/3 contrôles quotidiens réussis cette semaine",
-        "contraste AAA sur 75 % des textes (objectif 95 %)",
+        "contraste AAA sur 76 % des textes (objectif 95 %)",
         "1 champ sans étiquette",
         "1 bouton ou lien sans nom"
       ]
@@ -456,7 +456,7 @@
         "accessibilite": {
           "ok": false,
           "mesure": {
-            "contraste_aaa_pct": 86,
+            "contraste_aaa_pct": 87,
             "sans_alt": 0,
             "sans_etiquette": 0,
             "sans_nom": 0,
@@ -466,7 +466,7 @@
             "contraste_aaa_pct": 95
           },
           "manque": [
-            "contraste AAA sur 86 % des textes (objectif 95 %)"
+            "contraste AAA sur 87 % des textes (objectif 95 %)"
           ]
         },
         "communaute": {
@@ -488,7 +488,7 @@
       },
       "prochaine_etape": [
         "0/3 contrôles quotidiens réussis cette semaine",
-        "contraste AAA sur 86 % des textes (objectif 95 %)"
+        "contraste AAA sur 87 % des textes (objectif 95 %)"
       ]
     },
     "bonplansenior": {
@@ -2781,7 +2781,7 @@
         "stabilite": {
           "ok": false,
           "mesure": {
-            "controles_aptes_7j": 1,
+            "controles_aptes_7j": 2,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -2789,7 +2789,7 @@
             "controles": 3
           },
           "manque": [
-            "1/3 contrôles quotidiens réussis cette semaine"
+            "2/3 contrôles quotidiens réussis cette semaine"
           ]
         },
         "accessibilite": {
@@ -2824,7 +2824,7 @@
         }
       },
       "prochaine_etape": [
-        "1/3 contrôles quotidiens réussis cette semaine"
+        "2/3 contrôles quotidiens réussis cette semaine"
       ]
     },
     "bibliotheque-prompts": {
@@ -2841,7 +2841,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 6,
+            "controles_aptes_7j": 7,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -2899,7 +2899,7 @@
         "stabilite": {
           "ok": true,
           "mesure": {
-            "controles_aptes_7j": 5,
+            "controles_aptes_7j": 6,
             "bugs_ouverts": 0
           },
           "seuil": {
@@ -2946,7 +2946,7 @@
     "atelier-jeu-ia": {
       "id": "atelier-jeu-ia",
       "nom": "Atelier Jeu IA",
-      "statut": "incubation",
+      "statut": "test_communautaire",
       "proprietaire": true,
       "auteur": "Alphabette",
       "destination": "eu",
@@ -2955,18 +2955,16 @@
       "regression": false,
       "criteres": {
         "stabilite": {
-          "ok": false,
+          "ok": true,
           "mesure": {
-            "controles_aptes_7j": 2,
+            "controles_aptes_7j": 3,
             "bugs_ouverts": 0
           },
           "seuil": {
             "jours": 7,
             "controles": 3
           },
-          "manque": [
-            "2/3 contrôles quotidiens réussis cette semaine"
-          ]
+          "manque": []
         },
         "accessibilite": {
           "ok": true,
@@ -3000,7 +2998,7 @@
         }
       },
       "prochaine_etape": [
-        "2/3 contrôles quotidiens réussis cette semaine"
+        "0/10 avis positifs vérifiés"
       ]
     },
     "c-tranche-vite": {
